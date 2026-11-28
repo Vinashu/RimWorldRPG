@@ -14,7 +14,7 @@ const SAVE_KEY = 'rimworld_character_sheet_data';
 // Condition Banes (Pain, Fatigued, drug withdrawal, Chain steps) give at most one Bane together (Chapter 4).
 const CONDITION_BANE_CAP = 1;
 
-function updateHP() {
+function updateHP(vigorEdited = false) {
     const vigor = parseInt(document.getElementById('attr-vigor').value || 0);
     const maxHP = 15 + (vigor * 2);
     const maximum = document.getElementById('max-hp');
@@ -22,7 +22,7 @@ function updateHP() {
     const wasFull = Number(current.value) === Number(maximum.textContent);
     maximum.textContent = maxHP;
     current.max = maxHP;
-    current.value = wasFull ? maxHP : Math.min(maxHP, Math.max(0, Number(current.value) || 0));
+    current.value = vigorEdited && wasFull ? maxHP : Math.min(maxHP, Math.max(0, Number(current.value) || 0));
     document.getElementById('hp-bar').style.width = (100 * current.value / maxHP) + '%';
 }
 
@@ -66,7 +66,7 @@ async function loadEquipmentData() {
     } catch (error) {
         console.error('[Character Sheet] Failed to load equipment data:', error);
         const status = document.getElementById('save-status');
-        if (status) status.textContent = 'Could not load the data files. Open the sheet through a local web server (see README).';
+        if (status) status.textContent = 'Could not load the sheet catalogues. Check that the sheet and its data files are together.';
     }
 }
 
@@ -337,6 +337,7 @@ function updateThreshold() {
     const shift = Number(mood >= 2) + Number(mood >= 6) - Number(mood <= -2) - Number(mood <= -6);
     const threshold = 6 + shift + Number(document.getElementById('threshold-offset').value);
     document.getElementById('threshold').textContent = threshold;
+    document.getElementById('vital-threshold').textContent = threshold;
     const stress = Number(document.getElementById('current-stress').value);
     document.getElementById('stress-bar').style.width = Math.min(100,100*stress/Math.max(1,threshold))+'%';
     scheduleSave();
@@ -348,7 +349,7 @@ function updateThreshold() {
 function sheetState() {
     const fields = {};
     document.querySelectorAll('input[id], textarea[id], select[id]').forEach(el => {
-        if (el.type === 'file') return;
+        if (el.type === 'file' || el.classList.contains('skill-points')) return;
         fields[el.id] = el.type === 'checkbox' ? el.checked : el.value;
     });
     const skills = {};
@@ -383,12 +384,17 @@ function applyState(state) {
 
 let restoring = false;
 let saveTimer = null;
+function flushPendingSave() {
+    if (saveTimer === null) return;
+    clearTimeout(saveTimer);
+    saveTimer = null;
+    try { localStorage.setItem(SAVE_KEY, JSON.stringify(sheetState())); }
+    catch (error) { console.warn('[Character Sheet] Autosave failed:', error); }
+}
 function scheduleSave() {
     if (restoring || typeof localStorage === 'undefined') return;
     clearTimeout(saveTimer);
-    saveTimer = setTimeout(() => {
-        try { localStorage.setItem(SAVE_KEY, JSON.stringify(sheetState())); } catch (error) { console.warn('[Character Sheet] Autosave failed:', error); }
-    }, 300);
+    saveTimer = setTimeout(flushPendingSave, 300);
 }
 
 function refreshAll() {
@@ -428,6 +434,8 @@ async function loadCharacterFile(event) {
 }
 
 function clearCharacter() {
+    clearTimeout(saveTimer);
+    saveTimer = null;
     try { localStorage.removeItem(SAVE_KEY); } catch (error) { /* storage unavailable */ }
     document.getElementById('save-status').textContent = 'Saved sheet cleared. Reload for a blank sheet.';
 }
@@ -440,26 +448,37 @@ async function importLifepath(event) {
         const c = JSON.parse(await file.text());
         const ids = {Vigor:'vigor', Dexterity:'dex', Spirit:'spirit', Mind:'mind'};
         if (!Object.keys(ids).every(k => Number.isFinite(c.attributes?.[k])) ||
-            !c.skills || !Array.isArray(c.traits) || !Array.isArray(c.passions) || !Number.isFinite(c.hp)) {
+            !c.skills || !Array.isArray(c.traits) || !Array.isArray(c.passions) || !Number.isFinite(c.hp) ||
+            (c.history != null && !Array.isArray(c.history)) || !['gear','wounds','scars','equipmentAndInjuries','burning','incapableOf']
+                .every(key => c[key] == null || Array.isArray(c[key]) && c[key].every(v => typeof v === 'string'))) {
             throw Error('Choose a character exported by the lifepath generator.');
         }
-        for (const [attr,id] of Object.entries(ids)) document.getElementById('attr-'+id).value = c.attributes[attr];
-        updateHP();
-        document.getElementById('current-hp').value = Math.max(0,Math.min(c.hp,15+2*c.attributes.Vigor));
-        updateHP();
         const traits = c.traits.map(t => t === 'Addicted' && c.addiction ? 'Addicted (' + c.addiction + ')' : t);
-        const fields = {xp:c.xp, mood:c.mood, 'current-stress':c.stress, traits:traits.join(', '), status:'Ready', 'passion-today':'0',
+        const history = c.history || [];
+        const terms = history.filter(term => term?.career);
+        const wounds = [...new Set([...(c.scars || []), ...(c.wounds || (c.equipmentAndInjuries || []).filter(
+            note => /^(healed wound:|lose |crushed )/i.test(note)))])];
+        const fields = {name:c.name || '', pronouns:c.pronouns || '', xp:c.xp, mood:c.mood, 'current-stress':c.stress,
+            'current-hp':c.hp, traits:traits.join(', '), status:c.hp <= 0 ? 'Downed' : 'Ready', 'passion-today':'0',
+            childhood:history.find(entry => typeof entry === 'string') || '',
+            adulthood:terms.map(term => term.career).join(' → '),
+            'major-event':terms.map(term => [term.career,term.mishap || term.effect].filter(Boolean).join(' — ')).join('\n'),
+            health:(c.equipmentAndInjuries || []).filter(note => !wounds.includes(note)).join('\n'),
+            inventory:'', inspiration:0, sources:'', deadline:'', 'current-break':'', 'weapon-select':'', 'armor-select':'',
             'threshold-offset': (c.traits.includes('Iron-Willed')?2:0) + (c.traits.includes('Steadfast')?1:0)
                 - (c.traits.includes('Nervous')?1:0) - (c.traits.includes('Volatile')?2:0) - (c.traits.includes('Too Smart')?1:0),
-            incapable:(c.incapableOf||[]).join(', '), wounds:[...(c.scars||[]),...(c.wounds||c.equipmentAndInjuries||[])].join(' / '),
+            incapable:(c.incapableOf||[]).join(', '), wounds:wounds.join('\n'),
             'career-gear':(c.gear||[]).map(id=>id.replace(/_/g,' ')).join(', '),
-            career:c.history.filter(x=>x.career).at(-1)?.career || '', title:Object.values(c.titles||{}).join(', ')};
+            career:terms.at(-1)?.career || '', title:Object.values(c.titles||{}).join(', ')};
+        for (const [attr,id] of Object.entries(ids)) document.getElementById('attr-'+id).value = c.attributes[attr];
+        document.querySelectorAll('.condition-bane').forEach(box => { box.checked = false; });
         for (const [id,v] of Object.entries(fields)) document.getElementById(id).value = v ?? '';
         for (const input of document.querySelectorAll('.skill-points')) {
             const skill = input.dataset.skill;
             const burning = (c.burning || []).includes(skill);
             input.parentElement.querySelector('.passion').checked = burning || c.passions.includes(skill);
             input.parentElement.querySelector('.burning').checked = burning;
+            input.dataset.retained = 30;
             input.value = c.skills[skill] || 0;
             updateSkillMod(input);
         }
@@ -484,4 +503,5 @@ window.onload = async function () {
     } catch (error) { console.warn('[Character Sheet] Ignoring an unreadable autosave:', error); refreshAll(); }
     document.querySelector('.container')?.addEventListener('input', scheduleSave);
     document.querySelector('.container')?.addEventListener('change', scheduleSave);
+    window.addEventListener('pagehide', flushPendingSave);
 };

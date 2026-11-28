@@ -124,7 +124,7 @@ npm run pdf            # print rulebook -> output/RimWorldRPG_Rulebook.pdf
 
 ## Interactive sheets
 
-The sheets load JSON from `data/`, so they must be served over HTTP. Opening the file directly will not work. Run `npm run build`, then:
+Open either sheet directly in the checkout or serve it over HTTP. Run `npm run build:sheets` to refresh the offline catalogue and the sheet pages in `docs/sheets/`. The hosted sheets read from `docs/data/`. You can preview them locally with the following command.
 
 ```bash
 python -m http.server 8000 --directory docs

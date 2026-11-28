@@ -13,6 +13,7 @@ const RimWorldData = (function () {
     // State
     const cache = {};
     const loading = {};
+    let localCatalogues;
 
     /**
      * Load a JSON data file
@@ -20,6 +21,18 @@ const RimWorldData = (function () {
      * @returns {Promise<Object>} The parsed JSON data
      */
     async function loadData(filename) {
+        if (window.location.protocol === 'file:') {
+            if (!localCatalogues) localCatalogues = new Promise((resolve, reject) => {
+                const script = document.createElement('script');
+                script.src = 'js/offline-data.js';
+                script.onload = () => resolve(window.sheetCatalogues);
+                script.onerror = () => reject(new Error('Could not open the local sheet catalogue.'));
+                document.head.appendChild(script);
+            });
+            const data = (await localCatalogues)[filename];
+            if (!data) throw new Error('Missing local catalogue: '+filename);
+            return data;
+        }
         // Check cache first
         if (cache[filename]) {
             const cached = cache[filename];

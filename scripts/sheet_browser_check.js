@@ -8,6 +8,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const http = require('node:http');
+const {pathToFileURL} = require('node:url');
 const assert = require('node:assert/strict');
 
 const root = path.join(__dirname, '..');
@@ -103,6 +104,11 @@ async function checkCharacter(browser, base, dir, tmp) {
     const c = generateCharacter({die: seedDie(77), terms: [{}, {}, {}]});
     c.burning = [c.passions[0]]; c.addiction = 'Go-Juice'; if (!c.traits.includes('Addicted')) c.traits.push('Addicted');
     c.incapableOf = ['Violent'];
+    c.wounds = ['Healed wound: broken arm'];
+    c.equipmentAndInjuries = [...c.wounds, 'Prosthetic foot'];
+    await type(page, '#health', 'Missing left eye');
+    await type(page, '#childhood', 'Urchin');
+    await type(page, '#inventory', 'Previous colonist inventory');
     const json = path.join(tmp, 'colonist.json'); fs.writeFileSync(json, JSON.stringify(c));
     await (await page.$('#lifepath-file')).uploadFile(json);
     await page.waitForFunction(() => document.getElementById('import-status').textContent === 'Character imported.');
@@ -111,6 +117,12 @@ async function checkCharacter(browser, base, dir, tmp) {
     assert.match(await value(page, '#traits'), /Addicted \(Go-Juice\)/);
     assert.equal(await page.$$eval('.skill-row.incapable', els => els.length), 2);
     assert.equal(await value(page, '#status'), 'Ready');
+    assert.equal(await value(page, '#childhood'), c.history[0]);
+    assert.equal(await value(page, '#health'), 'Prosthetic foot');
+    assert.ok((await value(page, '#wounds')).includes(c.wounds[0]));
+    assert.equal(await value(page, '#inventory'), '');
+    assert.equal(await page.$$eval('.condition-bane:checked', boxes => boxes.length), 0);
+    assert.ok((await value(page, '#major-event')).includes(c.history[1].mishap || c.history[1].effect));
     // Weapon and armour cards
     await page.select('#weapon-select', 'ranged:bolt_action');
     assert.equal(await text(page, '#weapon-damage'), '6');
@@ -118,9 +130,12 @@ async function checkCharacter(browser, base, dir, tmp) {
     assert.match(await text(page, '#armor-coverage'), /vitals/);
     // Autosave survives a reload
     await type(page, '#name', 'Renn'); await type(page, '#current-break', 'Major:Daze');
-    await new Promise(r => setTimeout(r, 600));
+    await type(page, '#attr-vigor', 3);
+    await type(page, '#current-hp', 19);
     await page.reload({waitUntil: 'networkidle0'});
     assert.equal(await value(page, '#name'), 'Renn');
+    assert.equal(await text(page, '#max-hp'), '21');
+    assert.equal(await value(page, '#current-hp'), '19');
     assert.equal(await page.$eval(`.skill-row:has([data-skill="${c.passions[0]}"]) .burning`, el => el.checked), true);
     assert.match(await text(page, '#break-effect'), /Wander for one work period/);
     assert.equal(await value(page, '#weapon-select'), 'ranged:bolt_action');
@@ -137,6 +152,8 @@ async function checkCharacter(browser, base, dir, tmp) {
     assert.equal(await value(page, '#name'), '');
     await (await page.$('#load-json')).uploadFile(saved);
     await page.waitForFunction(() => document.getElementById('name').value === 'Renn');
+    assert.equal(await text(page, '#max-hp'), '21');
+    assert.equal(await value(page, '#current-hp'), '19');
     // Print: toolbar hidden, PDF renders
     await page.emulateMediaType('print');
     assert.equal(await page.$eval('.sheet-toolbar', el => getComputedStyle(el).display), 'none');
@@ -178,10 +195,71 @@ async function checkBase(browser, base, dir, tmp) {
     assert.equal(await page.$$eval('.facility-card', els => els.length), 0);
     await (await page.$('#load-colony')).uploadFile(saved);
     await page.waitForFunction(() => document.querySelectorAll('.facility-card.wrecked').length === 1);
+    await page.click('.facility-card .wreck-toggle');
+    await page.select('#facility-select', 'wood_generator');
+    await page.click('button[onclick="addFacility()"]');
+    await type(page, '#powered-facilities', 1);
+    assert.equal(await text(page, '#wealth-score-display'), '56');
+    await page.click('.facility-card:nth-child(2) .wreck-toggle');
+    assert.equal(await text(page, '#wealth-score-display'), '44');
+    assert.equal(await value(page, '#powered-facilities'), '0');
+    await page.select('#defense-select', 'mini_turret');
+    await page.click('button[onclick="addDefense()"]');
+    await page.click('.defense-card button[onclick^="increaseDefenseQuantity"]');
+    assert.equal(await text(page, '#security-value'), '0', 'no intact source can power a turret');
+    await page.click('.facility-card:nth-child(2) .wreck-toggle');
+    await type(page, '#powered-facilities', 1);
+    assert.equal(await text(page, '#security-value'), '5', 'the workshop and one turret share the generator');
+    await type(page, '#powered-facilities', 0);
+    assert.equal(await text(page, '#security-value'), '10');
+    assert.equal(await text(page, '#defense-rating-max'), '11');
+    assert.equal(await text(page, '#defense-rating-current'), '1');
+    await page.click('button[onclick="resetDefensePool()"]');
+    await page.click('button[onclick="spendDefensePoint(1)"]');
+    assert.equal(await text(page, '#defense-rating-current'), '10');
+    await page.click('.defense-card .wreck-toggle');
+    await page.reload({waitUntil: 'networkidle0'});
+    assert.equal(await text(page, '#security-value'), '5');
+    assert.equal(await text(page, '#defense-rating-current'), '6');
+    assert.equal(await text(page, '#wealth-score-display'), '59');
+    assert.match(await text(page, '.defense-card.wrecked'), /25 CP/);
+    await page.click('.defense-card.wrecked .wreck-toggle');
+    assert.equal(await text(page, '#security-value'), '10');
+    assert.equal(await text(page, '#defense-rating-current'), '6');
+    await type(page, '#offline-turrets', 1);
+    assert.equal(await text(page, '#security-value'), '5');
+    await type(page, '#biome', 'Temperate Forest');
+    assert.equal(await text(page, '#defense-rating-max'), '5');
+    // Older files omit the progress of projects that have never been edited.
+    const legacy = JSON.parse(fs.readFileSync(saved, 'utf8'));
+    legacy.projects = {};
+    const legacyPath = path.join(tmp, 'legacy-colony.json');
+    fs.writeFileSync(legacyPath, JSON.stringify(legacy));
+    await page.click('[aria-labelledby="proj1-name"] button[aria-label="Add 5 Construction Points"]');
+    assert.equal(await text(page, '#proj1-label'), '65/100 CP');
+    await (await page.$('#load-colony')).uploadFile(legacyPath);
+    await page.waitForFunction(() => document.getElementById('proj1-label').textContent === '60/100 CP');
+    assert.equal(await page.$eval('#proj1-bar', el => el.getAttribute('aria-valuenow')), '60');
     await page.emulateMediaType('print');
     assert.ok((await page.pdf({format: 'A4'})).length > 20000, 'colony sheet prints');
     await page.close();
     assert.deepEqual(problems, [], dir + ' base sheet problems');
+}
+
+async function checkLocalLayout(browser, dir) {
+    for (const [sheet, catalogue] of [['character_sheet', '#weapon-select'], ['base_sheet', '#facility-select']]) {
+        const problems = [];
+        const url = pathToFileURL(path.join(root, dir, sheet + '.html')).href;
+        const page = await open(browser, url, problems);
+        assert.ok(await page.$$eval(catalogue + ' option', options => options.length) > 5, 'offline catalogue');
+        assert.ok(await page.$$eval('[id]', els => new Set(els.map(el => el.id)).size === els.length), 'unique field IDs');
+        for (const width of [320, 390, 768, 1366]) {
+            await page.setViewport({width, height: 850});
+            assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), sheet + ' fits ' + width);
+        }
+        await page.close();
+        assert.deepEqual(problems, [], sheet + ' local file problems');
+    }
 }
 
 (async () => {
@@ -198,8 +276,12 @@ async function checkBase(browser, base, dir, tmp) {
         }
         const dirs = ['sheets'];
         if (fs.existsSync(path.join(root, 'docs/sheets/character_sheet.html'))) dirs.push('docs/sheets');
-        for (const dir of dirs) { await checkCharacter(browser, base, dir, tmp); await checkBase(browser, base, dir, tmp); }
-        console.log('Sheets in ' + dirs.join(' and ') + ': no console errors; data, Passions, Burning, Incapable, Mood bands, Condition Bane cap, breaks, Captive, wrecked facilities, save/load and print passed.');
+        for (const dir of dirs) {
+            await checkCharacter(browser, base, dir, tmp);
+            await checkBase(browser, base, dir, tmp);
+            await checkLocalLayout(browser, dir);
+        }
+        console.log('Character and colony sheets passed rules, save/load, offline, responsive layout and print checks in ' + dirs.join(' and ') + '.');
     } catch (error) {
         console.error(error);
         process.exitCode = 1;

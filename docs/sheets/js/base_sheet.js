@@ -20,6 +20,7 @@ const BaseSheetManager = (function () {
     // State
     let autosaveTimeout = null;
     let projectState = {};
+    const projectDefaults = {};
     let colonyFacilities = [];
     let colonyDefenses = [];
     let currentDefensePool = null;  // Track spent defense pool points
@@ -70,7 +71,15 @@ const BaseSheetManager = (function () {
         return isNaN(parsed) ? defaultValue : parsed;
     }
 
-    // Calculate wealth score
+    // The table allocates fuel, daylight and stored charge each period.
+    function intactPowerCapacity() {
+        return colonyFacilities.reduce((sum, facility) => {
+            if (facility.wrecked) return sum;
+            const capacity = facility.powerOutput || (facility.storage ? 1 : 0);
+            return sum + capacity * (facility.quantity || 1);
+        }, 0);
+    }
+
     function calculateWealth() {
         try {
             // Tech Points
@@ -82,11 +91,12 @@ const BaseSheetManager = (function () {
 
             // Building Points (AUTO-CALCULATED from colonyFacilities array)
             const sources = new Set((buildingsData?.power || []).map(f => f.id));
-            const supply = colonyFacilities.reduce((n,f) => n+(f.powerOutput || (f.storage ? 1 : 0))*(f.quantity || 1),0);
+            const supply = intactPowerCapacity();
             const consumers = colonyFacilities.filter(f => !sources.has(f.id) && !f.wrecked).reduce((n,f) => n+(f.quantity || 1),0);
             const input = document.getElementById('powered-facilities');
             const powered = Math.max(0, Math.min(supply, consumers, safeParseInt(input.value)));
             input.value = powered;
+            calculateDefenseRating(supply - powered);
             // ch8 Losing the field: a wrecked facility leaves Wealth until it is repaired.
             const buildTotal = 2 * powered + colonyFacilities.reduce((sum, facility) => {
                 if (facility.wrecked) return sum;
@@ -96,6 +106,7 @@ const BaseSheetManager = (function () {
 
             // Defense Pool (AUTO-CALCULATED from colonyDefenses array)
             const defTotal = colonyDefenses.reduce((sum, defense) => {
+                if (defense.wrecked) return sum;
                 const quantity = defense.quantity || 1;
                 return sum + ((defense.wealthPoints || 0) * quantity);
             }, 0);
@@ -116,7 +127,7 @@ const BaseSheetManager = (function () {
 
             // Update counts
             updateElement('building-count', colonyFacilities.length);
-            updateElement('defense-count', colonyDefenses.length);
+            updateElement('defense-count', colonyDefenses.reduce((sum,d) => sum + d.quantity, 0));
 
             // Update total displays
             updateElement('wealth-score-display', totalWealth);
@@ -166,6 +177,8 @@ const BaseSheetManager = (function () {
 
         const percent = Math.min(100, Math.max(0, (current / max) * 100));
         fill.style.width = percent + '%';
+        bar.setAttribute('aria-valuenow',current);
+        bar.setAttribute('aria-valuemax',max);
 
         // Add visual feedback based on completion
         if (percent >= 100) {
@@ -173,7 +186,7 @@ const BaseSheetManager = (function () {
         } else if (percent >= 75) {
             fill.style.background = 'var(--warning)';
         } else {
-            fill.style.background = 'var(--accent-color)';
+            fill.style.background = 'var(--accent)';
         }
     }
 
@@ -263,34 +276,29 @@ const BaseSheetManager = (function () {
             currentDefensePool = Number.isFinite(data.currentDefensePool) ? Math.max(0, data.currentDefensePool) : null;
 
             // Restore basic info
-            if (data.colonyName) document.getElementById('colony-name').value = data.colonyName;
-            if (data.biome) document.getElementById('biome').value = data.biome;
-            if (data.techLevel) document.getElementById('tech-level-display').value = data.techLevel;
+            for (const [id,key] of [['colony-name','colonyName'],['biome','biome'],['tech-level-display','techLevel']]) {
+                const field = document.getElementById(id);
+                field.value = data[key] ?? field.defaultValue;
+            }
 
             // Restore wealth inputs
-            if (data.wealthInputs) {
-                Object.entries(data.wealthInputs).forEach(([key, value]) => {
-                    const input = document.getElementById(key);
-                    if (input) input.value = value;
-                });
+            for (const field of document.querySelectorAll('#wealth-calculator-form input[name]')) {
+                field.value = data.wealthInputs?.[field.name] ?? field.defaultValue;
             }
 
             // Restore projects
-            if (data.projects) {
-                projectState = data.projects;
-                Object.entries(data.projects).forEach(([projectId, state]) => {
-                    const label = document.getElementById(projectId + '-label');
-                    if (label) {
-                        label.textContent = `${state.current}/${state.max} CP`;
-                        updateBar(projectId + '-bar', state.current, state.max);
-                    }
-                });
+            projectState = {};
+            for (const [id, initial] of Object.entries(projectDefaults)) {
+                const saved = data.projects?.[id];
+                const max = Math.max(1, safeParseInt(saved?.max, initial.max));
+                const current = Math.max(0, Math.min(max, safeParseInt(saved?.current, initial.current)));
+                projectState[id] = {current, max};
+                document.getElementById(id + '-label').textContent = `${current}/${max} CP`;
+                updateBar(id + '-bar', current, max);
             }
 
             // Restore resources
-            if (data.resources) {
-                setResourceData(data.resources);
-            }
+            setResourceData(data.resources || {});
 
             console.log('Data loaded from', new Date(data.timestamp).toLocaleString());
             return true;
@@ -313,9 +321,8 @@ const BaseSheetManager = (function () {
 
     // Set resource input values
     function setResourceData(resources) {
-        Object.entries(resources).forEach(([id, value]) => {
-            const input = document.getElementById(id);
-            if (input) input.value = value;
+        document.querySelectorAll('.resource-box input').forEach(input => {
+            input.value = resources[input.id] ?? input.defaultValue;
         });
     }
 
@@ -326,21 +333,23 @@ const BaseSheetManager = (function () {
     // Defense Rating Calculator
     // ========================================
 
-    function calculateDefenseRating() {
+    function calculateDefenseRating(availablePower = intactPowerCapacity() - safeParseInt(document.getElementById('powered-facilities').value)) {
         // Calculate total defense pool points from all defenses (accounting for quantities)
         const biome = document.getElementById('biome').value.trim().toLowerCase().replace(/\s+/g,'_');
         const terrain = gameData?.biomes?.find(b => b.id === biome);
         const bonus = (terrain?.securityModifier || terrain?.defenseModifier || 0);
         const disabled = document.getElementById('offline-turrets');
-        const turrets = colonyDefenses.find(d => d.id === 'mini_turret');
-        const offline = Math.min(turrets?.quantity || 0, Math.max(0, safeParseInt(disabled.value)));
-        disabled.value = offline;
-        const totalDefense = Math.max(0, bonus - offline * (turrets?.defensePoints || 0) + colonyDefenses.reduce((sum, defense) => {
-            const quantity = defense.quantity || 1;
-            return sum + ((defense.defensePoints || 0) * quantity);
-        }, 0));
+        const turrets = colonyDefenses.find(d => d.id === 'mini_turret' && !d.wrecked);
+        const turretCount = turrets?.quantity || 0;
+        const switchedOff = Math.min(turretCount, Math.max(0, safeParseInt(disabled.value)));
+        disabled.value = switchedOff;
+        const poweredTurrets = Math.min(turretCount - switchedOff, Math.max(0, availablePower));
+        const intactSecurity = colonyDefenses.reduce((sum, d) => sum + (d.wrecked ? 0 : d.defensePoints * d.quantity), 0);
+        const structural = intactSecurity - (turretCount - poweredTurrets) * (turrets?.defensePoints || 0);
+        const totalDefense = Math.max(0, structural + bonus);
+        updateElement('security-value', structural);
 
-        // Initialize current pool if not set or if max changed
+        // A lost defense clamps remaining DP. Only dawn refills the pool.
         if (currentDefensePool === null || currentDefensePool > totalDefense) {
             currentDefensePool = totalDefense;
         }
@@ -349,26 +358,8 @@ const BaseSheetManager = (function () {
         updateElement('defense-rating-current', currentDefensePool);
         updateElement('defense-rating-max', totalDefense);
 
-        // Create breakdown text
-        let breakdown = '';
-        if (colonyDefenses.length === 0) {
-            breakdown = 'No defenses built';
-        } else {
-            // Build breakdown text with quantities
-            const parts = colonyDefenses.map(defense => {
-                const quantity = defense.quantity || 1;
-                const total = (defense.defensePoints || 0) * quantity;
-                if (quantity > 1) {
-                    return `${quantity}× ${defense.name} (+${total})`;
-                } else {
-                    return `${defense.name} (+${total})`;
-                }
-            });
-            breakdown = parts.join(' • ');
-        }
-
-        updateElement('defense-breakdown', breakdown);
-
+        const allocation = turretCount ? ' · Powered turrets '+poweredTurrets+'/'+turretCount : '';
+        updateElement('defense-breakdown', 'Structural Security '+structural+' · Biome '+(bonus>=0?'+':'')+bonus+allocation);
     }
 
     // Spend defense pool points (during combat)
@@ -492,40 +483,23 @@ const BaseSheetManager = (function () {
         container.innerHTML = '';
 
         if (colonyFacilities.length === 0) {
-            container.innerHTML = '<p style="color: #888; font-style: italic;">No facilities built yet</p>';
+            container.innerHTML = '<p>No facilities built yet</p>';
             return;
         }
 
         colonyFacilities.forEach(facility => {
             const card = document.createElement('div');
-            card.style.cssText = 'padding: 12px; background: rgba(100,100,100,0.2); border-radius: 5px; border-left: 3px solid ' + (facility.wrecked ? 'var(--error)' : 'var(--success)') + ';';
-            card.className = 'facility-card' + (facility.wrecked ? ' wrecked' : '');
-            const repair = Math.ceil((facility.cp || 0) / 2);
-
+            card.className = 'facility-card structure-card' + (facility.wrecked ? ' wrecked' : '');
+            const repair = facility.cp / 2;
             card.innerHTML = `
-                <div style="display: flex; justify-content: space-between; align-items: start;">
-                    <div style="flex: 1;">
-                        <strong>${facility.name}</strong>
-                        <div style="font-size: 0.85em; color: #aaa; margin-top: 4px;">
-                            ${facility.effect}
-                        </div>
-                        <div style="font-size: 0.8em; margin-top: 6px;">
-                            <span style="color: var(--warning);">Wealth: ${facility.wealthPoints}pts</span> |
-                            <span>CP: ${facility.cp}</span> |
-                            <span>Materials: ${RimWorldData.formatMaterials(facility.materials)}</span>
-                        </div>
-                        ${facility.wrecked ? `<div class="wrecked-note" style="font-size: 0.8em; margin-top: 4px; color: var(--error);">Wrecked by raiders: 0 Wealth until repaired for ${repair} CP.</div>` : ''}
-                    </div>
-                    <button onclick="toggleWrecked(${facility.uniqueId})" class="wreck-toggle"
-                            style="padding: 4px 8px; margin-right: 4px; border: none; border-radius: 3px; cursor: pointer; font-size: 0.85em;">
-                        ${facility.wrecked ? 'Repaired' : 'Wrecked'}
-                    </button>
-                    <button onclick="removeFacility(${facility.uniqueId})" 
-                            style="padding: 4px 8px; background: var(--error); border: none; border-radius: 3px; cursor: pointer; font-size: 0.85em;">
-                        Remove
-                    </button>
-                </div>
-            `;
+                <strong>${facility.name}</strong>
+                <p>${facility.effect}</p>
+                <p>Wealth ${facility.wrecked ? 0 : facility.wealthPoints} · ${facility.cp} CP · ${RimWorldData.formatMaterials(facility.materials)}</p>
+                ${facility.wrecked ? `<p class="wrecked-note">Wrecked. No power or Wealth until repaired for ${repair} CP.</p>` : ''}
+                <div class="card-actions">
+                    <button onclick="toggleWrecked(${facility.uniqueId})" class="wreck-toggle">${facility.wrecked ? `Repair (${repair} CP)` : 'Mark wrecked'}</button>
+                    <button onclick="removeFacility(${facility.uniqueId})">Remove</button>
+                </div>`;
             container.appendChild(card);
         });
     }
@@ -539,7 +513,7 @@ const BaseSheetManager = (function () {
         if (!defense) return;
 
         // Check if we already have this defense type
-        const existing = colonyDefenses.find(d => d.id === defense.id);
+        const existing = colonyDefenses.find(d => d.id === defense.id && !d.wrecked);
 
         if (existing) {
             // Increment quantity of existing defense
@@ -560,7 +534,6 @@ const BaseSheetManager = (function () {
 
         // Recalculate wealth and defense rating
         calculateWealth();
-        calculateDefenseRating();
     }
 
     // Remove defense from colony (or decrease quantity)
@@ -581,7 +554,6 @@ const BaseSheetManager = (function () {
 
         // Recalculate wealth and defense rating
         calculateWealth();
-        calculateDefenseRating();
         debouncedAutosave();
     }
 
@@ -592,9 +564,19 @@ const BaseSheetManager = (function () {
             defense.quantity = (defense.quantity || 1) + 1;
             renderDefenseList();
             calculateWealth();
-            calculateDefenseRating();
             debouncedAutosave();
         }
+    }
+
+    // Move exactly one structure between the intact and wrecked stacks.
+    function changeDefenseCondition(uniqueId) {
+        const source = colonyDefenses.find(row => row.uniqueId === uniqueId);
+        if (!source) return;
+        const wrecked = !source.wrecked;
+        const target = colonyDefenses.find(row => row.id === source.id && Boolean(row.wrecked) === wrecked);
+        if (target) target.quantity++;
+        else colonyDefenses.push({...source, uniqueId: Date.now() + Math.random(), quantity: 1, wrecked});
+        removeDefense(uniqueId);
     }
 
     // Render defense list
@@ -605,52 +587,28 @@ const BaseSheetManager = (function () {
         container.innerHTML = '';
 
         if (colonyDefenses.length === 0) {
-            container.innerHTML = '<p style="color: #888; font-style: italic;">No defenses built yet</p>';
+            container.innerHTML = '<p>No defenses built yet</p>';
             return;
         }
 
         colonyDefenses.forEach(defense => {
             const card = document.createElement('div');
-            card.style.cssText = 'padding: 12px; background: rgba(100,100,100,0.2); border-radius: 5px; border-left: 3px solid var(--warning);';
-
-            const quantity = defense.quantity || 1;
-            const hpDisplay = defense.hp > 0 ? `HP: ${defense.hp} | ` : '';
-            const damageDisplay = defense.damage ? `Damage: ${defense.damage} | ` : '';
-            const totalDefense = (defense.defensePoints || 0) * quantity;
-            const totalWealth = (defense.wealthPoints || 0) * quantity;
-
+            card.className = 'defense-card structure-card' + (defense.wrecked ? ' wrecked' : '');
+            const quantity = defense.quantity;
+            const repair = defense.cp / 2;
+            const details = [defense.hp && `${defense.hp} HP`, defense.damage && `Damage ${defense.damage}`,
+                `Security ${defense.wrecked ? 0 : defense.defensePoints * quantity} before power adjustments`,
+                `Wealth ${defense.wrecked ? 0 : defense.wealthPoints * quantity}`].filter(Boolean);
             card.innerHTML = `
-                <div style="display: flex; justify-content: space-between; align-items: start;">
-                    <div style="flex: 1;">
-                        <strong>${defense.name}</strong>
-                        ${quantity > 1 ? `<span style="color: var(--accent-color); font-weight: bold;"> × ${quantity}</span>` : ''}
-                        <div style="font-size: 0.85em; color: #aaa; margin-top: 4px;">
-                            ${defense.notes || 'Defensive structure'}
-                        </div>
-                        <div style="font-size: 0.8em; margin-top: 6px;">
-                            ${hpDisplay}${damageDisplay}
-                            <span style="color: var(--success);">Defense: +${totalDefense}</span> |
-                            <span style="color: var(--warning);">Wealth: ${totalWealth}pts</span>
-                        </div>
-                    </div>
-                    <div style="display: flex; flex-direction: column; gap: 4px;">
-                        <div style="display: flex; gap: 4px;">
-                            <button onclick="increaseDefenseQuantity(${defense.uniqueId})" 
-                                    style="padding: 2px 6px; background: var(--success); border: none; border-radius: 2px; cursor: pointer; font-size: 0.8em;">
-                                +
-                            </button>
-                            <button onclick="removeDefense(${defense.uniqueId})" 
-                                    style="padding: 2px 6px; background: var(--warning); border: none; border-radius: 2px; cursor: pointer; font-size: 0.8em;">
-                                −
-                            </button>
-                        </div>
-                        <button onclick="removeDefense(${defense.uniqueId}, true)" 
-                                style="padding: 4px 8px; background: var(--error); border: none; border-radius: 3px; cursor: pointer; font-size: 0.85em;">
-                            Remove All
-                        </button>
-                    </div>
-                </div>
-            `;
+                <strong>${defense.name} × ${quantity}</strong>
+                <p>${defense.notes || ''}</p><p>${details.join(' · ')}</p>
+                ${defense.wrecked ? `<p class="wrecked-note">Wrecked. Repair one for ${repair} CP.</p>` : ''}
+                <div class="card-actions">
+                    <button class="wreck-toggle" onclick="changeDefenseCondition(${defense.uniqueId})">${defense.wrecked ? 'Repair one' : 'Wreck one'}</button>
+                    ${defense.wrecked ? '' : `<button onclick="increaseDefenseQuantity(${defense.uniqueId})">Add one</button>`}
+                    <button onclick="removeDefense(${defense.uniqueId})">Remove one</button>
+                    ${quantity > 1 ? `<button onclick="removeDefense(${defense.uniqueId}, true)">Remove stack</button>` : ''}
+                </div>`;
             container.appendChild(card);
         });
     }
@@ -669,22 +627,15 @@ const BaseSheetManager = (function () {
             if (!tech) return;
 
             const card = document.createElement('div');
-            card.style.cssText = 'padding: 15px; background: rgba(80,80,120,0.2); border-radius: 8px; border-top: 3px solid var(--accent-color);';
+            card.className = 'tech-card';
 
             // ch6 Research: each level costs (target level x the category's RP rate) and adds its Tech Points to Wealth.
             const rate = Number(tech.rpCostMultiplier) || 0;
             const ladder = Array.from({length: Math.min(3, tech.maxLevel)}, (_, i) => `L${i + 1} ${(i + 1) * rate} RP`).join(' · ');
             card.dataset.tech = techKey;
-            card.innerHTML = `
-                <div style="font-size: 1.1em; font-weight: bold; color: var(--accent-color);">${tech.name || techKey}</div>
-                <div style="margin-top: 10px; font-size: 0.85em;">
-                    <div>Max Level: <strong>${tech.maxLevel}</strong></div>
-                    <div>RP per level: <strong class="tech-rate">Level × ${rate}</strong></div>
-                    <div>Wealth per level: <strong>${tech.pointsPerLevel} pts</strong></div>
-                    <div style="font-size: 0.85em; color: #aaa; margin-top: 6px;">${ladder}${tech.maxLevel > 3 ? ' …' : ''}</div>
-                </div>
-            `;
-
+            card.innerHTML = `<strong>${tech.name || techKey}</strong>
+                <p>Max level ${tech.maxLevel} · ${tech.pointsPerLevel} Wealth per level</p>
+                <p>RP cost: <span class="tech-rate">Level × ${rate}</span></p><small>${ladder}</small>`;
             container.appendChild(card);
         });
     }
@@ -692,6 +643,11 @@ const BaseSheetManager = (function () {
     // Initialization
     async function init() {
         console.log('Initializing Base Sheet Manager...');
+        for (const bar of document.querySelectorAll('.active-project [role="progressbar"]')) {
+            const id = bar.id.replace(/-bar$/, '');
+            projectDefaults[id] = {current:Number(bar.getAttribute('aria-valuenow')), max:Number(bar.getAttribute('aria-valuemax'))};
+            updateBar(bar.id, projectDefaults[id].current, projectDefaults[id].max);
+        }
 
         // Load game data first
         await loadGameData();
@@ -708,7 +664,6 @@ const BaseSheetManager = (function () {
         if (wealthForm) {
             wealthForm.addEventListener('input', (e) => {
                 if (e.target.tagName === 'INPUT') {
-                    calculateDefenseRating();
                     calculateWealth();
                 }
             });
@@ -748,9 +703,6 @@ const BaseSheetManager = (function () {
         renderFacilityList();
         renderDefenseList();
 
-        // Calculate initial defense rating
-        calculateDefenseRating();
-
         console.log('Base Sheet Manager initialized!', dataLoaded ? '(Data loaded)' : '(Default values)');
     }
 
@@ -782,7 +734,6 @@ const BaseSheetManager = (function () {
             renderFacilityList();
             renderDefenseList();
             calculateWealth();
-            calculateDefenseRating();
             if (status) status.textContent = 'Loaded ' + file.name;
         } catch (error) {
             if (status) status.textContent = error.message;
@@ -802,6 +753,7 @@ const BaseSheetManager = (function () {
         addFacility,
         removeFacility,
         toggleWrecked,
+        changeDefenseCondition,
         addDefense,
         removeDefense,
         increaseDefenseQuantity,
@@ -823,6 +775,7 @@ window.calculateWealth = BaseSheetManager.calculateWealth;
 window.addFacility = BaseSheetManager.addFacility;
 window.removeFacility = BaseSheetManager.removeFacility;
 window.toggleWrecked = BaseSheetManager.toggleWrecked;
+window.changeDefenseCondition = BaseSheetManager.changeDefenseCondition;
 window.exportColony = BaseSheetManager.exportColony;
 window.importColony = BaseSheetManager.importColony;
 window.addDefense = BaseSheetManager.addDefense;
