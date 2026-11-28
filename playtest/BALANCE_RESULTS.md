@@ -1,0 +1,85 @@
+# Balance results
+
+Reproduce with `python scripts/balance_fixtures.py`. All records below are enumerations or simulations. Human sessions recorded here: 0.
+
+| Rule | Struggle | Success | Triumph | Red 1 / 10 |
+| --- | ---: | ---: | ---: | --- |
+| -1 | 64 | 30 | 6 | 10 10 |
+| +0 | 55 | 35 | 10 | 10 10 |
+| +2 (also mixed Edge) | 36 | 43 | 21 | 10 10 |
+| +5 | 15 | 40 | 45 | 10 10 |
+| Augmented | 290 | 477 | 233 | 100 100 |
+| Impaired | 785 | 192 | 23 | 100 100 |
+| Double Edge | 0 | 55 | 45 | 10 10 |
+| Double Bane | 90 | 10 | 0 | 10 10 |
+
+On 11 a Push produces five Successes and one Triumph across six faces. One Success triggers Panic. At Stress 0 or 5, pay to reach 1 or 6. A fixed Panic die of 3 gives 4 or 9 respectively. Check personal threshold at scene end.
+
+| Greyhook group | Weak | Decent | Barricaded | All dogs acting → one pair, enemy AP ceiling |
+| --- | ---: | ---: | ---: | --- |
+| 3 | 3.71% | 38.36% | 57.93% | 24 → 8 |
+| 5 | 1.52% | 35.66% | 62.82% | 40 → 8 |
+
+## Matched tactical probes
+
+**One changed parameter.** Compare the same quickstart dog pack, opening range, initiative, two 2-AP noise jobs and four AP per actor. Change simultaneous dogs from the entire pack to two. The table above measures available AP before opponents act. A single 4-AP lookout can ring and open before activation at the lean-to. At the ruin the first pair acts before the crew. Reinforcements enter next round. These ceilings measure exposure, not predicted damage.
+
+| PCs / events / site | Midday and dusk ledger (other workers rest) | Finale and dawn |
+| --- | --- | --- |
+| 3 / A+B / ruin, decent | Ivo tends with guest's dose, Sana hunts 2 Food. At dusk cook +3 Meals and buy 2 for 10. | Raiders open talking. Ivo offers scrap. Keep roof, 5 Meals after eating 6, 20 Silver, no scrap, guest saved. Win. Both sides had 12/8 AP capacity, no attacks. |
+| 3 / B+C / weak lean-to | Spend scrap, repair in a job, hunt 2, cook 3. Trader sells two Meals for 10. | Pack. Ivo uses warning to open gate and ring bell. PCs/dogs 12/8 AP available per round, 4/0 spent before it ends. Three alive, shelter, 5 Meals, 20 Silver. Win. |
+| 5 / A+C / ruin, decent | Save guest, hunt twice (+4 Food), cook twice (+6 Meals). Hold scrap. | Pack opens. In the casualty variant Sana starts Downed at 0 with a live clock. Ivo tends, the guest rings and Marla opens. Four able PCs/one pair have 16/8 AP. Five living, 6 Meals after eating 10, 30 Silver, retained scrap. Win if casualty stabilised. |
+| 5 / B+C / damaged lean-to | Frame costs scrap. Trade Oren's goods for 20, buy heater for 20. Shelter abandoned before repairs. | Raiders. In the repeat with one PC Downed Ivo carries them to safety. Leave stores and heater. Five escape, no shelter or Meals, no defended site. Four able PCs/four raiders had 16/16 AP. Lose this site. Negotiate its return tomorrow. |
+
+Use the matched variants at either size: an unavailable fighter reduces the party's ceiling by 4 AP. A damaged shelter takes a job that could have yielded two Food. Ivo can buy the standoff, handle the bell or carry a casualty. The table has yet to establish actual spotlight or time.
+
+## Meals, research and a raid
+
+Three workers, nine assignments, standard yields: hunt twice for 4 Food and 2 Textile, cook twice for 6 Meals, eat 6. Five jobs remain. With one worker resting, two jobs remain. In a poor field two Struggle harvests and one ordinary cook yield 3 Meals. Hunt for 2 Food and cook again for 3. Five jobs feed three, leaving one for recovery when a worker is absent. Choose hunting when exposed travel is acceptable. The higher yield gives up shelter work.
+
+Industrial 1 → 2 costs 1,200 RP. At an available bench this takes 24 work periods: 24 days at one/day, 12 at two, 8 at three. A 50-RP Greyhook reward removes one period. A Sage adds 1 per day. The new level permits the ship-chart project; those 24 jobs could instead supply 120 building CP on funded projects. For a new low-tech lab see Ch. 6's timber, ore and 100-CP ledger.
+
+Use the same one-round retreat probe at each budget. Budget includes three active PCs only where their Wealth fits; the 15-point probe has one. Order one standard tier-2 attack by each on-map foe, apply to an exposed casualty at 1 HP first. Everyone else has full HP. Alternate turns. Ready allies choose cover or Carry after the opening hit. Exposed remaining PCs receive later hits before their exit. The casualty is unarmoured and the other targets have full HP. In the solo case loss of the only PC ends the probe. Each tier-2 hit after the first targets a different full-HP PC. For the defense repeat add two wood walls (+1 Wealth, +2 dawn DP); keep identical rosters/draws and spend on earliest Successes. A wall's half-point raises wealth even when its reaction has been spent.
+
+| Initial budget / roster | Initial / defended Wealth | Rounds / enemy attacks in either case | Downed / rescues without → with walls | DP spent |
+| --- | --- | --- | --- | --- |
+| 15 / 15 | 15 / 16 | 1 / 1 | 1 / 0 → 0 / 0 | 1 |
+| 30 / 20 + 5 + 5 | 30 / 31 | 1 / 3 | 1 / 1 → 0 / 0 | 2 |
+| 50 / 15 + 15 + 15 | 50 / 51 | 1 / 3 | 1 / 1 → 0 / 0 | 2 |
+| 100 / 60 + 20 + 20 | 100 / 101 | 1 / 3 | 1 / 1 → 0 / 0 | 2 |
+
+## Twenty-two-day food and shelter simulation
+
+For each manifest run seeds 0–99 independently through day 15 and seven further days. Each colonist supplies three work periods. Work resolves by period, using stock from earlier periods. On day 15 the colony yields up to one day of ready rations to raiders and the first worker loses two periods to tending a casualty. Protect today's rations first, then cut 10/20/30 Wood and build a 5-CP lean-to costing 10 Wood, then replenish a two-day pantry. Ordinary +0 rolls for every worker. Gathering yields 1/2/4 raw Food, outdoor cooking turns 2 Food into 2/3/4 Meals. One pemmican ration counts as one Meal. Shelter in this measure means one three-person lean-to. A missing ration day is an exposure flag. Model no deaths, trade, hunger penalties, personal Mood, incidental red effects or night threats. Thus these figures measure work capacity under a defined policy, not survival odds. A recovery is an exposed colony that feeds everyone on day 22; a clean finish has no short day and holds a shelter.
+
+| Start (PCs, Meals, Wealth) | Clean finishes | Exposed then fed | Still short on day 22 | Median pantry d15 / d22 | Sheltered by d22 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Crashlanded (3, 30, 38) | 75 | 25 | 0 | 1 / 7 | 100 |
+| Naked Brutality (1, 0, 11) | 36 | 64 | 0 | 0 / 3 | 100 |
+| Rich Explorer (1, 0, 18) | 36 | 64 | 0 | 0 / 3 | 100 |
+| Lost Tribe (5, 100, 54) | 86 | 14 | 0 | 2 / 11 | 100 |
+
+**Continuation probes for each arrival.** At the first lean-to each colony has unlocked shelter. Take a subsequent social scene with one open slot: 13 at neutral DC 13 recruits a Specialist at Loyalty 2. Public recognition brings Loyalty to 3. Add the recruit's 5 Wealth: 43 / 16 / 23 / 59 in manifest order before other improvements. For the same known Push at starting Stress 0 and 5, the paid values are 1 and 6. A successful relaxing Social period removes 1 Stress, leaving 0 or 5 if Panic did not change Stress. An Excellent bed resets either value to 0. These fixed snapshots are distinct from the food simulation.
+
+**Advanced fork.** A capped builder uses Construction 30 on the hull. Preserve the completed drive, lab and charts on a launch Struggle. Spend the Ch. 8 replacement Meals and 5 repair CP before the next attempt. If the crew stays, spend the very same builder period on a private room for the recruit and carry the ready ship forward. Record training in a different used skill with room. The opportunity cost is a night's stores, one work period and the promise the colony chose to keep.
+
+## Four continuing settlements, on paper
+
+Each row follows the named arrival through the same 22 days, with ordinary work results and a neutral visitor on day 5. The highest Social spends that morning's job, rolls 13 and offers the visitor the open slot. The new Specialist joins for supper and begins work tomorrow. On day 12 a public thank-you raises Loyalty from 2 to 3. The leading worker Pushes once on day 15 (11 plus a 4), marks 1 Stress, then spends a job relaxing successfully on day 16 and removes it. We hold other Stress triggers neutral and assume bedrolls or prepared ground; these are worked campaign snapshots, not random events.
+
+Book one job per worker per period. Cook each 2 Food into 3 Meals. Hunt for 2 Food when the pantry is short. Earlier-period outputs can fund later work. After rations, cut timber, reserve and complete enough lean-tos for three sleepers each, convert 15 Ore into 75 Steel, and reserve 25 Wood and the Steel for the lab. Building adds 5 CP per period. The lab unlocks at 100 CP, then one researcher per period can earn 50 RP. Spare hands hunt or rest. Bank any research beyond the single named target for the following project. Resource cells show **Meals / raw Food**, and the Lab cell shows completed CP out of 100. Wealth includes the recruit, a finished lab and any purchased level.
+
+| Arrival | Day | Pantry | Lean-tos / lab CP | Target (banked RP) | Lead Stress / recruit Loyalty | Wealth |
+| --- | ---: | --- | --- | --- | --- | ---: |
+| Crashlanded | 1 | 24 / 0 | 1 / 0 | working toward Industrial 3 (0) | 0 / — | 38 |
+| Crashlanded | 15 | 8 / 2 | 2 / 100 | working toward Industrial 3 (1650) | 1 / 3 | 51 |
+| Crashlanded | 22 | 9 / 0 | 2 / 100 | bought Industrial 3 (900) | 0 / 3 | 55 |
+| Naked Brutality | 1 | 1 / 0 | 0 / 0 | working toward Neolithic 2 (0) | 0 / — | 11 |
+| Naked Brutality | 15 | 2 / 2 | 1 / 100 | bought Neolithic 2 (50) | 1 / 3 | 25 |
+| Naked Brutality | 22 | 4 / 0 | 1 / 100 | bought Neolithic 2 (1050) | 0 / 3 | 25 |
+| Rich Explorer | 1 | 1 / 0 | 0 / 0 | working toward Spacer 2 (0) | 0 / — | 18 |
+| Rich Explorer | 15 | 2 / 2 | 1 / 100 | working toward Spacer 2 (250) | 1 / 3 | 31 |
+| Rich Explorer | 22 | 4 / 0 | 1 / 100 | working toward Spacer 2 (1250) | 0 / 3 | 31 |
+| Lost Tribe | 1 | 90 / 0 | 2 / 0 | working toward Medieval 1 (0) | 0 / — | 54 |
+| Lost Tribe | 15 | 12 / 2 | 2 / 100 | bought Medieval 1 (1600) | 1 / 3 | 69 |
+| Lost Tribe | 22 | 12 / 2 | 2 / 100 | bought Medieval 1 (2650) | 0 / 3 | 69 |
