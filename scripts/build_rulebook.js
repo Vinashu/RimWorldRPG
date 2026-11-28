@@ -258,14 +258,17 @@ const sections = chapters.map(file => {
     return {id:id==='ZZ_Glossary'?'glossary':id,title,html:render.render(content)};
 });
 
+const missingArt = new Set();
 function copyAsset(file) {
+    if (!fs.existsSync(path.join(root,file))) { missingArt.add(file); return false; }
     const dest=path.join(docs,file);
     fs.mkdirSync(path.dirname(dest),{recursive:true});
     fs.copyFileSync(path.join(root,file),dest);
+    return true;
 }
 function publishImages(html, prefix) {
     return html.replace(/src="\.\.\/((?:images|art)\/[^"]+)"/g,(_, file)=>{
-        copyAsset(file); return 'loading="lazy" src="'+prefix+file+'"';
+        return copyAsset(file) ? 'loading="lazy" src="'+prefix+file+'"' : 'hidden aria-hidden="true"';
     });
 }
 function layout(title,nav,content) {
@@ -292,9 +295,24 @@ const injuries=combat.match(/### Major Injuries[\s\S]*?(\| d10 \| Injury \| Effe
 const packet=sections[8];
 const record=fs.readFileSync(path.join(root,'playtest/GREYHOOK_FIELD_PACKET.md'),'utf8');
 let handout=publishImages(packet.html,'').replace(/href="#(?!chapter_09_quickstart)([^"]+)"/g,'href="index.html#$1"');
-handout=handout.replace(/(<h3>(?:Marla Kade|Ivo Thorne|Sana Voss|Oren Pell|Tess Rook)[^<]*<\/h3>\s*<p>[\s\S]*?<\/p>)/g,
-    '<section class="pregen-card">$1<p>Current HP ______ &nbsp; Mood ______ &nbsp; Stress ______</p><p>Midday job ____________________ &nbsp; Dusk job ____________________</p></section>');
-const appendix=render.render('## Injury reference\n\n'+injuries+'\n\n'+record);
+handout=handout.replace(/(<h3>(?:<a [^>]*>)?(?:Marla Kade|Ivo Thorne|Sana Voss|Oren Pell|Tess Rook)(?:<\/a>)?[^<]*<\/h3>\s*<p>[\s\S]*?<\/p>)/g,
+    '<section class="pregen-card">$1<p>Current HP ______ &nbsp; Mood ______ &nbsp; Stress ______</p><p>Afternoon job ____________________ &nbsp; Evening job ____________________</p></section>');
+const panic=combat.slice(combat.indexOf('### Panic Check'),combat.indexOf('**Renn at the freezer door.**'));
+const appendix=render.render('## Injury reference\n\n'+injuries+'\n\n'+panic+'\n\n'+record);
 const packetNav='<p><a href="index.html">Rulebook</a> · <a href="#field-record">Observation sheets</a> · <button onclick="window.print()">Print packet</button></p>';
 fs.writeFileSync(path.join(docs,'greyhook.html'),layout('Greyhook Ridge · Playtest packet',packetNav,tables(handout+appendix.replace('<h1>Greyhook Ridge field record','<h1 id="field-record">Greyhook Ridge field record'))));
 console.log('Built both rulebooks, the print packet, local art, data and sheets.');
+
+if (missingArt.size) {
+    console.warn('Missing art ('+missingArt.size+'):\n'+[...missingArt].sort().join('\n'));
+    if (process.argv.includes('--strict')) process.exitCode=1;
+}
+
+// Reconcile the inventory at build time. Descriptions stay in README for maintainers to edit.
+const readmePath = path.join(root, 'README.md');
+const readme = fs.readFileSync(readmePath, 'utf8');
+const descriptions = new Map([...readme.matchAll(/^- .scripts\/([^\x60]+)\x60 — (.+)$/gm)].map(m => [m[1], m[2].trim()]));
+const toolNames = fs.readdirSync(__dirname, {withFileTypes:true}).filter(e=>e.isFile()).map(e=>e.name).sort();
+const inventory = toolNames.map(name=>'- '+String.fromCharCode(96)+'scripts/'+name+String.fromCharCode(96)+(descriptions.has(name) ? ' — '+descriptions.get(name) : '')).join('\n');
+const updated = readme.replace(/(<!-- tools:start -->)[\s\S]*?(<!-- tools:end -->)/,'$1\n'+inventory+'\n$2');
+if(updated!==readme) fs.writeFileSync(readmePath,updated);

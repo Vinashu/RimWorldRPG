@@ -1,5 +1,12 @@
 # Editorial map
 
+**Current human gate.** Four observed sessions are pending. Use the Greyhook field record for the designer-led game, continuing colony and two independent groups. Results and outstanding calibration decisions are recorded in [Balance results](playtest/BALANCE_RESULTS.md).
+
+## v0.2.0 revision
+
+Roger approved the recommended rulings in FIX_PLAN.md. For CB-03, a Head injury gives Concussion and a lasting Mind Bane. HP loss determines whether the colonist falls. The results below the revision notes document the preceding manuscript.
+
+
 **Steps 01–13 implemented. Step 14 packet prepared for a future table, 28 November 2026.** The next evidence to collect is an independent Greyhook game and its following colony turn. Record the revision tested on the [field record](playtest/GREYHOOK_FIELD_PACKET.md).
 
 The original audit used manuscript revision `974beb4`. The dated records below distinguish rule decisions, calculations and scripted sessions from the evidence that needs players.
@@ -24,7 +31,7 @@ The original audit used manuscript revision `974beb4`. The dated records below d
 
 | Finding | Ruling and source |
 | --- | --- |
-| **Resolved** — modifiers | Mixed sources cancel to zero on a tie, otherwise the stronger side gives one +2 or −2. Two or more unopposed sources shift one tier and stop at the floor or ceiling. Augmented and Impaired together give ordinary 2d10 with no situational adjustment. [Modifiers](chapters/chapter_01_core.md#modifiers) |
+| **Resolved** — modifiers | Cancel opposing sources in pairs. One net source adjusts the total by 2. Two or more net sources shift one tier and stop at the floor or ceiling. Augmented and Impaired together give ordinary 2d10 with no situational adjustment. [Modifiers](chapters/chapter_01_core.md#modifiers) |
 | **Resolved** — rerolls | Spend banked Inspiration before choosing to Push. Rerolling replaces the face, reselects the pair on 3d10, and only the final red face triggers. A newly earned point is available after the effect resolves. [Inspiration Points](chapters/chapter_01_core.md#inspiration-points) |
 | **Resolved** — Push | A Push costs 1 Stress and adds 1d6 once. Resolve the action and its red effect before making a Panic Check on a Push die of 1. Ch. 4 owns the later threshold/recovery interaction. [Pushing Your Luck](chapters/chapter_01_core.md#pushing-your-luck) |
 | **Resolved** — combat handoff | Ch. 1 teaches the four bands and weapon range. Ch. 4 owns action costs, cover and the disengagement reaction. [Action Points](chapters/chapter_04_combat_and_survival.md#action-points-ap) |
@@ -35,7 +42,7 @@ The original audit used manuscript revision `974beb4`. The dated records below d
 | --- | --- | --- |
 | Base 8, red 3, accept | 11 · Struggle | Achieve the goal, pay the stated cost. No red effect, 0 Stress. |
 | Base 7, red 4, Push die 1 | 12 · Success | Achieve the goal, red 4 has no effect, mark 1 Stress and make a Panic Check. |
-| Three Edges, one Bane, Base 6, red 6 | 14 · Success | Apply +2, resolve the goal, no red effect, 0 Stress. |
+| Three Edges, one Bane, Base 6, red 6 | 12 · Triumph | Shift up one tier, resolve the goal, no red effect, 0 Stress. |
 | Augmented with two Banes, Base 9, red 1, extra 8 | 17 · Triumph | Keep 9 + 8. Bank 1 Inspiration from the discarded red 1. Stress stays 0. |
 | Impaired, Base 8, red 10, extra 3, reroll red to 1 | 4 · Struggle | Keep 1 + 3, pay the cost, take next-roll Edge from the Twist. End at 0 points and 0 Stress. |
 | Two unopposed Edges, Base 9, red 10 | 19 · Triumph | Stop at the ceiling. Keep the Triumph and take the Storyteller's chosen next-roll Bane. Stress stays 0. |

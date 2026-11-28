@@ -33,7 +33,7 @@ A unique **2d10 mechanic** that prioritizes narrative outcomes over binary pass/
 Build deep, flawed, and unique colonists using a **Lifepath System**.
 *   **Childhood & Adulthood**: Combine backgrounds like *Vatgrown Soldier* or *Caveworld Tender* to determine stats.
 *   **Traits**: Gain gameplay-altering traits like *Cannibal*, *Pyromaniac*, or *Kind*.
-*   **Incapable**: Just like the game, some colonists simply *refuse* to do certain work (e.g., "Incapable of Violence").
+*   **Incapable**: Just like the game, some colonists simply *refuse* to do certain work (for example, the Violent group bars Shooting and Melee).
 
 ### 🧠 Survival & Psychology
 It's not just about hit points.
@@ -63,17 +63,24 @@ The rules are divided into modular chapters:
 | **[Chapter 8: The Storyteller](chapters/chapter_08_storyteller.md)** | GM guide for running events and raids. |
 | **[Chapter 9: Greyhook Ridge](chapters/chapter_09_quickstart.md)** | A crash, two daylight events and a night threat for three to five colonists. |
 
-> *Note: Some chapters are currently being drafted and linked files may be placeholders.*
 
 ---
 
-## 🛠️ Included Tools
+## Included tools
 
-This repository includes JavaScript utilities to help run your game:
-
-*   `scripts/build_rulebook.js`: Generates the single HTML rulebook file.
-*   `scripts/lifepath_generator.js`: A script to randomly generate colonists with valid attribute combinations.
-*   `scripts/storyteller_sim.js`: A simulation tool for the Storyteller system to generate random events and raids.
+<!-- tools:start -->
+- `scripts/balance_fixtures.py` — Enumerate dice and Chain odds and replay colony ledgers.
+- `scripts/build_rulebook.js` — Build both HTML readers, the print packet and the tool list.
+- `scripts/combat_sim.py` — Simulate seeded raids and Greyhook fights.
+- `scripts/consistency_check.js` — Compare chapter tables, terms, examples and links with the data.
+- `scripts/lifepath_generator.js` — Generate colonists and replay fixed career rolls.
+- `scripts/needs_sim.py` — Simulate 22 days of work, Mood, Pushes and mental breaks.
+- `scripts/rule_fixtures.js` — Replay worked examples and check lifepath distributions.
+- `scripts/sheet_fixtures.js` — Check sheet calculations, generator imports and printed defaults.
+- `scripts/storyteller_sim.js` — Run the three calendars, build colony Wealth and resolve raids using the tactical model.
+- `scripts/test.js` — Run all release checks using Node.js and Python.
+- `scripts/validate_data.js` — Validate rule tables, equipment references and trait ranges.
+<!-- tools:end -->
 
 ## 📦 Getting Started
 
@@ -84,12 +91,12 @@ This repository includes JavaScript utilities to help run your game:
     ```
 2.  **Generate Rulebook**:
     ```bash
-    node scripts/build_rulebook.js
+    npm run build
     ```
     Open `output/RimWorldRPG_Rulebook.html` in your browser.
 3.  **Read Chapter 1**: Start with `chapters/chapter_01_core.md` or the HTML rulebook.
 4.  **Create a Colonist**: Run `node scripts/lifepath_generator.js` or follow Chapter 2.
-4.  **Survive**: Gather your friends, pick a Storyteller, and try not to become a cowboy hat.
+5.  **Survive**: Gather your friends, pick a Storyteller, and try not to become a cowboy hat.
 
 ---
 
@@ -109,7 +116,7 @@ The core game design, creative decisions, and overall vision remain the work of 
 ## 📄 License & Legal
 
 ### Code
-The software tools and scripts in this repository (`lifepath_generator.js`, `storyteller_sim.js`) are available under the [MIT License](LICENSE).
+The project’s original scripts, including every tool listed above, are available under the MIT License. The bundled Markdown renderer carries its own license in its vendor directory.
 
 ### Game Content & IP
 This project is a fan-made Tabletop RPG adaptation of **RimWorld**.
@@ -120,6 +127,8 @@ This project is **non-commercial** and free to use. It is not affiliated with Lu
 
 ## Run Greyhook Ridge
 
-Open the [print-ready PDF](output/pdf/Greyhook_Field_Packet.pdf) or the [HTML playtest packet](docs/greyhook.html) for the pregens, map, scenario, observation log and continuation sheets. [Balance results](playtest/BALANCE_RESULTS.md) record scripted and calculated evidence. The independent table is pending.
+Open the [print-ready PDF](output/pdf/Greyhook_Field_Packet.pdf) or the [HTML playtest packet](docs/greyhook.html) for the pregens, map, scenario, observation log and continuation sheets. [Balance results](playtest/BALANCE_RESULTS.md) record scripted and calculated evidence. Four observed sessions are pending. The field packet includes the gates and a place to record each result.
 
 Run `npm run build` to render both readers locally. The renderer ships with the repository and requires no network. Open `output/RimWorldRPG_Rulebook.html` inside the checkout, or serve `docs` as a static site (for example, `python -m http.server 8000 --directory docs`). The interactive sheets load local JSON over HTTP. Print the packet from the reader's Greyhook link.
+
+Run `npm test` with Node.js and Python 3 before publishing. Set `PYTHON` to select a Python executable. To require all illustrations, run `node scripts/build_rulebook.js --strict`.

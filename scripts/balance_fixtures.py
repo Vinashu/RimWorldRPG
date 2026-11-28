@@ -28,45 +28,25 @@ for title, mod, mode, shift in [("-1",-1,None,0),("+0",0,None,0),("+2 (also mixe
     ends = [sum(c[t,r] for t in range(3)) for r in (1,10)]
     print("|",title,"|"," | ".join(map(str, totals(c))),"|",*ends, "|",sep=" ")
 assert totals(enumerate_rolls(0)) == [55,35,10]
-print("\nOn 11 a Push produces five Successes and one Triumph across six faces. One Success triggers Panic. At Stress 0 or 5, pay to reach 1 or 6. A fixed Panic die of 3 gives 4 or 9 respectively. Check personal threshold at scene end.")
+print("\nOn 11 a Push produces five Successes and one Triumph across six faces. One Success triggers Panic. At Stress 0 or 5, pay to reach 1 or 6. At threshold 6 a Panic die of 3 gives −2 or 3 respectively (Anxious). Check personal threshold at scene end.")
 print("\n| Greyhook group | Weak | Decent | Barricaded | All dogs acting → one pair, enemy AP ceiling |")
 print("| --- | ---: | ---: | ---: | --- |")
-for mods in [[5,0,1],[5,0,1,-1,-1]]:
-    dist=[totals(enumerate_rolls(m)) for m in mods]
-    weak=prod(x[0]/100 for x in dist)
-    best=1-prod(1-x[2]/100 for x in dist)
-    print(f"| {len(mods)} | {weak:.2%} | {1-weak-best:.2%} | {best:.2%} | {8*len(mods)} → 8 |")
+for pcs in (3,5):
+    weak,decent,barricade=totals(enumerate_rolls(5+2))
+    print(f"| {pcs}, Marla leads with one helper | {weak}% | {decent}% | {barricade}% | {pcs*8} → 8 |")
+assert [2+2, 2*3, 2*5] == [4,6,10]  # open gate and ring bell; two Meals per PC
 print("""
-## Matched tactical probes
-
-**One changed parameter.** Compare the same quickstart dog pack, opening range, initiative, two 2-AP noise jobs and four AP per actor. Change simultaneous dogs from the entire pack to two. The table above measures available AP before opponents act. A single 4-AP lookout can ring and open before activation at the lean-to. At the ruin the first pair acts before the crew. Reinforcements enter next round. These ceilings measure exposure, not predicted damage.
-
-| PCs / events / site | Midday and dusk ledger (other workers rest) | Finale and dawn |
-| --- | --- | --- |
-| 3 / A+B / ruin, decent | Ivo tends with guest's dose, Sana hunts 2 Food. At dusk cook +3 Meals and buy 2 for 10. | Raiders open talking. Ivo offers scrap. Keep roof, 5 Meals after eating 6, 20 Silver, no scrap, guest saved. Win. Both sides had 12/8 AP capacity, no attacks. |
-| 3 / B+C / weak lean-to | Spend scrap, repair in a job, hunt 2, cook 3. Trader sells two Meals for 10. | Pack. Ivo uses warning to open gate and ring bell. PCs/dogs 12/8 AP available per round, 4/0 spent before it ends. Three alive, shelter, 5 Meals, 20 Silver. Win. |
-| 5 / A+C / ruin, decent | Save guest, hunt twice (+4 Food), cook twice (+6 Meals). Hold scrap. | Pack opens. In the casualty variant Sana starts Downed at 0 with a live clock. Ivo tends, the guest rings and Marla opens. Four able PCs/one pair have 16/8 AP. Five living, 6 Meals after eating 10, 30 Silver, retained scrap. Win if casualty stabilised. |
-| 5 / B+C / damaged lean-to | Frame costs scrap. Trade Oren's goods for 20, buy heater for 20. Shelter abandoned before repairs. | Raiders. In the repeat with one PC Downed Ivo carries them to safety. Leave stores and heater. Five escape, no shelter or Meals, no defended site. Four able PCs/four raiders had 16/16 AP. Lose this site. Negotiate its return tomorrow. |
-
-Use the matched variants at either size: an unavailable fighter reduces the party's ceiling by 4 AP. A damaged shelter takes a job that could have yielded two Food. Ivo can buy the standoff, handle the bell or carry a casualty. The table has yet to establish actual spotlight or time.
-
 ## Meals, research and a raid
 
 Three workers, nine assignments, standard yields: hunt twice for 4 Food and 2 Textile, cook twice for 6 Meals, eat 6. Five jobs remain. With one worker resting, two jobs remain. In a poor field two Struggle harvests and one ordinary cook yield 3 Meals. Hunt for 2 Food and cook again for 3. Five jobs feed three, leaving one for recovery when a worker is absent. Choose hunting when exposed travel is acceptable. The higher yield gives up shelter work.
 
-Industrial 1 → 2 costs 1,200 RP. At an available bench this takes 24 work periods: 24 days at one/day, 12 at two, 8 at three. A 50-RP Greyhook reward removes one period. A Sage adds 1 per day. The new level permits the ship-chart project; those 24 jobs could instead supply 120 building CP on funded projects. For a new low-tech lab see Ch. 6's timber, ore and 100-CP ledger.
+Industrial 1 → 2 costs 1,200 RP. At an available bench this takes 24 work periods: 24 days at one/day, 12 at two, 8 at three. A 50-RP Greyhook reward removes one period. A Sage assigned to research adds 1 RP per day. The new level permits the ship-chart project; those 24 jobs could instead supply 120 building CP on funded projects. For a new low-tech lab see Ch. 6's timber, ore and 100-CP ledger.
 
-Use the same one-round retreat probe at each budget. Budget includes three active PCs only where their Wealth fits; the 15-point probe has one. Order one standard tier-2 attack by each on-map foe, apply to an exposed casualty at 1 HP first. Everyone else has full HP. Alternate turns. Ready allies choose cover or Carry after the opening hit. Exposed remaining PCs receive later hits before their exit. The casualty is unarmoured and the other targets have full HP. In the solo case loss of the only PC ends the probe. Each tier-2 hit after the first targets a different full-HP PC. For the defense repeat add two wood walls (+1 Wealth, +2 dawn DP); keep identical rosters/draws and spend on earliest Successes. A wall's half-point raises wealth even when its reaction has been spent.
+Tactical outcomes are measured by combat_sim.py using independent dice for every attack.
 
-| Initial budget / roster | Initial / defended Wealth | Rounds / enemy attacks in either case | Downed / rescues without → with walls | DP spent |
-| --- | --- | --- | --- | --- |""")
-for wealth,costs,pcs in [(15,[15],1),(30,[20,5,5],3),(50,[15]*3,3),(100,[60,20,20],3)]:
-    assert sum(costs)<=wealth
-    acts=min(pcs,len(costs)); print(f"| {wealth} / {' + '.join(map(str,costs))} | {wealth} / {wealth+1} | 1 / {acts} | 1 / {int(pcs>1)} → 0 / 0 | {min(acts,2)} |")
-print("""
 ## Twenty-two-day food and shelter simulation
 
-For each manifest run seeds 0–99 independently through day 15 and seven further days. Each colonist supplies three work periods. Work resolves by period, using stock from earlier periods. On day 15 the colony yields up to one day of ready rations to raiders and the first worker loses two periods to tending a casualty. Protect today's rations first, then cut 10/20/30 Wood and build a 5-CP lean-to costing 10 Wood, then replenish a two-day pantry. Ordinary +0 rolls for every worker. Gathering yields 1/2/4 raw Food, outdoor cooking turns 2 Food into 2/3/4 Meals. One pemmican ration counts as one Meal. Shelter in this measure means one three-person lean-to. A missing ration day is an exposure flag. Model no deaths, trade, hunger penalties, personal Mood, incidental red effects or night threats. Thus these figures measure work capacity under a defined policy, not survival odds. A recovery is an exposed colony that feeds everyone on day 22; a clean finish has no short day and holds a shelter.
+For each manifest run seeds 0–99 independently through day 15 and seven further days. Each colonist supplies three work periods. Work resolves by period, using stock from earlier periods. On day 15 the colony yields up to one day of ready rations to raiders and the first worker loses two periods to tending a casualty. Protect today's rations first, then cut 10/20/30 Wood and build a 5-CP lean-to costing 10 Wood, then replenish a two-day pantry. Legacy pressure scenario: all work rolls at +0. Gathering yields 1/2/4 raw Food, outdoor cooking turns 2 Food into 2/3/4 Meals. One pemmican ration counts as one Meal. Shelter in this measure means one three-person lean-to. A missing ration day is an exposure flag. Model no deaths, trade, hunger penalties, personal Mood, incidental red effects or night threats. Thus these figures measure work capacity under a defined policy, not survival odds. A recovery is an exposed colony that feeds everyone on day 22; a clean finish has no short day and holds a shelter.
 
 | Start (PCs, Meals, Wealth) | Clean finishes | Exposed then fed | Still short on day 22 | Median pantry d15 / d22 | Sheltered by d22 |
 | --- | ---: | ---: | ---: | ---: | ---: |""")
@@ -103,7 +83,7 @@ for name,w,m,wealth in [('Crashlanded',3,30,38),('Naked Brutality',1,0,11),('Ric
     cols=list(zip(*(campaign(seed,w,m) for seed in range(100))))
     print(f"| {name} ({w}, {m}, {wealth}) | {sum(cols[0])} | {sum(cols[1])} | {sum(cols[2])} | {median(cols[3]):g} / {median(cols[4]):g} | {sum(cols[5])} |")
 print("""
-**Continuation probes for each arrival.** At the first lean-to each colony has unlocked shelter. Take a subsequent social scene with one open slot: 13 at neutral DC 13 recruits a Specialist at Loyalty 2. Public recognition brings Loyalty to 3. Add the recruit's 5 Wealth: 43 / 16 / 23 / 59 in manifest order before other improvements. For the same known Push at starting Stress 0 and 5, the paid values are 1 and 6. A successful relaxing Social period removes 1 Stress, leaving 0 or 5 if Panic did not change Stress. An Excellent bed resets either value to 0. These fixed snapshots are distinct from the food simulation.
+**Continuation probes for each arrival.** At the first lean-to each colony has unlocked shelter. Take a subsequent social scene with one open slot: 13 at neutral DC 13 recruits a Specialist at Loyalty 2. Public recognition brings Loyalty to 3. Add the recruit's 5 Wealth: 43 / 16 / 23 / 59 in manifest order before other improvements. For the same known Push at starting Stress 0 and 5, the paid values are 1 and 6. A successful relaxing Social period removes 1 Stress, leaving 0 or 5 if Panic did not change Stress. Rest in a bed provides the Chapter 4 recovery. These fixed snapshots are distinct from the food simulation.
 
 **Advanced fork.** A capped builder uses Construction 30 on the hull. Preserve the completed drive, lab and charts on a launch Struggle. Spend the Ch. 8 replacement Meals and 5 repair CP before the next attempt. If the crew stays, spend the very same builder period on a private room for the recruit and carry the ready ship forward. Record training in a different used skill with room. The opportunity cost is a night's stores, one work period and the promise the colony chose to keep.""")
 
@@ -179,5 +159,40 @@ def settlement(name, pcs, meals, wealth, target, cost, points):
 for fixture in [('Crashlanded',3,30,38,'Industrial 3',1800,4),
                 ('Naked Brutality',1,0,11,'Neolithic 2',200,1),
                 ('Rich Explorer',1,0,18,'Spacer 2',2000,8),
-                ('Lost Tribe',5,100,54,'Medieval 1',300,2)]:
+                ('Lost Tribe',5,100,54,'Medieval 1',300,0)]:
     settlement(*fixture)
+
+from needs_sim import threshold
+assert [threshold(m) for m in [0,-4,-8,4,8]] == [6,5,4,7,8]
+assert threshold(-4)-1 == 4 and threshold(8)+2 == 10
+panic_rows = {}
+for delta in range(-5,5):
+    values = [d+delta for d in range(1,11)]
+    panic_rows[delta] = [sum(lo<=v<=hi for v in values)*10 for lo,hi in [(-99,3),(4,7),(8,10),(11,99)]]
+assert [panic_rows[d] for d in [-5,-3,0,2,4]] == [[80,20,0,0],[60,40,0,0],[30,40,30,0],[10,40,30,20],[0,30,30,40]]
+
+for label, yields, expected in [('food',[1,2,4],2),('ore',[1,2,3],3),('meals',[2,3,4],3),('CP',[2,5,10],3),('craft',[1,3,5],3),('RP',[20,50,100],3)]:
+    for mod in range(7):
+        counts=totals(enumerate_rolls(mod))
+        value=sum(a*b for a,b in zip(counts,yields))/100
+        if value>=yields[1]: break
+    assert mod==expected, (label,mod)
+legendary=[sum(a+b+m>=22 for a,b in product(range(1,11),repeat=2)) for m in range(7)]
+assert legendary==[0,0,1,3,6,10,15]
+
+# Solve the three transient states by fixed-point iteration to floating precision.
+def chain(vigor, treatment):
+    p,q,r=[n/100 for n in totals(enumerate_rolls(vigor+2*treatment))]
+    outputs=[]
+    for boundary,reward in [(1,0),(0,1)]:
+        previous=[0,0,0,0,boundary]
+        for _ in range(1000):
+            updated=[0]+[reward+p*previous[i+1]+q*previous[i-1]+r*previous[max(0,i-2)] for i in (1,2,3)]+[boundary]
+            if max(abs(a-b) for a,b in zip(previous,updated))<1e-14: break
+            previous=updated
+        outputs.append(updated[1])
+    return outputs
+for vigor,care,risk,days in [(-1,0,44,3.1),(-1,1,15,2.4),(0,0,28,2.8),(0,1,7,2.0),(2,0,7,2.0),(2,1,1,1.4)]:
+    prob,duration=chain(vigor,care)
+    assert abs(100*prob-risk)<1 and abs(duration-days)<.1
+    print('Chain: Vigor',vigor,'tended',bool(care),'crisis',round(100*prob,2),'% / days to resolution',round(duration,2))

@@ -34,7 +34,8 @@
         "Melee": 10,
         "Social": 10
       },
-      "trait": "Scrapper"
+      "trait": "Scrapper",
+      "incapableOf": "Intellectual"
     },
     {
       "name": "Vatgrown",
@@ -42,7 +43,8 @@
         "Vigor": 1,
         "Shooting": 10
       },
-      "trait": "Dull"
+      "trait": "Dull",
+      "incapableOf": "Artistic"
     },
     {
       "name": "Noble Scion",
@@ -50,7 +52,8 @@
         "Spirit": 1,
         "Social": 10
       },
-      "trait": "Greedy"
+      "trait": "Greedy",
+      "incapableOf": "Dumb Labor"
     },
     {
       "name": "Midworld Student",
@@ -58,7 +61,8 @@
         "Mind": 1,
         "Intellectual": 10
       },
-      "trait": "Fast Learner"
+      "trait": "Fast Learner",
+      "incapableOf": "Violent"
     },
     {
       "name": "Feral Child",
@@ -66,7 +70,8 @@
         "Animals": 10,
         "Plants": 10
       },
-      "trait": "Wild"
+      "trait": "Wild",
+      "incapableOf": "Caring"
     },
     {
       "name": "War Refugee",
@@ -74,7 +79,8 @@
         "Shooting": 10,
         "Medical": 10
       },
-      "trait": "Pessimist"
+      "trait": "Pessimist",
+      "incapableOf": "Artistic"
     },
     {
       "name": "Caveworld Tender",
@@ -82,7 +88,8 @@
         "Mining": 10,
         "Plants": 10
       },
-      "trait": "Undergrounder"
+      "trait": "Undergrounder",
+      "incapableOf": "Violent"
     },
     {
       "name": "Industrial Orphan",
@@ -90,7 +97,8 @@
         "Crafting": 10,
         "Construction": 10
       },
-      "trait": "Industrious"
+      "trait": "Industrious",
+      "incapableOf": "Caring"
     },
     {
       "name": "Sheriff",
@@ -98,14 +106,16 @@
         "Shooting": 10,
         "Melee": 10
       },
-      "trait": "Trigger-Happy"
+      "trait": "Trigger-Happy",
+      "incapableOf": "Artistic"
     },
     {
       "name": "Pop Idol",
       "bonuses": {
         "Social": 20
       },
-      "trait": "Beautiful"
+      "trait": "Beautiful",
+      "incapableOf": "Dumb Labor"
     }
   ],
   "careers": {
@@ -136,7 +146,8 @@
               "trait": "PTSD"
             },
             {
-              "effect": "Salvage a shotgun from the wreckage."
+              "effect": "Salvage a shotgun from the wreckage.",
+              "itemId": "pump_shotgun"
             },
             {
               "effect": "Lose your left eye."
@@ -144,7 +155,8 @@
             {
               "effect": "Receive a bionic eye and +5 to each Space Marine skill.",
               "skillGain": 5,
-              "allSkills": true
+              "allSkills": true,
+              "itemId": "bionic_eye"
             }
           ]
         },
@@ -279,16 +291,19 @@
               "effect": "Lose your left hand."
             },
             {
-              "effect": "Gain a prosthetic hand."
+              "effect": "Gain a prosthetic hand.",
+              "itemId": "prosthetic_hand"
             },
             {
               "effect": "Gain a bionic hand and +5 to each Space Marine skill.",
               "skillGain": 5,
-              "allSkills": true
+              "allSkills": true,
+              "itemId": "bionic_hand"
             }
           ]
         }
-      ]
+      ],
+      "incapableOf": "Artistic"
     },
     "Planetary Miner": {
       "survival_attr": "Vigor",
@@ -317,7 +332,8 @@
               "trait": "Claustrophobia"
             },
             {
-              "effect": "Find a Steel Pickaxe (Weapon)."
+              "effect": "Find a Steel Pickaxe (Weapon).",
+              "itemId": "steel_pickaxe"
             },
             {
               "effect": "Crushed leg (Lose Leg)."
@@ -325,7 +341,8 @@
             {
               "effect": "Gain a Bionic Leg and +5 to each Miner skill.",
               "skillGain": 5,
-              "allSkills": true
+              "allSkills": true,
+              "itemId": "bionic_leg"
             }
           ]
         },
@@ -460,16 +477,19 @@
               "effect": "Lose your right leg."
             },
             {
-              "effect": "Gain a Prosthetic Leg."
+              "effect": "Gain a Prosthetic Leg.",
+              "itemId": "prosthetic_leg"
             },
             {
               "effect": "Gain a Bionic Leg and +5 to each Miner skill.",
               "skillGain": 5,
-              "allSkills": true
+              "allSkills": true,
+              "itemId": "bionic_leg"
             }
           ]
         }
-      ]
+      ],
+      "incapableOf": "Caring"
     },
     "Assassin": {
       "survival_attr": "Dexterity",
@@ -498,7 +518,8 @@
               "trait": "Nervous"
             },
             {
-              "effect": "Keep a Plasteel Knife from a target."
+              "effect": "Keep a Plasteel Knife from a target.",
+              "itemId": "plasteel_knife"
             },
             {
               "effect": "Lose your left arm escaping a trap."
@@ -506,7 +527,8 @@
             {
               "effect": "Gain a Bionic Arm and +5 to each Assassin skill.",
               "skillGain": 5,
-              "allSkills": true
+              "allSkills": true,
+              "itemId": "bionic_arm"
             }
           ]
         },
@@ -641,16 +663,19 @@
               "effect": "Lose your right arm in a duel."
             },
             {
-              "effect": "Gain a Prosthetic Arm."
+              "effect": "Gain a Prosthetic Arm.",
+              "itemId": "prosthetic_arm"
             },
             {
               "effect": "Gain a Bionic Arm and +5 to each Assassin skill.",
               "skillGain": 5,
-              "allSkills": true
+              "allSkills": true,
+              "itemId": "bionic_arm"
             }
           ]
         }
-      ]
+      ],
+      "incapableOf": "Caring"
     },
     "Drifter": {
       "survival_attr": "Dexterity",
@@ -679,7 +704,8 @@
               "trait": "Wimp"
             },
             {
-              "effect": "Keep a Shiv used for defense."
+              "effect": "Keep a Shiv used for defense.",
+              "itemId": "shiv"
             },
             {
               "effect": "Lose your left eye in a brawl."
@@ -687,7 +713,8 @@
             {
               "effect": "Gain a Bionic Eye and +5 to each Drifter skill.",
               "skillGain": 5,
-              "allSkills": true
+              "allSkills": true,
+              "itemId": "bionic_eye"
             }
           ]
         },
@@ -822,16 +849,19 @@
               "effect": "Lose your right eye to infection."
             },
             {
-              "effect": "Gain a Prosthetic Eye."
+              "effect": "Gain a Prosthetic Eye.",
+              "itemId": "prosthetic_eye"
             },
             {
               "effect": "Gain a Bionic Eye and +5 to each Drifter skill.",
               "skillGain": 5,
-              "allSkills": true
+              "allSkills": true,
+              "itemId": "bionic_eye"
             }
           ]
         }
-      ]
+      ],
+      "incapableOf": "Intellectual"
     },
     "Glitterworld Surgeon": {
       "survival_attr": "Mind",
@@ -860,7 +890,8 @@
               "trait": "Exiled"
             },
             {
-              "effect": "Steal a Medkit before fleeing."
+              "effect": "Steal a Medkit before fleeing.",
+              "itemId": "industrial_medicine"
             },
             {
               "effect": "Lose your left hand in a punishment ritual."
@@ -868,7 +899,8 @@
             {
               "effect": "Gain a Bionic Hand and +5 to each Surgeon skill.",
               "skillGain": 5,
-              "allSkills": true
+              "allSkills": true,
+              "itemId": "bionic_hand"
             }
           ]
         },
@@ -1003,16 +1035,19 @@
               "effect": "Lose your right hand to experiment."
             },
             {
-              "effect": "Gain a Prosthetic Hand."
+              "effect": "Gain a Prosthetic Hand.",
+              "itemId": "prosthetic_hand"
             },
             {
               "effect": "Gain a Bionic Hand and +5 to each Surgeon skill.",
               "skillGain": 5,
-              "allSkills": true
+              "allSkills": true,
+              "itemId": "bionic_hand"
             }
           ]
         }
-      ]
+      ],
+      "incapableOf": "Violent"
     },
     "Starship Engineer": {
       "survival_attr": "Mind",
@@ -1041,7 +1076,8 @@
               "trait": "Sickly"
             },
             {
-              "effect": "Salvage a box of Components."
+              "effect": "Salvage a box of Components.",
+              "itemId": "component"
             },
             {
               "effect": "Lose your left hand to plasma burn."
@@ -1049,7 +1085,8 @@
             {
               "effect": "Gain a Bionic Hand and +5 to each Engineer skill.",
               "skillGain": 5,
-              "allSkills": true
+              "allSkills": true,
+              "itemId": "bionic_hand"
             }
           ]
         },
@@ -1184,16 +1221,19 @@
               "effect": "Lose your right hand to a security bot."
             },
             {
-              "effect": "Gain a Prosthetic Hand."
+              "effect": "Gain a Prosthetic Hand.",
+              "itemId": "prosthetic_hand"
             },
             {
               "effect": "Gain a Bionic Hand and +5 to each Engineer skill.",
               "skillGain": 5,
-              "allSkills": true
+              "allSkills": true,
+              "itemId": "bionic_hand"
             }
           ]
         }
-      ]
+      ],
+      "incapableOf": "Artistic"
     },
     "Diplomat": {
       "survival_attr": "Spirit",
@@ -1222,7 +1262,8 @@
               "trait": "Staggeringly Ugly"
             },
             {
-              "effect": "Keep a Fine Suit from your old life."
+              "effect": "Keep a Fine Suit from your old life.",
+              "itemId": "fine_suit"
             },
             {
               "effect": "Lose your jaw/tongue (cannot speak)."
@@ -1230,7 +1271,8 @@
             {
               "effect": "Gain a Bionic Jaw and +5 to each Diplomat skill.",
               "skillGain": 5,
-              "allSkills": true
+              "allSkills": true,
+              "itemId": "bionic_jaw"
             }
           ]
         },
@@ -1365,16 +1407,19 @@
               "effect": "Lose your jaw to an assassin."
             },
             {
-              "effect": "Gain a Denture (Prosthetic)."
+              "effect": "Gain a Denture (Prosthetic).",
+              "itemId": "denture"
             },
             {
               "effect": "Gain a Bionic Jaw and +5 to each Diplomat skill.",
               "skillGain": 5,
-              "allSkills": true
+              "allSkills": true,
+              "itemId": "bionic_jaw"
             }
           ]
         }
-      ]
+      ],
+      "incapableOf": "Dumb Labor"
     },
     "Tribal Elder": {
       "survival_attr": "Spirit",
@@ -1403,7 +1448,8 @@
               "trait": "Depressive"
             },
             {
-              "effect": "Save a pouch of Herbal Medicine."
+              "effect": "Save a pouch of Herbal Medicine.",
+              "itemId": "herbal_medicine"
             },
             {
               "effect": "Lose your left leg fleeing."
@@ -1411,7 +1457,8 @@
             {
               "effect": "Gain a Bionic Leg (Archeotech gift) and +5 to each Elder skill.",
               "skillGain": 5,
-              "allSkills": true
+              "allSkills": true,
+              "itemId": "bionic_leg"
             }
           ]
         },
@@ -1539,22 +1586,26 @@
           ],
           "stages": [
             {
-              "effect": "Gain Psychic Sensitive (Neutral/Mixed trait)."
+              "effect": "Gain Psychic Sensitive (Neutral/Mixed trait).",
+              "trait": "Psychic Sensitive"
             },
             {
               "effect": "Lose your right leg to a spirit beast."
             },
             {
-              "effect": "Gain a Peg Leg."
+              "effect": "Gain a Peg Leg.",
+              "itemId": "peg_leg"
             },
             {
               "effect": "Gain a Bionic Leg (Archeotech gift) and +5 to each Elder skill.",
               "skillGain": 5,
-              "allSkills": true
+              "allSkills": true,
+              "itemId": "bionic_leg"
             }
           ]
         }
-      ]
+      ],
+      "incapableOf": "Violent"
     }
   },
   "positive_traits": [
@@ -1563,7 +1614,8 @@
       "range": [
         1,
         4
-      ]
+      ],
+      "effect": "One Edge on Social checks when the other person can see you."
     },
     {
       "name": "Brawler",
@@ -1668,7 +1720,8 @@
       "range": [
         61,
         64
-      ]
+      ],
+      "effect": "Aid +1 on Social checks when the other person can see you."
     },
     {
       "name": "Prostophile",
@@ -1717,7 +1770,8 @@
       "range": [
         89,
         92
-      ]
+      ],
+      "effect": "Gain two extra skill points at session end, subject to the ordinary 30-point cap. Reduce your threshold by 1."
     },
     {
       "name": "Tough",
@@ -1739,202 +1793,208 @@
       "name": "Abrasive",
       "range": [
         1,
-        3
+        4
       ]
     },
     {
       "name": "Addicted",
       "range": [
-        4,
-        6
+        5,
+        8
       ]
     },
     {
       "name": "Annoying Voice",
       "range": [
-        7,
-        9
-      ]
+        9,
+        12
+      ],
+      "effect": "One Bane on Social checks when addressing a group."
     },
     {
       "name": "Body Purist",
       "range": [
-        10,
-        12
+        13,
+        16
       ]
     },
     {
       "name": "Chemical Fascination",
       "range": [
-        13,
-        15
+        17,
+        20
       ]
     },
     {
       "name": "Chemical Interest",
       "range": [
-        16,
-        18
+        21,
+        24
       ]
     },
     {
       "name": "Creepy Breathing",
       "range": [
-        19,
-        21
-      ]
+        25,
+        28
+      ],
+      "effect": "One Bane when first meeting a stranger. One Edge when using Social to intimidate."
     },
     {
       "name": "Depressive",
       "range": [
-        22,
-        24
+        29,
+        32
       ]
     },
     {
       "name": "Gourmand",
       "range": [
-        25,
-        27
-      ]
+        33,
+        36
+      ],
+      "effect": "Eat 3 Meals per day. Eating a Fine or Luxury Meal gives +2 Mood until next dawn."
     },
     {
       "name": "Jealous",
       "range": [
-        28,
-        30
+        37,
+        40
       ]
     },
     {
       "name": "Lazy",
       "range": [
-        31,
-        33
+        41,
+        44
       ]
     },
     {
       "name": "Misandrist",
       "range": [
-        34,
-        36
-      ]
-    },
-    {
-      "name": "Misogynist",
-      "range": [
-        37,
-        39
-      ]
-    },
-    {
-      "name": "Nervous",
-      "range": [
-        40,
-        42
-      ]
-    },
-    {
-      "name": "Neurotic",
-      "range": [
-        43,
-        45
-      ]
-    },
-    {
-      "name": "Pessimist",
-      "range": [
-        46,
+        45,
         48
       ]
     },
     {
-      "name": "PTSD",
+      "name": "Misogynist",
       "range": [
         49,
         51
       ]
     },
     {
-      "name": "Pyromaniac",
+      "name": "Nervous",
       "range": [
         52,
         54
       ]
     },
     {
-      "name": "Sickly",
+      "name": "Neurotic",
       "range": [
         55,
         57
-      ]
+      ],
+      "effect": "One extra work activity each day. Gain 1 Stress at dawn and keep −4 Mood."
     },
     {
-      "name": "Slothful",
+      "name": "Pessimist",
       "range": [
         58,
         60
       ]
     },
     {
-      "name": "Slow Learner",
+      "name": "PTSD",
       "range": [
         61,
         63
       ]
     },
     {
-      "name": "Slowpoke",
+      "name": "Pyromaniac",
       "range": [
         64,
         66
       ]
     },
     {
-      "name": "Staggeringly Ugly",
+      "name": "Sickly",
       "range": [
         67,
         69
       ]
     },
     {
-      "name": "Teetotaler",
+      "name": "Slothful",
       "range": [
         70,
         72
       ]
     },
     {
-      "name": "Ugly",
+      "name": "Slow Learner",
       "range": [
         73,
         75
       ]
     },
     {
-      "name": "Very Neurotic",
+      "name": "Slowpoke",
       "range": [
         76,
         78
       ]
     },
     {
-      "name": "Volatile",
+      "name": "Staggeringly Ugly",
       "range": [
         79,
         81
       ]
     },
     {
-      "name": "Wimp",
+      "name": "Teetotaler",
       "range": [
         82,
         84
       ]
     },
     {
-      "name": "Player's Choice",
+      "name": "Ugly",
       "range": [
         85,
+        87
+      ],
+      "effect": "One Bane on Social checks where appearance matters, including courting or face-to-face trade."
+    },
+    {
+      "name": "Very Neurotic",
+      "range": [
+        88,
+        90
+      ],
+      "effect": "One extra work activity each day. Gain 1 Stress at dawn and keep −8 Mood."
+    },
+    {
+      "name": "Volatile",
+      "range": [
+        91,
+        93
+      ]
+    },
+    {
+      "name": "Wimp",
+      "range": [
+        94,
+        96
+      ]
+    },
+    {
+      "name": "Player's Choice",
+      "range": [
+        97,
         100
       ]
     }
@@ -1970,5 +2030,37 @@
     "Psychically Deaf",
     "Psychically Dull",
     "Undergrounder"
-  ]
+  ],
+  "mishaps": [
+    "Discharged",
+    "Injury",
+    "Painful Scar",
+    "Painful Scar",
+    "Addiction",
+    "Addiction"
+  ],
+  "incapableGroups": {
+    "Violent": [
+      "Melee",
+      "Shooting"
+    ],
+    "Caring": [
+      "Medical",
+      "Animals"
+    ],
+    "Intellectual": [
+      "Intellectual"
+    ],
+    "Artistic": [
+      "Artistic"
+    ],
+    "Dumb Labor": [
+      "Mining",
+      "Construction",
+      "Plants"
+    ],
+    "Cooking": [
+      "Cooking"
+    ]
+  }
 }

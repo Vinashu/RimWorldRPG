@@ -143,7 +143,7 @@
       "name": "Lung",
       "bane": 1,
       "stressOnExertion": 1,
-      "notes": "Bane on stamina rolls"
+      "notes": "One Bane on Vigor-only Exertion checks."
     },
     {
       "id": "eye",
@@ -151,18 +151,17 @@
       "bane": 1,
       "affectedSkills": [
         "Shooting",
-        "Perception"
+        "Intellectual"
       ],
-      "notes": "Perception and accuracy penalties"
+      "notes": "One Bane on checks depending on sight."
     },
     {
       "id": "ear",
       "name": "Ear",
       "bane": 1,
-      "notes": "Only checks that depend on hearing.",
+      "notes": "One Bane on hearing-dependent Social or Mind-only checks.",
       "affectedSkills": [
-        "Social",
-        "Awareness"
+        "Social"
       ]
     }
   ],
@@ -171,7 +170,6 @@
       "id": "temperate_forest",
       "name": "Temperate Forest",
       "farmingModifier": 0,
-      "defenseModifier": 0,
       "securityModifier": 0,
       "notes": "Ordinary work and travel",
       "description": "Lush forests, moderate temperatures, rich soil"
@@ -180,52 +178,46 @@
       "id": "arid_shrubland",
       "name": "Arid Shrubland",
       "farmingModifier": -2,
-      "defenseModifier": 1,
-      "securityModifier": 0,
-      "notes": "Two Banes farming, one Bane foraging, +1 Defense. An unprotected traveler gains 1 Stress per daytime outdoor scene.",
+      "securityModifier": 1,
+      "notes": "Two Banes farming, one Bane foraging, +1 Security. Check the Heatstroke Chain each exposed daytime period.",
       "description": "Hot, dry, endless sand and scrub"
     },
     {
       "id": "desert",
       "name": "Desert",
       "farmingModifier": -2,
-      "defenseModifier": 1,
-      "securityModifier": 0,
-      "notes": "Two Banes farming, one Bane foraging, +1 Defense. An unprotected traveler gains 1 Stress per daytime outdoor scene.",
+      "securityModifier": 1,
+      "notes": "Two Banes farming, one Bane foraging, +1 Security. Check the Heatstroke Chain each exposed daytime period.",
       "description": "Barren wasteland with scorching temperatures"
     },
     {
       "id": "boreal_forest",
       "name": "Boreal Forest",
       "farmingModifier": -1,
-      "defenseModifier": 0,
       "securityModifier": 1,
-      "notes": "One Bane farming in winter, +1 Security. Deep snow is difficult terrain and adds 1 movement AP. Unprotected exposure costs 1d4 HP per hour.",
+      "notes": "One Bane farming in winter, +1 Security. Deep snow is difficult terrain and adds 1 movement AP. Check the Hypothermia Chain each exposed period.",
       "description": "Frozen pines, snow, and bitter cold"
     },
     {
       "id": "tundra",
       "name": "Tundra",
       "farmingModifier": -1,
-      "defenseModifier": 0,
       "securityModifier": 1,
-      "notes": "One Bane farming in winter, +1 Security. Deep snow is difficult terrain and adds 1 movement AP. Unprotected exposure costs 1d4 HP per hour.",
+      "notes": "One Bane farming in winter, +1 Security. Deep snow is difficult terrain and adds 1 movement AP. Check the Hypothermia Chain each exposed period.",
       "description": "Endless frozen wasteland"
     },
     {
       "id": "tropical_rainforest",
       "name": "Tropical Rainforest",
       "farmingModifier": 1,
-      "defenseModifier": -1,
-      "securityModifier": 0,
-      "notes": "Farming Edge, one Bane on disease resistance, difficult travel, −1 Defense.",
+      "securityModifier": -1,
+      "notes": "Farming Edge, one Bane on disease resistance, difficult travel, −1 Security.",
       "description": "Choking vegetation, humid heat, and insects"
     },
     {
       "id": "mountain",
       "name": "Mountain",
       "farmingModifier": -2,
-      "defenseModifier": 0,
       "securityModifier": 2,
       "miningModifier": 1,
       "notes": "Mining Edge, two Banes farming, +2 Security, difficult travel.",
@@ -434,11 +426,112 @@
     },
     {
       "tier": 3,
-      "range": "Final red 10 on completion (overrides tier)",
+      "range": "Final Triumph with a total of 22+",
       "name": "Legendary",
       "bonus": 3,
       "valueMultiplier": 2.0,
-      "notes": "Legendary also gives the ordinary Complication."
+      "notes": "A red 10 still gives a Complication."
     }
+  ],
+  "breaks": {
+    "Minor": [
+      {
+        "name": "Sad Wander",
+        "effect": "Lose your next action wandering. Return at its end."
+      },
+      {
+        "name": "Hide in a Room",
+        "effect": "Leave this scene to find a private place. Return when the scene ends."
+      },
+      {
+        "name": "Food Binge",
+        "effect": "Eat 3 Meals. If fewer remain, eat what is available and lose the next action searching."
+      },
+      {
+        "name": "Social Fight",
+        "effect": "Both participants gain 1 Stress, then separate."
+      },
+      {
+        "name": "Insulting Spree",
+        "effect": "Each ally present gains 1 Stress."
+      },
+      {
+        "name": "Fixation",
+        "effect": "Set aside your next action to repeat a familiar task."
+      }
+    ],
+    "Major": [
+      {
+        "name": "Daze",
+        "effect": "Wander for one work period. An ally can escort you to shelter."
+      },
+      {
+        "name": "Tantrum",
+        "effect": "Remove 10 completed CP from a nearby project or structure, minimum 0."
+      },
+      {
+        "name": "Drug Binge",
+        "effect": "Consume one available dose and make its addiction check. With no dose, lose one period searching."
+      },
+      {
+        "name": "Sadistic Outburst",
+        "effect": "A nearby ally takes 1d4 HP damage. Without a target, lose a period."
+      },
+      {
+        "name": "Hoarding",
+        "effect": "Set aside goods worth up to 5 Silver. Return them after one work period."
+      },
+      {
+        "name": "Abrasive Lashing",
+        "effect": "Start a Social Fight. Both participants take 1 additional Stress."
+      }
+    ],
+    "Extreme": [
+      {
+        "name": "Berserk",
+        "effect": "Attack the nearest figure each turn until subdued or talked down."
+      },
+      {
+        "name": "Catatonic",
+        "effect": "Unresponsive for the day. One Medical period wakes the patient the following morning."
+      },
+      {
+        "name": "Give Up",
+        "effect": "Leave the colony unless someone talks you down before you reach the exit."
+      },
+      {
+        "name": "Murderous Rage",
+        "effect": "Pursue the last colonist who caused you Stress until restrained or talked down. Without one, resolve Berserk."
+      },
+      {
+        "name": "Fire Starter",
+        "effect": "A Pyromaniac ignites the nearest flammable cluster. Otherwise reroll this result."
+      },
+      {
+        "name": "Run Wild",
+        "effect": "Leave camp for one day. A companion can spend a period bringing you back. Otherwise return next dawn with 1 Stress."
+      }
+    ]
+  },
+  "recruitSkills": [
+    20,
+    10
+  ],
+  "routineWorkTier": 2,
+  "chains": {
+    "start": 1,
+    "crisis": 4,
+    "stepsByTier": [
+      1,
+      -1,
+      -2
+    ],
+    "treatmentEdges": 1
+  },
+  "quadrums": [
+    "Aprimay",
+    "Jugust",
+    "Septober",
+    "Decembary"
   ]
 }

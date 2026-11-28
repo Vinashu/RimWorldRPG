@@ -1,10 +1,12 @@
 {
   "name": "rimworldrpg",
-  "version": "0.0.0",
+  "version": "0.2.0",
   "private": true,
   "scripts": {
     "glossary:build": "node glossary/build_glossary.js",
     "glossary:validate": "node glossary/build_glossary.js --validate",
-    "build": "npm run glossary:validate && npm run glossary:build && node scripts/build_rulebook.js"
+    "build": "npm run glossary:validate && npm run glossary:build && node scripts/build_rulebook.js",
+    "check": "node scripts/consistency_check.js",
+    "test": "node scripts/test.js"
   }
 }

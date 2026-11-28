@@ -140,6 +140,11 @@ function validateBuildings(data) {
 }
 
 function validateBestiary(data) {
+    const caps = {Grunt:2, Regular:3, Veteran:4, Elite:5, Boss:6};
+    for (const creature of Object.values(data).flat()) {
+        if (!(creature.threat in caps) || !Number.isInteger(creature.attackMod) ||
+            creature.attackMod > caps[creature.threat]) error('Invalid attack modifier for '+creature.name);
+    }
     ['animals', 'insects', 'mechanoids', 'humans'].forEach(category => {
         if (data[category]) {
             checkForDuplicateIds(data, 'bestiary.json', category);
@@ -218,12 +223,34 @@ function validateLifepath(d) {
         if(!d.attributes.includes(c.survival_attr) || c.skills.some(s=>!skills.includes(s)) || c.titles.length!==4) error(name+' career references');
         for(const e of c.events) if(e.stages.length!==4 || e.stages.some(s=>!s.effect || (s.skill && !skills.includes(s.skill)) || (s.passion && !skills.includes(s.passion)))) error(name+' event '+e.name);
     }
+    for (const entry of [...d.childhoods, ...Object.values(d.careers)]) {
+        if (!Object.hasOwn(d.incapableGroups,entry.incapableOf)) error('Unknown Incapable group on backstory');
+    }
     for(const table of [d.positive_traits,d.negative_traits]) coverage(table,100,'Percentile traits');
 }
 function validateReferences() {
     const game=require('../data/game_data.json');
     const armor=require('../data/armor.json').apparel;
     const weapons=Object.values(require('../data/weapons.json')).flat();
+    const items=Object.values(require('../data/items.json')).flat();
+    const gear=new Set([...items,...weapons,...armor].flatMap(x=>[x.id,...(x.aliases||[])]));
+    for(const career of Object.values(require('../data/lifepath.json').careers)) {
+        for(const event of career.events) for(const stage of event.stages) {
+            if(stage.itemId && !gear.has(stage.itemId)) error('Unknown career item '+stage.itemId);
+        }
+    }
+    const tags=new Set(['Burst','Area','Silent','Blunt','Reach','Thrown']);
+    for(const weapon of weapons) for(const tag of weapon.tags || []) if(!tags.has(tag)) error('Unknown weapon tag '+tag);
+    const used=new Set(weapons.flatMap(w=>w.tags));
+    const printed=fs.readFileSync(path.join(DATA_DIR,'../chapters/chapter_05_equipment.md'),'utf8');
+    for(const tag of tags) if(!printed.includes('| '+tag+' |') || !used.has(tag)) error('Weapon tag dictionary disagrees: '+tag);
+    for(const item of items) if(item.type==='bionic' && !item.bionicEffect) error('Missing implant rule '+item.id);
+    // Compare protective armour of like coverage, excluding utility apparel with other uses.
+    const plates=armor.filter(a=>a.rating>=2);
+    for(const a of plates) for(const b of plates) {
+        if(a.coverage===b.coverage && a.rating<=b.rating && a.speedPenalty<=b.speedPenalty &&
+            a.marketValue>b.marketValue && a.cp>=b.cp) error(a.name+' is dominated by '+b.name);
+    }
     for(const c of require('../data/bestiary.json').humans) {
         for(const id of c.weapons) if(!weapons.some(w=>w.id===id || w.aliases?.includes(id))) error(c.name+' unknown weapon '+id);
         for(const id of c.apparel || []) if(!armor.some(a=>a.id===id)) error(c.name+' unknown apparel '+id);

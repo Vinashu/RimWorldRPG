@@ -9,7 +9,7 @@
     "Visitor Group",
     "Trade Caravan",
     "Quest Offer",
-    "Inspiration"
+    "Inspired Colonist"
   ],
   "major": [
     "Raid (Tribal)",
@@ -30,5 +30,41 @@
     "Mass Animal Insanity",
     "Defoliator Ship",
     "Insect Hive Emergence"
-  ]
+  ],
+  "rosters": {
+    "Raid (Tribal)": [
+      "tribal_warrior"
+    ],
+    "Raid (Pirate)": [
+      "pirate_gunner"
+    ],
+    "Raid (Mechanoid)": [
+      "scyther",
+      "lancer"
+    ],
+    "Raid (Siege)": [
+      "elite_mercenary",
+      "pirate_gunner"
+    ],
+    "Manhunter Pack": [
+      "warg",
+      "boar"
+    ],
+    "Infestation": [
+      "megaspider",
+      "spelopede",
+      "megascarab"
+    ]
+  },
+  "chains": {
+    "Toxic Fallout": "Toxic Buildup",
+    "Heat Wave": "Heatstroke",
+    "Cold Snap": "Hypothermia",
+    "Food Poisoning": "Disease"
+  },
+  "recruitTemplate": {
+    "event": "Wanderer Joins",
+    "primary": 20,
+    "secondary": 10
+  }
 }

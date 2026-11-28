@@ -38,7 +38,7 @@ When tracking colony stockpiles and production.
 
 **How it works**
 Track raw Food separately from ready Meals. Keep Wood and any refined materials beside these stockpile categories.
-* **Food**: raw meat or vegetables; record prepared rations under Meals.
+* **Food**: raw meat or vegetables. Record prepared portions under Meals.
 * **Textile**: Leather, cloth, wool.
 * **Ore**: Steel, plasteel, gold.
 * **Components**: Machinery parts, electronics.
@@ -84,7 +84,7 @@ Viper plans **Hunting (Morning)**, **Building (Afternoon)**, **Research (Evening
 When resolving a planned task during a Period.
 
 **How it works**
-Make the listed Skill Check and apply the Tier result.
+A capable colonist doing **routine work** receives the Success yield for one period. Roll the listed check under pressure (danger, a deadline, Hard or Severe work), or when a player chooses to gamble for Triumph and accepts the Struggle yield. Apply a trait that changes the resulting tier after this choice.
 
 | Action | Roll | Tier 1 (11-) | Tier 2 (12–16) | Tier 3 (17+) |
 | :--- | :--- | :--- | :--- | :--- |
@@ -114,7 +114,12 @@ Timber cutting (Mind + Plants) yields **10 / 20 / 30 Wood** by tier. In a treele
 
 At the start of a period assign each worker to one activity. Reserve materials once; goods harvested this period are available **next** period. Pool independent builders' CP on one job, or use one lead and helper for one yield. Carry unused project CP to the next period on that project. Excess at completion expires unless the colony declared a second eligible, funded job before rolling. If interrupted before resolution, keep the reservation and prior CP, gain no new CP, and resume later. A full night's rest occupies Night.
 
-A **lean-to** costs 10 Wood and 5 CP, houses three sleepers out of weather and has zero Wealth or DP. The Barracks supplies permanent sleeping spots and its listed Wealth. A powered Workshop adds 1 CP per Crafting or Building period worked there. A powered Research Lab adds 1 RP per research period. Both function at baseline without power. A Lab includes its bench. A Kitchen lets the cook ignore the first food-related Complication each day, a Hospital adds its listed Medical bonus, and a private bedroom or Rec Room cancels one Comfort-related Stress per occupant per night. A research project costs its target level times the category rate. Buy levels in order within a category; finishing the previous category's final level opens level 1 of the next. Arrival levels are usable immediately. Carry surplus RP forward within the same category.
+A lean-to costs 10 Wood and 5 CP. It keeps three sleepers dry and adds zero Wealth or Security.
+
+* Use the Facilities table for each room's effect. A Research Lab includes its bench.
+* Research costs the target level times its category’s RP rate. Buy the levels in order.
+* Complete the previous category to open the next. Arrival levels are usable immediately.
+* Carry surplus RP forward within the same category.
 
 ### Three days the colony could choose
 
@@ -165,17 +170,21 @@ A **Wall** costs **5 CP**. Marla rolls a **Tier 2** Building result for **5 CP**
 When constructing functional rooms for colony bonuses.
 
 **How it works**
-Build the facility and apply its effect.
+Build the facility and apply its effect. A bare sleeping spot is free and restores 1 HP per night. A Good bed or a Hospital bed restores 3. An ordinary bed restores 2.
+
+On a Cooking Complication, one diner chosen by the Storyteller starts Food Poisoning at step 1. The batch still feeds its diners. A Kitchen cancels the first such Complication each day.
 
 | Facility | Cost (CP) | Materials | Tech | Effect |
 | :--- | ---: | :--- | :--- | :--- |
-| **Barracks** | 20 | 50 Wood | - | Sleeping spots. **+0 Comfort**. |
-| **Bedroom (Private)** | 40 | 80 Wood | Neolithic 2 | Private room. **+1 Comfort**. |
-| **Kitchen** | 50 | 50 Steel, 20 Wood | Industrial 1 | **Reduces Food Poisoning**. |
-| **Workshop** | 80 | 100 Steel | Medieval 1 | **+1 Efficiency** (Crafting/Building). |
-| **Hospital** | 100 | 50 Steel, 5 Medicine | Industrial 2 | **+2 on Medical Checks**. |
-| **Rec Room** | 60 | 50 Wood, 10 Cloth | Neolithic 2 | **+1 Comfort**. Unlocks Recreation. |
-| **Research Lab** | 100 | 75 Steel, 25 Wood | - | Required for Research. **+1 Efficiency** (Research). |
+| **Lean-to** | 5 | 10 Wood | — | Dry shelter for three sleepers. |
+| **Bed** | 3 | 20 Wood | — | Full night restores 2 HP and clears Fatigued. |
+| **Barracks** | 20 | 50 Wood | - | Permanent sheltered sleeping places. |
+| **Bedroom (Private)** | 40 | 80 Wood | Neolithic 2 | One occupant who sleeps here gains +1 room Mood until next dawn. |
+| **Kitchen** | 50 | 50 Steel, 20 Wood | Industrial 1 | Ignore the first food-related Complication each day. |
+| **Workshop** | 80 | 100 Steel | Medieval 1 | While powered, add 1 CP per Crafting or Building period here. |
+| **Hospital** | 100 | 50 Steel, 5 Medicine | Industrial 2 | One Edge on Medical checks here. A stable patient recovers 3 HP per full night. |
+| **Rec Room** | 60 | 50 Wood, 10 Cloth | Neolithic 2 | One occupant who relaxes here gains +1 recreation Mood until next dawn. |
+| **Research Lab** | 100 | 75 Steel, 25 Wood | - | Includes a bench. While powered, add 1 RP per research period here. |
 
 **Edge cases**
 * Medical check rules are in [Chapter 3: Skills & Checks](chapter_03_skills_and_checks.md).
@@ -217,26 +226,27 @@ A colony builds **1 Wood Generator** and powers a **Workshop** and **Research La
 ### Defensive Structures
 
 **When it applies**
-When building defenses and calculating Security or Defense Points.
+When building defenses and calculating Security.
 
 **How it works**
-Use the table below for structure costs and Defense Points.
-* **Base Defense** starts at **0**.
+Use the table below for structure costs and Security.
+* **Structural Security** starts at **0**.
 * Defensive structures add to your **Defense Pool**.
 
-| Structure | Cost (CP) | Materials | HP | Defense Pts | Notes |
+| Structure | Cost (CP) | Materials | HP | Security | Notes |
 | :--- | ---: | :--- | ---: | ---: | :--- |
 | **Wall (Wood)** | 5 | 5 Wood | 20 | 1 | Flammable. |
+| **Door** | 5 | 5 Wood | 20 | 1 | Closed, blocks movement and sight across its position. Open or lock it as a free action. |
 | **Wall (Stone)** | 10 | 5 Blocks | 100 | 2 | Fireproof. High HP. |
 | **Sandbags** | 5 | 5 Cloth | - | 1 | Partial Cover. |
-| **Turret (Mini)** | 50 | 100 Steel, 3 Comp | 40 | 5 | Auto-attacks (Dmg 4). |
-| **Mortar** | 80 | 150 Steel, 5 Comp | 50 | 0 | Attacks Siege Camps. |
+| **Mini Turret** | 50 | 100 Steel, 3 Comp | 40 | 5 | Powered. After the PCs, shoot the nearest enemy at Close or Medium once per round, +3, damage 4. |
+| **Mortar** | 80 | 150 Steel, 5 Comp | 50 | 0 | During a siege, 2 AP to load. One Area shot per round at Far, +2, damage 8. |
 
 **Edge cases**
 * Combat resolution is in [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md).
 
 **Example: Defense Build**
-The colony builds **2 Stone Walls** and **1 Mini Turret**, adding **2 + 2 + 5 = 9 Defense Points**.
+The colony builds **2 Stone Walls** and **1 Mini Turret**, adding **2 + 2 + 5 = 9 Security**.
 
 ---
 
@@ -246,20 +256,18 @@ The colony builds **2 Stone Walls** and **1 Mini Turret**, adding **2 + 2 + 5 = 
 During raids or colony defense scenes.
 
 **How it works**
-The colony generates **Defense Points (DP)** equal to the sum of defensive structures. Spend DP as reactions.
+Spend points from the **Defense Pool (DP)** on raid reactions.
 
-* **1 DP**: Negate an enemy Tier 2 Success (turn the hit into a miss).
-* **2 DP**: Reduce damage to a Colonist by one Tier (Critical → Normal).
-* **3 DP**: Prevent damage to a structure (Wall takes 0 damage).
+After seeing an enemy attack tier, the players may spend **1 DP** to lower it one step. Triumph becomes Success, Success becomes Struggle, and Struggle deals 0 damage. Spend at most 1 DP per attack.
 
 [Art: diagrams/ch06_defense_pool_01.png
 Purpose: Show Defense Pool spend options at a glance]
 
 **Edge cases**
-* At 0 remaining DP the perimeter is breached and further reactions are unavailable. The players decide after the enemy tier is known and before damage. Spend once per attack. Maximum DP is structural Security plus the biome adjustment, minimum zero. Refresh at dawn. A new or repaired defense raises the maximum but supplies its new points only at dawn. Destroying or disabling a defense immediately lowers maximum and clamps remaining DP. Wealth counts intact defenses at the separate Defense Points rates even after DP is spent. A disabled turret contributes no active Security.
+* At 0 remaining DP the perimeter is breached and further reactions are unavailable. The players decide after the enemy tier is known and before damage. Spend once per attack. Maximum DP is structural Security plus the biome adjustment, minimum zero. Refresh at dawn. A new or repaired defense raises the maximum but supplies its new points only at dawn. Destroying or disabling a defense immediately lowers maximum and clamps remaining DP. Wealth counts intact defenses at the separate Defense Wealth rates even after DP is spent. A disabled turret contributes no active Security.
 
 **Example: Defense Pool**
-The colony has **10 DP**. The players spend **2 DP** to reduce a critical hit to a normal hit, leaving **8 DP**.
+The colony has **10 DP**. The players spend **1 DP** to reduce a Triumph to a Success, leaving **9 DP**.
 
 ---
 
@@ -324,9 +332,9 @@ When a colonist loses a body part.
 
 **How it works**
 Record each lost part once. Use the [body-part and Speed table](chapter_04_combat_and_survival.md#body-part-banes-permanent) for hand, arm, foot, leg, eye and ear losses. Add the applicable penalties from distinct injuries.
-* **Missing Kidney**: **+1 Bane** vs poison/disease. Reduce each HP recovery by 25%, rounding the amount regained up to the next whole HP.
-* **Missing Lung**: **+1 Bane** on stamina rolls. Gain **+1 Stress** after exertion.
-* **Scars (Painful)**: Each scar imposes **-1 Mood**. 3+ scars adds **+1 Bane** to Social.
+* **Missing Kidney**: **one Bane** on Chain checks. Reduce each HP recovery by 25%, rounding the amount regained up to the next whole HP.
+* **Missing Lung**: **one Bane** on Exertion checks (Vigor alone to carry, climb or run). Gain **+1 Stress** after exertion.
+* **Scars (Painful)**: Each scar imposes **-1 Mood**. 3+ scars adds **one Bane** to Social.
 
 **Edge cases**
 * Injury sources are in [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md).
@@ -342,15 +350,15 @@ A missing leg gives −2 Speed and two Banes on movement checks. In combat the c
 When installing prosthetics or bionics.
 
 **How it works**
-* **Peg Leg/Hook Hand**: Cancels the missing state but keeps **+1 Bane**. Halve the missing part's Speed penalty, rounding the magnitude up. A peg replacing a missing leg permits walking at −1 Speed.
+* **Peg Leg/Hook Hand**: Cancels the missing state but keeps **one Bane**. Halve the missing part's Speed penalty, rounding the magnitude up. A peg replacing a missing leg permits walking at −1 Speed.
 * **Prosthetic**: Removes Banes and Speed penalties.
-* **Bionic**: Removes Banes and grants **Edge** once per Scene on a roll using that limb.
+* **Bionic**: Remove the missing-part penalties. Arm, hand, eye and jaw each grant one Edge once per scene on a check that uses that part. A leg grants +1 Speed.
 
 **Edge cases**
 * Bionic items are listed in [Chapter 5: Equipment & Economy](chapter_05_equipment.md).
 
 **Example: Replacement**
-Viper installs a **Bionic Leg**. Her missing-leg penalties are removed, and she gains **Edge** once per scene on Movement rolls.
+Viper installs a **Bionic Leg**. Her missing-leg penalties are removed, and she gains +1 Speed, giving one free base Move per encounter.
 
 ---
 
@@ -407,14 +415,13 @@ When the Storyteller calls for a caravan encounter.
 
 **How it works**
 * Large caravans are easier to spot.
-* Roll **Animals** or **Intellectual** to avoid detection.
-* Success spots the ambush; failure means surprise.
+* A scout rolls Spirit + Animals or Mind + Intellectual against DC 12. On a Pass, take cover before initiative. Otherwise the enemy starts in cover with initiative.
 
 **Edge cases**
 * Ambush rules are detailed in [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md).
 
 **Example: Ambush**
-Oren rolls **Animals** and gets a **Tier 2 Success**, spotting raiders before they strike.
+Oren rolls **Animals** and reaches **DC 12**, spotting raiders before they strike.
 
 ---
 
@@ -426,7 +433,7 @@ Oren rolls **Animals** and gets a **Tier 2 Success**, spotting raiders before th
 When scaling threats or determining recruit limits.
 
 **How it works**
-**Wealth Score = Tech Points + Building Points + Defense Points + Colonist Points**
+**Wealth Score = Tech Points + Building Points + Defense Wealth + Colonist Points**
 
 [Art: diagrams/ch06_wealth_score_01.png
 Purpose: Visual equation of the Wealth Score components]
@@ -435,7 +442,7 @@ Purpose: Visual equation of the Wealth Score components]
 * Raid scaling uses Wealth Score in [Chapter 8: The Storyteller](chapter_08_storyteller.md).
 
 **Example: Wealth Score**
-A colony has **Tech 14**, **Buildings 12**, **Defense 15**, **Colonists 30**. Wealth Score = **71**.
+A colony has **Tech 10**, **Buildings 12**, **Defense Wealth 15**, **Colonists 30**. Wealth Score = **67**.
 
 ---
 
@@ -445,7 +452,7 @@ A colony has **Tech 14**, **Buildings 12**, **Defense 15**, **Colonists 30**. We
 When calculating Wealth Score.
 
 **How it works**
-Sum the highest unlocked level in each category using the table.
+Multiply the highest unlocked level in each category by its rate below. Keep the **single greatest value**. Record completed categories so advancing never lowers Tech Points.
 
 | Tech Level | Points Per Level |
 | :--- | ---: |
@@ -455,7 +462,7 @@ Sum the highest unlocked level in each category using the table.
 | **Spacer (1–7)** | 8 |
 
 **Example: Technology Points**
-If you have **Medieval 3** and **Industrial 2**, points = (3 × 2) + (2 × 4) = **14**.
+Medieval 5 gives 10 points. Unlocking Industrial 2 gives a candidate value of 8, so keep 10. Industrial 3 raises the maximum to 12. A Crashlanded start with only Industrial 2 begins at 8.
 
 ---
 
@@ -469,6 +476,7 @@ Add points for each constructed facility.
 
 | Facility | Points |
 | :--- | ---: |
+| **Bed** | 0 |
 | **Barracks** | 2 |
 | **Private Bedroom** | 3 |
 | **Kitchen** | 4 |
@@ -487,7 +495,7 @@ A colony with **1 Kitchen (4)**, **1 Workshop (6)**, and **1 Solar Panel (12)** 
 
 ---
 
-### Defense Points
+### Defense Wealth
 
 **When it applies**
 When calculating Wealth Score.
@@ -497,14 +505,15 @@ Sum points from defensive structures.
 
 | Structure | Points |
 | :--- | ---: |
+| **Door** | 0.5 |
 | **Wall Section (Wood)** | 0.5 |
 | **Wall Section (Stone)** | 1 |
 | **Sandbags** | 0.5 |
 | **Mini Turret** | 5 |
 | **Mortar** | 6 |
 
-**Example: Defense Points**
-Ten stone walls (10 points) and two turrets (10 points) total **20 Defense Points**.
+**Example: Defense Wealth**
+Ten stone walls (10 points) and two turrets (10 points) total **20 Defense Wealth**.
 
 ---
 
@@ -589,7 +598,7 @@ When a new recruit joins during play.
 **How it works**
 1. **Pick a Role** (Specialist, Retainer, Sage).
 2. **Assign Attributes** using **+2, +1, 0, -1**.
-3. **Assign Skills**: one primary at **30 (+3)**, one secondary at **20 (+2)**, optional minors at **10 (+1)**.
+3. **Assign Skills**: one role skill at **20 (+2)** and one secondary at **10 (+1)**. All others start at 0.
 4. **Traits and Hooks**: Give 1–2 traits and a story hook.
 5. **Loyalty** runs from 0 to 5. Record the starting value from the recruitment scene.
 
@@ -597,7 +606,7 @@ When a new recruit joins during play.
 * Traits are listed in [Chapter 2: Character Creation](chapter_02_character_creation.md).
 
 **Example: Creating a Recruit**
-A **Specialist** gets **Construction 30 (+3)** and **Crafting 20 (+2)**, then a trait like **Industrious**, and starts at **Loyalty 2**.
+A **Specialist** gets **Construction 20 (+2)** and **Crafting 10 (+1)**, then a trait like **Industrious**, and starts at **Loyalty 2**.
 
 [Art: spot/ch06_create_recruit_01.png
 Purpose: Visualize assigning a recruit role and stats]
@@ -606,11 +615,13 @@ Purpose: Visualize assigning a recruit role and stats]
 
 ### Role Details
 
+A Recruit supplies at most one Edge to a colonist’s roll.
+
 #### Specialist (Crafter / Worker)
 
 **How it works**
-* Primary Skill **30 (+3)** in Construction, Crafting, Plants, Cooking, or Mining.
-* Secondary Skill **20 (+2)** in a supporting skill.
+* Primary Skill **20 (+2)** in Construction, Crafting, Plants, Cooking, or Mining.
+* Secondary Skill **10 (+1)** in a supporting skill.
 * While at the colony base, a Specialist can handle routine tasks in their specialty at **Tier 2** without a roll if conditions are normal.
 * Once per day, a Specialist can grant **Edge** on a related check made by a player character.
 
@@ -620,8 +631,8 @@ A Specialist with **Construction 30** completes a routine wall repair at **Tier 
 #### Retainer (Guard / Hunter)
 
 **How it works**
-* Primary Skill **30 (+3)** in **Shooting** or **Melee**.
-* Secondary Skill **20 (+2)** in the other combat skill, **Animals**, or **Medical**.
+* Primary Skill **20 (+2)** in **Shooting** or **Melee**.
+* Secondary Skill **10 (+1)** in the other combat skill, **Animals**, or **Medical**.
 * Once per round, if in position, a Retainer can **Assist** a PC attack, granting **Edge** or canceling **Bane**.
 * When defending the colony base, the Storyteller can treat one minor skirmish per day as handled off-screen.
 
@@ -631,13 +642,13 @@ During a raid, the Retainer grants **Edge** to Viper’s shot once this round, h
 #### Sage (Researcher / Advisor)
 
 **How it works**
-* Primary Skill **30 (+3)** in **Intellectual**.
-* Secondary Skill **20 (+2)** in **Medical**, **Social**, or another fitting skill.
+* Primary Skill **20 (+2)** in **Intellectual**.
+* Secondary Skill **10 (+1)** in **Medical**, **Social**, or another fitting skill.
 * Add **+1 RP per day** to a Research project while at the colony base.
-* Once per session, grant **Double Edge** on a check that uses their expertise.
+* Once per session, grant **one Edge** on a check that uses their expertise.
 
 **Example: Sage**
-A Sage adds **+1 RP** to Gunsmithing each day (50→51 on one ordinary bench period, or 199→200 to finish a level). They can also staff their own bench period for the normal 20/50/100 RP and grant **Double Edge** to a planning check before a raid.
+A Sage adds **+1 RP** to Gunsmithing each day (50→51 on one ordinary bench period, or 199→200 to finish a level). They can also staff their own bench period for the normal 20/50/100 RP and grant **one Edge** to a planning check before a raid.
 
 ---
 
@@ -648,21 +659,21 @@ When a potential Recruit appears.
 
 **How it works**
 1. Check for an open [Recruit slot](chapter_06_colony.md#colony-tiers-and-recruit-limit) and someone willing to hear an offer. For a captive, settle their objection using [wardening](chapter_03_skills_and_checks.md#social-spirit). Say what the colony offers. Spend one work period on this conversation.
-2. State the DC before rolling. Use **DC 13** for a neutral stranger and **DC 15** for a hostile prospect who will listen. The Storyteller can set a higher DC for a stated obstacle. Someone who refuses even to talk needs a change in circumstances first.
+2. State the DC before rolling. Use **DC 13** for a neutral stranger and **DC 15** for a hostile prospect who will listen. Someone who refuses even to talk needs a change in circumstances first.
 3. The available, capable colonist with the highest Social leads. Players choose among ties. Roll **Spirit + Social** once using the [fixed-DC procedure](chapter_03_skills_and_checks.md#checks-with-a-fixed-dc). **Below the DC**, the recruit declines this offer and tells you one thing that could change their answer. Keep the slot open. A different speaker alone gives no retry.
-4. **On meeting or exceeding the DC**, fill one slot. Read the ordinary final tier on the same roll for starting Loyalty.
+4. On a Pass, fill one slot. Subtract the DC from the total to find the margin.
 
-| Tier after meeting the DC | What the recruit agrees to |
+| Margin | Starting Loyalty |
 | --- | --- |
-| Struggle | Joins at **Loyalty 1** with a concrete demand the colony will owe, such as a private room. |
-| Success | Joins at **Loyalty 2** on an exact DC match or **Loyalty 3** above it. |
-| Triumph | Joins at **Loyalty 4** and brings a bonus. Name a useful contact, piece of gear or lead. |
+| 0–3 | 2 |
+| 4–7 | 3 |
+| 8+ | 4 and a useful lead, contact or piece of equipment |
 
 Resolve the red face once on either outcome. A Twist can reveal an unexpected connection. A Complication can mean someone resents the offer. Neither changes whether the recruit accepted.
 
 **Example: The neutral stranger**
 
-Vale will hear the offer and a slot is open. Base 5 + red 4 + Spirit 1 + Social 2 = **12**. She declines and asks about a place for her brother. Record no Loyalty and keep the slot open. Later the colony offers him a bed. On an unmodified **13** Vale would join at Loyalty 2, **16** at Loyalty 3, and **17** at Loyalty 4 with a useful lead.
+Vale will hear the offer and a slot is open. Base 5 + red 4 + Spirit 1 + Social 2 = **12**. She declines and asks about a place for her brother. Record no Loyalty and keep the slot open. Later the colony offers him a bed. On an unmodified **13** Vale would join at Loyalty 2, **17** at Loyalty 3, and **21** at Loyalty 4 with a useful lead.
 
 ---
 

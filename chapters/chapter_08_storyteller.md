@@ -58,8 +58,8 @@ When using steady escalation.
 
 **Event Frequency**
 * **Days 1–10**: Minor events only.
-* **Days 11–30**: Mix of Minor and Major events.
-* **Days 31+**: All event types, weighted by wealth.
+* **Days 11–20**: Mix of Minor and Major events.
+* **Days 21+**: All event types, weighted by wealth.
 
 **Example: Cassandra**
 On Day 14 with a stable colony, roll a **Minor** or **Major** event.
@@ -73,17 +73,17 @@ When using chaotic pacing.
 
 **How it works**
 * Roll for an event every **2–3 days**.
-* Sometimes ignore wealth scaling.
+* Apply Wealth to raids and to the Extreme gate.
 
 **Event Frequency**
 Roll **1d20**:
 * **1–5**: Minor event.
 * **6–18**: Nothing happens.
 * **19**: Major event.
-* **20**: Extreme event (even at the first scheduled check).
+* **20**: Extreme at Wealth 50 or above, otherwise Major.
 
 **Example: Randy**
-On Day 3 you roll a **20**. An **Extreme Event** hits even though the colony is new.
+On Day 3 you roll a **20**. At Wealth 38 it becomes Major. Cap the next scheduled check at Minor.
 
 ---
 
@@ -205,15 +205,15 @@ Roll **1d10** or choose.
 | d10 | Event | Description |
 | :--- | :--- | :--- |
 | **1** | **Cargo Pods (Food)** | Free meals fall from the sky. +20 Meals. |
-| **2** | **Cargo Pods (Materials)** | Free resources. +50 Steel or +30 Components. |
-| **3** | **Wanderer Joins** | A stranger asks to join. Roll a random colonist. |
-| **4** | **Eclipse** | Total darkness for 1 day. Solar power fails. Mood penalty. |
+| **2** | **Cargo Pods (Materials)** | Free resources. +50 Steel or +2 Components. |
+| **3** | **Wanderer Joins** | A stranger asks to join. Use the 20/10 Recruit template in Chapter 6. For a potential replacement PC, generate a one-term colonist. |
+| **4** | **Eclipse** | Total darkness for 1 day. Solar panels go dark. Mood penalty. |
 | **5** | **Solar Flare** | Electronics disabled for 2 hours. Turrets offline. |
 | **6** | **Mad Animal** | 1 animal goes berserk. Attacks nearest colonist. |
 | **7** | **Visitor Group** | Friendly faction visits. Opportunity to trade or socialize. |
 | **8** | **Trade Caravan** | Traders arrive. Buy/sell goods. |
 | **9** | **Quest Offer** | Faction requests aid (see Quests). |
-| **10** | **Inspiration** | 1 colonist gains **Edge** on all rolls for 1 day. |
+| **10** | **Inspired Colonist** | 1 colonist gains **Edge** on all rolls for 1 day. |
 
 **Edge cases**
 * Recruitment rules are in [Chapter 6: Colony Management](chapter_06_colony.md).
@@ -236,11 +236,11 @@ Roll **1d10** or choose.
 | **1** | **Raid (Tribal)** | Tribal warriors. Cost: **5 pts** each. |
 | **2** | **Raid (Pirate)** | Pirates with guns. Cost: **10 pts** each. |
 | **3** | **Manhunter Pack** | Animals attack. **Warg (10 pts)** or **Boar (5 pts)**. |
-| **4** | **Toxic Fallout** | Poison rain for 3–7 days. Outside: **1 Bio Dmg/hour**. |
-| **5** | **Cold Snap** | Temperature drops. **-20°C**. Hypothermia risk. |
-| **6** | **Heat Wave** | Temperature spikes. **+20°C**. Heatstroke risk. |
-| **7** | **Infestation** | Insect hive spawns in "Overhead Mountain" tiles. |
-| **8** | **Psychic Drone** | All colonists gain **+2 Stress** daily (Gender specific). |
+| **4** | **Toxic Fallout** | Poison rain for 3–7 days. Start Toxic Buildup at step 1 and check each outdoor period. |
+| **5** | **Cold Snap** | Temperature drops. **-20°C**. Use the Hypothermia Chain outdoors. |
+| **6** | **Heat Wave** | Temperature spikes. **+20°C**. Use the Heatstroke Chain outdoors. |
+| **7** | **Infestation** | Insect hive spawns at a mountain site at distance 3 or more from the colony. |
+| **8** | **Psychic Drone** | All colonists gain **+2 Stress** daily. Psychic Sensitive doubles this and Psychically Dull halves it. |
 | **9** | **Peace Talks** | Hostile faction offers talks. **Social Challenge**. |
 | **10** | **Prisoner Escape** | Prisoners roll **Vigor** to break bars. |
 
@@ -357,28 +357,31 @@ After declining two requests, the faction reduces Goodwill by **-10**.
 When scaling threats.
 
 **How it works**
-**Wealth Score = Tech Points + Building Points + Defense Points + Colonist Points**
+**Wealth Score = Tech Points + Building Points + Defense Wealth + Colonist Points**
 
 **Edge cases**
 * Point values are defined in [Chapter 6: Colony Management](chapter_06_colony.md).
 
 **Example: Wealth Score**
-The colony’s points total **50**, so raid points are **50**.
+The colony’s points total **50**. Its budget is **37** on day 20 and **50** on day 31.
 
 ---
 
 ### Threat Points System
 
-Round Wealth down to the nearest whole point. The raid budget is that many Raid Points. Pick tokens at their [roster costs](chapter_07_world.md#encounter-roster), spend at most the budget and record any remainder. Cap simultaneous enemies at the number of active PCs. Hold the rest off-map; the next wave can arrive in the following round after a space opens. The players may retreat or yield the announced goods. On a colony setback lose the offered cargo or one facility's next work period. Surviving colonists, paid research and completed projects carry forward.
+During days 1–30, budget three quarters of Wealth rounded down, with a minimum budget of 15 or current Wealth, whichever is lower. From day 31 use whole Wealth rounded down. Pick tokens at their [roster costs](chapter_07_world.md#encounter-roster), spend at most the budget and record any remainder. Cap simultaneous enemies at the number of active PCs. Hold the rest off-map; the next wave can arrive in the following round after a space opens. The players may retreat or yield the announced goods. On a colony setback lose the offered cargo or one facility's next work period. Surviving colonists, paid research and completed projects carry forward.
 
-| Wealth | Legal force | Spent / left |
-| ---: | --- | --- |
-| 15 | One Lancer | 15 / 0 |
-| 30 | One Scyther and two Megascarabs | 30 / 0 |
-| 50 | Two Scythers and one Warg (mixed salvage-site encounter), or three Lancers | 50 / 0 or 45 / 5 |
-| 100 | One Centipede and two Scythers | 100 / 0 |
+| Wealth | Days 1–30 budget | Example force | Spent / left |
+| ---: | ---: | --- | ---: |
+| 15 | 15 | One Lancer | 15 / 0 |
+| 30 | 22 | One Scyther | 20 / 2 |
+| 41 | 30 | Three Pirate Gunners | 30 / 0 |
+| 50 | 37 | One Scyther, one Warg and one Megascarab at a contested salvage site | 35 / 2 |
+| 100 | 75 | One Centipede and one Lancer | 75 / 0 |
 
-For a normal faction raid use one faction's tokens. A base with three PCs, Industrial 2, one Barracks and two wooden walls has Wealth 30 + 8 + 2 + 1 = **41**, Security 2 and up to 2 DP. Four Pirate Gunners cost 40, leave 1. Three can act initially. If one PC is Downed start with two. At an enemy Success the players can spend 1 DP to cancel it. Wealth stays 41 when that point is spent. A red 10 may advance an existing reserve or end a warning early; any extra opponent must fit the same total budget.
+For a normal faction raid use one faction's tokens. A base with three PCs, Industrial 2, one Barracks and two wooden walls has Wealth 30 + 8 + 2 + 1 = **41**, Security 2 and up to 2 DP. During the first month three Pirate Gunners cost all 30 Raid Points. One approaches at Close with a revolver while two rifle carriers cover the approach from Far.
+
+Three can act initially. If one PC is Downed start with two. At an enemy Success the players can spend 1 DP to reduce it to a Struggle. Wealth stays 41 when that point is spent. A red 10 may advance an existing reserve or end a warning early; any extra opponent must fit the same total budget.
 
 ### Balancing Tips
 
@@ -397,15 +400,15 @@ If players are struggling, reduce event frequency or offer a relief quest.
 
 ## Part 7: Final Advice
 
-### Embrace Failure
+### Play Through Setbacks
 
 **When it applies**
-When players fail or lose characters.
+When the colony loses supplies or a colonist.
 
 **How it works**
 Let consequences stand, but provide recovery opportunities.
 
-**Example: Failure**
+**Example: A setback**
 A colonist dies in a raid. The next week, a refugee Medic arrives as a possible recruit.
 
 ---
@@ -449,12 +452,16 @@ End the session on a cliffhanger and ask players what they want to tackle next.
 
 ## A calendar you can run
 
-Start each persona on arrival day 1 with the same three PCs, Industrial 2, no structures (Wealth 38). Count the stated interval from arrival or the last scheduled check, even when nothing happens. Roll one d10 for the gap: Cassandra 1–3/4–7/8–10 gives 4/5/6 days; Phoebe pairs of faces give 8/9/10/11/12 days; Randy odd/even gives 2/3 days. Then choose the event grade. Cassandra through day 10 gives Minor only, through day 30 odd gives Minor and even Major; afterward use 1–4 Minor, 5–9 Major, 10 Extreme if Wealth ≥50 (otherwise Major). Phoebe through day 20 gives Minor; afterward 1–7 Minor, 8–9 Major, 10 Extreme. Randy uses his printed d20. Roll once on the chosen grade. Schedule quest offers separately every 10–15 days (9 + d6).
+1. Start on day 1. Roll a d10 for the gap. Cassandra uses 4/5/6 days on 1–3/4–7/8–10. Phoebe uses 8/9/10/11/12 days on successive pairs. Randy uses 2 days on odd faces and 3 on even.
+2. Cassandra gives Minor through day 10. In days 11–20, roll a d10. At 1–5 draw Minor and at 6+ Major. From day 21, 1–4 is Minor, 5–9 Major and 10 Extreme if Wealth is at least 50, otherwise Major. Add 1 to her grade die for each unresolved event from her last check, capped at 10.
+3. Phoebe gives Minor through day 20. Later, 1–7 is Minor, 8–9 Major, 10 Extreme. Randy uses his d20 and Wealth gate.
+4. **Relief.** After a Major or Extreme cap the next scheduled check at Minor for every persona. A quiet Randy check still consumes Relief. Roll within the chosen grade.
+5. Schedule quest offers separately every 9 + 1d6 days.
 
 | Persona | First checks using gap die 5 each time | Fixed outcomes |
 | --- | --- | --- |
-| Cassandra | Days 6, 11, 16 | Minor 7 visitors; grade 2, Major 9 talks; grade 1, Minor 2 cargo. |
-| Phoebe | Days 11, 21, 31 | Minor 8 trade; grade 8, Major 5 cold snap; grade 10, Extreme 3 winter. |
+| Cassandra | Days 6, 11, 16 | Minor 7 visitors; grade 8, Major 9 talks; grade 1, Minor 2 cargo. |
+| Phoebe | Days 11, 21, 31 | Minor 8 trade; grade 8, Major 5 cold snap; Relief caps grade 10 at Minor. |
 | Randy | Days 3, 5, 7 | d20s 8, 2, 19 give quiet, Minor 1 food, Major 2 pirates. |
 
 ### Warnings, choices and recovery
@@ -464,7 +471,7 @@ Show the warning one period before the consequence unless the event says immedia
 | Draw | Decision and settlement |
 | --- | --- |
 | Flare / eclipse | Store a battery charge or work unpowered. Flare lasts two hours, eclipse one day. Give −1 Mood during eclipse. |
-| Weather or fallout | Shelter or spend the outdoor period at risk. Cold snap/heat wave last one day and use the corresponding biome exposure. Fallout lasts 2 + d6 days (maximum 7); each outside hour costs 1 HP. |
+| Weather or fallout | Shelter or spend the outdoor period at risk. Cold snap/heat wave last one day and use the corresponding biome exposure. Fallout lasts 2 + d6 days (maximum 7); each outdoor period calls for a Toxic Buildup check. |
 | Drone / prison escape | Rotate the affected workers indoors with company (cancel one daily Stress) or keep production. Drone lasts two days. For escape, a guard can spend the warned period wardening; otherwise a prisoner's Vigor Success opens the gate and they leave. |
 | Siege / hive / defoliator | Name the threatened facility or field. Evacuate it for a day or contest the console/hive site using the roster and budget. A siege disables one exposed facility each day until relief; each day the defoliator closes one more field. An uncontested hive closes its room. |
 | Volcanic winter / mass insanity | Winter closes Farming for three days; hunt, forage on a journey, trade or use stores. For insanity open the stock gate and lose one working pack animal for a day or face a budgeted herd. |
@@ -484,7 +491,7 @@ Draw three boxes on the colony sheet: **route, hull, drive**. The colony may kee
 
 Buying the next category's first level is possible after finishing the preceding category, or an ally can teach a missing category's first level for one completed faction quest and its normal RP cost. This gives isolated colonies a slower independent route. On a launch day show each passenger a berth and set aside two Meals per passenger. Players decide who boards and whether to commit the Meals. If they wait, keep all boxes and stores. Run the next ordinary period: staff the bench, welcome a guest, or defend the pad.
 
-Once committed, spend the Meals and roll one crew member's Mind + Intellectual. On a Struggle the crew lands back on the pad; cross off 5 drive CP, keep both parts and every other achievement. Repair those 5 CP and restock the Meals to try again. Success reaches the destination. Triumph also leaves a working relay for the people who stayed. Record who leaves and let the players continue the settlement with those who remain.
+Once committed, spend the Meals and roll one crew member's Mind + Intellectual against DC 13. A crewmate may help under Working Together. Below 13 the crew lands back on the pad; cross off 5 drive CP, keep both parts and every other achievement. Repair those 5 CP and restock the Meals to try again. At 13 or higher the ship reaches its destination. A total of 17 or higher also leaves a working relay for the people who stayed. Record who leaves and let the players continue the settlement with those who remain.
 
 | Starting route | First reachable milestone and next choice |
 | --- | --- |

@@ -8,6 +8,26 @@ Canonical terms used throughout the rulebook.
 
 The 4-point action budget used each combat turn.
 
+<a id="aid"></a>**Aid**
+
+A minor numeric adjustment of +1 or −1. Apply the largest magnitude once. Tied opposite Aids cancel.
+
+<a id="aid-action"></a>**Aid Action**
+
+A combatant spends one AP to grant one Edge to an ally’s next roll. The numeric Aid modifier comes from an item or condition.
+
+<a id="anxious"></a>**Anxious**
+
+A Panic result that gives one Bane on Dexterity and Shooting for an hour.
+
+<a id="armor"></a>**Armor**
+
+Subtract this protective rating from damage after tier and rounding.
+
+<a id="armor-piercing"></a>**Armor Piercing**
+
+Reduces the effective Armor used against this attack.
+
 <a id="attribute"></a>**Attribute**
 
 One of Vigor, Dexterity, Mind, or Spirit.
@@ -18,11 +38,39 @@ Major advantage; roll 3d10 and keep the highest 2.
 
 <a id="bane"></a>**Bane**
 
-A minor disadvantage, usually -2.
+One adverse source. A single net Bane subtracts 2.
 
 <a id="base-die"></a>**Base Die**
 
 The non-story d10 in a Skill Check.
+
+<a id="bed"></a>**Bed**
+
+An ordinary sleeping place granting 2 HP per full night.
+
+<a id="bleeding"></a>**Bleeding**
+
+An injury that drains HP until tended. At zero HP the bleed-out clock takes over.
+
+<a id="brin"></a>**Brin**
+
+An Industrial Orphan with a Passion for Construction.
+
+<a id="burning"></a>**Burning**
+
+Lose 3 HP at turn end. Spend 1 AP to extinguish yourself.
+
+<a id="catharsis"></a>**Catharsis**
+
+The relief that follows completing a mental break. Reset Stress to zero.
+
+<a id="chain"></a>**Chain**
+
+A condition tracked from step 0 (recovered) to step 4 (crisis).
+
+<a id="cluster"></a>**Cluster**
+
+All figures at the same lane position.
 
 <a id="colonist"></a>**Colonist**
 
@@ -36,29 +84,129 @@ See Skill Check.
 
 Negative Story Die effect when the Story Die shows 10.
 
+<a id="concussion"></a>**Concussion**
+
+A head injury that imposes the Mind Bane described in Chapter 4.
+
 <a id="construction-points-cp"></a>**Construction Points (CP)**
 
 Work applied to a funded building or crafting project.
 
-<a id="defense-points-dp"></a>**Defense Points (DP)**
+<a id="defense-pool-dp"></a>**Defense Pool (DP)**
 
 Spend from the remaining pool to protect the settlement. Maximum equals active Security after biome adjustments. Refresh at dawn.
 
+<a id="defense-wealth"></a>**Defense Wealth**
+
+Wealth contributed by intact defenses at their listed values.
+
+<a id="difficulty"></a>**Difficulty**
+
+Routine work succeeds, Standard uses the ordinary roll, Hard adds one Bane, Severe adds two and Impossible requires a change of circumstances.
+
+<a id="discharged"></a>**Discharged**
+
+A Mishap that ends a career at the end of this term’s training and aging.
+
+<a id="door"></a>**Door**
+
+A wall opening that blocks movement and sight when closed.
+
+<a id="double-bane"></a>**Double Bane**
+
+Two or more net Banes shift an ordinary tier down one.
+
+<a id="double-edge"></a>**Double Edge**
+
+Two or more net Edges shift an ordinary tier up one.
+
+<a id="downed"></a>**Downed**
+
+Unable to act for the encounter. At zero HP, record the bleed-out deadline.
+
 <a id="edge"></a>**Edge**
 
-A minor advantage, usually +2.
+One favourable source. A single net Edge adds 2.
+
+<a id="execute"></a>**Execute**
+
+A 2 AP action against a Downed or Helpless figure at Melee.
+
+<a id="exertion-check"></a>**Exertion Check**
+
+A Vigor check for carrying, climbing or running.
+
+<a id="experience-points-xp"></a>**Experience Points (XP)**
+
+Banked advancement currency, normally three per session.
+
+<a id="exposed"></a>**Exposed**
+
+Subject to an environmental Chain check for the current period.
+
+<a id="fail"></a>**Fail**
+
+The below-DC outcome in a fixed-DC procedure.
+
+<a id="field-tend"></a>**Field Tend**
+
+A two-AP Medical action at the patient’s position to stop Bleeding or stabilise a casualty.
+
+<a id="firefight"></a>**Firefight**
+
+A 2 AP Construction action to contain or extinguish a burning structure.
+
+<a id="fixed-dc-procedure"></a>**Fixed-DC Procedure**
+
+A named procedure with an explicit Pass and Fail, using one final numeric total.
+
+<a id="food-poisoning"></a>**Food Poisoning**
+
+A disease Chain starting at step 1.
+
+<a id="frenzy"></a>**Frenzy**
+
+Permission to take a second Attack action on the same turn with one Bane.
+
+<a id="hit-points-hp"></a>**Hit Points (HP)**
+
+Current health. Maximum HP is fifteen plus twice Vigor.
 
 <a id="impaired"></a>**Impaired**
 
 Major disadvantage; roll 3d10 and keep the lowest 2.
 
+<a id="incapable"></a>**Incapable**
+
+A backstory restriction barring work in the listed group.
+
 <a id="inspiration-point"></a>**Inspiration Point**
 
 Bank a Twist to reroll a die, add 1d6 or grant Edge or Bane at the timing in Chapter 1.
 
+<a id="ivo-thorne"></a>**Ivo Thorne**
+
+The Greyhook medic. See the Chapter 9 pregen.
+
 <a id="lifepath"></a>**Lifepath**
 
 Character creation using Childhoods and Careers.
+
+<a id="major-cost"></a>**Major Cost**
+
+Time, supplies, harm, exposure or a reduced result paid for a Struggle.
+
+<a id="major-injury"></a>**Major Injury**
+
+A wound effect rolled on a damaging Triumph or specified by another rule.
+
+<a id="marla-kade"></a>**Marla Kade**
+
+The Greyhook builder. See the Chapter 9 pregen.
+
+<a id="meal"></a>**Meal**
+
+One prepared portion, or an equivalent portion of raw food. Two ordinary portions feed one colonist for a day.
 
 <a id="mental-break"></a>**Mental Break**
 
@@ -68,33 +216,105 @@ A consequence of high Stress resolved by a Panic Check.
 
 At scene end, check for Panic if Stress increased and now meets or exceeds this personal threshold.
 
+<a id="merciless"></a>**Merciless**
+
+A foe willing to Execute a Downed opponent.
+
+<a id="mishap"></a>**Mishap**
+
+A hardship on a Term Survival roll below DC 12.
+
+<a id="miss"></a>**Miss**
+
+A hit reduced to zero damage by rounding, protection or Defense Pool.
+
+<a id="mood"></a>**Mood**
+
+The sum of active Mood sources. Its band shifts the personal Mental Break Threshold.
+
 <a id="need"></a>**Need**
 
 Core survival requirement (Food, Rest, Recreation, Beauty, Comfort).
 
+<a id="oren-pell"></a>**Oren Pell**
+
+The Greyhook trader. See the Chapter 9 pregen.
+
+<a id="pain"></a>**Pain**
+
+A Bane on rolls at half maximum HP or less.
+
 <a id="panic-check"></a>**Panic Check**
 
-1d6 + Current Stress, used to resolve Mental Breaks.
+Roll 1d10 + Stress − Threshold. At 4 or more, consult the indicated Break table.
+
+<a id="paralyzed"></a>**Paralyzed**
+
+Unable to act or move. Incoming attacks resolve at Triumph before protection.
+
+<a id="pass"></a>**Pass**
+
+A final total equal to or higher than the DC.
+
+<a id="passion"></a>**Passion**
+
+A marked skill that earns a practice bonus and can grow past 30 points.
+
+<a id="poor-meal"></a>**Poor Meal**
+
+The lowest meal quality, including raw food and pemmican.
+
+<a id="push"></a>**Push**
+
+Spend 1 Stress for a d6 added to the current roll before the outcome resolves.
 
 <a id="quadrum"></a>**Quadrum**
 
 One of four 15-day seasons.
 
+<a id="raid-points"></a>**Raid Points**
+
+The budget the Storyteller spends when building a raid.
+
 <a id="range-band"></a>**Range Band**
 
 Melee, Close, Medium, or Far.
+
+<a id="rations"></a>**Rations**
+
+Meals set aside for travelers.
 
 <a id="recruit"></a>**Recruit**
 
 A non-player colonist added via colony events.
 
+<a id="relief"></a>**Relief**
+
+After a Major or Extreme event, cap the next scheduled check at Minor.
+
+<a id="renn"></a>**Renn**
+
+A Drifter from the Crashlanded manifest. Mary plays Renn.
+
 <a id="research-points-rp"></a>**Research Points (RP)**
 
 Progress points used to unlock technology.
 
+<a id="rimworld"></a>**RimWorld**
+
+The video game that inspired the tabletop game.
+
 <a id="rimworld-rpg"></a>**RimWorld RPG**
 
 The tabletop game. RimWorld names its video game inspiration. A rimworld is a frontier planet.
+
+<a id="sana-voss"></a>**Sana Voss**
+
+The Greyhook hunter. See the Chapter 9 pregen.
+
+<a id="security"></a>**Security**
+
+Protection supplied by active defenses and terrain. It sets maximum DP.
 
 <a id="skill-check"></a>**Skill Check**
 
@@ -106,7 +326,15 @@ Floor(Skill Points / 10).
 
 <a id="skill-points"></a>**Skill Points**
 
-Raw points in a skill (0–30).
+Raw points in a skill (0–30 at creation, up to 40 with Passion advancement).
+
+<a id="slowed"></a>**Slowed**
+
+Each movement action costs one additional AP for the stated duration.
+
+<a id="source"></a>**Source**
+
+One circumstance supplying one Edge or Bane. Cancel opposing sources in pairs.
 
 <a id="story-die"></a>**Story Die**
 
@@ -120,9 +348,33 @@ The GM role that runs the world and adversaries.
 
 Accumulated pressure from needs and events.
 
+<a id="stress-die"></a>**Stress Die**
+
+The d6 added when a colonist Pushes. On 1, make a Panic Check after resolving the action.
+
 <a id="struggle"></a>**Struggle**
 
 Tier 1 success with a major cost.
+
+<a id="stunned"></a>**Stunned**
+
+Lose the next turn and clear the condition.
+
+<a id="success"></a>**Success**
+
+The middle outcome on an ordinary tier roll.
+
+<a id="tess-rook"></a>**Tess Rook**
+
+The Greyhook researcher. See the Chapter 9 pregen.
+
+<a id="threat"></a>**Threat**
+
+The challenge presented by a foe. See Threat Tier.
+
+<a id="threat-tier"></a>**Threat Tier**
+
+An enemy classification that caps the attack modifier.
 
 <a id="tier-of-success"></a>**Tier of Success**
 
@@ -139,6 +391,14 @@ Tier 3 critical success.
 <a id="twist-of-fate"></a>**Twist of Fate**
 
 Positive Story Die effect when the Story Die shows 1.
+
+<a id="vale"></a>**Vale**
+
+A guest seeking a safe home for her brother.
+
+<a id="viper"></a>**Viper**
+
+A caravan scout used in the worked examples.
 
 <a id="wealth-score"></a>**Wealth Score**
 

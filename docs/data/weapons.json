@@ -9,8 +9,10 @@
       "materials": {},
       "cp": 0,
       "tech": null,
-      "damageType": "blunt",
-      "notes": "Unarmed combat"
+      "notes": "Blunt.",
+      "tags": [
+        "Blunt"
+      ]
     },
     {
       "id": "knife",
@@ -26,10 +28,14 @@
         "category": "neolithic",
         "level": 1
       },
-      "damageType": "sharp",
-      "notes": "Thrown at Close.",
+      "notes": "Thrown.",
       "aliases": [
+        "plasteel_knife",
+        "shiv",
         "plasteel_knife"
+      ],
+      "tags": [
+        "Thrown"
       ]
     },
     {
@@ -46,8 +52,13 @@
         "category": "neolithic",
         "level": 1
       },
-      "damageType": "blunt",
-      "notes": "+1 Dmg vs Armor"
+      "notes": "Blunt.",
+      "tags": [
+        "Blunt"
+      ],
+      "aliases": [
+        "steel_pickaxe"
+      ]
     },
     {
       "id": "spear",
@@ -63,10 +74,12 @@
         "category": "neolithic",
         "level": 2
       },
-      "damageType": "sharp",
-      "notes": "Reach to Close.",
+      "notes": "Reach.",
       "aliases": [
         "pila"
+      ],
+      "tags": [
+        "Reach"
       ]
     },
     {
@@ -83,8 +96,10 @@
         "category": "medieval",
         "level": 1
       },
-      "damageType": "blunt",
-      "notes": "+1 Dmg vs Armor"
+      "notes": "Blunt.",
+      "tags": [
+        "Blunt"
+      ]
     },
     {
       "id": "longsword",
@@ -100,8 +115,8 @@
         "category": "medieval",
         "level": 3
       },
-      "damageType": "sharp",
-      "notes": "High lethality"
+      "notes": "Standard attack.",
+      "tags": []
     },
     {
       "id": "monosword",
@@ -115,8 +130,8 @@
         "category": "spacer",
         "level": 4
       },
-      "damageType": "sharp",
-      "notes": "Ignores 2 Armor. Quest/Trade only"
+      "notes": "Ignores 2 Armor. Quest/Trade only",
+      "tags": []
     },
     {
       "id": "zeushammer",
@@ -130,8 +145,10 @@
         "category": "spacer",
         "level": 4
       },
-      "damageType": "blunt",
-      "notes": "EMP (Stuns mechs). Quest/Trade only"
+      "notes": "Blunt. Stuns mechs for one turn.",
+      "tags": [
+        "Blunt"
+      ]
     },
     {
       "id": "ikwa",
@@ -147,9 +164,9 @@
         "category": "neolithic",
         "level": 2
       },
-      "damageType": "sharp",
       "notes": "Short tribal spear. Melee only.",
-      "aliases": []
+      "aliases": [],
+      "tags": []
     }
   ],
   "ranged": [
@@ -168,9 +185,12 @@
         "category": "neolithic",
         "level": 1
       },
-      "notes": "Silent",
+      "notes": "Silent.",
       "aliases": [
         "recurve_bow"
+      ],
+      "tags": [
+        "Silent"
       ]
     },
     {
@@ -188,7 +208,8 @@
         "category": "neolithic",
         "level": 3
       },
-      "notes": "High damage"
+      "notes": "High damage",
+      "tags": []
     },
     {
       "id": "revolver",
@@ -206,7 +227,8 @@
         "category": "industrial",
         "level": 1
       },
-      "notes": "Reliable"
+      "notes": "Reliable",
+      "tags": []
     },
     {
       "id": "pump_shotgun",
@@ -224,7 +246,8 @@
         "category": "industrial",
         "level": 2
       },
-      "notes": "High damage at Close range"
+      "notes": "High damage at Close range",
+      "tags": []
     },
     {
       "id": "bolt_action",
@@ -242,7 +265,8 @@
         "category": "industrial",
         "level": 2
       },
-      "notes": "Long range"
+      "notes": "Long range",
+      "tags": []
     },
     {
       "id": "assault_rifle",
@@ -260,7 +284,10 @@
         "category": "industrial",
         "level": 4
       },
-      "notes": "Burst (Split Dmg)"
+      "notes": "Burst.",
+      "tags": [
+        "Burst"
+      ]
     },
     {
       "id": "sniper_rifle",
@@ -278,7 +305,8 @@
         "category": "industrial",
         "level": 5
       },
-      "notes": "Extreme range"
+      "notes": "Extreme range",
+      "tags": []
     },
     {
       "id": "minigun",
@@ -296,7 +324,10 @@
         "category": "industrial",
         "level": 6
       },
-      "notes": "Area 3x3. Hits all"
+      "notes": "Area.",
+      "tags": [
+        "Area"
+      ]
     },
     {
       "id": "charge_rifle",
@@ -314,7 +345,8 @@
         "category": "spacer",
         "level": 2
       },
-      "notes": "AP (Ignores 1 Armor)"
+      "notes": "AP (Ignores 1 Armor)",
+      "tags": []
     }
   ],
   "grenades": [
@@ -322,7 +354,6 @@
       "id": "frag_grenade",
       "name": "Frag Grenade",
       "damage": 6,
-      "area": "3x3",
       "ap": 3,
       "marketValue": 150,
       "materials": {
@@ -334,19 +365,22 @@
         "category": "industrial",
         "level": 3
       },
-      "notes": "Thrown weapon. Can scatter on miss",
+      "notes": "Apply damage to each target.",
       "rangeBands": [
         "close",
         "medium"
       ],
       "maxBandTargets": 3,
-      "consumedOnUse": true
+      "consumedOnUse": true,
+      "tags": [
+        "Area",
+        "Thrown"
+      ]
     },
     {
       "id": "emp_grenade",
       "name": "EMP Grenade",
       "damage": 0,
-      "area": "3x3",
       "ap": 3,
       "marketValue": 200,
       "materials": {
@@ -358,19 +392,22 @@
         "category": "industrial",
         "level": 4
       },
-      "notes": "Stuns Mechs/Turrets (1 Round). Can scatter on miss",
+      "notes": "Stuns mechs and turrets for one round.",
       "rangeBands": [
         "close",
         "medium"
       ],
       "maxBandTargets": 3,
-      "consumedOnUse": true
+      "consumedOnUse": true,
+      "tags": [
+        "Area",
+        "Thrown"
+      ]
     },
     {
       "id": "molotov",
       "name": "Molotov Cocktail",
       "damage": 0,
-      "area": "3x3",
       "ap": 3,
       "marketValue": 80,
       "materials": {
@@ -382,13 +419,17 @@
         "category": "industrial",
         "level": 1
       },
-      "notes": "Sets area on fire. Can scatter on miss",
+      "notes": "Ignites the cluster.",
       "rangeBands": [
         "close",
         "medium"
       ],
       "maxBandTargets": 3,
-      "consumedOnUse": true
+      "consumedOnUse": true,
+      "tags": [
+        "Area",
+        "Thrown"
+      ]
     }
   ]
 }

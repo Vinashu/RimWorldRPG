@@ -1,5 +1,7 @@
 # Finishing RimWorld RPG
 
+**November 2026 revision.** The current rules, seeded balance evidence and field packet follow [FIX_PLAN.md](FIX_PLAN.md). Step 14 awaits four observed sessions and comparison against the simulated results. Earlier milestone descriptions below are historical.
+
 **Design decision from Roger:** colony play is open-ended. The players may earn a ship and leave whenever they choose. They can also finish the ship, stay through another winter, or spend those resources on a better home. Price escape in colony achievements and resources. Give it no session deadline.
 
 **First playable milestone:** a new Storyteller can run Greyhook Ridge from the crash through the following morning. Players can point to a choice they made at dawn that changed what happened at night. **Finished game:** that same group can carry the survivors into a campaign, feed and grow the colony, survive setbacks, develop people and relationships, and earn the option to leave.

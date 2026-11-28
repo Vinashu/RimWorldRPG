@@ -19,25 +19,25 @@
                 <div style="display: flex; gap: 10px;">
                     <div style="flex: 2;">
                         <label>Name</label>
-                        <input type="text" placeholder="Viper">
+                        <input type="text" id="name" placeholder="Viper">
                     </div>
                     <div style="flex: 1;">
                         <label>Career</label>
-                        <input type="text" placeholder="Space Marine">
+                        <input type="text" id="career" placeholder="Space Marine">
                     </div>
                     <div style="flex: 1;">
-                        <label>Level</label>
-                        <input type="number" value="1">
+                        <label for="xp">XP</label>
+                        <input id="xp" type="number" min="0" value="0">
                     </div>
                 </div>
                 <div style="display: flex; gap: 10px; margin-top: 5px;">
                     <div style="flex: 1;">
                         <label>Title</label>
-                        <input type="text" placeholder="Sergeant">
+                        <input type="text" id="title" placeholder="Sergeant">
                     </div>
                     <div style="flex: 2;">
                         <label>Concept/Traits</label>
-                        <input type="text" placeholder="Tough, Trigger-Happy">
+                        <input type="text" id="traits" placeholder="Tough, Trigger-Happy">
                     </div>
                 </div>
             </div>
@@ -55,11 +55,11 @@
             </div>
             <div class="vital-box">
                 <label>Stress</label>
-                <div class="vital-value"><span id="current-stress">0</span></div>
+                <div class="vital-value"><input id="current-stress" aria-label="Stress" type="number" min="0" value="0" oninput="updateThreshold()"></div>
                 <div class="bar-container">
                     <div class="bar-fill" id="stress-bar" style="width: 0%; background: var(--warning);"></div>
                 </div>
-                <span style="font-size: 0.7em; color: #888;">Panic at high stress</span>
+                <span style="font-size: 0.7em; color: #888;">At scene end if Stress increased to threshold</span>
             </div>
             <div class="vital-box">
                 <label>Inspiration</label>
@@ -73,6 +73,20 @@
                 <span style="font-size: 0.7em; color: #888;">Per combat turn</span>
             </div>
         </div>
+
+        <section class="panel" style="grid-column:1/-1">
+            <h2>Colonist record</h2>
+            <label>Pronouns <input id="pronouns"></label>
+            <label>Mood <input id="mood" type="number" value="0" oninput="updateThreshold()"></label>
+            <label>Trait or item threshold adjustment <input id="threshold-offset" type="number" value="0" oninput="updateThreshold()"></label>
+            <p>Panic threshold <output id="threshold">6</output></p>
+            <label>Incapable groups <input id="incapable"></label>
+            <label>Edge, Bane and Aid sources <input id="sources"></label>
+            <label>Wounds and current break <textarea id="wounds"></textarea></label>
+            <label>Downed deadline <input id="deadline" placeholder="Day and time"></label>
+            <label>Import lifepath JSON <input id="lifepath-file" type="file" accept=".json,application/json"></label>
+            <output id="import-status" role="status"></output>
+        </section>
 
         <!-- Attributes -->
         <div class="panel attributes-section">
@@ -114,96 +128,120 @@
                 <h3>Vigor Skills</h3>
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
                     <label style="margin-right: auto;">Melee</label>
-                    <input type="number" class="skill-points" value="20" min="0" max="30"
+                    <label><input type="checkbox" class="passion" aria-label="Melee Passion" onchange="updateSkillMod(this.parentElement.nextElementSibling)"> Passion</label>
+                    <input type="number" class="skill-points" data-skill="Melee" value="20" min="0" max="30"
                         style="width: 50px; margin-right: 5px;" onchange="updateSkillMod(this)">
                     <span class="skill-mod"
                         style="width: 40px; text-align: center; font-weight: bold; color: var(--accent-color);">+2</span>
+                    <small class="skill-next">10 to next step</small>
                 </div>
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
                     <label style="margin-right: auto;">Construction</label>
-                    <input type="number" class="skill-points" value="0" min="0" max="30"
+                    <label><input type="checkbox" class="passion" aria-label="Construction Passion" onchange="updateSkillMod(this.parentElement.nextElementSibling)"> Passion</label>
+                    <input type="number" class="skill-points" data-skill="Construction" value="0" min="0" max="30"
                         style="width: 50px; margin-right: 5px;" onchange="updateSkillMod(this)">
                     <span class="skill-mod"
                         style="width: 40px; text-align: center; font-weight: bold; color: var(--accent-color);">+0</span>
+                    <small class="skill-next">10 to next step</small>
                 </div>
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
                     <label style="margin-right: auto;">Mining</label>
-                    <input type="number" class="skill-points" value="0" min="0" max="30"
+                    <label><input type="checkbox" class="passion" aria-label="Mining Passion" onchange="updateSkillMod(this.parentElement.nextElementSibling)"> Passion</label>
+                    <input type="number" class="skill-points" data-skill="Mining" value="0" min="0" max="30"
                         style="width: 50px; margin-right: 5px;" onchange="updateSkillMod(this)">
                     <span class="skill-mod"
                         style="width: 40px; text-align: center; font-weight: bold; color: var(--accent-color);">+0</span>
+                    <small class="skill-next">10 to next step</small>
                 </div>
             </div>
             <div>
                 <h3>Dexterity Skills</h3>
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
                     <label style="margin-right: auto;">Shooting</label>
-                    <input type="number" class="skill-points" value="30" min="0" max="30"
+                    <label><input type="checkbox" class="passion" aria-label="Shooting Passion" onchange="updateSkillMod(this.parentElement.nextElementSibling)"> Passion</label>
+                    <input type="number" class="skill-points" data-skill="Shooting" value="30" min="0" max="30"
                         style="width: 50px; margin-right: 5px;" onchange="updateSkillMod(this)">
                     <span class="skill-mod"
                         style="width: 40px; text-align: center; font-weight: bold; color: var(--accent-color);">+3</span>
+                    <small class="skill-next">At cap</small>
                 </div>
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
                     <label style="margin-right: auto;">Crafting</label>
-                    <input type="number" class="skill-points" value="0" min="0" max="30"
+                    <label><input type="checkbox" class="passion" aria-label="Crafting Passion" onchange="updateSkillMod(this.parentElement.nextElementSibling)"> Passion</label>
+                    <input type="number" class="skill-points" data-skill="Crafting" value="0" min="0" max="30"
                         style="width: 50px; margin-right: 5px;" onchange="updateSkillMod(this)">
                     <span class="skill-mod"
                         style="width: 40px; text-align: center; font-weight: bold; color: var(--accent-color);">+0</span>
+                    <small class="skill-next">10 to next step</small>
                 </div>
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
                     <label style="margin-right: auto;">Cooking</label>
-                    <input type="number" class="skill-points" value="10" min="0" max="30"
+                    <label><input type="checkbox" class="passion" aria-label="Cooking Passion" onchange="updateSkillMod(this.parentElement.nextElementSibling)"> Passion</label>
+                    <input type="number" class="skill-points" data-skill="Cooking" value="10" min="0" max="30"
                         style="width: 50px; margin-right: 5px;" onchange="updateSkillMod(this)">
                     <span class="skill-mod"
                         style="width: 40px; text-align: center; font-weight: bold; color: var(--accent-color);">+1</span>
+                    <small class="skill-next">10 to next step</small>
                 </div>
             </div>
             <div>
                 <h3>Mind Skills</h3>
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
                     <label style="margin-right: auto;">Medical</label>
-                    <input type="number" class="skill-points" value="10" min="0" max="30"
+                    <label><input type="checkbox" class="passion" aria-label="Medical Passion" onchange="updateSkillMod(this.parentElement.nextElementSibling)"> Passion</label>
+                    <input type="number" class="skill-points" data-skill="Medical" value="10" min="0" max="30"
                         style="width: 50px; margin-right: 5px;" onchange="updateSkillMod(this)">
                     <span class="skill-mod"
                         style="width: 40px; text-align: center; font-weight: bold; color: var(--accent-color);">+1</span>
+                    <small class="skill-next">10 to next step</small>
                 </div>
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
                     <label style="margin-right: auto;">Intellectual</label>
-                    <input type="number" class="skill-points" value="0" min="0" max="30"
+                    <label><input type="checkbox" class="passion" aria-label="Intellectual Passion" onchange="updateSkillMod(this.parentElement.nextElementSibling)"> Passion</label>
+                    <input type="number" class="skill-points" data-skill="Intellectual" value="0" min="0" max="30"
                         style="width: 50px; margin-right: 5px;" onchange="updateSkillMod(this)">
                     <span class="skill-mod"
                         style="width: 40px; text-align: center; font-weight: bold; color: var(--accent-color);">+0</span>
+                    <small class="skill-next">10 to next step</small>
                 </div>
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
                     <label style="margin-right: auto;">Plants</label>
-                    <input type="number" class="skill-points" value="0" min="0" max="30"
+                    <label><input type="checkbox" class="passion" aria-label="Plants Passion" onchange="updateSkillMod(this.parentElement.nextElementSibling)"> Passion</label>
+                    <input type="number" class="skill-points" data-skill="Plants" value="0" min="0" max="30"
                         style="width: 50px; margin-right: 5px;" onchange="updateSkillMod(this)">
                     <span class="skill-mod"
                         style="width: 40px; text-align: center; font-weight: bold; color: var(--accent-color);">+0</span>
+                    <small class="skill-next">10 to next step</small>
                 </div>
             </div>
             <div>
                 <h3>Spirit Skills</h3>
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
                     <label style="margin-right: auto;">Social</label>
-                    <input type="number" class="skill-points" value="0" min="0" max="30"
+                    <label><input type="checkbox" class="passion" aria-label="Social Passion" onchange="updateSkillMod(this.parentElement.nextElementSibling)"> Passion</label>
+                    <input type="number" class="skill-points" data-skill="Social" value="0" min="0" max="30"
                         style="width: 50px; margin-right: 5px;" onchange="updateSkillMod(this)">
                     <span class="skill-mod"
                         style="width: 40px; text-align: center; font-weight: bold; color: var(--accent-color);">+0</span>
+                    <small class="skill-next">10 to next step</small>
                 </div>
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
                     <label style="margin-right: auto;">Animals</label>
-                    <input type="number" class="skill-points" value="20" min="0" max="30"
+                    <label><input type="checkbox" class="passion" aria-label="Animals Passion" onchange="updateSkillMod(this.parentElement.nextElementSibling)"> Passion</label>
+                    <input type="number" class="skill-points" data-skill="Animals" value="20" min="0" max="30"
                         style="width: 50px; margin-right: 5px;" onchange="updateSkillMod(this)">
                     <span class="skill-mod"
                         style="width: 40px; text-align: center; font-weight: bold; color: var(--accent-color);">+2</span>
+                    <small class="skill-next">10 to next step</small>
                 </div>
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
                     <label style="margin-right: auto;">Artistic</label>
-                    <input type="number" class="skill-points" value="0" min="0" max="30"
+                    <label><input type="checkbox" class="passion" aria-label="Artistic Passion" onchange="updateSkillMod(this.parentElement.nextElementSibling)"> Passion</label>
+                    <input type="number" class="skill-points" data-skill="Artistic" value="0" min="0" max="30"
                         style="width: 50px; margin-right: 5px;" onchange="updateSkillMod(this)">
                     <span class="skill-mod"
                         style="width: 40px; text-align: center; font-weight: bold; color: var(--accent-color);">+0</span>
+                    <small class="skill-next">10 to next step</small>
                 </div>
             </div>
         </div>
@@ -212,6 +250,7 @@
         <!-- Gear -->
         <div class="panel gear-section">
             <h2>Combat Loadout</h2>
+            <label>Career gear and implants <textarea id="career-gear"></textarea></label>
 
             <!-- Primary Weapon -->
             <div style="margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid #444;">

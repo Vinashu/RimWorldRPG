@@ -3,7 +3,7 @@
 ## Overview
 This document tracks planned enhancements for the RimWorld RPG character and base sheets.
 
-**Last Updated:** 2025-12-08
+**Rules update, November 2026.** The character sheet records Passions, XP, wounds and Mood. Skills with a Passion can grow from 30 to 40 for 2 XP per point. The colony sheet previews the printed raid budget. Earlier interface ideas below may describe the prior revision.
 
 ---
 
@@ -409,6 +409,6 @@ function populateFacilityDropdown() {
 - [x] Defense rating calculator
 - [x] Current vs Max defense tracking
 - [x] Visual defense adequacy indicators
-- [x] Smart defense recommendations
+- [x] Raid budget for the first month and later play
 - [x] Defense grouping with quantities
 - [x] Defense points in dropdown

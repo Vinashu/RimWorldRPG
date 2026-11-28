@@ -9,8 +9,7 @@
       },
       "tech": null,
       "wealthPoints": 0,
-      "comfort": 0,
-      "effect": "Dry shelter."
+      "effect": "Dry shelter for three sleepers."
     },
     {
       "id": "barracks",
@@ -20,9 +19,8 @@
         "wood": 50
       },
       "tech": null,
-      "effect": "Sleeping spots. +0 Comfort",
-      "wealthPoints": 2,
-      "comfort": 0
+      "effect": "Permanent sheltered sleeping places.",
+      "wealthPoints": 2
     },
     {
       "id": "bedroom_private",
@@ -35,9 +33,8 @@
         "category": "neolithic",
         "level": 2
       },
-      "effect": "Private room. +1 Comfort",
-      "wealthPoints": 3,
-      "comfort": 1
+      "effect": "One occupant who sleeps here gains +1 room Mood until next dawn.",
+      "wealthPoints": 3
     },
     {
       "id": "kitchen",
@@ -51,9 +48,8 @@
         "category": "industrial",
         "level": 1
       },
-      "effect": "Reduces Food Poisoning. Clean cooking",
-      "wealthPoints": 4,
-      "efficiency": 0
+      "effect": "Ignore the first food-related Complication each day.",
+      "wealthPoints": 4
     },
     {
       "id": "workshop",
@@ -66,9 +62,8 @@
         "category": "medieval",
         "level": 1
       },
-      "effect": "+1 Efficiency (Crafting/Building)",
-      "wealthPoints": 6,
-      "efficiency": 1
+      "effect": "While powered, add 1 CP per Crafting or Building period here.",
+      "wealthPoints": 6
     },
     {
       "id": "hospital",
@@ -82,9 +77,9 @@
         "category": "industrial",
         "level": 2
       },
-      "effect": "+2 on Medical Checks",
+      "effect": "One Edge on Medical checks here. A stable patient recovers 3 HP per full night.",
       "wealthPoints": 8,
-      "medicalBonus": 2
+      "medicalEdge": 1
     },
     {
       "id": "rec_room",
@@ -98,9 +93,8 @@
         "category": "neolithic",
         "level": 2
       },
-      "effect": "+1 Comfort. Unlocks specific Recreation",
-      "wealthPoints": 5,
-      "comfort": 1
+      "effect": "One occupant who relaxes here gains +1 recreation Mood until next dawn.",
+      "wealthPoints": 5
     },
     {
       "id": "research_lab",
@@ -111,10 +105,20 @@
         "wood": 25
       },
       "tech": null,
-      "effect": "Required for Research. +1 Efficiency (Research)",
+      "effect": "Includes a bench. While powered, add 1 RP per research period here.",
       "wealthPoints": 8,
-      "efficiency": 1,
       "researchBonus": 1
+    },
+    {
+      "id": "bed",
+      "name": "Bed",
+      "cp": 3,
+      "materials": {
+        "wood": 20
+      },
+      "tech": null,
+      "wealthPoints": 0,
+      "effect": "Full night restores 2 HP and clears Fatigued."
     }
   ],
   "power": [
@@ -224,7 +228,13 @@
       "defensePoints": 5,
       "wealthPoints": 5,
       "damage": 4,
-      "notes": "Auto-attacks"
+      "notes": "Nearest eligible enemy once per round after the colonists.",
+      "attackMod": 3,
+      "bands": [
+        "close",
+        "medium"
+      ],
+      "requiresPower": true
     },
     {
       "id": "mortar",
@@ -241,11 +251,33 @@
       "hp": 50,
       "defensePoints": 0,
       "wealthPoints": 6,
-      "notes": "Attacks Siege Camps"
+      "notes": "One crewed shot per round during a siege.",
+      "attackMod": 2,
+      "bands": [
+        "far"
+      ],
+      "damage": 8,
+      "loadAP": 2,
+      "tags": [
+        "Area"
+      ]
+    },
+    {
+      "id": "door",
+      "name": "Door",
+      "cp": 5,
+      "materials": {
+        "wood": 5
+      },
+      "hp": 20,
+      "defensePoints": 1,
+      "wealthPoints": 0.5,
+      "tech": null,
+      "notes": "Closed, blocks movement and sight. Open or lock freely."
     }
   ],
   "wealthCalculation": {
-    "description": "Wealth Score = Tech Points + Building Points + Defense Points + Colonist Points",
+    "description": "Wealth Score = Tech Points + Building Points + Defense Wealth + Colonist Points",
     "techPoints": {
       "neolithic": 1,
       "medieval": 2,

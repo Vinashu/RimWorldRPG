@@ -22,7 +22,7 @@ const BaseSheetManager = (function () {
     let projectState = {};
     let colonyFacilities = [];
     let colonyDefenses = [];
-    let currentDefensePool = null;  // Track spent defense points
+    let currentDefensePool = null;  // Track spent defense pool points
 
     // Load game data
     async function loadGameData() {
@@ -78,7 +78,7 @@ const BaseSheetManager = (function () {
             const techMed = safeParseInt(document.getElementById('tech-med')?.value) * 2;
             const techInd = safeParseInt(document.getElementById('tech-ind')?.value) * 4;
             const techSpacer = safeParseInt(document.getElementById('tech-spacer')?.value) * 8;
-            const techTotal = techNeo + techMed + techInd + techSpacer;
+            const techTotal = Math.max(techNeo, techMed, techInd, techSpacer);
 
             // Building Points (AUTO-CALCULATED from colonyFacilities array)
             const sources = new Set((buildingsData?.power || []).map(f => f.id));
@@ -92,7 +92,7 @@ const BaseSheetManager = (function () {
                 return sum + ((facility.wealthPoints || 0) * quantity);
             }, 0);
 
-            // Defense Points (AUTO-CALCULATED from colonyDefenses array)
+            // Defense Pool (AUTO-CALCULATED from colonyDefenses array)
             const defTotal = colonyDefenses.reduce((sum, defense) => {
                 const quantity = defense.quantity || 1;
                 return sum + ((defense.wealthPoints || 0) * quantity);
@@ -119,7 +119,11 @@ const BaseSheetManager = (function () {
             // Update total displays
             updateElement('wealth-score-display', totalWealth);
             updateElement('total-wealth-score', totalWealth);
-            updateElement('raid-points', Math.floor(totalWealth));
+            const later = Math.floor(totalWealth);
+            const early = Math.min(later,Math.max(15,Math.floor(totalWealth*.75)));
+            updateElement('raid-points', early+' / '+later);
+            updateElement('raid-preview', early+' Raid Points during days 1–30, '+later+' later. Up to '+
+                safeParseInt(document.getElementById('col-pcs')?.value)+' enemies act at once. Reduce this cap for absent or Downed PCs.');
 
             // Determine colony tier from JSON data
             if (gameData && gameData.wealthTiers) {
@@ -317,7 +321,7 @@ const BaseSheetManager = (function () {
     // ========================================
 
     function calculateDefenseRating() {
-        // Calculate total defense points from all defenses (accounting for quantities)
+        // Calculate total defense pool points from all defenses (accounting for quantities)
         const biome = document.getElementById('biome').value.trim().toLowerCase().replace(/\s+/g,'_');
         const terrain = gameData?.biomes?.find(b => b.id === biome);
         const bonus = (terrain?.securityModifier || terrain?.defenseModifier || 0);
@@ -359,91 +363,9 @@ const BaseSheetManager = (function () {
 
         updateElement('defense-breakdown', breakdown);
 
-        // Update visual indicators and recommendations
-        updateDefenseVisuals(totalDefense);
-        updateDefenseRecommendation(totalDefense);
     }
 
-    // Update visual adequacy indicators
-    function updateDefenseVisuals(currentDefense) {
-        const recommended = getRecommendedDefense();
-        const percent = recommended > 0 ? Math.min(100, (currentDefense / recommended) * 100) : 0;
-
-        const bar = document.getElementById('defense-adequacy-bar');
-        const status = document.getElementById('defense-status');
-
-        if (!bar || !status) return;
-
-        // Update progress bar width
-        bar.style.width = percent + '%';
-
-        // Update colors and status text based on adequacy
-        if (currentDefense === 0) {
-            bar.style.background = 'var(--error)';
-            status.style.color = 'var(--error)';
-            status.textContent = '❌ No Defenses';
-        } else if (percent >= 100) {
-            bar.style.background = 'var(--success)';
-            status.style.color = 'var(--success)';
-            status.textContent = '✅ Well-Defended';
-        } else if (percent >= 80) {
-            bar.style.background = 'var(--warning)';
-            status.style.color = 'var(--warning)';
-            status.textContent = '✓ Adequately Defended';
-        } else if (percent >= 50) {
-            bar.style.background = '#ff8800';
-            status.style.color = '#ff8800';
-            status.textContent = '⚠️ Under-Defended';
-        } else {
-            bar.style.background = 'var(--error)';
-            status.style.color = 'var(--error)';
-            status.textContent = '❌ Critically Under-Defended';
-        }
-    }
-
-    // Update defense recommendation
-    function updateDefenseRecommendation(currentDefense) {
-        const recommended = getRecommendedDefense();
-        const elem = document.getElementById('defense-recommendation');
-
-        if (!elem) return;
-
-        if (currentDefense === 0) {
-            elem.textContent = '💡 Build defenses to protect your colony';
-            elem.style.background = 'rgba(150,50,50,0.3)';
-        } else if (currentDefense >= recommended) {
-            elem.textContent = '✅ Your defenses are adequate for your wealth tier';
-            elem.style.background = 'rgba(50,150,50,0.3)';
-        } else {
-            const needed = recommended - currentDefense;
-            const tierName = getCurrentWealthTierName();
-            elem.textContent = `💡 Add ${needed} more defense point${needed > 1 ? 's' : ''} for ${tierName} tier`;
-            elem.style.background = 'rgba(150,100,50,0.3)';
-        }
-    }
-
-    // Get recommended defense for current wealth
-    function getRecommendedDefense() {
-        const wealthElement = document.getElementById('wealth-score-display');
-        if (!wealthElement) return 5;
-
-        const totalWealth = safeParseInt(wealthElement.textContent);
-
-        // Defense requirements by wealth tier
-        if (totalWealth >= 100) return 50;  // Powerhouse
-        if (totalWealth >= 50) return 30;   // Prosperous
-        if (totalWealth >= 25) return 20;   // Established
-        if (totalWealth >= 10) return 10;   // Stable
-        return 5;                            // Struggling
-    }
-
-    // Get current wealth tier name
-    function getCurrentWealthTierName() {
-        const tierElement = document.getElementById('colony-tier');
-        return tierElement ? tierElement.textContent : 'Unknown';
-    }
-
-    // Spend defense points (during combat)
+    // Spend defense pool points (during combat)
     function spendDefensePoint(amount = 1) {
         if (Number.isInteger(amount) && amount > 0 && currentDefensePool >= amount) {
             currentDefensePool -= amount;
@@ -451,7 +373,7 @@ const BaseSheetManager = (function () {
             saveData();
             showNotification(`Spent ${amount} defense point(s)`);
         } else {
-            showNotification('Not enough defense points!');
+            showNotification('Not enough defense pool points!');
         }
     }
 
@@ -505,7 +427,7 @@ const BaseSheetManager = (function () {
                 const option = document.createElement('option');
                 option.value = defense.id;
                 const techReq = defense.tech ? ` [${RimWorldData.formatTech(defense.tech)}]` : '';
-                // Show defense points, wealth points, and CP
+                // Show defense pool points, wealth points, and CP
                 option.textContent = `${defense.name} (+${defense.defensePoints} DEF, ${defense.wealthPoints}pts, ${defense.cp}CP)${techReq}`;
                 select.appendChild(option);
             });

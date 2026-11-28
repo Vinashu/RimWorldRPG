@@ -6,13 +6,13 @@ terms:
   - term: Augmented
     definition: Major advantage; roll 3d10 and keep the highest 2.
   - term: Bane
-    definition: A minor disadvantage, usually -2.
+    definition: One adverse source. A single net Bane subtracts 2.
   - term: Base Die
     definition: The non-story d10 in a Skill Check.
   - term: Colonist
     definition: A player character.
   - term: Edge
-    definition: A minor advantage, usually +2.
+    definition: One favourable source. A single net Edge adds 2.
   - term: Impaired
     definition: Major disadvantage; roll 3d10 and keep the lowest 2.
   - term: Inspiration Point
@@ -20,7 +20,7 @@ terms:
   - term: Mental Break
     definition: A consequence of high Stress resolved by a Panic Check.
   - term: Panic Check
-    definition: 1d6 + Current Stress, used to resolve Mental Breaks.
+    definition: Roll 1d10 + Stress − Threshold. At 4 or more, consult the indicated Break table.
   - term: Quadrum
     definition: One of four 15-day seasons.
   - term: Range Band
@@ -46,7 +46,7 @@ terms:
   - term: Complication
     definition: Negative Story Die effect when the Story Die shows 10.
 
-  - term: Defense Points (DP)
+  - term: Defense Pool (DP)
     definition: Spend from the remaining pool to protect the settlement. Maximum equals active Security after biome adjustments. Refresh at dawn.
 
   - term: Lifepath
@@ -68,7 +68,7 @@ terms:
     definition: The tabletop game. RimWorld names its video game inspiration. A rimworld is a frontier planet.
 
   - term: Skill Points
-    definition: Raw points in a skill (0–30).
+    definition: Raw points in a skill (0–30 at creation, up to 40 with Passion advancement).
 
   - term: Struggle
     definition: Tier 1 success with a major cost.
@@ -84,3 +84,198 @@ terms:
 
   - term: Construction Points (CP)
     definition: Work applied to a funded building or crafting project.
+
+  - term: Security
+    definition: Protection supplied by active defenses and terrain. It sets maximum DP.
+
+  - term: Defense Wealth
+    definition: Wealth contributed by intact defenses at their listed values.
+
+  - term: Meal
+    definition: One prepared portion, or an equivalent portion of raw food. Two ordinary portions feed one colonist for a day.
+
+  - term: Rations
+    definition: Meals set aside for travelers.
+
+  - term: Difficulty
+    definition: Routine work succeeds, Standard uses the ordinary roll, Hard adds one Bane, Severe adds two and Impossible requires a change of circumstances.
+
+  - term: Major Cost
+    definition: Time, supplies, harm, exposure or a reduced result paid for a Struggle.
+
+  - term: Fixed-DC Procedure
+    definition: A named procedure with an explicit Pass and Fail, using one final numeric total.
+
+  - term: Fail
+    definition: The below-DC outcome in a fixed-DC procedure.
+
+  - term: Source
+    definition: One circumstance supplying one Edge or Bane. Cancel opposing sources in pairs.
+
+  - term: Aid
+    definition: A minor numeric adjustment of +1 or −1. Apply the largest magnitude once. Tied opposite Aids cancel.
+
+  - term: Double Edge
+    definition: Two or more net Edges shift an ordinary tier up one.
+
+  - term: Double Bane
+    definition: Two or more net Banes shift an ordinary tier down one.
+
+  - term: RimWorld
+    definition: The video game that inspired the tabletop game.
+
+  - term: Chain
+    definition: A condition tracked from step 0 (recovered) to step 4 (crisis).
+
+  - term: Execute
+    definition: A 2 AP action against a Downed or Helpless figure at Melee.
+
+  - term: Frenzy
+    definition: Permission to take a second Attack action on the same turn with one Bane.
+
+  - term: Threat Tier
+    definition: An enemy classification that caps the attack modifier.
+
+  - term: Merciless
+    definition: A foe willing to Execute a Downed opponent.
+
+  - term: Poor Meal
+    definition: The lowest meal quality, including raw food and pemmican.
+
+  - term: Exertion Check
+    definition: A Vigor check for carrying, climbing or running.
+
+  - term: Pain
+    definition: A Bane on rolls at half maximum HP or less.
+
+  - term: Pass
+    definition: A final total equal to or higher than the DC.
+
+  - term: Success
+    definition: The middle outcome on an ordinary tier roll.
+
+  - term: Miss
+    definition: A hit reduced to zero damage by rounding, protection or Defense Pool.
+
+  - term: Burning
+    definition: Lose 3 HP at turn end. Spend 1 AP to extinguish yourself.
+
+  - term: Firefight
+    definition: A 2 AP Construction action to contain or extinguish a burning structure.
+
+  - term: Incapable
+    definition: A backstory restriction barring work in the listed group.
+
+  - term: Bed
+    definition: An ordinary sleeping place granting 2 HP per full night.
+
+  - term: Door
+    definition: A wall opening that blocks movement and sight when closed.
+
+  - term: Food Poisoning
+    definition: A disease Chain starting at step 1.
+
+  - term: Exposed
+    definition: Subject to an environmental Chain check for the current period.
+
+  - term: Cluster
+    definition: All figures at the same lane position.
+
+  - term: Threat
+    definition: The challenge presented by a foe. See Threat Tier.
+
+  - term: Concussion
+    definition: A head injury that imposes the Mind Bane described in Chapter 4.
+
+  - term: Catharsis
+    definition: The relief that follows completing a mental break. Reset Stress to zero.
+
+  - term: Viper
+    definition: A caravan scout used in the worked examples.
+
+  - term: Renn
+    definition: A Drifter from the Crashlanded manifest. Mary plays Renn.
+
+  - term: Brin
+    definition: An Industrial Orphan with a Passion for Construction.
+
+  - term: Vale
+    definition: A guest seeking a safe home for her brother.
+
+  - term: Marla Kade
+    definition: The Greyhook builder. See the Chapter 9 pregen.
+
+  - term: Ivo Thorne
+    definition: The Greyhook medic. See the Chapter 9 pregen.
+
+  - term: Sana Voss
+    definition: The Greyhook hunter. See the Chapter 9 pregen.
+
+  - term: Oren Pell
+    definition: The Greyhook trader. See the Chapter 9 pregen.
+
+  - term: Tess Rook
+    definition: The Greyhook researcher. See the Chapter 9 pregen.
+
+  - term: Mood
+    definition: The sum of active Mood sources. Its band shifts the personal Mental Break Threshold.
+
+  - term: Stress Die
+    definition: The d6 added when a colonist Pushes. On 1, make a Panic Check after resolving the action.
+
+  - term: Push
+    definition: Spend 1 Stress for a d6 added to the current roll before the outcome resolves.
+
+  - term: Downed
+    definition: Unable to act for the encounter. At zero HP, record the bleed-out deadline.
+
+  - term: Bleeding
+    definition: An injury that drains HP until tended. At zero HP the bleed-out clock takes over.
+
+  - term: Stunned
+    definition: Lose the next turn and clear the condition.
+
+  - term: Slowed
+    definition: Each movement action costs one additional AP for the stated duration.
+
+  - term: Paralyzed
+    definition: Unable to act or move. Incoming attacks resolve at Triumph before protection.
+
+  - term: Field Tend
+    definition: A two-AP Medical action at the patient’s position to stop Bleeding or stabilise a casualty.
+
+  - term: Raid Points
+    definition: The budget the Storyteller spends when building a raid.
+
+  - term: Relief
+    definition: After a Major or Extreme event, cap the next scheduled check at Minor.
+
+  - term: Passion
+    definition: A marked skill that earns a practice bonus and can grow past 30 points.
+
+  - term: Mishap
+    definition: A hardship on a Term Survival roll below DC 12.
+
+  - term: Discharged
+    definition: A Mishap that ends a career at the end of this term’s training and aging.
+
+  - term: Armor
+    definition: Subtract this protective rating from damage after tier and rounding.
+
+  - term: Armor Piercing
+    definition: Reduces the effective Armor used against this attack.
+
+  - term: Anxious
+    definition: A Panic result that gives one Bane on Dexterity and Shooting for an hour.
+
+  - term: Major Injury
+    definition: A wound effect rolled on a damaging Triumph or specified by another rule.
+
+  - term: Hit Points (HP)
+    definition: Current health. Maximum HP is fifteen plus twice Vigor.
+
+  - term: Experience Points (XP)
+    definition: Banked advancement currency, normally three per session.
+
+  - term: Aid Action
+    definition: A combatant spends one AP to grant one Edge to an ally’s next roll. The numeric Aid modifier comes from an item or condition.

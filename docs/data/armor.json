@@ -35,7 +35,7 @@
       "bonus": {
         "social": 1
       },
-      "notes": "+1 Social. Heat insulation"
+      "notes": "Aid +1 on Social checks. Heat insulation"
     },
     {
       "id": "tuque",
@@ -93,12 +93,12 @@
       "name": "Flak Vest",
       "rating": 2,
       "speedPenalty": 0,
-      "marketValue": 150,
+      "marketValue": 113,
       "materials": {
         "cloth": 40,
         "steel": 30
       },
-      "cp": 80,
+      "cp": 60,
       "tech": {
         "category": "industrial",
         "level": 3

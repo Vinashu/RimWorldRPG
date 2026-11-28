@@ -89,15 +89,15 @@ After Attributes.
 | d10 | Backstory | Skill Points | Trait |
 | :--- | :--- | :--- | :--- |
 | 1 | **Urchin** | +10 Melee, +10 Social | **Scrapper**: Ignore the first Bane in melee combat. |
-| 2 | **Vatgrown** | +1 Vigor (Attr), +10 Shooting | **Dull**: +1 Bane to Social rolls, but +10 Mood. |
+| 2 | **Vatgrown** | +1 Vigor (Attr), +10 Shooting | **Dull**: one Bane to Social rolls, but +4 Mood. |
 | 3 | **Noble Scion** | +1 Spirit (Attr), +10 Social | **Greedy**: Stress penalty if owning fewer/worse items than allies. |
 | 4 | **Midworld Student** | +1 Mind (Attr), +10 Intellectual | **Fast Learner**: +1 XP gain per session. |
 | 5 | **Feral Child** | +10 Animals, +10 Plants | **Wild**: Cannot do Intellectual tasks. |
 | 6 | **War Refugee** | +10 Shooting, +10 Medical | **Pessimist**: -4 Mood permanently. |
 | 7 | **Caveworld Tender** | +10 Mining, +10 Plants | **Undergrounder**: Immune to "Cabin Fever". Recover Stress indoors. -1 Mood/Day if outdoors > 8h. |
-| 8 | **Industrial Orphan** | +10 Crafting, +10 Construction | **Industrious**: +1 Edge to all Construction rolls. |
-| 9 | **Sheriff** | +10 Shooting, +10 Melee | **Trigger-Happy**: +1 Bane on Attack actions, but +1 Action Point per turn. |
-| 10 | **Pop Idol** | +20 Social | **Beautiful**: +1 Edge to all Social interactions. |
+| 8 | **Industrial Orphan** | +10 Crafting, +10 Construction | **Industrious**: one Edge to all Construction rolls. |
+| 9 | **Sheriff** | +10 Shooting, +10 Melee | **Trigger-Happy**: one Bane on Attack actions, but +1 Action Point per turn. |
+| 10 | **Pop Idol** | +20 Social | **Beautiful**: one Edge on Social checks with people who can see you. |
 
 [Art: spot/ch02_childhood_roll_01.png
 Purpose: Anchor the Childhood roll table with a quick visual cue]
@@ -132,19 +132,26 @@ For each Term you take.
 | Read | Result | Write on the sheet |
 | --- | --- | --- |
 | Total of 12 or more | Promotion | Take the next title in this career, starting with its first. |
-| Total of 11 or less | Hard years | Keep any title already earned. Choose a Painful Scar or an Addiction. If Addiction would duplicate or conflict with an existing trait, take the scar. |
-| Red Story Die shows 1 | Critical Failure | Also roll one negative trait on Table B, even if you earned a promotion. |
-| Red Story Die shows 10 | Critical Success | Also roll one positive trait on Table A, even if you took a scar or addiction. |
+| Total of 11 or less | Hard years | Keep your titles and roll 1d6 on the Mishap table. |
+| Red Story Die shows 1 | Twist | Also roll one positive trait on Table A. |
+| Red Story Die shows 10 | Complication | Also roll one negative trait on Table B. |
 | Red Story Die shows 2–9 | Ordinary term | The total settles Survival. |
+
+| Mishap d6 | Apply after reading the red die |
+| ---: | --- |
+| 1 | Discharged. Take this term’s training and four years. Skip the event and proceed to arrival. |
+| 2 | Injury. Roll on Chapter 4’s Major Injuries. Record a healed wound with any lasting consequences. |
+| 3–4 | Take one Painful Scar. |
+| 5–6 | Take Addicted and name the substance. If it conflicts or duplicates, take a Painful Scar. |
 
 4. **Gain skills.** Choose two different skills on the career list. Add **5 points to each**. You earn both gains even when you miss DC 12. If fewer than two are available, allocate the remaining points using the skill limits below.
 5. **Roll a separate event d10.** Find its row in this career's table. Mark one visit to that row and apply only the numbered effect for this visit. A 2 and a 3 visit the same 2–3 row. Leaving and returning to a career preserves your tally. The event die can grant the trait named in a row. Only the red Survival die triggers a critical.
-6. **Add four years.** Decide whether to arrive now or take another term. Arrive after your fourth.
+6. **Age.** At the end of terms three and four, remove 5 points from skills of your choice, stopping at zero. Great Memory cancels this loss. **Add four years.** Decide whether to arrive now or take another term. Arrive after your fourth.
 
 **Edge cases**
 * **Skill limits.** Each skill holds **0–30 points**. An incapability bars the tasks it names. If it bars an entire skill, that skill cannot receive points or a Passion. First place each gain in its named skill up to 30. The player distributes blocked or excess points among other usable skills in the same career. Once those are full, put the rest in any usable skill with room. If every usable skill is full, any remaining points expire. Use this order for both training and event awards.
 * A Wild colonist can still become a Starship Engineer. On a first **Sensor Arrays** event, Intellectual is barred. Put its 5 points into Construction, Crafting or Shooting. If all three are at 30, the engineer can put those 5 into Plants and describe tending the ship's grow beds.
-* The two Survival results can pull in opposite directions. Base 10 + red 1 + Dexterity 1 = **12** earns a title and a negative trait. Base 1 + red 10 + Dexterity 0 = **11** gives a scar or addiction and a positive trait. Both colonists still train and roll an event.
+* The two Survival results can pull in opposite directions. Base 10 + red 1 + Dexterity 1 = **12** earns a title and a positive trait. Base 1 + red 10 + Dexterity 0 = **11** gives a Mishap and a negative trait. Both colonists still train.
 
 **Example: First Term**
 Mary chooses **Drifter**. Base **6** + red **8** + Dexterity **0** = **14**. Renn earns the first title, **Vagabond**. Mary puts 5 points each into Social and Plants. Her separate event die shows **10**, the first visit to *Fortune*. Renn gains **Beautiful**. That is her whole event. At **18**, she leaves the freight yards for good.
@@ -310,6 +317,34 @@ During a Term, Viper gains a **Medical Passion**. At session end, she assigns XP
 
 ---
 
+### Incapable work
+
+Roll 1d6 when you take your childhood, then once when you enter your first career. On a 6 mark the listed group. Duplicate groups count once. These are the two rolls for your whole lifepath. Mark them before allocating that backstory’s points. Move earlier points in newly barred skills to usable career skills, then to other usable skills with room.
+
+| Group | Barred work |
+| --- | --- |
+| Violent | Melee, Shooting and intimidation |
+| Caring | Medical, Animals |
+| Intellectual | Intellectual |
+| Cooking | Cooking (also used on Tess’s pregen) |
+| Artistic | Artistic |
+| Dumb Labor | Mining, Construction, Plants |
+
+| Childhood | Tag on a 6 | First career | Tag on a 6 |
+| --- | --- | --- | --- |
+| Urchin | Intellectual | Space Marine | Artistic |
+| Vatgrown | Artistic | Planetary Miner | Caring |
+| Noble Scion | Dumb Labor | Assassin | Caring |
+| Midworld Student | Violent | Drifter | Intellectual |
+| Feral Child | Caring | Glitterworld Surgeon | Violent |
+| War Refugee | Artistic | Starship Engineer | Artistic |
+| Caveworld Tender | Violent | Diplomat | Dumb Labor |
+| Industrial Orphan | Caring | Tribal Elder | Violent |
+| Sheriff | Artistic | — | — |
+| Pop Idol | Dumb Labor | — | — |
+
+Barred skills stay at 0. A character can still contribute with a different legal action. A Violent incapability bars attacking, while carrying a wounded friend to cover is legal. As a group variant, replace both rolls with the option to choose one tag and gain 1 Inspiration. Renn and Brin each rolled 2 and 3 and received no tag.
+
 ## Step 4: Personality
 
 **When it applies**
@@ -338,69 +373,69 @@ After completing all Terms.
 If a War Refugee's positive 58 gives Optimist, reroll it because they already have Pessimist. If a Pop Idol's first *Fortune* grants Beautiful again, keep one Beautiful and mark the first visit. A future 10 in that career advances to the second visit.
 
 **Example: Final Touches**
-Mary rolls **1d100** and gets **15** for a Positive Trait (**Fast Learner**) and **26** for a Negative Trait (**Gourmand**). She adds both to her sheet.
+Mary rolls **1d100** and gets **15** for a Positive Trait (**Fast Learner**) and **33** for a Negative Trait (**Gourmand**). She adds both to her sheet.
 
 ### Table A: Positive Traits (d100)
 | d100 | Trait | Effect |
 | :--- | :--- | :--- |
-| 01-04 | **Beautiful** | **+1 Edge** on all Social interactions. NPC initial attitude is always one step higher. |
-| 05-08 | **Brawler** | **+1 Edge** on Melee attacks. **+1 Bane** on Shooting. |
+| 01-04 | **Beautiful** | One Edge on Social checks when the other person can see you. |
+| 05-08 | **Brawler** | **one Edge** on Melee attacks. **one Bane** on Shooting. |
 | 09-12 | **Cannibal** | Eating human meat restores **1d6 Stress** and grants **+5 Mood** for 24h. No penalty for butchering people. |
 | 13-16 | **Fast Learner** | Gain **+1 XP** at the end of every session. |
 | 17-20 | **Fast Walker** | Have one extra movement besides the 4 Action Points. |
 | 21-24 | **Great Memory** | You do not lose Skill Points from aging or trauma events. Once per session, reroll a **Mind** check. |
-| 25-28 | **Hard Worker** | Gain **+1 Edge** to all Crafting rolls. |
-| 29-32 | **Industrious** | Gain **+1 Edge** to all Construction rolls. |
+| 25-28 | **Hard Worker** | Gain **one Edge** to all Crafting rolls. |
+| 29-32 | **Industrious** | Gain **one Edge** to all Construction rolls. |
 | 33-36 | **Iron-Willed** | Your **Mental Break Threshold** is increased by **2** (Harder to break). |
 | 37-40 | **Jogger** | **+1 Range Band** when taking a Move Action. |
 | 41-44 | **Kind** | Once per day, make a **Social** check to remove **1 Stress** from an ally. You never start Social Fights. |
 | 45-48 | **Masochist** | Gain **+1 Mood** whenever you take Damage. Gain **Edge** on checks to resist Pain or Torture. |
 | 49-52 | **Nerves of Steel** | Immune to **Minor Mental Breaks**. You only suffer Major or Extreme breaks. |
-| 53-56 | **Nimble** | Give **+1 Bane** to Melee attackers. |
+| 53-56 | **Nimble** | Give **one Bane** to Melee attackers. |
 | 57-60 | **Optimist** | Permanent **+4 Mood** bonus. |
-| 61-64 | **Pretty** | **+1 Edge** on Social interactions. |
+| 61-64 | **Pretty** | Aid +1 on Social checks when the other person can see you. |
 | 65-68 | **Prostophile** | **+2 Mood** per artificial part installed. **-4 Mood** if you have none. |
 | 69-72 | **Psychopath** | Immune to Stress from **Witnessing Death** or **Butchering**. Cannot gain "Bonded" benefits. |
 | 73-76 | **Quick Sleeper** | A full rest takes **4 hours** instead of 8 (1 extra daily activity in the Colony). |
 | 77-80 | **Sanguine** | Permanent **+8 Mood** bonus. |
 | 81-84 | **Steadfast** | Your **Mental Break Threshold** is increased by **1**. |
-| 85-88 | **Super-Immune** | Roll **Stress Die** twice and take the lower result when checking for Disease progression. |
-| 89-92 | **Too Smart** | Gain **+2 XP** per session, but your **Mental Break Threshold** is decreased by **1** (Easier to break). |
+| 85-88 | **Super-Immune** | One Edge on disease Chain checks. |
+| 89-92 | **Too Smart** | Gain two extra skill points at session end, subject to the ordinary 30-point cap. Reduce your threshold by 1. |
 | 93-96 | **Tough** | Reduce all incoming HP damage by **1** (Minimum 0). |
 | 97-00 | **Player's Choice** | Pick any Positive Trait from the list. |
 
 ### Table B: Negative Traits (d100)
 | d100 | Trait | Effect |
 | :--- | :--- | :--- |
-| 01-03 | **Abrasive** | **+1 Bane** on Social checks. ST can trigger a **Social Fight** on a failed Social check. |
-| 04-06 | **Addicted** | Start with a dependency. If not satisfied daily, suffer **+1 Bane** on all rolls. |
-| 07-09 | **Annoying Voice** | **+1 Bane** on Social checks. |
-| 10-12 | **Body Purist** | **-2 Mood** per artificial part on self. **+1 Bane** on Social checks vs people with bionics. |
-| 13-15 | **Chemical Fascination** | Consume drug every **3 days** or gain **1 Stress/day**. On Mental Break, you will binge. |
-| 16-18 | **Chemical Interest** | Consume drug every **5 days** or gain **1 Stress/day**. |
-| 19-21 | **Creepy Breathing** | **+1 Bane** on Social checks. |
-| 22-24 | **Depressive** | Permanent **-8 Mood** penalty. |
-| 25-27 | **Gourmand** | Consume **2 Rations** per day. If you eat a "Poor" meal, gain **1 Stress**. |
-| 28-30 | **Jealous** | **+1 Bane** on Social checks with allies who have better gear or quarters. Gain **1 Stress/Day** if not "Top Dog". |
-| 31-33 | **Lazy** | -1 daily activity in the Colony. |
-| 34-36 | **Misandrist** | **+1 Bane** on Social checks vs men. |
-| 37-39 | **Misogynist** | **+1 Bane** on Social checks vs women. |
-| 40-42 | **Nervous** | **Mental Break Threshold** is decreased by **1**. |
-| 43-45 | **Neurotic** | +1 daily activity in the Colony, but **Mental Break Threshold** decreased by **1**. |
-| 46-48 | **Pessimist** | Permanent **-4 Mood** penalty. |
-| 49-51 | **PTSD** | When you hear a loud noise (gunshot, explosion), roll a **Panic Check** immediately. |
-| 52-54 | **Pyromaniac** | On any Mental Break, you attempt to start fires. Cannot perform **Firefighting**. |
-| 55-57 | **Sickly** | Reroll successful Disease resistance checks (take the worst). |
-| 58-60 | **Slothful** | Daily activities in the Colony are downgraded by 1 Tier. |
-| 61-63 | **Slow Learner** | -1 XP per session. |
-| 64-66 | **Slowpoke** | Second movement cost is doubled. |
-| 67-69 | **Staggeringly Ugly** | **+1 Bane** on Social checks. Everyone starts with "Dislike" attitude. |
-| 70-72 | **Teetotaler** | Cannot consume drugs. If forced (e.g., surgery), gain **1d6 Stress**. |
-| 73-75 | **Ugly** | **+1 Bane** on Social checks. |
-| 76-78 | **Very Neurotic** | +1 daily activity in the Colony with upgraded Tier, but **Mental Break Threshold** decreased by **2**. |
-| 79-81 | **Volatile** | **Mental Break Threshold** decreased by **2**. |
-| 82-84 | **Wimp** | After any HP damage that leaves you above 0 HP, roll **2d10 + Vigor** against **DC 10**. At 10 or more, carry on. Below 10, pain knocks you down and you are **Stunned** for your next turn (0 AP). Use the [fixed-DC rules](chapter_03_skills_and_checks.md#checks-with-a-fixed-dc). At 0 HP use [Death and Downed](chapter_04_combat_and_survival.md#death-and-downed). |
-| 85-00 | **Player's Choice** | Pick any Negative Trait from the list. |
+| 01-04 | **Abrasive** | **one Bane** on Social checks. On a Social Struggle, start a **Social Fight** unless you take 1 Stress to hold your tongue. |
+| 05-08 | **Addicted** | Start with a dependency. If not satisfied daily, suffer **one Bane** on all rolls. |
+| 09-12 | **Annoying Voice** | One Bane on Social checks when addressing a group. |
+| 13-16 | **Body Purist** | **-2 Mood** per artificial part on self. **one Bane** on Social checks vs people with bionics. |
+| 17-20 | **Chemical Fascination** | Consume drug every **3 days** or gain **1 Stress/day**. On Mental Break, you will binge. |
+| 21-24 | **Chemical Interest** | Consume drug every **5 days** or gain **1 Stress/day**. |
+| 25-28 | **Creepy Breathing** | One Bane when first meeting a stranger. One Edge when using Social to intimidate. |
+| 29-32 | **Depressive** | Permanent **-8 Mood** penalty. |
+| 33-36 | **Gourmand** | Eat 3 Meals per day. Eating a Fine or Luxury Meal gives +2 Mood until next dawn. |
+| 37-40 | **Jealous** | **one Bane** on Social checks with allies who have better gear or quarters. Gain **1 Stress/Day** if not "Top Dog". |
+| 41-44 | **Lazy** | -1 daily activity in the Colony. |
+| 45-48 | **Misandrist** | **one Bane** on Social checks with people the colonist reads as men. |
+| 49-51 | **Misogynist** | **one Bane** on Social checks with people the colonist reads as women. |
+| 52-54 | **Nervous** | **Mental Break Threshold** is decreased by **1**. |
+| 55-57 | **Neurotic** | One extra work activity each day. Gain 1 Stress at dawn and keep −4 Mood. |
+| 58-60 | **Pessimist** | Permanent **-4 Mood** penalty. |
+| 61-63 | **PTSD** | When you hear a loud noise (gunshot, explosion), roll a **Panic Check** immediately. |
+| 64-66 | **Pyromaniac** | Gain 1 Stress when a fire starts nearby, once per fire. On an Extreme Fire Starter result, ignite a cluster. You cannot take the Firefight action. |
+| 67-69 | **Sickly** | One Bane on disease Chain checks. |
+| 70-72 | **Slothful** | Daily activities in the Colony are downgraded by 1 Tier. |
+| 73-75 | **Slow Learner** | -1 XP per session. |
+| 76-78 | **Slowpoke** | Second movement cost is doubled. |
+| 79-81 | **Staggeringly Ugly** | **one Bane** on Social checks. Everyone starts with "Dislike" attitude. |
+| 82-84 | **Teetotaler** | Cannot consume drugs. If forced (e.g., surgery), gain **1d6 Stress**. |
+| 85-87 | **Ugly** | One Bane on Social checks where appearance matters, including courting or face-to-face trade. |
+| 88-90 | **Very Neurotic** | One extra work activity each day. Gain 1 Stress at dawn and keep −8 Mood. |
+| 91-93 | **Volatile** | **Mental Break Threshold** decreased by **2**. |
+| 94-96 | **Wimp** | After any HP damage that leaves you above 0 HP, roll **2d10 + Vigor** against **DC 10**. At 10 or more, carry on. Below 10, pain knocks you down and you are **Stunned** for your next turn (0 AP). Use the [fixed-DC rules](chapter_03_skills_and_checks.md#checks-with-a-fixed-dc). At 0 HP use [Death and Downed](chapter_04_combat_and_survival.md#death-and-downed). |
+| 97-00 | **Player's Choice** | Pick any Negative Trait from the list. |
 
 ---
 
@@ -410,7 +445,7 @@ Mary rolls **1d100** and gets **15** for a Positive Trait (**Fast Learner**) and
 When your Stress increases during play.
 
 **How it works**
-* **Default Threshold**: **6 Stress**.
+* **Default Threshold**: **6 Stress** before the [Mood shift](chapter_04_combat_and_survival.md#mood-and-stress) and trait modifiers.
 * If your **current Stress** is **equal to or higher** than your threshold at the end of a scene where Stress increased, make a **Panic Check**.
 * Traits in Tables A and B can increase or decrease the threshold.
 
@@ -424,7 +459,7 @@ Purpose: Visual gauge for the default stress threshold and trigger]
 * This threshold does not replace other Panic Check triggers (such as a Push).
 
 **Example: Mental Break Threshold**
-Viper gains **+1 Stress** from witnessing a death, bringing her to **6 Stress**. At the end of the scene she makes a **Panic Check** because she is at the threshold.
+Viper gains **+1 Stress** from witnessing a death, bringing her to **6 Stress** before the [Mood shift](chapter_04_combat_and_survival.md#mood-and-stress) and trait modifiers. At the end of the scene she makes a **Panic Check** because she is at the threshold.
 
 ---
 
@@ -445,7 +480,7 @@ When a career event or trait uses one of these terms.
 * If your table is not tracking Mood, ignore the Mood penalty on Social Fights.
 
 **Example: Social Fight**
-Oren (Abrasive) fails a Social check and starts a Social Fight with Marla. Both gain **+1 Stress**, and the room takes **-1 Mood** for the scene.
+Vale has Abrasive. Her Social total of 11 secures a bunk in return for unloading the caravan. She lets the argument run. Vale and the courier each gain 1 Stress from their Social Fight.
 
 ## Step 5: Other Traits (Neutral/Mixed)
 
@@ -459,7 +494,7 @@ After rolling Personality traits.
 * Trait effects that mention Stress or Mental Breaks use [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md).
 
 **Neutral/Mixed Traits**
-* **Ascetic**: Recover **1 Stress/Day** when eating raw food or sleeping on the ground. **+1 Bane** if using luxury items.
+* **Ascetic**: Recover **1 Stress/Day** when eating raw food or sleeping on the ground. **one Bane** if using luxury items.
 * **Asexual**: No attraction to others.
 * **Bisexual**: Attracted to men and women.
 * **Bloodlust**: Recover **1 Stress** when you kill an enemy. **2x chance** of starting Social Fights.
@@ -517,12 +552,12 @@ Brin rolls childhood **8**, Industrial Orphan. They assign Vigor +2, Dexterity +
 
 | Age after term | Survival (Base + red + Dex) | Two training gains | Separate event die and result |
 | --- | --- | --- | --- |
-| 18 | 2 + **10** + 1 = 13. Vagabond. Positive 42 gives Kind. | +5 Construction, +5 Social | **2**, first visit. +5 Construction brings it to 20. |
-| 22 | 9 + **1** + 1 = 11. Brin chooses a Painful Scar. Negative 07 gives Annoying Voice. | +5 Construction, +5 Social | **3**, second visit. Mark Construction Passion. |
-| 26 | 7 + **6** + 1 = 14. Wanderer. | +5 Construction (now 30), +5 Social | **2**, third visit. Brin puts the 10 excess Construction points in Plants. |
-| 30 | 5 + **7** + 1 = 13. Traveler. | +5 Plants, +5 Social | **3**, fourth visit. Put the 10 excess points in Melee. Construction Passion is already marked. |
+| 18 | 2 + **10** + 1 = 13. Vagabond. Negative 09 gives Annoying Voice. | +5 Construction, +5 Social | **2**, first visit. +5 Construction brings it to 20. |
+| 22 | 9 + **1** + 1 = 11. Mishap 3 gives a Painful Scar. Positive 42 gives Kind. | +5 Construction, +5 Social | **3**, second visit. Mark Construction Passion. |
+| 26 | 7 + **6** + 1 = 14. Wanderer. | +5 Construction (now 30), +5 Social | **2**, third visit. Brin puts the 10 excess Construction points in Plants. Aging costs 5 Crafting. |
+| 30 | 5 + **7** + 1 = 13. Traveler. | +5 Plants, +5 Social | **3**, fourth visit. Put the 10 excess points in Melee. Construction Passion is already marked. Aging costs the last 5 Crafting. |
 
-Personality **33** gives Iron-Willed and **28** gives Jealous. Brin keeps both. At arrival they are **30**, a Drifter **Traveler** with **19/19 HP**, **0 XP**, no gear and **0 Food**. Their sheet reads Construction 30 (Passion), Social 20, Plants 15, Crafting 10, Melee 10, all others 0. Their five traits are Industrious, Kind, Annoying Voice, Iron-Willed and Jealous. One Painful Scar costs 1 Mood.
+Personality **33** gives Iron-Willed and **37** gives Jealous. Brin keeps both. At arrival they are **30**, a Drifter **Traveler** with **19/19 HP**, **0 XP**, no gear and **0 Food**. Their sheet reads Construction 30 (Passion), Social 20, Plants 15, Crafting 0, Melee 10, all others 0. Their five traits are Industrious, Kind, Annoying Voice, Iron-Willed and Jealous. One Painful Scar costs 1 Mood.
 
 On a temperate Naked Brutality start, Brin picks berries in the morning. Base 6 + red 5 + Mind 0 + Plants 1 = **12**, yielding **2 Food and 1 Textile**. In the afternoon Brin cooks both Food. Base 4 + red 4 + Dexterity 1 + Cooking 0 = **9**, yielding **2 Meals**. That covers today's food need and leaves **1 Textile** and an evening period to spend before sleep. Even two Struggles gathering would leave enough Food to cook in the evening.
 
@@ -530,11 +565,11 @@ On a temperate Naked Brutality start, Brin picks berries in the morning. Base 6 
 
 At the end of a play session, name a skill you used or practised and say when. A check or a scene of deliberate training counts, including an attempt that went badly.
 
-1. **Count the award.** Start at **1 XP**. Add Fast Learner (+1), Too Smart (+2) or Slow Learner (−1) if present. The minimum award is 0.
-2. **Choose where it goes.** Spend the award on one usable skill you used or trained this session. Each XP buys **1 Skill Point**. Stop at 30. You may spend overflow on another eligible skill with room. If none has room, any unspent XP expires at session end.
-3. **Apply Passion once.** If your chosen skill is a Passion you used or trained, give it **1 extra point**, up to 30. This bonus can help a Slow Learner whose award was 0. It belongs to that skill alone. A Passion already at 30 earns no extra point. You can put the ordinary award into a different skill you used or trained.
-4. Update the skill modifier each time a skill reaches **10 (+1), 20 (+2) or 30 (+3)**.
+1. Bank **3 XP**. Fast Learner adds 1 XP and Slow Learner subtracts 1. Keep unspent XP.
+2. Spend 1 XP per point in a used or practised skill through 30. Once per session, practising a Passion gives one free point in it through 30. Too Smart gives two extra points through 30.
+3. Only a skill with Passion can advance from 30 to 40. Each point above 30 costs **2 XP**. At 40 the modifier is +4. At session end you may move one Passion to another usable skill for **5 XP**. Keep earned points when moving a Passion, but further growth above 30 requires the mark.
+4. Recalculate the modifier for each full ten points. A skill barred by an incapability stays at zero.
 
-**Renn's first session.** Treating the pilot qualifies Medical. Mary spends 1 XP for the session plus 1 for Fast Learner. Medical rises **10 → 12**, still +1, with **0 XP left**. The next morning the pilot can thank her in person.
+**Renn’s first session.** Treating the pilot qualifies Medical. Three session XP plus Fast Learner buys four points. Medical rises from 10 to 14, still +1. Renn has 0 XP left.
 
-**A specialist's choice.** In an ordinary campaign session, Greyhook's Sana Voss hunts with Shooting 30, handles a frightened pack animal with Animals 20, and practises Melee 10. At session end she can raise Animals to 21 or Melee to 11. She chooses Animals. Nine more 1-point awards there bring it to 30 and improve her handling rolls from +2 to +3. Brin faces the same choice when Construction is capped. After that first day they put 1 XP into Plants **15 → 16**. Their Construction Passion stays at 30.
+**A specialist’s choice.** Brin has Construction 30 with Passion and saves 6 XP. After using Construction, Brin can spend all 6 to reach 33. Sana’s Shooting 30 has no Passion. She can keep those XP, redirect a Passion she already owns, or spend them on another skill she used.
