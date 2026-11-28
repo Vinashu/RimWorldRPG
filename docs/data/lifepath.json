@@ -1,0 +1,1974 @@
+{
+  "attributes": [
+    "Vigor",
+    "Dexterity",
+    "Mind",
+    "Spirit"
+  ],
+  "skills": {
+    "Vigor": [
+      "Melee",
+      "Mining",
+      "Construction"
+    ],
+    "Dexterity": [
+      "Shooting",
+      "Crafting",
+      "Cooking"
+    ],
+    "Mind": [
+      "Intellectual",
+      "Medical",
+      "Plants"
+    ],
+    "Spirit": [
+      "Social",
+      "Animals",
+      "Artistic"
+    ]
+  },
+  "childhoods": [
+    {
+      "name": "Urchin",
+      "bonuses": {
+        "Melee": 10,
+        "Social": 10
+      },
+      "trait": "Scrapper"
+    },
+    {
+      "name": "Vatgrown",
+      "bonuses": {
+        "Vigor": 1,
+        "Shooting": 10
+      },
+      "trait": "Dull"
+    },
+    {
+      "name": "Noble Scion",
+      "bonuses": {
+        "Spirit": 1,
+        "Social": 10
+      },
+      "trait": "Greedy"
+    },
+    {
+      "name": "Midworld Student",
+      "bonuses": {
+        "Mind": 1,
+        "Intellectual": 10
+      },
+      "trait": "Fast Learner"
+    },
+    {
+      "name": "Feral Child",
+      "bonuses": {
+        "Animals": 10,
+        "Plants": 10
+      },
+      "trait": "Wild"
+    },
+    {
+      "name": "War Refugee",
+      "bonuses": {
+        "Shooting": 10,
+        "Medical": 10
+      },
+      "trait": "Pessimist"
+    },
+    {
+      "name": "Caveworld Tender",
+      "bonuses": {
+        "Mining": 10,
+        "Plants": 10
+      },
+      "trait": "Undergrounder"
+    },
+    {
+      "name": "Industrial Orphan",
+      "bonuses": {
+        "Crafting": 10,
+        "Construction": 10
+      },
+      "trait": "Industrious"
+    },
+    {
+      "name": "Sheriff",
+      "bonuses": {
+        "Shooting": 10,
+        "Melee": 10
+      },
+      "trait": "Trigger-Happy"
+    },
+    {
+      "name": "Pop Idol",
+      "bonuses": {
+        "Social": 20
+      },
+      "trait": "Beautiful"
+    }
+  ],
+  "careers": {
+    "Space Marine": {
+      "survival_attr": "Vigor",
+      "skills": [
+        "Shooting",
+        "Melee",
+        "Medical",
+        "Construction"
+      ],
+      "titles": [
+        "Marine",
+        "Sergeant",
+        "Veteran",
+        "War Hero"
+      ],
+      "events": [
+        {
+          "name": "Disaster",
+          "range": [
+            1,
+            1
+          ],
+          "stages": [
+            {
+              "effect": "Unit wiped out; gain PTSD (Trait).",
+              "trait": "PTSD"
+            },
+            {
+              "effect": "Salvage a shotgun from the wreckage."
+            },
+            {
+              "effect": "Lose your left eye."
+            },
+            {
+              "effect": "Receive a bionic eye and +5 to each Space Marine skill.",
+              "skillGain": 5,
+              "allSkills": true
+            }
+          ]
+        },
+        {
+          "name": "Live Fire Drills",
+          "range": [
+            2,
+            3
+          ],
+          "stages": [
+            {
+              "effect": "+5 Shooting.",
+              "skillGain": 5,
+              "skill": "Shooting"
+            },
+            {
+              "effect": "Gain a Shooting Passion.",
+              "passion": "Shooting"
+            },
+            {
+              "effect": "+10 Shooting.",
+              "skillGain": 10,
+              "skill": "Shooting"
+            },
+            {
+              "effect": "+10 Shooting and a Shooting Passion.",
+              "skillGain": 10,
+              "skill": "Shooting",
+              "passion": "Shooting"
+            }
+          ]
+        },
+        {
+          "name": "Boarding Action",
+          "range": [
+            4,
+            5
+          ],
+          "stages": [
+            {
+              "effect": "+5 Melee.",
+              "skillGain": 5,
+              "skill": "Melee"
+            },
+            {
+              "effect": "Gain a Melee Passion.",
+              "passion": "Melee"
+            },
+            {
+              "effect": "+10 Melee.",
+              "skillGain": 10,
+              "skill": "Melee"
+            },
+            {
+              "effect": "+10 Melee and a Melee Passion.",
+              "skillGain": 10,
+              "skill": "Melee",
+              "passion": "Melee"
+            }
+          ]
+        },
+        {
+          "name": "Field Medic",
+          "range": [
+            6,
+            7
+          ],
+          "stages": [
+            {
+              "effect": "+5 Medical.",
+              "skillGain": 5,
+              "skill": "Medical"
+            },
+            {
+              "effect": "Gain a Medical Passion.",
+              "passion": "Medical"
+            },
+            {
+              "effect": "+10 Medical.",
+              "skillGain": 10,
+              "skill": "Medical"
+            },
+            {
+              "effect": "+10 Medical and a Medical Passion.",
+              "skillGain": 10,
+              "skill": "Medical",
+              "passion": "Medical"
+            }
+          ]
+        },
+        {
+          "name": "Combat Engineer",
+          "range": [
+            8,
+            9
+          ],
+          "stages": [
+            {
+              "effect": "+5 Construction.",
+              "skillGain": 5,
+              "skill": "Construction"
+            },
+            {
+              "effect": "Gain a Construction Passion.",
+              "passion": "Construction"
+            },
+            {
+              "effect": "+10 Construction.",
+              "skillGain": 10,
+              "skill": "Construction"
+            },
+            {
+              "effect": "+10 Construction and a Construction Passion.",
+              "skillGain": 10,
+              "skill": "Construction",
+              "passion": "Construction"
+            }
+          ]
+        },
+        {
+          "name": "Legend of the Rim",
+          "range": [
+            10,
+            10
+          ],
+          "stages": [
+            {
+              "effect": "Gain Iron-Willed (Table A).",
+              "trait": "Iron-Willed"
+            },
+            {
+              "effect": "Lose your left hand."
+            },
+            {
+              "effect": "Gain a prosthetic hand."
+            },
+            {
+              "effect": "Gain a bionic hand and +5 to each Space Marine skill.",
+              "skillGain": 5,
+              "allSkills": true
+            }
+          ]
+        }
+      ]
+    },
+    "Planetary Miner": {
+      "survival_attr": "Vigor",
+      "skills": [
+        "Mining",
+        "Construction",
+        "Melee",
+        "Plants"
+      ],
+      "titles": [
+        "Digger",
+        "Blaster",
+        "Foreman",
+        "Deep Driller"
+      ],
+      "events": [
+        {
+          "name": "Mine Collapse",
+          "range": [
+            1,
+            1
+          ],
+          "stages": [
+            {
+              "effect": "Trapped for days; gain Claustrophobia (Trait).",
+              "trait": "Claustrophobia"
+            },
+            {
+              "effect": "Find a Steel Pickaxe (Weapon)."
+            },
+            {
+              "effect": "Crushed leg (Lose Leg)."
+            },
+            {
+              "effect": "Gain a Bionic Leg and +5 to each Miner skill.",
+              "skillGain": 5,
+              "allSkills": true
+            }
+          ]
+        },
+        {
+          "name": "Deep Vein",
+          "range": [
+            2,
+            3
+          ],
+          "stages": [
+            {
+              "effect": "+5 Mining.",
+              "skillGain": 5,
+              "skill": "Mining"
+            },
+            {
+              "effect": "Gain a Mining Passion.",
+              "passion": "Mining"
+            },
+            {
+              "effect": "+10 Mining.",
+              "skillGain": 10,
+              "skill": "Mining"
+            },
+            {
+              "effect": "+10 Mining and a Mining Passion.",
+              "skillGain": 10,
+              "skill": "Mining",
+              "passion": "Mining"
+            }
+          ]
+        },
+        {
+          "name": "Tunnel Reinforcement",
+          "range": [
+            4,
+            5
+          ],
+          "stages": [
+            {
+              "effect": "+5 Construction.",
+              "skillGain": 5,
+              "skill": "Construction"
+            },
+            {
+              "effect": "Gain a Construction Passion.",
+              "passion": "Construction"
+            },
+            {
+              "effect": "+10 Construction.",
+              "skillGain": 10,
+              "skill": "Construction"
+            },
+            {
+              "effect": "+10 Construction and a Construction Passion.",
+              "skillGain": 10,
+              "skill": "Construction",
+              "passion": "Construction"
+            }
+          ]
+        },
+        {
+          "name": "Hydroponics Pilot",
+          "range": [
+            6,
+            7
+          ],
+          "stages": [
+            {
+              "effect": "+5 Plants.",
+              "skillGain": 5,
+              "skill": "Plants"
+            },
+            {
+              "effect": "Gain a Plants Passion.",
+              "passion": "Plants"
+            },
+            {
+              "effect": "+10 Plants.",
+              "skillGain": 10,
+              "skill": "Plants"
+            },
+            {
+              "effect": "+10 Plants and a Plants Passion.",
+              "skillGain": 10,
+              "skill": "Plants",
+              "passion": "Plants"
+            }
+          ]
+        },
+        {
+          "name": "Wildlife Lookout",
+          "range": [
+            8,
+            9
+          ],
+          "stages": [
+            {
+              "effect": "+5 Shooting.",
+              "skillGain": 5,
+              "skill": "Shooting"
+            },
+            {
+              "effect": "Gain a Shooting Passion.",
+              "passion": "Shooting"
+            },
+            {
+              "effect": "+10 Shooting.",
+              "skillGain": 10,
+              "skill": "Shooting"
+            },
+            {
+              "effect": "+10 Shooting and a Shooting Passion.",
+              "skillGain": 10,
+              "skill": "Shooting",
+              "passion": "Shooting"
+            }
+          ]
+        },
+        {
+          "name": "Motherlode",
+          "range": [
+            10,
+            10
+          ],
+          "stages": [
+            {
+              "effect": "Gain Tough (Trait).",
+              "trait": "Tough"
+            },
+            {
+              "effect": "Lose your right leg."
+            },
+            {
+              "effect": "Gain a Prosthetic Leg."
+            },
+            {
+              "effect": "Gain a Bionic Leg and +5 to each Miner skill.",
+              "skillGain": 5,
+              "allSkills": true
+            }
+          ]
+        }
+      ]
+    },
+    "Assassin": {
+      "survival_attr": "Dexterity",
+      "skills": [
+        "Shooting",
+        "Melee",
+        "Crafting",
+        "Social"
+      ],
+      "titles": [
+        "Killer",
+        "Hitman",
+        "Slayer",
+        "Reaper"
+      ],
+      "events": [
+        {
+          "name": "Hunted",
+          "range": [
+            1,
+            1
+          ],
+          "stages": [
+            {
+              "effect": "Hunters are everywhere; gain Nervous (Trait).",
+              "trait": "Nervous"
+            },
+            {
+              "effect": "Keep a Plasteel Knife from a target."
+            },
+            {
+              "effect": "Lose your left arm escaping a trap."
+            },
+            {
+              "effect": "Gain a Bionic Arm and +5 to each Assassin skill.",
+              "skillGain": 5,
+              "allSkills": true
+            }
+          ]
+        },
+        {
+          "name": "Contract",
+          "range": [
+            2,
+            3
+          ],
+          "stages": [
+            {
+              "effect": "+5 Shooting.",
+              "skillGain": 5,
+              "skill": "Shooting"
+            },
+            {
+              "effect": "Gain a Shooting Passion.",
+              "passion": "Shooting"
+            },
+            {
+              "effect": "+10 Shooting.",
+              "skillGain": 10,
+              "skill": "Shooting"
+            },
+            {
+              "effect": "+10 Shooting and a Shooting Passion.",
+              "skillGain": 10,
+              "skill": "Shooting",
+              "passion": "Shooting"
+            }
+          ]
+        },
+        {
+          "name": "Close Work",
+          "range": [
+            4,
+            5
+          ],
+          "stages": [
+            {
+              "effect": "+5 Melee.",
+              "skillGain": 5,
+              "skill": "Melee"
+            },
+            {
+              "effect": "Gain a Melee Passion.",
+              "passion": "Melee"
+            },
+            {
+              "effect": "+10 Melee.",
+              "skillGain": 10,
+              "skill": "Melee"
+            },
+            {
+              "effect": "+10 Melee and a Melee Passion.",
+              "skillGain": 10,
+              "skill": "Melee",
+              "passion": "Melee"
+            }
+          ]
+        },
+        {
+          "name": "Black Market Tools",
+          "range": [
+            6,
+            7
+          ],
+          "stages": [
+            {
+              "effect": "+5 Crafting.",
+              "skillGain": 5,
+              "skill": "Crafting"
+            },
+            {
+              "effect": "Gain a Crafting Passion.",
+              "passion": "Crafting"
+            },
+            {
+              "effect": "+10 Crafting.",
+              "skillGain": 10,
+              "skill": "Crafting"
+            },
+            {
+              "effect": "+10 Crafting and a Crafting Passion.",
+              "skillGain": 10,
+              "skill": "Crafting",
+              "passion": "Crafting"
+            }
+          ]
+        },
+        {
+          "name": "Social Integration",
+          "range": [
+            8,
+            9
+          ],
+          "stages": [
+            {
+              "effect": "+5 Social.",
+              "skillGain": 5,
+              "skill": "Social"
+            },
+            {
+              "effect": "Gain a Social Passion.",
+              "passion": "Social"
+            },
+            {
+              "effect": "+10 Social.",
+              "skillGain": 10,
+              "skill": "Social"
+            },
+            {
+              "effect": "+10 Social and a Social Passion.",
+              "skillGain": 10,
+              "skill": "Social",
+              "passion": "Social"
+            }
+          ]
+        },
+        {
+          "name": "Legend",
+          "range": [
+            10,
+            10
+          ],
+          "stages": [
+            {
+              "effect": "Gain Bloodlust (Trait).",
+              "trait": "Bloodlust"
+            },
+            {
+              "effect": "Lose your right arm in a duel."
+            },
+            {
+              "effect": "Gain a Prosthetic Arm."
+            },
+            {
+              "effect": "Gain a Bionic Arm and +5 to each Assassin skill.",
+              "skillGain": 5,
+              "allSkills": true
+            }
+          ]
+        }
+      ]
+    },
+    "Drifter": {
+      "survival_attr": "Dexterity",
+      "skills": [
+        "Social",
+        "Melee",
+        "Plants",
+        "Construction"
+      ],
+      "titles": [
+        "Vagabond",
+        "Wanderer",
+        "Traveler",
+        "Cosmopolitan"
+      ],
+      "events": [
+        {
+          "name": "Mugged",
+          "range": [
+            1,
+            1
+          ],
+          "stages": [
+            {
+              "effect": "Beaten badly; gain Wimp (Trait).",
+              "trait": "Wimp"
+            },
+            {
+              "effect": "Keep a Shiv used for defense."
+            },
+            {
+              "effect": "Lose your left eye in a brawl."
+            },
+            {
+              "effect": "Gain a Bionic Eye and +5 to each Drifter skill.",
+              "skillGain": 5,
+              "allSkills": true
+            }
+          ]
+        },
+        {
+          "name": "Scavenged Tools",
+          "range": [
+            2,
+            3
+          ],
+          "stages": [
+            {
+              "effect": "+5 Construction.",
+              "skillGain": 5,
+              "skill": "Construction"
+            },
+            {
+              "effect": "Gain a Construction Passion.",
+              "passion": "Construction"
+            },
+            {
+              "effect": "+10 Construction.",
+              "skillGain": 10,
+              "skill": "Construction"
+            },
+            {
+              "effect": "+10 Construction and a Construction Passion.",
+              "skillGain": 10,
+              "skill": "Construction",
+              "passion": "Construction"
+            }
+          ]
+        },
+        {
+          "name": "Farmhand for Hire",
+          "range": [
+            4,
+            5
+          ],
+          "stages": [
+            {
+              "effect": "+5 Plants.",
+              "skillGain": 5,
+              "skill": "Plants"
+            },
+            {
+              "effect": "Gain a Plants Passion.",
+              "passion": "Plants"
+            },
+            {
+              "effect": "+10 Plants.",
+              "skillGain": 10,
+              "skill": "Plants"
+            },
+            {
+              "effect": "+10 Plants and a Plants Passion.",
+              "skillGain": 10,
+              "skill": "Plants",
+              "passion": "Plants"
+            }
+          ]
+        },
+        {
+          "name": "Streetwise",
+          "range": [
+            6,
+            7
+          ],
+          "stages": [
+            {
+              "effect": "+5 Social.",
+              "skillGain": 5,
+              "skill": "Social"
+            },
+            {
+              "effect": "Gain a Social Passion.",
+              "passion": "Social"
+            },
+            {
+              "effect": "+10 Social.",
+              "skillGain": 10,
+              "skill": "Social"
+            },
+            {
+              "effect": "+10 Social and a Social Passion.",
+              "skillGain": 10,
+              "skill": "Social",
+              "passion": "Social"
+            }
+          ]
+        },
+        {
+          "name": "Bar Brawls",
+          "range": [
+            8,
+            9
+          ],
+          "stages": [
+            {
+              "effect": "+5 Melee.",
+              "skillGain": 5,
+              "skill": "Melee"
+            },
+            {
+              "effect": "Gain a Melee Passion.",
+              "passion": "Melee"
+            },
+            {
+              "effect": "+10 Melee.",
+              "skillGain": 10,
+              "skill": "Melee"
+            },
+            {
+              "effect": "+10 Melee and a Melee Passion.",
+              "skillGain": 10,
+              "skill": "Melee",
+              "passion": "Melee"
+            }
+          ]
+        },
+        {
+          "name": "Fortune",
+          "range": [
+            10,
+            10
+          ],
+          "stages": [
+            {
+              "effect": "Gain Beautiful (Trait) after a makeover.",
+              "trait": "Beautiful"
+            },
+            {
+              "effect": "Lose your right eye to infection."
+            },
+            {
+              "effect": "Gain a Prosthetic Eye."
+            },
+            {
+              "effect": "Gain a Bionic Eye and +5 to each Drifter skill.",
+              "skillGain": 5,
+              "allSkills": true
+            }
+          ]
+        }
+      ]
+    },
+    "Glitterworld Surgeon": {
+      "survival_attr": "Mind",
+      "skills": [
+        "Medical",
+        "Intellectual",
+        "Social",
+        "Crafting"
+      ],
+      "titles": [
+        "Intern",
+        "Resident",
+        "Specialist",
+        "Head Surgeon"
+      ],
+      "events": [
+        {
+          "name": "Malpractice",
+          "range": [
+            1,
+            1
+          ],
+          "stages": [
+            {
+              "effect": "Patient died; gain Exiled (Trait).",
+              "trait": "Exiled"
+            },
+            {
+              "effect": "Steal a Medkit before fleeing."
+            },
+            {
+              "effect": "Lose your left hand in a punishment ritual."
+            },
+            {
+              "effect": "Gain a Bionic Hand and +5 to each Surgeon skill.",
+              "skillGain": 5,
+              "allSkills": true
+            }
+          ]
+        },
+        {
+          "name": "Emergency Rotation",
+          "range": [
+            2,
+            3
+          ],
+          "stages": [
+            {
+              "effect": "+5 Medical.",
+              "skillGain": 5,
+              "skill": "Medical"
+            },
+            {
+              "effect": "Gain a Medical Passion.",
+              "passion": "Medical"
+            },
+            {
+              "effect": "+10 Medical.",
+              "skillGain": 10,
+              "skill": "Medical"
+            },
+            {
+              "effect": "+10 Medical and a Medical Passion.",
+              "skillGain": 10,
+              "skill": "Medical",
+              "passion": "Medical"
+            }
+          ]
+        },
+        {
+          "name": "Research Sabbatical",
+          "range": [
+            4,
+            5
+          ],
+          "stages": [
+            {
+              "effect": "+5 Intellectual.",
+              "skillGain": 5,
+              "skill": "Intellectual"
+            },
+            {
+              "effect": "Gain an Intellectual Passion.",
+              "passion": "Intellectual"
+            },
+            {
+              "effect": "+10 Intellectual.",
+              "skillGain": 10,
+              "skill": "Intellectual"
+            },
+            {
+              "effect": "+10 Intellectual and an Intellectual Passion.",
+              "skillGain": 10,
+              "skill": "Intellectual",
+              "passion": "Intellectual"
+            }
+          ]
+        },
+        {
+          "name": "Bedside Diplomacy",
+          "range": [
+            6,
+            7
+          ],
+          "stages": [
+            {
+              "effect": "+5 Social.",
+              "skillGain": 5,
+              "skill": "Social"
+            },
+            {
+              "effect": "Gain a Social Passion.",
+              "passion": "Social"
+            },
+            {
+              "effect": "+10 Social.",
+              "skillGain": 10,
+              "skill": "Social"
+            },
+            {
+              "effect": "+10 Social and a Social Passion.",
+              "skillGain": 10,
+              "skill": "Social",
+              "passion": "Social"
+            }
+          ]
+        },
+        {
+          "name": "Prototype Implants",
+          "range": [
+            8,
+            9
+          ],
+          "stages": [
+            {
+              "effect": "+5 Crafting.",
+              "skillGain": 5,
+              "skill": "Crafting"
+            },
+            {
+              "effect": "Gain a Crafting Passion.",
+              "passion": "Crafting"
+            },
+            {
+              "effect": "+10 Crafting.",
+              "skillGain": 10,
+              "skill": "Crafting"
+            },
+            {
+              "effect": "+10 Crafting and a Crafting Passion.",
+              "skillGain": 10,
+              "skill": "Crafting",
+              "passion": "Crafting"
+            }
+          ]
+        },
+        {
+          "name": "Breakthrough",
+          "range": [
+            10,
+            10
+          ],
+          "stages": [
+            {
+              "effect": "Gain Prostophile (Trait).",
+              "trait": "Prostophile"
+            },
+            {
+              "effect": "Lose your right hand to experiment."
+            },
+            {
+              "effect": "Gain a Prosthetic Hand."
+            },
+            {
+              "effect": "Gain a Bionic Hand and +5 to each Surgeon skill.",
+              "skillGain": 5,
+              "allSkills": true
+            }
+          ]
+        }
+      ]
+    },
+    "Starship Engineer": {
+      "survival_attr": "Mind",
+      "skills": [
+        "Construction",
+        "Intellectual",
+        "Crafting",
+        "Shooting"
+      ],
+      "titles": [
+        "Greasemonkey",
+        "Tech",
+        "Chief Engineer",
+        "Shipwright"
+      ],
+      "events": [
+        {
+          "name": "Reactor Leak",
+          "range": [
+            1,
+            1
+          ],
+          "stages": [
+            {
+              "effect": "Radiation burns; gain Sickly (Trait).",
+              "trait": "Sickly"
+            },
+            {
+              "effect": "Salvage a box of Components."
+            },
+            {
+              "effect": "Lose your left hand to plasma burn."
+            },
+            {
+              "effect": "Gain a Bionic Hand and +5 to each Engineer skill.",
+              "skillGain": 5,
+              "allSkills": true
+            }
+          ]
+        },
+        {
+          "name": "Jury-Rigging",
+          "range": [
+            2,
+            3
+          ],
+          "stages": [
+            {
+              "effect": "+5 Construction.",
+              "skillGain": 5,
+              "skill": "Construction"
+            },
+            {
+              "effect": "Gain a Construction Passion.",
+              "passion": "Construction"
+            },
+            {
+              "effect": "+10 Construction.",
+              "skillGain": 10,
+              "skill": "Construction"
+            },
+            {
+              "effect": "+10 Construction and a Construction Passion.",
+              "skillGain": 10,
+              "skill": "Construction",
+              "passion": "Construction"
+            }
+          ]
+        },
+        {
+          "name": "Sensor Arrays",
+          "range": [
+            4,
+            5
+          ],
+          "stages": [
+            {
+              "effect": "+5 Intellectual.",
+              "skillGain": 5,
+              "skill": "Intellectual"
+            },
+            {
+              "effect": "Gain an Intellectual Passion.",
+              "passion": "Intellectual"
+            },
+            {
+              "effect": "+10 Intellectual.",
+              "skillGain": 10,
+              "skill": "Intellectual"
+            },
+            {
+              "effect": "+10 Intellectual and an Intellectual Passion.",
+              "skillGain": 10,
+              "skill": "Intellectual",
+              "passion": "Intellectual"
+            }
+          ]
+        },
+        {
+          "name": "Fabrication",
+          "range": [
+            6,
+            7
+          ],
+          "stages": [
+            {
+              "effect": "+5 Crafting.",
+              "skillGain": 5,
+              "skill": "Crafting"
+            },
+            {
+              "effect": "Gain a Crafting Passion.",
+              "passion": "Crafting"
+            },
+            {
+              "effect": "+10 Crafting.",
+              "skillGain": 10,
+              "skill": "Crafting"
+            },
+            {
+              "effect": "+10 Crafting and a Crafting Passion.",
+              "skillGain": 10,
+              "skill": "Crafting",
+              "passion": "Crafting"
+            }
+          ]
+        },
+        {
+          "name": "Turret Calibration",
+          "range": [
+            8,
+            9
+          ],
+          "stages": [
+            {
+              "effect": "+5 Shooting.",
+              "skillGain": 5,
+              "skill": "Shooting"
+            },
+            {
+              "effect": "Gain a Shooting Passion.",
+              "passion": "Shooting"
+            },
+            {
+              "effect": "+10 Shooting.",
+              "skillGain": 10,
+              "skill": "Shooting"
+            },
+            {
+              "effect": "+10 Shooting and a Shooting Passion.",
+              "skillGain": 10,
+              "skill": "Shooting",
+              "passion": "Shooting"
+            }
+          ]
+        },
+        {
+          "name": "Archeotech Discovery",
+          "range": [
+            10,
+            10
+          ],
+          "stages": [
+            {
+              "effect": "Gain Transhumanist (Trait).",
+              "trait": "Transhumanist"
+            },
+            {
+              "effect": "Lose your right hand to a security bot."
+            },
+            {
+              "effect": "Gain a Prosthetic Hand."
+            },
+            {
+              "effect": "Gain a Bionic Hand and +5 to each Engineer skill.",
+              "skillGain": 5,
+              "allSkills": true
+            }
+          ]
+        }
+      ]
+    },
+    "Diplomat": {
+      "survival_attr": "Spirit",
+      "skills": [
+        "Social",
+        "Intellectual",
+        "Melee",
+        "Artistic"
+      ],
+      "titles": [
+        "Envoy",
+        "Consul",
+        "Ambassador",
+        "High Chancellor"
+      ],
+      "events": [
+        {
+          "name": "International Scandal",
+          "range": [
+            1,
+            1
+          ],
+          "stages": [
+            {
+              "effect": "Disgraced; gain Staggeringly Ugly (Trait - Reputation).",
+              "trait": "Staggeringly Ugly"
+            },
+            {
+              "effect": "Keep a Fine Suit from your old life."
+            },
+            {
+              "effect": "Lose your jaw/tongue (cannot speak)."
+            },
+            {
+              "effect": "Gain a Bionic Jaw and +5 to each Diplomat skill.",
+              "skillGain": 5,
+              "allSkills": true
+            }
+          ]
+        },
+        {
+          "name": "Treaty Negotiation",
+          "range": [
+            2,
+            3
+          ],
+          "stages": [
+            {
+              "effect": "+5 Social.",
+              "skillGain": 5,
+              "skill": "Social"
+            },
+            {
+              "effect": "Gain a Social Passion.",
+              "passion": "Social"
+            },
+            {
+              "effect": "+10 Social.",
+              "skillGain": 10,
+              "skill": "Social"
+            },
+            {
+              "effect": "+10 Social and a Social Passion.",
+              "skillGain": 10,
+              "skill": "Social",
+              "passion": "Social"
+            }
+          ]
+        },
+        {
+          "name": "Legal Studies",
+          "range": [
+            4,
+            5
+          ],
+          "stages": [
+            {
+              "effect": "+5 Intellectual.",
+              "skillGain": 5,
+              "skill": "Intellectual"
+            },
+            {
+              "effect": "Gain an Intellectual Passion.",
+              "passion": "Intellectual"
+            },
+            {
+              "effect": "+10 Intellectual.",
+              "skillGain": 10,
+              "skill": "Intellectual"
+            },
+            {
+              "effect": "+10 Intellectual and an Intellectual Passion.",
+              "skillGain": 10,
+              "skill": "Intellectual",
+              "passion": "Intellectual"
+            }
+          ]
+        },
+        {
+          "name": "Honor Duels",
+          "range": [
+            6,
+            7
+          ],
+          "stages": [
+            {
+              "effect": "+5 Melee.",
+              "skillGain": 5,
+              "skill": "Melee"
+            },
+            {
+              "effect": "Gain a Melee Passion.",
+              "passion": "Melee"
+            },
+            {
+              "effect": "+10 Melee.",
+              "skillGain": 10,
+              "skill": "Melee"
+            },
+            {
+              "effect": "+10 Melee and a Melee Passion.",
+              "skillGain": 10,
+              "skill": "Melee",
+              "passion": "Melee"
+            }
+          ]
+        },
+        {
+          "name": "Cultural Exchange",
+          "range": [
+            8,
+            9
+          ],
+          "stages": [
+            {
+              "effect": "+5 Artistic.",
+              "skillGain": 5,
+              "skill": "Artistic"
+            },
+            {
+              "effect": "Gain an Artistic Passion.",
+              "passion": "Artistic"
+            },
+            {
+              "effect": "+10 Artistic.",
+              "skillGain": 10,
+              "skill": "Artistic"
+            },
+            {
+              "effect": "+10 Artistic and an Artistic Passion.",
+              "skillGain": 10,
+              "skill": "Artistic",
+              "passion": "Artistic"
+            }
+          ]
+        },
+        {
+          "name": "Peacebringer",
+          "range": [
+            10,
+            10
+          ],
+          "stages": [
+            {
+              "effect": "Gain Kind (Trait).",
+              "trait": "Kind"
+            },
+            {
+              "effect": "Lose your jaw to an assassin."
+            },
+            {
+              "effect": "Gain a Denture (Prosthetic)."
+            },
+            {
+              "effect": "Gain a Bionic Jaw and +5 to each Diplomat skill.",
+              "skillGain": 5,
+              "allSkills": true
+            }
+          ]
+        }
+      ]
+    },
+    "Tribal Elder": {
+      "survival_attr": "Spirit",
+      "skills": [
+        "Medical",
+        "Animals",
+        "Plants",
+        "Social"
+      ],
+      "titles": [
+        "Gatherer",
+        "Healer",
+        "Shaman",
+        "High Chieftain"
+      ],
+      "events": [
+        {
+          "name": "Raid",
+          "range": [
+            1,
+            1
+          ],
+          "stages": [
+            {
+              "effect": "Tribe wiped out; gain Depressive (Trait).",
+              "trait": "Depressive"
+            },
+            {
+              "effect": "Save a pouch of Herbal Medicine."
+            },
+            {
+              "effect": "Lose your left leg fleeing."
+            },
+            {
+              "effect": "Gain a Bionic Leg (Archeotech gift) and +5 to each Elder skill.",
+              "skillGain": 5,
+              "allSkills": true
+            }
+          ]
+        },
+        {
+          "name": "Herbalism",
+          "range": [
+            2,
+            3
+          ],
+          "stages": [
+            {
+              "effect": "+5 Medical.",
+              "skillGain": 5,
+              "skill": "Medical"
+            },
+            {
+              "effect": "Gain a Medical Passion.",
+              "passion": "Medical"
+            },
+            {
+              "effect": "+10 Medical.",
+              "skillGain": 10,
+              "skill": "Medical"
+            },
+            {
+              "effect": "+10 Medical and a Medical Passion.",
+              "skillGain": 10,
+              "skill": "Medical",
+              "passion": "Medical"
+            }
+          ]
+        },
+        {
+          "name": "Beast Taming",
+          "range": [
+            4,
+            5
+          ],
+          "stages": [
+            {
+              "effect": "+5 Animals.",
+              "skillGain": 5,
+              "skill": "Animals"
+            },
+            {
+              "effect": "Gain an Animals Passion.",
+              "passion": "Animals"
+            },
+            {
+              "effect": "+10 Animals.",
+              "skillGain": 10,
+              "skill": "Animals"
+            },
+            {
+              "effect": "+10 Animals and an Animals Passion.",
+              "skillGain": 10,
+              "skill": "Animals",
+              "passion": "Animals"
+            }
+          ]
+        },
+        {
+          "name": "Sacred Groves",
+          "range": [
+            6,
+            7
+          ],
+          "stages": [
+            {
+              "effect": "+5 Plants.",
+              "skillGain": 5,
+              "skill": "Plants"
+            },
+            {
+              "effect": "Gain a Plants Passion.",
+              "passion": "Plants"
+            },
+            {
+              "effect": "+10 Plants.",
+              "skillGain": 10,
+              "skill": "Plants"
+            },
+            {
+              "effect": "+10 Plants and a Plants Passion.",
+              "skillGain": 10,
+              "skill": "Plants",
+              "passion": "Plants"
+            }
+          ]
+        },
+        {
+          "name": "Council Meetings",
+          "range": [
+            8,
+            9
+          ],
+          "stages": [
+            {
+              "effect": "+5 Social.",
+              "skillGain": 5,
+              "skill": "Social"
+            },
+            {
+              "effect": "Gain a Social Passion.",
+              "passion": "Social"
+            },
+            {
+              "effect": "+10 Social.",
+              "skillGain": 10,
+              "skill": "Social"
+            },
+            {
+              "effect": "+10 Social and a Social Passion.",
+              "skillGain": 10,
+              "skill": "Social",
+              "passion": "Social"
+            }
+          ]
+        },
+        {
+          "name": "Spirit Vision",
+          "range": [
+            10,
+            10
+          ],
+          "stages": [
+            {
+              "effect": "Gain Psychic Sensitive (Neutral/Mixed trait)."
+            },
+            {
+              "effect": "Lose your right leg to a spirit beast."
+            },
+            {
+              "effect": "Gain a Peg Leg."
+            },
+            {
+              "effect": "Gain a Bionic Leg (Archeotech gift) and +5 to each Elder skill.",
+              "skillGain": 5,
+              "allSkills": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "positive_traits": [
+    {
+      "name": "Beautiful",
+      "range": [
+        1,
+        4
+      ]
+    },
+    {
+      "name": "Brawler",
+      "range": [
+        5,
+        8
+      ]
+    },
+    {
+      "name": "Cannibal",
+      "range": [
+        9,
+        12
+      ]
+    },
+    {
+      "name": "Fast Learner",
+      "range": [
+        13,
+        16
+      ]
+    },
+    {
+      "name": "Fast Walker",
+      "range": [
+        17,
+        20
+      ]
+    },
+    {
+      "name": "Great Memory",
+      "range": [
+        21,
+        24
+      ]
+    },
+    {
+      "name": "Hard Worker",
+      "range": [
+        25,
+        28
+      ]
+    },
+    {
+      "name": "Industrious",
+      "range": [
+        29,
+        32
+      ]
+    },
+    {
+      "name": "Iron-Willed",
+      "range": [
+        33,
+        36
+      ]
+    },
+    {
+      "name": "Jogger",
+      "range": [
+        37,
+        40
+      ]
+    },
+    {
+      "name": "Kind",
+      "range": [
+        41,
+        44
+      ]
+    },
+    {
+      "name": "Masochist",
+      "range": [
+        45,
+        48
+      ]
+    },
+    {
+      "name": "Nerves of Steel",
+      "range": [
+        49,
+        52
+      ]
+    },
+    {
+      "name": "Nimble",
+      "range": [
+        53,
+        56
+      ]
+    },
+    {
+      "name": "Optimist",
+      "range": [
+        57,
+        60
+      ]
+    },
+    {
+      "name": "Pretty",
+      "range": [
+        61,
+        64
+      ]
+    },
+    {
+      "name": "Prostophile",
+      "range": [
+        65,
+        68
+      ]
+    },
+    {
+      "name": "Psychopath",
+      "range": [
+        69,
+        72
+      ]
+    },
+    {
+      "name": "Quick Sleeper",
+      "range": [
+        73,
+        76
+      ]
+    },
+    {
+      "name": "Sanguine",
+      "range": [
+        77,
+        80
+      ]
+    },
+    {
+      "name": "Steadfast",
+      "range": [
+        81,
+        84
+      ]
+    },
+    {
+      "name": "Super-Immune",
+      "range": [
+        85,
+        88
+      ]
+    },
+    {
+      "name": "Too Smart",
+      "range": [
+        89,
+        92
+      ]
+    },
+    {
+      "name": "Tough",
+      "range": [
+        93,
+        96
+      ]
+    },
+    {
+      "name": "Player's Choice",
+      "range": [
+        97,
+        100
+      ]
+    }
+  ],
+  "negative_traits": [
+    {
+      "name": "Abrasive",
+      "range": [
+        1,
+        3
+      ]
+    },
+    {
+      "name": "Addicted",
+      "range": [
+        4,
+        6
+      ]
+    },
+    {
+      "name": "Annoying Voice",
+      "range": [
+        7,
+        9
+      ]
+    },
+    {
+      "name": "Body Purist",
+      "range": [
+        10,
+        12
+      ]
+    },
+    {
+      "name": "Chemical Fascination",
+      "range": [
+        13,
+        15
+      ]
+    },
+    {
+      "name": "Chemical Interest",
+      "range": [
+        16,
+        18
+      ]
+    },
+    {
+      "name": "Creepy Breathing",
+      "range": [
+        19,
+        21
+      ]
+    },
+    {
+      "name": "Depressive",
+      "range": [
+        22,
+        24
+      ]
+    },
+    {
+      "name": "Gourmand",
+      "range": [
+        25,
+        27
+      ]
+    },
+    {
+      "name": "Jealous",
+      "range": [
+        28,
+        30
+      ]
+    },
+    {
+      "name": "Lazy",
+      "range": [
+        31,
+        33
+      ]
+    },
+    {
+      "name": "Misandrist",
+      "range": [
+        34,
+        36
+      ]
+    },
+    {
+      "name": "Misogynist",
+      "range": [
+        37,
+        39
+      ]
+    },
+    {
+      "name": "Nervous",
+      "range": [
+        40,
+        42
+      ]
+    },
+    {
+      "name": "Neurotic",
+      "range": [
+        43,
+        45
+      ]
+    },
+    {
+      "name": "Pessimist",
+      "range": [
+        46,
+        48
+      ]
+    },
+    {
+      "name": "PTSD",
+      "range": [
+        49,
+        51
+      ]
+    },
+    {
+      "name": "Pyromaniac",
+      "range": [
+        52,
+        54
+      ]
+    },
+    {
+      "name": "Sickly",
+      "range": [
+        55,
+        57
+      ]
+    },
+    {
+      "name": "Slothful",
+      "range": [
+        58,
+        60
+      ]
+    },
+    {
+      "name": "Slow Learner",
+      "range": [
+        61,
+        63
+      ]
+    },
+    {
+      "name": "Slowpoke",
+      "range": [
+        64,
+        66
+      ]
+    },
+    {
+      "name": "Staggeringly Ugly",
+      "range": [
+        67,
+        69
+      ]
+    },
+    {
+      "name": "Teetotaler",
+      "range": [
+        70,
+        72
+      ]
+    },
+    {
+      "name": "Ugly",
+      "range": [
+        73,
+        75
+      ]
+    },
+    {
+      "name": "Very Neurotic",
+      "range": [
+        76,
+        78
+      ]
+    },
+    {
+      "name": "Volatile",
+      "range": [
+        79,
+        81
+      ]
+    },
+    {
+      "name": "Wimp",
+      "range": [
+        82,
+        84
+      ]
+    },
+    {
+      "name": "Player's Choice",
+      "range": [
+        85,
+        100
+      ]
+    }
+  ],
+  "arrivals": {
+    "Crashlanded": {
+      "tech": "Industrial 2",
+      "sharedLot": "Bolt-Action Rifle, Revolver, Plasteel Knife, Flak Vest, 30 Packaged Meals, Medkit (x3)"
+    },
+    "Rich Explorer": {
+      "tech": "Spacer 1",
+      "sharedLot": "Charge Rifle, Glitterworld Medicine (x5), Gold (200), Auto-Turret Blueprint"
+    },
+    "Lost Tribe": {
+      "tech": "Neolithic 4 (Max)",
+      "sharedLot": "Recurve Bow (x2), Ikwa (x2), Pila (x1), Pemmican (100), Herbal Medicine (x10)"
+    },
+    "Naked Brutality": {
+      "tech": "Neolithic 1",
+      "sharedLot": "None (start with 0 Food and bare hands)"
+    }
+  },
+  "mixed": [
+    "Ascetic",
+    "Asexual",
+    "Bisexual",
+    "Bloodlust",
+    "Careful Shooter",
+    "Gay",
+    "Night Owl",
+    "Nudist",
+    "Psychic Sensitive",
+    "Psychically Deaf",
+    "Psychically Dull",
+    "Undergrounder"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "minor": [
+    "Cargo Pods (Food)",
+    "Cargo Pods (Materials)",
+    "Wanderer Joins",
+    "Eclipse",
+    "Solar Flare",
+    "Mad Animal",
+    "Visitor Group",
+    "Trade Caravan",
+    "Quest Offer",
+    "Inspiration"
+  ],
+  "major": [
+    "Raid (Tribal)",
+    "Raid (Pirate)",
+    "Manhunter Pack",
+    "Toxic Fallout",
+    "Cold Snap",
+    "Heat Wave",
+    "Infestation",
+    "Psychic Drone",
+    "Peace Talks",
+    "Prisoner Escape"
+  ],
+  "extreme": [
+    "Raid (Mechanoid)",
+    "Raid (Siege)",
+    "Volcanic Winter",
+    "Mass Animal Insanity",
+    "Defoliator Ship",
+    "Insect Hive Emergence"
+  ]
+}

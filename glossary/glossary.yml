@@ -16,7 +16,7 @@ terms:
   - term: Impaired
     definition: Major disadvantage; roll 3d10 and keep the lowest 2.
   - term: Inspiration Point
-    definition: A point spent to reroll, add a die, or reduce Stress.
+    definition: Bank a Twist to reroll a die, add 1d6 or grant Edge or Bane at the timing in Chapter 1.
   - term: Mental Break
     definition: A consequence of high Stress resolved by a Panic Check.
   - term: Panic Check
@@ -39,3 +39,48 @@ terms:
     definition: The result band: Struggle, Success, or Triumph.
   - term: Twist of Fate
     definition: Positive Story Die effect when the Story Die shows 1.
+
+  - term: Colonist Roll
+    definition: See Skill Check.
+
+  - term: Complication
+    definition: Negative Story Die effect when the Story Die shows 10.
+
+  - term: Defense Points (DP)
+    definition: Spend from the remaining pool to protect the settlement. Maximum equals active Security after biome adjustments. Refresh at dawn.
+
+  - term: Lifepath
+    definition: Character creation using Childhoods and Careers.
+
+  - term: Mental Break Threshold
+    definition: At scene end, check for Panic if Stress increased and now meets or exceeds this personal threshold.
+
+  - term: Need
+    definition: Core survival requirement (Food, Rest, Recreation, Beauty, Comfort).
+
+  - term: Recruit
+    definition: A non-player colonist added via colony events.
+
+  - term: Research Points (RP)
+    definition: Progress points used to unlock technology.
+
+  - term: RimWorld RPG
+    definition: The tabletop game. RimWorld names its video game inspiration. A rimworld is a frontier planet.
+
+  - term: Skill Points
+    definition: Raw points in a skill (0–30).
+
+  - term: Struggle
+    definition: Tier 1 success with a major cost.
+
+  - term: Trait
+    definition: A defining advantage or drawback.
+
+  - term: Triumph
+    definition: Tier 3 critical success.
+
+  - term: Wealth Score
+    definition: Colony total used for raid scaling and recruit limits.
+
+  - term: Construction Points (CP)
+    definition: Work applied to a funded building or crafting project.
