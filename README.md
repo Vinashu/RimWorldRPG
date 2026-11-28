@@ -2,6 +2,8 @@
 # RimWorld RPG
 ### *A Tabletop Roleplaying Game of Survival, Drama, and Colony Management*
 
+**Finishing the game** · [Step-by-step completion plan](RPG_COMPLETION_PLAN.md) · [Project instructions and specialist skills](AGENTS.md)
+
 ![Version](https://img.shields.io/badge/version-0.2.0-blue.svg)
 ![Status](https://img.shields.io/badge/status-in%20development-orange.svg)
 ![License](https://img.shields.io/badge/license-MIT-green.svg)

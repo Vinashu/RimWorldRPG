@@ -1,0 +1,4 @@
+interface:
+  display_name: "RimWorld Expert"
+  short_description: "Check setting details and adapt colony dilemmas"
+  default_prompt: "Use $rimworld-expert to check this colony incident and adapt its consequences for tabletop play."
