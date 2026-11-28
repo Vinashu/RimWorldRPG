@@ -2,6 +2,8 @@
 # RimWorld RPG
 ### *A Tabletop Roleplaying Game of Survival, Drama, and Colony Management*
 
+**Finishing the game** · [Step-by-step completion plan](RPG_COMPLETION_PLAN.md) · [Project instructions and specialist skills](AGENTS.md)
+
 ![Version](https://img.shields.io/badge/version-0.2.0-blue.svg)
 ![Status](https://img.shields.io/badge/status-in%20development-orange.svg)
 ![License](https://img.shields.io/badge/license-MIT-green.svg)
@@ -59,6 +61,7 @@ The rules are divided into modular chapters:
 | **[Chapter 6: Colony Management](chapters/chapter_06_colony.md)** | Base building and work priorities. |
 | **[Chapter 7: The Rim](chapters/chapter_07_world.md)** | Biomes, Factions, and the Bestiary. |
 | **[Chapter 8: The Storyteller](chapters/chapter_08_storyteller.md)** | GM guide for running events and raids. |
+| **[Chapter 9: Greyhook Ridge](chapters/chapter_09_quickstart.md)** | A crash, two daylight events and a night threat for three to five colonists. |
 
 > *Note: Some chapters are currently being drafted and linked files may be placeholders.*
 
@@ -114,3 +117,9 @@ This project is a fan-made Tabletop RPG adaptation of **RimWorld**.
 > Portions of the materials used to create this content/mod are trademarks and/or copyrighted works of Ludeon Studios Inc. All rights reserved by Ludeon. This content/mod is not official and is not endorsed by Ludeon.
 
 This project is **non-commercial** and free to use. It is not affiliated with Ludeon Studios.
+
+## Run Greyhook Ridge
+
+Open the [print-ready PDF](output/pdf/Greyhook_Field_Packet.pdf) or the [HTML playtest packet](docs/greyhook.html) for the pregens, map, scenario, observation log and continuation sheets. [Balance results](playtest/BALANCE_RESULTS.md) record scripted and calculated evidence. The independent table is pending.
+
+Run `npm run build` to render both readers locally. The renderer ships with the repository and requires no network. Open `output/RimWorldRPG_Rulebook.html` inside the checkout, or serve `docs` as a static site (for example, `python -m http.server 8000 --directory docs`). The interactive sheets load local JSON over HTTP. Print the packet from the reader's Greyhook link.

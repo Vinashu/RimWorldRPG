@@ -12,14 +12,18 @@ let armorData = null;
 function updateHP() {
     const vigor = parseInt(document.getElementById('attr-vigor').value || 0);
     const maxHP = 15 + (vigor * 2);
-    document.getElementById('max-hp').innerText = maxHP;
-    // Assume current HP is full on Vigor change
-    document.getElementById('current-hp').innerText = maxHP;
-    document.getElementById('hp-bar').style.width = '100%';
+    const maximum = document.getElementById('max-hp');
+    const current = document.getElementById('current-hp');
+    const wasFull = Number(current.value) === Number(maximum.textContent);
+    maximum.textContent = maxHP;
+    current.max = maxHP;
+    current.value = wasFull ? maxHP : Math.min(maxHP, Math.max(0, Number(current.value) || 0));
+    document.getElementById('hp-bar').style.width = (100 * current.value / maxHP) + '%';
 }
 
 function updateSkillMod(input) {
-    const points = parseInt(input.value || 0);
+    const points = Math.min(30, Math.max(0, parseInt(input.value) || 0));
+    input.value = points;
     const modifier = Math.floor(points / 10);
     const modSpan = input.nextElementSibling;
     modSpan.innerText = '+' + modifier;

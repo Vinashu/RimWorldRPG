@@ -139,3 +139,36 @@ tr:nth-child(even) {
         page-break-inside: avoid;
     }
 }
+
+img { display: block; max-width: 100%; height: auto; margin: .8rem auto; }
+.table-scroll { max-width: 100%; overflow-x: auto; }
+nav ol { columns: 2; padding-inline-start: 1.5rem; }
+nav li { break-inside: avoid; }
+@media (max-width: 600px) {
+    body { padding: .85rem; overflow-wrap: anywhere; }
+    nav ol { columns: 1; }
+    th, td { padding: .35rem; }
+    h1 { font-size: 1.85rem; }
+    .table-scroll table { min-width: min(30rem, 140vw); }
+}
+@page { size: auto; margin: 15mm; }
+@media print {
+    nav { display: none; }
+    article:first-child h1:first-of-type, main > h1:first-of-type { break-before: auto; page-break-before: auto; }
+    #field-record { break-before: page !important; }
+    body { font-size: 10pt; line-height: 1.28; }
+    img { max-height: 68mm; width: auto; object-fit: contain; }
+    img[alt="The Crash Site"] { max-height: 115mm; }
+    .table-scroll { overflow: visible; }
+    table { break-inside: auto; page-break-inside: auto; }
+    tr, img { break-inside: avoid; }
+    th, td { padding: .25rem; }
+    h2, h3, h4 { margin: .8rem 0 .3rem; break-after: avoid; }
+}
+
+.pregen-card { border: 1px solid #888; padding: .75rem 1rem; margin: .8rem 0; }
+@media print {
+    .pregen-card { break-inside: avoid; }
+    .pregen-card img { float: right; max-width: 32%; max-height: 37mm; margin: 0 0 .25rem .5rem; }
+    .pregen-card::after { content: ""; clear: both; display: block; }
+}

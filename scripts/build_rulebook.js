@@ -106,8 +106,7 @@ function parseGlossaryYaml(text) {
 
 function loadGlossaryTerms() {
     if (!fs.existsSync(glossaryPath)) {
-        console.warn('Warning: glossary/glossary.yml not found. Glossary links will be skipped.');
-        return [];
+        throw new Error('Required glossary/glossary.yml is missing.');
     }
 
     const glossaryText = fs.readFileSync(glossaryPath, 'utf-8');
@@ -153,15 +152,11 @@ function replaceTerms(text, matcher) {
 
         const entry = matcher.termMap.get(match.toLowerCase());
         if (!entry) return match;
-        return `[${entry.term}](#${entry.anchor})`;
+        return `[${match}](#${entry.anchor})`;
     });
 }
 
 function replaceOutsideLinks(text, matcher) {
-    if (!matcher.regex) {
-        return text;
-    }
-
     const linkRegex = /!?\[[^\]]*\]\([^\)]*\)/g;
     let result = '';
     let lastIndex = 0;
@@ -169,7 +164,10 @@ function replaceOutsideLinks(text, matcher) {
 
     while ((match = linkRegex.exec(text))) {
         result += replaceTerms(text.slice(lastIndex, match.index), matcher);
-        result += match[0];
+        result += match[0].replace(/^(\[[^\]]*\])\((chapter_\d+_\w+)\.md(?:#([\w-]+))?\)$/, (_, label, chapter, section) => {
+            const anchor = section ? chapter + '--' + section : chapter;
+            return label + '(#' + anchor + ')';
+        });
         lastIndex = match.index + match[0].length;
     }
 
@@ -178,10 +176,6 @@ function replaceOutsideLinks(text, matcher) {
 }
 
 function linkifyInlineCode(line, matcher) {
-    if (!matcher.regex) {
-        return line;
-    }
-
     let result = '';
     let cursor = 0;
 
@@ -211,15 +205,12 @@ function linkifyInlineCode(line, matcher) {
     return result;
 }
 
-function linkifyMarkdown(markdown, matcher) {
-    if (!matcher.regex) {
-        return markdown;
-    }
-
+function linkifyMarkdown(markdown, matcher, chapter) {
     const lines = markdown.split('\n');
     let inFence = false;
     let fenceMarker = null;
 
+    const anchors = new Map();
     const processed = lines.map(line => {
         const trimmed = line.trim();
         const isFenceStart = !inFence && (trimmed.startsWith('```') || trimmed.startsWith('~~~'));
@@ -237,103 +228,73 @@ function linkifyMarkdown(markdown, matcher) {
             return line;
         }
 
-        return linkifyInlineCode(line, matcher);
+        const linkedLine = linkifyInlineCode(line, matcher);
+        const heading = /^(#{1,6})\s+(.+)$/.exec(trimmed);
+        if (heading) {
+            const section = heading[2].toLowerCase().replace(/[^\w -]/g, '').replace(/ /g, '-');
+            const anchor = heading[1] === '#' ? chapter : chapter + '--' + section;
+            const seen = anchors.get(anchor) || 0;
+            anchors.set(anchor, seen+1);
+            return '<div id="' + anchor + (seen ? '-'+(seen+1) : '') + '"></div>\n\n' + linkedLine;
+        }
+        return linkedLine;
     });
 
     return processed.join('\n');
 }
 
-function buildRulebook() {
-    console.log('Building Rulebook (Client-Side Rendering)...');
+const render = require('./vendor/markdown-it/markdown-it.min.js')({ html: true, breaks: true });
+const root = path.resolve(__dirname, '..');
+const docs = path.join(root,'docs');
+const css = fs.readFileSync(path.join(__dirname,cssFileName),'utf8');
+const matcher = buildTermMatcher(loadGlossaryTerms());
+const inlineBrief = /\[Art:[\s\S]*?\]\s*/gi;
+const source = file => fs.readFileSync(path.join(__dirname,file),'utf8').replace(/\r\n/g,'\n').replace(inlineBrief,'');
+const sections = chapters.map(file => {
+    const id = path.basename(file,'.md');
+    const markdown = source(file);
+    const title = markdown.match(/^# (.+)$/m)[1];
+    const content = id === 'ZZ_Glossary' ? '<div id="glossary"></div>\n\n'+markdown : linkifyMarkdown(markdown,matcher,id);
+    return {id:id==='ZZ_Glossary'?'glossary':id,title,html:render.render(content)};
+});
 
-    let fullMarkdown = '';
-    const glossaryTerms = loadGlossaryTerms();
-    const termMatcher = buildTermMatcher(glossaryTerms);
-
-    // Read and concatenate chapters
-    chapters.forEach(chapter => {
-        const filePath = path.join(__dirname, chapter);
-        if (fs.existsSync(filePath)) {
-            console.log(`Reading ${chapter}...`);
-            const content = fs.readFileSync(filePath, 'utf-8');
-            const shouldLinkify = !chapter.endsWith('ZZ_Glossary.md');
-            const processedContent = shouldLinkify ? linkifyMarkdown(content, termMatcher) : content;
-            fullMarkdown += processedContent + '\n\n';
-        } else {
-            console.warn(`Warning: ${chapter} not found.`);
-        }
+function copyAsset(file) {
+    const dest=path.join(docs,file);
+    fs.mkdirSync(path.dirname(dest),{recursive:true});
+    fs.copyFileSync(path.join(root,file),dest);
+}
+function publishImages(html, prefix) {
+    return html.replace(/src="\.\.\/((?:images|art)\/[^"]+)"/g,(_, file)=>{
+        copyAsset(file); return 'loading="lazy" src="'+prefix+file+'"';
     });
-
-    // Escape backticks and script tags for embedding in JS string
-    const escapedMarkdown = fullMarkdown
-        .replace(/\\/g, '\\\\')
-        .replace(/`/g, '\\`')
-        .replace(/\${/g, '\\${')
-        .replace(/<\/script>/g, '<\\/script>');
-
-    // Read CSS
-    let cssContent = '';
-    const cssPath = path.join(__dirname, cssFileName);
-    if (fs.existsSync(cssPath)) {
-        cssContent = fs.readFileSync(cssPath, 'utf-8');
-    } else {
-        console.warn('Warning: CSS file not found.');
-    }
-
-    // HTML Template with Client-Side Rendering
-    const finalHtml = `
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RimWorld RPG Rulebook</title>
-    <script src="https://cdn.jsdelivr.net/npm/markdown-it@14.0.0/dist/markdown-it.min.js"></script>
-    <style>
-        ${cssContent}
-        /* Loading state */
-        #content { display: none; }
-        #loading { text-align: center; padding: 2rem; color: #ff9800; }
-    </style>
-</head>
-<body>
-    <div id="loading">Loading Rulebook...</div>
-    <div id="content" class="container"></div>
-
-    <script>
-        // Initialize markdown-it
-        const md = window.markdownit({
-            html: true,
-            linkify: true,
-            typographer: true
-        });
-
-        // The full markdown content embedded directly
-        const markdownContent = \`${escapedMarkdown}\`;
-
-        // Render
-        document.getElementById('content').innerHTML = md.render(markdownContent);
-        
-        // Show content
-        document.getElementById('loading').style.display = 'none';
-        document.getElementById('content').style.display = 'block';
-    </script>
-</body>
-</html>
-    `;
-
-    // Write output
-    const outputPath = path.join(__dirname, outputFileName);
-    fs.writeFileSync(outputPath, finalHtml);
-    console.log(`Success! Rulebook generated at ${outputFileName}`);
-
-    // Copy to docs/index.html for GitHub Pages
-    const docsDir = path.join(__dirname, '../docs');
-    if (!fs.existsSync(docsDir)) {
-        fs.mkdirSync(docsDir, { recursive: true });
-    }
-    fs.copyFileSync(outputPath, path.join(docsDir, 'index.html'));
-    console.log('Copied to docs/index.html for GitHub Pages.');
+}
+function layout(title,nav,content) {
+    return '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+title+'</title><style>'+css+'</style></head><body><nav aria-label="Contents">'+nav+'</nav><main>'+content+'</main></body></html>\n';
+}
+function toolsNav(prefix,packet) {
+    return '<p><a href="'+packet+'">Print Greyhook and the observation sheets</a> · <a href="'+prefix+'sheets/character_sheet.html">Character sheet</a> · <a href="'+prefix+'sheets/base_sheet.html">Colony sheet</a></p>';
+}
+function tables(html) {
+    return html.replace(/<table>/g,'<div class="table-scroll" tabindex="0"><table>').replace(/<\/table>/g,'</table></div>');
+}
+fs.mkdirSync(docs,{recursive:true});
+for(const directory of ['sheets','data']) fs.cpSync(path.join(root,directory),path.join(docs,directory),{recursive:true});
+const chapterNav='<h2>RimWorld RPG</h2><ol>'+sections.map(s=>'<li><a href="#'+s.id+'">'+s.title+'</a></li>').join('')+'</ol>';
+for(const [dest,prefix,packet] of [[path.join(docs,'index.html'),'','greyhook.html'],[path.join(__dirname,outputFileName),'../','../docs/greyhook.html']]) {
+    const content=sections.map(s=>'<article>'+publishImages(s.html,prefix)+'</article>').join('\n');
+    fs.mkdirSync(path.dirname(dest),{recursive:true});
+    fs.writeFileSync(dest,layout('RimWorld RPG',chapterNav+toolsNav(prefix,packet),tables(content)));
 }
 
-buildRulebook();
+// Keep optional table references on paper when the full book is unavailable.
+const combat=source(chapters[3]);
+const injuries=combat.match(/### Major Injuries[\s\S]*?(\| d10 \| Injury \| Effect \|[\s\S]*?)\n\n/)[1];
+const packet=sections[8];
+const record=fs.readFileSync(path.join(root,'playtest/GREYHOOK_FIELD_PACKET.md'),'utf8');
+let handout=publishImages(packet.html,'').replace(/href="#(?!chapter_09_quickstart)([^"]+)"/g,'href="index.html#$1"');
+handout=handout.replace(/(<h3>(?:Marla Kade|Ivo Thorne|Sana Voss|Oren Pell|Tess Rook)[^<]*<\/h3>\s*<p>[\s\S]*?<\/p>)/g,
+    '<section class="pregen-card">$1<p>Current HP ______ &nbsp; Mood ______ &nbsp; Stress ______</p><p>Midday job ____________________ &nbsp; Dusk job ____________________</p></section>');
+const appendix=render.render('## Injury reference\n\n'+injuries+'\n\n'+record);
+const packetNav='<p><a href="index.html">Rulebook</a> · <a href="#field-record">Observation sheets</a> · <button onclick="window.print()">Print packet</button></p>';
+fs.writeFileSync(path.join(docs,'greyhook.html'),layout('Greyhook Ridge · Playtest packet',packetNav,tables(handout+appendix.replace('<h1>Greyhook Ridge field record','<h1 id="field-record">Greyhook Ridge field record'))));
+console.log('Built both rulebooks, the print packet, local art, data and sheets.');

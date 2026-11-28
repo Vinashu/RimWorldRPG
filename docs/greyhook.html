@@ -1,0 +1,898 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Greyhook Ridge · Playtest packet</title><style>/* Base Styles (Screen - Dark Mode) */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #e0e0e0;
+    background-color: #1a1a1a;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: #ff9800; /* RimWorld Orange */
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+}
+
+h1 {
+    border-bottom: 2px solid #ff9800;
+    padding-bottom: 0.5rem;
+    font-size: 2.5rem;
+}
+
+h2 {
+    border-bottom: 1px solid #555;
+    padding-bottom: 0.3rem;
+}
+
+a {
+    color: #64b5f6;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+code {
+    background-color: #333;
+    padding: 0.2rem 0.4rem;
+    border-radius: 4px;
+    font-family: 'Consolas', 'Monaco', monospace;
+}
+
+pre {
+    background-color: #333;
+    padding: 1rem;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+blockquote {
+    border-left: 4px solid #ff9800;
+    margin: 1rem 0;
+    padding-left: 1rem;
+    color: #bbb;
+    font-style: italic;
+    background-color: #252525;
+    padding: 1rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+}
+
+th, td {
+    border: 1px solid #444;
+    padding: 0.8rem;
+    text-align: left;
+}
+
+th {
+    background-color: #333;
+    color: #ff9800;
+}
+
+tr:nth-child(even) {
+    background-color: #222;
+}
+
+/* Print Styles (PDF) */
+@media print {
+    body {
+        background-color: white;
+        color: black;
+        max-width: 100%;
+        padding: 0;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        color: #000;
+        page-break-after: avoid;
+    }
+
+    h1 {
+        border-bottom: 2px solid #000;
+    }
+
+    a {
+        color: #000;
+        text-decoration: underline;
+    }
+
+    code, pre {
+        background-color: #f5f5f5;
+        border: 1px solid #ccc;
+        color: #000;
+    }
+
+    blockquote {
+        border-left: 4px solid #000;
+        color: #333;
+        background-color: transparent;
+    }
+
+    th {
+        background-color: #eee;
+        color: #000;
+        border: 1px solid #000;
+    }
+
+    td {
+        border: 1px solid #000;
+    }
+
+    tr:nth-child(even) {
+        background-color: transparent;
+    }
+
+    /* Page Breaks */
+    h1 {
+        page-break-before: always;
+    }
+    
+    /* Avoid breaking inside tables/blocks */
+    table, pre, blockquote {
+        page-break-inside: avoid;
+    }
+}
+
+img { display: block; max-width: 100%; height: auto; margin: .8rem auto; }
+.table-scroll { max-width: 100%; overflow-x: auto; }
+nav ol { columns: 2; padding-inline-start: 1.5rem; }
+nav li { break-inside: avoid; }
+@media (max-width: 600px) {
+    body { padding: .85rem; overflow-wrap: anywhere; }
+    nav ol { columns: 1; }
+    th, td { padding: .35rem; }
+    h1 { font-size: 1.85rem; }
+    .table-scroll table { min-width: min(30rem, 140vw); }
+}
+@page { size: auto; margin: 15mm; }
+@media print {
+    nav { display: none; }
+    article:first-child h1:first-of-type, main > h1:first-of-type { break-before: auto; page-break-before: auto; }
+    #field-record { break-before: page !important; }
+    body { font-size: 10pt; line-height: 1.28; }
+    img { max-height: 68mm; width: auto; object-fit: contain; }
+    img[alt="The Crash Site"] { max-height: 115mm; }
+    .table-scroll { overflow: visible; }
+    table { break-inside: auto; page-break-inside: auto; }
+    tr, img { break-inside: avoid; }
+    th, td { padding: .25rem; }
+    h2, h3, h4 { margin: .8rem 0 .3rem; break-after: avoid; }
+}
+
+.pregen-card { border: 1px solid #888; padding: .75rem 1rem; margin: .8rem 0; }
+@media print {
+    .pregen-card { break-inside: avoid; }
+    .pregen-card img { float: right; max-width: 32%; max-height: 37mm; margin: 0 0 .25rem .5rem; }
+    .pregen-card::after { content: ""; clear: both; display: block; }
+}
+</style></head><body><nav aria-label="Contents"><p><a href="index.html">Rulebook</a> · <a href="#field-record">Observation sheets</a> · <button onclick="window.print()">Print packet</button></p></nav><main><div id="chapter_09_quickstart"></div>
+<h1>Chapter 9: Greyhook Ridge</h1>
+<blockquote>
+<p><strong>Note</strong>: This quickstart uses simplified mechanics for one-session play. See Chapters 1–8 for full rules.</p>
+</blockquote>
+<hr>
+<div id="chapter_09_quickstart--quickstart-overview"></div>
+<h2>Quickstart Overview</h2>
+<p><strong>Premise</strong><br>
+Your shuttle breaks apart over a frozen-forest Rimworld. You crash near <strong>Greyhook Ridge</strong> with almost nothing. By dawn you <a href="index.html#need">need</a> two living colonists, a shelter you still hold, and either food or a basic defense.</p>
+<p><strong>One-Sentence Goal</strong><br>
+Survive the first night and secure a defensible foothold.</p>
+<p><strong>Session Details</strong></p>
+<ul>
+<li><strong>Session length</strong>: 2.5–4 hours</li>
+<li><strong>Players</strong>: 3–5 plus Storyteller</li>
+<li><strong>Tone</strong>: Survival drama, sudden violence, messy heroics</li>
+</ul>
+<p><strong>Core Systems Used (Quickstart)</strong></p>
+<ul>
+<li><a href="index.html#story-die">Story Die</a> (Twist / <a href="index.html#complication">Complication</a>)</li>
+<li>Tiers (<a href="index.html#struggle">Struggle</a> / Success / <a href="index.html#triumph">Triumph</a>)</li>
+<li><a href="index.html#edge">Edge</a>/<a href="index.html#bane">Bane</a> (Quickstart variant)</li>
+<li>Needs, Mood, <a href="index.html#stress">Stress</a> (light)</li>
+<li>Combat (AP and cover)</li>
+<li>Equipment and Market Value (light)</li>
+<li>Colony Day Loop (4 periods)</li>
+<li>Research and Build/Harvest/Hunt (light)</li>
+</ul>
+<hr>
+<div id="chapter_09_quickstart--quickstart-rules-simplified"></div>
+<h2>Quickstart Rules (Simplified)</h2>
+<div id="chapter_09_quickstart--dice-and-tiers"></div>
+<h3>Dice and Tiers</h3>
+<p><strong>When it applies</strong><br>
+Whenever a <a href="index.html#colonist">Colonist</a> attempts an action with an uncertain outcome.</p>
+<p><strong>How it works</strong></p>
+<ol>
+<li>Roll <strong>2d10</strong> (one <a href="index.html#base-die">Base Die</a>, one <strong>red <a href="index.html#story-die">Story Die</a></strong>).</li>
+<li>Add the relevant <strong><a href="index.html#attribute">Attribute</a></strong> and <strong><a href="index.html#skill-modifier">Skill Modifier</a></strong>.</li>
+<li>Compare the total to the Tier table.</li>
+</ol>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align:left">Result</th>
+<th style="text-align:left">Tier</th>
+<th style="text-align:left">Outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>11 or lower</strong></td>
+<td style="text-align:left"><strong><a href="index.html#struggle">Struggle</a></strong></td>
+<td style="text-align:left">You succeed with a major cost.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>12–16</strong></td>
+<td style="text-align:left"><strong>Success</strong></td>
+<td style="text-align:left">You succeed cleanly.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>17+</strong></td>
+<td style="text-align:left"><strong><a href="index.html#triumph">Triumph</a></strong></td>
+<td style="text-align:left">You succeed with extra benefits.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong><a href="index.html#edge">Edge</a> cases</strong></p>
+<ul>
+<li>Full rules are in <a href="index.html#chapter_01_core">Chapter 1: Core Mechanics</a> and <a href="index.html#chapter_03_skills_and_checks">Chapter 3: Skills &amp; Checks</a>.</li>
+</ul>
+<p><strong>Example: Dice and Tiers</strong><br>
+Sana rolls <strong>2d10 + Dexterity + Shooting</strong> and totals <strong>15</strong>. That is a <strong>Success</strong>.</p>
+<hr>
+<div id="chapter_09_quickstart--edge-and-bane-quickstart-variant"></div>
+<h3><a href="index.html#edge">Edge</a> and <a href="index.html#bane">Bane</a> (Quickstart Variant)</h3>
+<p><strong>When it applies</strong><br>
+When a circumstance gives a small advantage or disadvantage.</p>
+<p><strong>How it works</strong></p>
+<ul>
+<li><strong><a href="index.html#edge">Edge</a></strong>: Reroll <strong>either die once</strong> and keep the new result.</li>
+<li><strong><a href="index.html#bane">Bane</a></strong>: The Storyteller rerolls <strong>one die that looks too good</strong>, and you must keep the new result.</li>
+</ul>
+<p><strong><a href="index.html#edge">Edge</a> cases</strong></p>
+<ul>
+<li>This quickstart version is different from the full rules (see Chapter 1).</li>
+</ul>
+<p><strong>Example: <a href="index.html#edge">Edge</a> and <a href="index.html#bane">Bane</a></strong><br>
+Sana has <a href="index.html#edge">Edge</a> for high ground. She rerolls her <strong><a href="index.html#base-die">Base Die</a> 3</strong> and gets a <strong>7</strong>, improving her total.</p>
+<hr>
+<div id="chapter_09_quickstart--story-die-triggers"></div>
+<h3><a href="index.html#story-die">Story Die</a> Triggers</h3>
+<p><strong>When it applies</strong><br>
+After any roll that includes the red <a href="index.html#story-die">Story Die</a>.</p>
+<p><strong>How it works</strong></p>
+<ul>
+<li><strong><a href="index.html#story-die">Story Die</a> 1</strong>: <strong><a href="index.html#twist-of-fate">Twist of Fate</a></strong> (Inspiration, <a href="index.html#edge">Edge</a>, or a boon).</li>
+<li><strong><a href="index.html#story-die">Story Die</a> 10</strong>: <strong><a href="index.html#complication">Complication</a></strong> (<a href="index.html#bane">Bane</a>, <a href="index.html#stress">Stress</a>, or a new danger).</li>
+</ul>
+<p><strong>Example: <a href="index.html#story-die">Story Die</a></strong><br>
+Oren rolls a <strong>10</strong> on the <a href="index.html#story-die">Story Die</a>. He succeeds, but the Storyteller introduces a <a href="index.html#complication">Complication</a>.</p>
+<hr>
+<p><strong>Push at Greyhook.</strong> After seeing the dice, a player may mark 1 <a href="index.html#stress">Stress</a> and add 1d6 once. On a 1, resolve the action and make the light break roll if now at 3+ <a href="index.html#stress">Stress</a>. A final red 10 at 3+ <a href="index.html#stress">Stress</a> and a Push-triggered break on the same action produce only one break. At total 11, even a Push die of 1 reaches Success. Bank a red-1 Inspiration to reroll one die or add 1d6 on a later check, before choosing to Push.</p>
+<div id="chapter_09_quickstart--action-points-and-range-bands"></div>
+<h3>Action Points and Range Bands</h3>
+<p><strong>When it applies</strong><br>
+During combat.</p>
+<p><strong>How it works</strong></p>
+<ul>
+<li>Each <a href="index.html#colonist">Colonist</a> has <strong>4 AP</strong> per turn.</li>
+<li>Range Bands are <strong>Melee, Close, Medium, Far</strong>.</li>
+</ul>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align:left">Action</th>
+<th style="text-align:right">AP</th>
+<th style="text-align:left">Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Move</strong></td>
+<td style="text-align:right">1</td>
+<td style="text-align:left">Shift one band.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Attack</strong></td>
+<td style="text-align:right">2</td>
+<td style="text-align:left">Make a ranged or melee attack.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Take Cover</strong></td>
+<td style="text-align:right">1</td>
+<td style="text-align:left">Give attacks through this cover one <a href="index.html#bane">Bane</a>.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Use Item</strong></td>
+<td style="text-align:right">1</td>
+<td style="text-align:left">Reload, switch, or heal.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong><a href="index.html#edge">Edge</a> cases</strong></p>
+<ul>
+<li>Full combat rules are in <a href="index.html#chapter_04_combat_and_survival">Chapter 4: Survival &amp; Combat</a>.</li>
+</ul>
+<p><strong>Example: Action Points</strong><br>
+Marla spends <strong>1 AP</strong> to Move to Close range, <strong>1 AP</strong> to Take Cover, and <strong>2 AP</strong> to Attack.</p>
+<hr>
+<div id="chapter_09_quickstart--combat-damage"></div>
+<h3>Combat Damage</h3>
+<p><strong>When it applies</strong><br>
+After a successful attack roll.</p>
+<p><strong>How it works</strong></p>
+<ul>
+<li><strong><a href="index.html#struggle">Struggle</a></strong>: Half damage</li>
+<li><strong>Success</strong>: Full damage</li>
+<li><strong><a href="index.html#triumph">Triumph</a></strong>: Double damage and roll Major Injury if HP was lost</li>
+</ul>
+<p><strong><a href="index.html#edge">Edge</a> cases</strong></p>
+<ul>
+<li>Weapon stats are in <a href="index.html#chapter_05_equipment">Chapter 5: Equipment &amp; Economy</a>.</li>
+</ul>
+<p><strong>Example: Combat Damage</strong><br>
+A rifle deals <strong>6 damage</strong>. On a <strong><a href="index.html#triumph">Triumph</a></strong>, it deals <strong>12 damage</strong> before armor.</p>
+<hr>
+<p><strong>At the crash site.</strong> Everyone has four AP. Roll one d10 for opening side (6–10 colonists), unless the site sets it. Alternate whole turns, then finish any remaining actors. A solid hit uses printed Damage less Armor and flat reductions, minimum 0. For a <a href="index.html#struggle">Struggle</a> halve base Damage (round down) before Armour; for a <a href="index.html#triumph">Triumph</a> double it first. Marla, Sana and Oren use their knives at Melee, Damage 3 for 2 AP. Sana's rifle has Damage 6, reaches Far and uses 2 AP and one of her ten rounds per shot. At 0 HP mark a deadline max(1, Vigor) hours from the hit, halved for heart damage. Further damage reaching someone already at 0 kills them. Roll one Major Injury only when a <a href="index.html#triumph">Triumph</a> costs HP. At the patient's position, Field Tend costs 2 AP. On any tier stop the clock; <a href="index.html#struggle">Struggle</a> gives the rescuer 1 <a href="index.html#stress">Stress</a>, <a href="index.html#triumph">Triumph</a> restores 1 HP. A dose spent with the tend restores 1d8 HP. A Downed patient can act again after the encounter once above 0. Carry someone at your position one band for 2 AP; pay 1 more if engaged to leave safely.</p>
+<div id="chapter_09_quickstart--hp"></div>
+<h3>HP</h3>
+<p><strong>When it applies</strong><br>
+When tracking damage.</p>
+<p><strong>How it works</strong></p>
+<ul>
+<li><strong>HP = 15 + (Vigor × 2)</strong>.</li>
+<li>At <strong>0 HP</strong>, the <a href="index.html#colonist">colonist</a> is <strong>Downed</strong> and bleeding out.</li>
+</ul>
+<p><strong>Example: HP</strong><br>
+A <a href="index.html#colonist">colonist</a> with <strong>Vigor +1</strong> has <strong>17 HP</strong>.</p>
+<hr>
+<div id="chapter_09_quickstart--pregenerated-colonists-35"></div>
+<h2>Pregenerated Colonists (3–5)</h2>
+<p>Use short stat blocks to keep play fast.</p>
+<div id="chapter_09_quickstart--marla-kade---tough-builder"></div>
+<section class="pregen-card"><h3>Marla Kade - Tough Builder</h3>
+<p><img loading="lazy" src="images/old/MarlaKade.png" alt="Marla Kade"><br>
+<strong>Attributes</strong>: Vigor +2, Mind +1, Dexterity 0, Spirit -1<br>
+<strong>HP</strong>: 19<br>
+<strong>Skills</strong>: Construction 30 (+3), Shooting 20 (+2), Medical 10 (+1)<br>
+<strong><a href="index.html#trait">Trait</a></strong>: Tough (reduce incoming HP damage by 1, minimum 0)<br>
+<strong>Incapable</strong>: Intellectual<br>
+<strong>Gear</strong>: Knife, simple toolkit, 1 medkit</p><p>Current HP ______ &nbsp; Mood ______ &nbsp; Stress ______</p><p>Midday job ____________________ &nbsp; Dusk job ____________________</p></section>
+<div id="chapter_09_quickstart--ivo-thorne---calm-medic"></div>
+<section class="pregen-card"><h3>Ivo Thorne - Calm Medic</h3>
+<p><img loading="lazy" src="images/old/IvoThorne.png" alt="Ivo Thorne"><br>
+<strong>Attributes</strong>: Mind +2, Spirit +1, Vigor 0, Dexterity -1<br>
+<strong>HP</strong>: 15<br>
+<strong>Skills</strong>: Medical 30 (+3), Cooking 20 (+2), Social 10 (+1)<br>
+<strong><a href="index.html#trait">Trait</a></strong>: Iron-Willed (campaign threshold 8; use the light rule today)<br>
+<strong>Incapable</strong>: Violence<br>
+<strong>Gear</strong>: 2 medkits, personal share of the common rations</p><p>Current HP ______ &nbsp; Mood ______ &nbsp; Stress ______</p><p>Midday job ____________________ &nbsp; Dusk job ____________________</p></section>
+<div id="chapter_09_quickstart--sana-voss---trigger-happy-hunter"></div>
+<section class="pregen-card"><h3>Sana Voss - Trigger-Happy Hunter</h3>
+<p><img loading="lazy" src="images/old/SanaVoss.png" alt="Sana Voss"><br>
+<strong>Attributes</strong>: Dexterity +2, Vigor +1, Mind 0, Spirit -1<br>
+<strong>HP</strong>: 17<br>
+<strong>Skills</strong>: Shooting 30 (+3), Animals 20 (+2), Melee 10 (+1)<br>
+<strong><a href="index.html#trait">Trait</a></strong>: Bloodlust (remove 1 <a href="index.html#stress">Stress</a> after killing an enemy)<br>
+<strong>Incapable</strong>: Artistic<br>
+<strong>Gear</strong>: Bolt-action rifle, 10 ammo, hunting knife</p><p>Current HP ______ &nbsp; Mood ______ &nbsp; Stress ______</p><p>Midday job ____________________ &nbsp; Dusk job ____________________</p></section>
+<div id="chapter_09_quickstart--oren-pell---smooth-talker-optional-4th"></div>
+<section class="pregen-card"><h3>Oren Pell - Smooth Talker (Optional 4th)</h3>
+<p><img loading="lazy" src="images/old/OrenPell.png" alt="Oren Pell"><br>
+<strong>Attributes</strong>: Spirit +2, Mind +1, Dexterity 0, Vigor -1<br>
+<strong>HP</strong>: 13<br>
+<strong>Skills</strong>: Social 30 (+3), Crafting 20 (+2), Cooking 10 (+1)<br>
+<strong><a href="index.html#trait">Trait</a></strong>: Kind (once a day use Social to remove 1 <a href="index.html#stress">Stress</a> from an ally)<br>
+<strong>Incapable</strong>: Hauling<br>
+<strong>Gear</strong>: Trade goods worth 20 Silver, knife</p><p>Current HP ______ &nbsp; Mood ______ &nbsp; Stress ______</p><p>Midday job ____________________ &nbsp; Dusk job ____________________</p></section>
+<div id="chapter_09_quickstart--tess-rook---scrappy-researcher-optional-5th"></div>
+<section class="pregen-card"><h3>Tess Rook - Scrappy Researcher (Optional 5th)</h3>
+<p><img loading="lazy" src="images/old/TessRook.png" alt="Tess Rook"><br>
+<strong>Attributes</strong>: Mind +2, Dexterity +1, Spirit 0, Vigor -1<br>
+<strong>HP</strong>: 13<br>
+<strong>Skills</strong>: Intellectual 30 (+3), Crafting 20 (+2), Shooting 10 (+1)<br>
+<strong><a href="index.html#trait">Trait</a></strong>: Nervous (campaign threshold 5; use the light rule today)<br>
+<strong>Incapable</strong>: Cooking<br>
+<strong>Gear</strong>: Datapad, improvised tools</p><p>Current HP ______ &nbsp; Mood ______ &nbsp; Stress ______</p><p>Midday job ____________________ &nbsp; Dusk job ____________________</p></section>
+<hr>
+<p>All unlisted skills begin at 0 (+0). Marla carries the shared toolkit, Sana carries the only starting gun, Ivo carries his two doses, and Marla carries one more. Personal gear is counted once. A basic Medkit used at this table is one Industrial dose.</p>
+<div id="chapter_09_quickstart--quick-skill-rule-pregens"></div>
+<h3>Quick Skill Rule (Pregens)</h3>
+<p><strong>When it applies</strong><br>
+When using pregen skill totals.</p>
+<p><strong>How it works</strong></p>
+<ul>
+<li><strong>30 points = +3</strong></li>
+<li><strong>20 points = +2</strong></li>
+<li><strong>10 points = +1</strong></li>
+</ul>
+<p><strong>Example: Quick Skill Rule</strong><br>
+Sana has <strong>Shooting 30</strong>, so she adds <strong>+3</strong> to Shooting rolls.</p>
+<hr>
+<div id="chapter_09_quickstart--day-loop-4-periods"></div>
+<h2>Day Loop (4 Periods)</h2>
+<div id="chapter_09_quickstart--periods-and-actions"></div>
+<h3>Periods and Actions</h3>
+<p><strong>When it applies</strong><br>
+Each in-game day.</p>
+<p><strong>How it works</strong></p>
+<ul>
+<li><strong>Dawn, Midday, Dusk, Night</strong>.</li>
+<li>Each <a href="index.html#colonist">colonist</a> chooses <strong>one major action per period</strong>.</li>
+</ul>
+<p><strong>Common Actions</strong></p>
+<ul>
+<li>Build Shelter (Construction)</li>
+<li>Gather Resources (Mining or Plants)</li>
+<li>Hunt (Shooting or Animals)</li>
+<li>Cook (Cooking)</li>
+<li>Treat Wounds (Medical)</li>
+<li>Research Basics (Intellectual)</li>
+<li>Scout (Dexterity + Plants/Animals)</li>
+<li>Social Support (Social)</li>
+</ul>
+<p><strong><a href="index.html#edge">Edge</a> cases</strong></p>
+<ul>
+<li>Full colony actions are in <a href="index.html#chapter_06_colony">Chapter 6: Colony Management</a>.</li>
+</ul>
+<p><strong>Example: Day Loop</strong><br>
+At Dawn, all three choose a site. At midday Marla prepares the frame, Sana hunts, and Ivo treats wounds. At Night, everyone sleeps.</p>
+<hr>
+<div id="chapter_09_quickstart--needs-mood-and-stress-light"></div>
+<h3>Needs, Mood, and <a href="index.html#stress">Stress</a> (Light)</h3>
+<p><strong>When it applies</strong><br>
+At the end of each period.</p>
+<p><strong>How it works</strong></p>
+<ul>
+<li>If a <a href="index.html#need">Need</a> is neglected, apply <strong>-1 Mood</strong>.</li>
+<li>If <strong>two or more</strong> Needs are neglected, apply <strong>+1 <a href="index.html#stress">Stress</a></strong>.</li>
+</ul>
+<p><strong>Example: Needs and Mood</strong><br>
+If the group skips Food and Rest in a period, each <a href="index.html#colonist">colonist</a> gains <strong>-1 Mood</strong> and <strong>+1 <a href="index.html#stress">Stress</a></strong>.</p>
+<hr>
+<div id="chapter_09_quickstart--mental-break-trigger-quickstart"></div>
+<h3><a href="index.html#mental-break">Mental Break</a> Trigger (Quickstart)</h3>
+<p><strong>When it applies</strong><br>
+When <a href="index.html#stress">Stress</a> accumulates quickly.</p>
+<p><strong>How it works</strong><br>
+At <strong>3 or more <a href="index.html#stress">Stress</a></strong>, a final red <strong>10</strong> or a <strong>1</strong> on a Push die triggers one light break after resolving the action.</p>
+<p><strong>Quick <a href="index.html#mental-break">Mental Break</a> Table (1d6)</strong></p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align:left">d6</th>
+<th style="text-align:left">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>1–2</strong></td>
+<td style="text-align:left">Wander / Shut Down</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>3–4</strong></td>
+<td style="text-align:left">Food Binge</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>5</strong></td>
+<td style="text-align:left">Berserk</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>6</strong></td>
+<td style="text-align:left">Sadistic / Destructive Outburst</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong><a href="index.html#edge">Edge</a> cases</strong></p>
+<ul>
+<li>Full <a href="index.html#mental-break">Mental Break</a> rules are in <a href="index.html#chapter_04_combat_and_survival">Chapter 4: Survival &amp; Combat</a>.</li>
+</ul>
+<p><strong>Example: <a href="index.html#mental-break">Mental Break</a></strong><br>
+Tess reaches <strong>3 <a href="index.html#stress">Stress</a></strong> and rolls a <strong><a href="index.html#story-die">Story Die</a> 10</strong> during a fight. She rolls <strong>1d6 = 5</strong> and goes <strong>Berserk</strong>.</p>
+<hr>
+<div id="chapter_09_quickstart--the-crash-site"></div>
+<h2>The Crash Site</h2>
+<div id="chapter_09_quickstart--the-map"></div>
+<h3>The Map</h3>
+<p><img loading="lazy" src="images/TheCrashSite.png" alt="The Crash Site"><br>
+A shallow valley beside <strong>Greyhook Ridge</strong> with a treeline to the west, a rock outcrop to the north, and a ruined shack to the east.</p>
+<hr>
+<div id="chapter_09_quickstart--starting-supplies"></div>
+<h3>Starting Supplies</h3>
+<p>Record <strong>two Meals and one bedroll per PC</strong>, 30 Silver, one unit of scrap and the gear already on the pregen cards. Start at Mood 0, <a href="index.html#stress">Stress</a> 0 and full listed HP. Keep the scrap at the ruin or spend it on the lean-to frame. Mark any later use in trade or a barricade. With five PCs add four Meals and two bedrolls over the core three, Oren's 20 Silver of trade goods and Tess's datapad. Sana still carries the only starting gun. One fresh barricade supplies one defensive cancellation against a solid hit, then is spent.</p>
+<div id="chapter_09_quickstart--the-first-choice-dawn"></div>
+<h3>The First Choice (Dawn)</h3>
+<p>Read aloud: <em>The shack has three walls and a roof. The woods start at its door. Up on the rocks you can see both trails; you can also feel the wind through your shirt. The sled has one piece of hull left.</em></p>
+<p>Tell the players both site effects. Everyone able to contribute rolls Construction, Plants or Animals for a specific job; a barred task can be exchanged for a legal contribution. Keep the best final tier once. A spectator can watch the trail. On <a href="index.html#struggle">Struggle</a> mark weak shelter, on Success sound shelter, on <a href="index.html#triumph">Triumph</a> sound shelter and one free barricade.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Site</th>
+<th>Payoff in weather</th>
+<th>Payoff at night</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Repair the ruin</td>
+<td>Intact roof protects everyone from the Weather Knife even on a <a href="index.html#struggle">Struggle</a>.</td>
+<td>Blind approach: opposition opens. Keep the scrap; spend it at dusk for one barricade or bargain with it.</td>
+</tr>
+<tr>
+<td>Build the lean-to</td>
+<td>Spend the scrap on the frame. Weak shelter needs one extra repair assignment before the storm.</td>
+<td>The lookout sees the arrival early. Take one preparation action (4 AP) before initiative, even if the group later retreats.</td>
+</tr>
+</tbody>
+</table></div>
+<div id="chapter_09_quickstart--scripted-events-use-2-of-3"></div>
+<h2>Scripted Events (Use 2 of 3)</h2>
+<p>At midday and dusk, each <a href="index.html#colonist">colonist</a> gets one job per period. An event occupies only the participants' jobs. Other workers can cook, hunt, repair a weak shelter (one assignment, automatic), build a barricade with the scrap, or rest. Hunting yields 1/2/4 Food by tier; cooking spends 2 Food for 2/3/4 Meals. Outputs are available next period. Announce which two events are in play before the second period. The third stays offstage.</p>
+<div id="chapter_09_quickstart--event-a---the-injured-wanderer-midday"></div>
+<h3>Event A - The Injured Wanderer (Midday)</h3>
+<p><em>A stranger sets a pistol on the ground and asks whether the shaking will stop before dark.</em> They have 0 HP, a one-hour clock, one industrial dose and a pistol (Damage 4, Close, 2 AP). One <a href="index.html#colonist">colonist</a> can Field Tend using Chapter 4 and give the stranger's dose. A saved guest shares a route around the pack or vouches for the colony at the standoff (one <a href="index.html#edge">Edge</a>). At dawn they offer a recruitment meeting. If refused, record their departure and lose that lead. If robbed, add the pistol and dose and mark −20 Goodwill with their home faction. A red 1 reveals 2 cached Meals. A red 10 brings the night threat one period closer: forfeit one preparation job of the group's choice.</p>
+<div id="chapter_09_quickstart--event-b---the-trader-with-bad-timing-dusk"></div>
+<h3>Event B - The Trader with Bad Timing (Dusk)</h3>
+<p>The caravan leaves after one worker's trade assignment. Fixed quickstart prices: 2 Meals for 10 Silver, 5 rifle rounds for 5, a heater for 20, one Industrial Medicine for 50. Sell unused scrap for 20 or Oren's goods for 20. A heater protects the occupied shelter through dawn. On red 1 during negotiation a turret blueprint costs 10 Silver; on red 10 the visitor attracts the finale's attention, giving the first opponent <a href="index.html#edge">Edge</a>. Ordinary posted purchases <a href="index.html#need">need</a> no roll.</p>
+<div id="chapter_09_quickstart--event-c---the-weather-knife-any-time"></div>
+<h3>Event C - The Weather Knife (Any Time)</h3>
+<p>Announce a storm before the next job. In weak unheated open shelter everyone marks +1 <a href="index.html#stress">Stress</a> and takes <a href="index.html#bane">Bane</a> on the next cooking or rest check. A working heater or the ruin's roof cancels this exposure. Someone may spend their job completing an emergency windbreak to protect one bedroll per PC. Record which job was lost.</p>
+<div id="chapter_09_quickstart--the-night-threat-finale"></div>
+<h2>The Night Threat (Finale)</h2>
+<p>At night pay two Meals per PC, assign one bedroll each, and run one finale. State a safe exit one band away before rolling. A character can carry a casualty through it with the Chapter 4 action. End when the opposition's demand is met, it withdraws or the last survivor leaves. A nonviolent PC can treat, carry, negotiate, open the pen or spend the barricade.</p>
+<div id="chapter_09_quickstart--option-1---manhunter-pack"></div>
+<h3>Option 1 - Manhunter Pack</h3>
+<p>Six feral dogs appear with three PCs, ten with five (two per PC). Only <strong>one pair</strong> reaches the camp at a time. Each dog has 17 HP, Armor 1, Vigor +1, Melee +1, attack 3 / Melee / 2 AP. Start the first pair at Close. The rest mill at the pen rather than gaining combat turns. A single <a href="index.html#colonist">colonist</a> with 4 AP can do both jobs. Each round choose to face the pair, divert the whole pack with two Meals, or spend two separate 2-AP actions opening the stock gate and ringing the far bell. Once both jobs are done the dogs follow the noise and leave, including reserves. If both active dogs flee or fall, the next pair enters next round. The pack breaks when half the original number leave or fall. A saved wanderer can perform one bell or gate job. A barricade can hold back a pair for one round instead of cancelling a hit.</p>
+<div id="chapter_09_quickstart--option-2---desperate-raiders"></div>
+<h3>Option 2 - Desperate Raiders</h3>
+<p>Two raiders arrive with three PCs, three with four, four with five. Use Tribal Warrior for the lookout (19 HP, Armor 0, Vigor +2, Melee +1, 4 / Melee / 2 AP). The others use Pirate Gunner (19 HP, Armor 2, Dexterity +2, Shooting +2, 4 / Close / 2 AP). They want four Meals, one unused scrap or 20 Silver. Pay and they leave. A Social check can settle on better terms: on <a href="index.html#struggle">Struggle</a> pay one listed demand but get tomorrow's route; on Success offer two Meals or 10 Silver; on <a href="index.html#triumph">Triumph</a> they withdraw in exchange for a future trade meeting. Their leader going Downed ends the exchange. If the colony retreats, the raiders take the uncarried stock and occupy the site. The people who escape can return to negotiate next day.</p>
+<div id="chapter_09_quickstart--victory-fallout-and-debrief"></div>
+<h2>Victory, Fallout, and Debrief</h2>
+<div id="chapter_09_quickstart--win-conditions"></div>
+<h3>Win Conditions</h3>
+<p>At dawn count living PCs, usable shelter, Meals and unspent barricades. The printed victory requires two living colonists and shelter plus either food or a basic defense. A held sound or weak shelter counts; an abandoned shelter belongs to whoever holds it. Record the outcome on any ending. A refugee camp with empty stores still gets another morning.</p>
+<div id="chapter_09_quickstart--rewards-light-campaign-hook"></div>
+<h3>Rewards (Light Campaign Hook)</h3>
+<p>On a win each survivor receives the one-time quickstart <strong>+10 points</strong> in a used, permitted skill up to 30. Redirect overflow to another used skill with room. This replaces the ordinary session XP award. Award <strong>50 RP</strong> to an earmarked project, usable when the colony has lab access. On any other outcome use Chapter 2's ordinary session award. Sana, who hunted with Shooting 30 and handled the pack with Animals 20, can advance Animals to 30. Keep actual HP, gear, <a href="index.html#stress">Stress</a>, current Mood, relationships and stock. For the next morning use normal periods, personal thresholds, Chapter 1 modifiers, Chapter 6 Wealth and recruitment. Choose a persona; escape remains optional.</p>
+<div id="chapter_09_quickstart--quickstart-overrides"></div>
+<h3>Quickstart overrides</h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>At this table</th>
+<th>On transfer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="index.html#edge">Edge</a>/<a href="index.html#bane">Bane</a> rerolls one d10 once; equal sources cancel. Only the final red face triggers. On the shared shelter roll resolve the chosen best die pair's red effect once; players break ties.</td>
+<td>Use Chapter 1's numeric and tier modifiers.</td>
+</tr>
+<tr>
+<td>At 3+ <a href="index.html#stress">Stress</a> and final red 10 or a Push die of 1 use the light break d6 once. Wander loses next action; binge spends 2 Meals; berserk or outburst costs the next action and gives a nearby ally 1 <a href="index.html#stress">Stress</a>. Reset <a href="index.html#stress">Stress</a> to 0 on completing the break.</td>
+<td>Record current <a href="index.html#stress">Stress</a> and switch to personal scene-end thresholds and Push timing.</td>
+</tr>
+<tr>
+<td>Check Needs once per period; neglect costs 1 Mood, two neglected Needs also cost 1 <a href="index.html#stress">Stress</a>. Resolve the two-Meal day only once at Night.</td>
+<td>Use the full daily Needs and Mood bands.</td>
+</tr>
+<tr>
+<td>The site check, posted prices, scripted forces and one-use barricade govern this crash.</td>
+<td>Convert each surviving barricade to one sandbag emplacement; transfer its spent state until dawn. Normal campaign XP resumes next session.</td>
+</tr>
+</tbody>
+</table></div>
+<div id="chapter_09_quickstart--storyteller-cheat-sheet"></div>
+<h2>Storyteller Cheat Sheet</h2>
+<p><strong>Pacing Outline</strong></p>
+<ol>
+<li>Dawn: crash, shelter decision</li>
+<li>Midday: first chosen event and jobs</li>
+<li>Dusk: second chosen event and last preparations</li>
+<li>Night: raid or manhunters</li>
+<li>Morning: aftermath and hook</li>
+</ol>
+<p><strong>Use the <a href="index.html#story-die">Story Die</a> Loudly</strong></p>
+<ul>
+<li><strong>1</strong>: Reward bravery, ingenuity, or kindness.</li>
+<li><strong>10</strong>: Force a hard choice or reveal a second-layer threat.</li>
+</ul>
+<hr>
+<div id="chapter_09_quickstart--what-to-take-into-tomorrow"></div>
+<h3>What to take into tomorrow</h3>
+<p>Ask each player what they protected and what job they left undone. Write down one debt, one person they want to see again and the first morning's assignments. A follow-up can start with a guest waiting for an answer while the cook counts the last Meals.</p>
+<h2>Injury reference</h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align:left">d10</th>
+<th style="text-align:left">Injury</th>
+<th style="text-align:left">Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>1–3</strong></td>
+<td style="text-align:left"><strong>Bleeding</strong></td>
+<td style="text-align:left">At the end of the injured character's own turn, lose <strong>1 HP</strong> until tended. At 0 HP use the bleed-out clock in its place. Outside turn order, allow urgent tending immediately. If the patient is left Bleeding, tick 1 HP per six seconds until tended or Downed.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>4</strong></td>
+<td style="text-align:left"><strong>Stunned</strong></td>
+<td style="text-align:left">Lose your next Action Turn (0 AP).</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>5</strong></td>
+<td style="text-align:left"><strong>Slowed</strong></td>
+<td style="text-align:left">Movement costs <strong>+1 AP</strong> for 1 hour.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>6</strong></td>
+<td style="text-align:left"><strong>Concussion</strong></td>
+<td style="text-align:left"><strong>Impaired</strong> on mental actions. Omit the Skill Modifier on those checks. Clears after the wound is tended and the patient completes a full rest.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>7</strong></td>
+<td style="text-align:left"><strong>Organ Damage (Lung)</strong></td>
+<td style="text-align:left">Two sources of Bane on Movement or Vigor checks that tax breathing.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>8</strong></td>
+<td style="text-align:left"><strong>Organ Damage (Heart)</strong></td>
+<td style="text-align:left">Bleed-out time reduced by half.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>9</strong></td>
+<td style="text-align:left"><strong>Eye/Ear Loss</strong></td>
+<td style="text-align:left">Record the lost eye or ear and use its permanent penalty below.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>10</strong></td>
+<td style="text-align:left"><strong>Severed Part</strong></td>
+<td style="text-align:left">Lose a limb. Roll <strong>1d4</strong>: (1) Hand, (2) Arm, (3) Leg, (4) Head (Instant death).</td>
+</tr>
+</tbody>
+</table></div>
+<h1 id="field-record">Greyhook Ridge field record</h1>
+<p><strong>For the Storyteller and observer.</strong> Print the quickstart, map, pregen pages and a fresh copy of this record for each table. Bring two differently coloured d10s per roller, a d6, pencils, and counters for Meals, scrap and the barricade. Give players the sheets for their own colonists and the map. Keep event and finale pages behind the screen. One person can keep time and record decisions while another runs the game.</p>
+<h2>Which game to run</h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Session</th>
+<th>Crew and situation</th>
+<th>What the observer does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First, designer-led</td>
+<td>Three players take Marla, Ivo and Sana. Prepare the pack, the wanderer and the storm. The players choose the site and their jobs.</td>
+<td>Time each scene, especially Ivo's last decision. Invite players to explain a choice after they make it.</td>
+</tr>
+<tr>
+<td>Second, independent</td>
+<td>Give a different Storyteller the five pregens, trader, wanderer and raider standoff. Let the Storyteller prepare from this packet alone.</td>
+<td>Record the time spent preparing. During play let the group use the rules, make a ruling or move on. Log any outside help verbatim.</td>
+</tr>
+<tr>
+<td>Follow-up</td>
+<td>Resume a real dawn sheet, including a defeat or retreat. Use the next-day prompts below.</td>
+<td>Record what carried over, who made an offer and which piece of information required a lookup.</td>
+</tr>
+<tr>
+<td>Advanced snapshots</td>
+<td>Use the ready ship and home fork separately from the continuing group's history.</td>
+<td>Label each snapshot and its starting state. Never enter its outcome as a naturally earned campaign event.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Timing goal:</strong> 150–240 minutes of play. As a planning allowance, allow 20 minutes for setup, 30 for the site, 55 for two events, 50 for the finale and 15 for dawn. Record elapsed minutes separately from breaks. Stop to resolve a question if table safety or enjoyment requires it. A party that gives up the camp has an ending worth recording.</p>
+<h2>Opening inventory and assignments</h2>
+<p>Revision or commit __________  Date __________  Observer __________  Storyteller __________<br>
+Designer / independent __________  Players _____  Prep minutes _____  Start _____  End _____  Break minutes _____</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Stock</th>
+<th style="text-align:right">Three PCs</th>
+<th style="text-align:right">Five PCs</th>
+<th>Dusk</th>
+<th>Dawn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ready Meals / bedrolls</td>
+<td style="text-align:right">6 / 3</td>
+<td style="text-align:right">10 / 5</td>
+<td>______</td>
+<td>______</td>
+</tr>
+<tr>
+<td>Raw Food / scrap</td>
+<td style="text-align:right">0 / 1</td>
+<td style="text-align:right">0 / 1</td>
+<td>______</td>
+<td>______</td>
+</tr>
+<tr>
+<td>Silver / sellable goods</td>
+<td style="text-align:right">30 / 0</td>
+<td style="text-align:right">30 / 20</td>
+<td>______</td>
+<td>______</td>
+</tr>
+<tr>
+<td>Industrial doses / rifle rounds</td>
+<td style="text-align:right">3 / 10</td>
+<td style="text-align:right">3 / 10</td>
+<td>______</td>
+<td>______</td>
+</tr>
+<tr>
+<td>Usable shelter / barricades</td>
+<td style="text-align:right">0 / 0</td>
+<td style="text-align:right">0 / 0</td>
+<td>______</td>
+<td>______</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Colonist</th>
+<th style="text-align:right">HP at start</th>
+<th>Midday job</th>
+<th>Dusk job</th>
+<th>Dawn HP / Mood / Stress / used skill</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Marla</td>
+<td style="text-align:right">19</td>
+<td>______</td>
+<td>______</td>
+<td>____________________</td>
+</tr>
+<tr>
+<td>Ivo</td>
+<td style="text-align:right">15</td>
+<td>______</td>
+<td>______</td>
+<td>____________________</td>
+</tr>
+<tr>
+<td>Sana</td>
+<td style="text-align:right">17</td>
+<td>______</td>
+<td>______</td>
+<td>____________________</td>
+</tr>
+<tr>
+<td>Oren (optional)</td>
+<td style="text-align:right">13</td>
+<td>______</td>
+<td>______</td>
+<td>____________________</td>
+</tr>
+<tr>
+<td>Tess (optional)</td>
+<td style="text-align:right">13</td>
+<td>______</td>
+<td>______</td>
+<td>____________________</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Observation log</h2>
+<p>Use one line per decision or lookup. Write the player's own reason when possible. Mark an unanswered question even if play continued. Add lines on the reverse.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Scene</th>
+<th>Actual minutes</th>
+<th>Who chose what? Alternative passed over</th>
+<th>Rule sought, minutes paused, ruling and consequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Crash and site</td>
+<td>_____</td>
+<td>____________________</td>
+<td>____________________</td>
+</tr>
+<tr>
+<td>First event</td>
+<td>_____</td>
+<td>____________________</td>
+<td>____________________</td>
+</tr>
+<tr>
+<td>Second event</td>
+<td>_____</td>
+<td>____________________</td>
+<td>____________________</td>
+</tr>
+<tr>
+<td>Finale</td>
+<td>_____</td>
+<td>____________________</td>
+<td>____________________</td>
+</tr>
+<tr>
+<td>Dawn</td>
+<td>_____</td>
+<td>____________________</td>
+<td>____________________</td>
+</tr>
+</tbody>
+</table></div>
+<p>Site and shelter tier __________  Events __________  Finale __________  Retreat route __________<br>
+Rounds _____  PC / enemy turns _____ / _____  Downed _____  Rescued _____  DP spent _____<br>
+Did a player have to watch without a meaningful option? Who, when and for how long? ____________________<br>
+Record a known total of 11 if it occurs: Stress before _____ Push or accept _____ die _____ consequence __________<br>
+Dawn: living _____ usable shelter _____ food _____ unspent defense _____ printed victory yes / no _____<br>
+Guest / goodwill / outstanding promise ____________________  Which goods or projects were lost? ____________________</p>
+<p><strong>Reconcile before closing.</strong> For each stock line add purchases and production, subtract conversions, meals eaten, deals and losses. Count light campaign rewards once. Record each survivor's used skill and new total, any redirected points, earmarked RP and one next-morning job. For a missed victory, use ordinary XP and keep the earned fiction and actual inventory. Ask someone other than the Storyteller to explain how the next day starts.</p>
+<h2>Questions after the decision</h2>
+<ol>
+<li>What did you expect the other site to give you?</li>
+<li>Which job did you leave undone to help the wanderer? Did you feel that cost at night?</li>
+<li>When your dice showed 11, what made you spend the Stress or live with the Struggle?</li>
+<li>Whose decision changed the finale? When did you want to act and have nothing useful to do?</li>
+<li>What do you want to do tomorrow? What will you give up to make room for it?</li>
+</ol>
+<p>Player and exact words __________________________________________________________________</p>
+<p>Rule that stalled play or made one approach automatic __________________________________________</p>
+<h2>Play the following morning</h2>
+<p>Copy the actual dawn record. Keep HP, injuries, Mood, Stress, gear, spent defenses, goodwill and outstanding promises. Process the dawn refresh, then assign three daytime jobs per capable colonist. A living stable PC with positive HP after the encounter can take a job their injuries permit. A full night's rest gives a stable survivor 1 HP. Where the camp was lost, mark the new location and give the survivors the opportunity to seek shelter or reopen talks.</p>
+<ul>
+<li><strong>Offer a place.</strong> If the wanderer lived, ask what would convince them to stay. Otherwise introduce a willing visitor at an appropriate opportunity. Recompute Wealth and check the recruit limit. Spend one work period. Highest available Social rolls Spirit + Social against neutral DC 13. An exact 13 starts Loyalty at 2. A 16 starts it at 3. A failed offer needs changed circumstances. Enter the actual roll, Loyalty and resulting Wealth.</li>
+<li><strong>Spend or save.</strong> Count raw Food separately. Spend 2 Food and one cooking period for 2/3/4 Meals, or keep it and assign the cook to a paying job. For a trade use the ordinary faction price table. Record tomorrow's ration consequence.</li>
+<li><strong>Advance someone.</strong> At the next ordinary session end allocate earned XP to a used, permitted skill with room. Record the starting points, award, Passion or trait adjustment and ending points. Ask the player which job the improvement makes attractive.</li>
+</ul>
+<p>Roll / recruitment outcome ____________________  Before / after stock ____________________<br>
+Recovery / next assignment ____________________  XP and next threshold ____________________</p>
+<h2>Separate advanced-colony snapshots</h2>
+<p>Use three living colonists, an operating lab, Industrial 2, route coordinates, three berths, completed hull and a drive at 30/30 CP. The materials and 100 chart RP are already paid. Give the crew six ready Meals. The builder has Construction 30 and another used skill below cap.</p>
+<ol>
+<li><strong>Earned departure.</strong> Ask who boards and who stays. On commitment spend six Meals. Try the same state with a Mind + Intellectual total of 11 and of 17. At 11 return to the pad at 25/30 drive CP, retain installed parts and repair 5 CP. At 17 reach the destination with a working relay. Record which remaining characters continue at home.</li>
+<li><strong>Stay for another quadrum.</strong> Reset to the identical ready state. Leave the Meals in stock and the ship available. Give the builder a choice between work on a recruit's room and another funded project. Assign the crew's next period, calculate the end-of-day food cost, and record when they want to reconsider departure.</li>
+</ol>
+<p>Which choice felt earned? ____________________  What did a setback cost? ____________________<br>
+Next project if the crew stays ____________________  Who owns that decision? ____________________</p>
+<p><strong>Release decision.</strong> Record the tested revision, actual duration, dawn arithmetic, next-day explanation and any stalled players. Prioritise a blocked scene, involuntary inactivity and a dominant tactic. List the owning chapter, proposed change and the same setup for a rerun. A future independent table supplies the timing and enjoyment evidence.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Finding / severity</th>
+<th>Chapter and change</th>
+<th>Rerun revision and observed outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>____________________</td>
+<td>____________________</td>
+<td>____________________</td>
+</tr>
+<tr>
+<td>____________________</td>
+<td>____________________</td>
+<td>____________________</td>
+</tr>
+</tbody>
+</table></div>
+</main></body></html>

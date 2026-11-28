@@ -1,0 +1,4 @@
+interface:
+  display_name: "Creative Writer"
+  short_description: "Write and revise fiction and playable RPG scenes"
+  default_prompt: "Use $creative-writer to revise this scene for voice, stakes, and continuity."

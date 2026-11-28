@@ -24,7 +24,7 @@ When evaluating the colony’s overall strength and comfort.
 * Wealth Score calculations are detailed later in this chapter.
 
 **Example: Base Stats**
-A colony has **2 Mini Turrets (5 each)** and **10 Stone Walls (1 each)**. Security = 10 + 10 = **20**. Their Wealth Score is calculated using the full rules below.
+A colony has **2 Mini Turrets (5 each)** and **10 Stone Walls (2 each)**. Security = 10 + 20 = **30**. Their Wealth Score is calculated using the full rules below.
 
 [Art: spot/ch06_base_stats_01.png
 Purpose: Visual overview of base stats: Security, Efficiency, Comfort, Wealth]
@@ -37,8 +37,8 @@ Purpose: Visual overview of base stats: Security, Efficiency, Comfort, Wealth]
 When tracking colony stockpiles and production.
 
 **How it works**
-Track five abstract resource categories:
-* **Food**: Meals, pemmican, raw meat/veg.
+Track raw Food separately from ready Meals. Keep Wood and any refined materials beside these stockpile categories.
+* **Food**: raw meat or vegetables; record prepared rations under Meals.
 * **Textile**: Leather, cloth, wool.
 * **Ore**: Steel, plasteel, gold.
 * **Components**: Machinery parts, electronics.
@@ -100,7 +100,7 @@ Make the listed Skill Check and apply the Tier result.
 | **Artistic** | **Spirit + Artistic** | **1 CP** | **3 CP** | **5 CP** |
 
 **Edge cases**
-* Skill checks follow [Chapter 3: Skills & Checks](chapter_03_skills_and_checks.md).
+* Skill checks follow [Chapter 3: Skills & Checks](chapter_03_skills_and_checks.md). Healing here takes a work period. A casualty with a running clock can receive [Field Tend immediately](chapter_04_combat_and_survival.md#death-and-downed).
 * Research progression is detailed later in this chapter.
 
 **Example: Daily Action**
@@ -108,25 +108,35 @@ Viper rolls **2d10 + Vigor + Construction** and totals **18**. That is **Tier 3*
 
 ---
 
+### Gathering and committing work
+
+Timber cutting (Mind + Plants) yields **10 / 20 / 30 Wood** by tier. In a treeless biome salvage driftwood or ruins for the same yield with one Bane. Mining gives the ordinary Ore yield or, at a special seam found by scanning, 1 / 2 / 3 of the named rare resource instead. A period gathering herbs (Mind + Plants) yields 1 / 2 / 3 Herbal Medicine at Neolithic 2. Salvaging wreckage (Dexterity + Crafting) yields 1 / 2 / 3 ordinary Components until the site's declared stock is gone. A purchase or quest supplies the remaining exotic materials. [Exchange units](chapter_05_equipment.md#market-value)
+
+At the start of a period assign each worker to one activity. Reserve materials once; goods harvested this period are available **next** period. Pool independent builders' CP on one job, or use one lead and helper for one yield. Carry unused project CP to the next period on that project. Excess at completion expires unless the colony declared a second eligible, funded job before rolling. If interrupted before resolution, keep the reservation and prior CP, gain no new CP, and resume later. A full night's rest occupies Night.
+
+A **lean-to** costs 10 Wood and 5 CP, houses three sleepers out of weather and has zero Wealth or DP. The Barracks supplies permanent sleeping spots and its listed Wealth. A powered Workshop adds 1 CP per Crafting or Building period worked there. A powered Research Lab adds 1 RP per research period. Both function at baseline without power. A Lab includes its bench. A Kitchen lets the cook ignore the first food-related Complication each day, a Hospital adds its listed Medical bonus, and a private bedroom or Rec Room cancels one Comfort-related Stress per occupant per night. A research project costs its target level times the category rate. Buy levels in order within a category; finishing the previous category's final level opens level 1 of the next. Arrival levels are usable immediately. Carry surplus RP forward within the same category.
+
+### Three days the colony could choose
+
+Three PCs in temperate forest have 10 Wood, 2 Meals, 0 Food and no buildings. Each row starts there. Results are Successes. Each line lists morning, afternoon and evening in worker order. Consume six Meals at night.
+
+| Day | Morning | Afternoon | Evening | Next dawn |
+| --- | --- | --- | --- | --- |
+| Food first | Hunt, harvest, cut timber | Cook, cook, cut timber | Build lean-to, hunt, cook's recreation | 2 Meals, 2 raw Food, 3 Textile, 40 Wood, dry shelter. Tomorrow one cooking job is already funded. |
+| Defense first | Hunt, harvest, cut timber | Cook, cook, build wall | Build wall, build lean-to, repair tools (3 CP on a funded craft if available, otherwise leisure) | 2 Meals, 0 raw Food, 2 Textile, 10 Wood, shelter and two walls. Tomorrow stock the pantry. |
+| Recovery | Hunter rests, harvest, harvest | Hunter rests, cook, cook | Hunter rests, build lean-to, cut timber | 2 Meals, 0 raw Food, 2 Textile, 20 Wood, shelter. Two workers fed three; the hunter returns subject to Chapter 4 recovery. |
+
+If the builder is unavailable instead, another capable PC uses Construction at 0 skill. Two Struggles give 4/5 CP; the third period's remaining work finishes the shelter tomorrow. In the desert, two Tier 1 harvests yield only 2 Food. Cook once for 3 Meals. With the starting two, one Meal is missing. Switch one timber assignment to hunting and reserve its Food for the next cooking period.
+
+**First laboratory.** After shelter, eight ordinary mining periods yield 16 Ore. Convert 15 to 75 Steel. Two timber periods yield 40 Wood. Reserve 75 Steel and 25 Wood. Twenty building periods at 5 CP finish the 100-CP Lab, leaving 1 Ore and 15 Wood. Even a Neolithic 1 colony can do this with hand tools. Four unpowered bench periods at 50 RP buy Neolithic 2 (200 RP), unlocking herbal gathering and private bedrooms. Those four periods could instead put 20 CP into a barracks. Industrial 2 from Industrial 1 costs 1,200 RP, or 24 such periods: 24, 12 or 8 days at one, two or three periods per day.
+
 ### Biome Modifiers
 
 **When it applies**
 When your colony’s starting biome affects daily work.
 
 **How it works**
-Apply the modifiers below.
-
-* **Temperate Forest**: No modifiers.
-* **Arid Shrubland / Desert**: **-2 Bane** on Farming. **+1 Defense**.
-* **Boreal Forest / Tundra**: **-1 Bane** on Farming (Winter). **+1 Security**.
-* **Tropical Rainforest**: **+1 Edge** on Farming. **-1 Health**. **-1 Defense**.
-* **Mountain**: **+1 Edge** on Mining. **+2 Security**. **-2 Bane** on Farming.
-
-**Edge cases**
-* Biome descriptions appear in [Chapter 7: The Rim](chapter_07_world.md).
-
-**Example: Biome Modifiers**
-A colony in **Mountain** terrain gains **+1 Edge** on Mining but suffers **-2 Bane** on Farming.
+Use the [biome table](chapter_07_world.md#biomes) for work, travel and structural adjustments. Apply each source once. A mountain colony adds 2 Security and gets one Edge on Mining.
 
 ---
 
@@ -178,6 +188,8 @@ Purpose: Visual snapshot of a facility and its comfort bonus]
 
 ---
 
+A private bedroom includes a simple bed. To furnish it with an Excellent bed, reserve 20 more Wood and finish 20 Crafting CP. A Masterwork or Legendary finish counts as Excellent for stress relief. On a lower quality keep the serviceable bed and spend 5 more CP on refinishing for another quality roll. A full night in the finished bed clears Stress. For example, 18 on the quality roll gives a Masterwork bed, and a colonist who sleeps there at Stress 4 wakes at 0.
+
 ### Power
 
 **When it applies**
@@ -188,9 +200,9 @@ Build generators and storage.
 
 | Building | Materials | CP | Tech Req | Effect |
 | :--- | :--- | ---: | :--- | :--- |
-| **Wood Generator** | 100 Steel, 2 Comp | 150 | Industrial 1 | Powers **2 Facilities**. Consumes Wood. |
+| **Wood Generator** | 100 Steel, 2 Comp | 150 | Industrial 1 | Powers **2 Facilities**. Consumes 5 Wood at dawn for the day. |
 | **Solar Panel** | 100 Steel, 3 Comp | 200 | Industrial 3 | Powers **1 Facility** (Day only). |
-| **Battery** | 50 Steel, 2 Comp | 100 | Industrial 2 | Stores power for Night/Eclipses. |
+| **Battery** | 50 Steel, 2 Comp | 100 | Industrial 2 | Stores one unused facility-period of power; discharge for one facility in a later period. |
 
 **Edge cases**
 * Power affects Efficiency where applicable (Base Stats).
@@ -244,10 +256,10 @@ The colony generates **Defense Points (DP)** equal to the sum of defensive struc
 Purpose: Show Defense Pool spend options at a glance]
 
 **Edge cases**
-* If DP reaches 0, enemies breach the perimeter.
+* At 0 remaining DP the perimeter is breached and further reactions are unavailable. The players decide after the enemy tier is known and before damage. Spend once per attack. Maximum DP is structural Security plus the biome adjustment, minimum zero. Refresh at dawn. A new or repaired defense raises the maximum but supplies its new points only at dawn. Destroying or disabling a defense immediately lowers maximum and clamps remaining DP. Wealth counts intact defenses at the separate Defense Points rates even after DP is spent. A disabled turret contributes no active Security.
 
 **Example: Defense Pool**
-The colony has **10 DP**. The Storyteller spends **2 DP** to reduce a critical hit to a normal hit, leaving **8 DP**.
+The colony has **10 DP**. The players spend **2 DP** to reduce a critical hit to a normal hit, leaving **8 DP**.
 
 ---
 
@@ -311,13 +323,8 @@ Industrial **Level 2** costs **2 × 600 = 1200 RP**.
 When a colonist loses a body part.
 
 **How it works**
-Apply the penalties below. These stack.
-
-* **Missing Hand**: **+1 Bane** to Shooting, Crafting, Medical. Cannot dual-wield.
-* **Missing Arm**: **+2 Bane** to fine motor skills and heavy lifting. Cannot use two-handed weapons.
-* **Missing Foot**: **+1 Bane** to Movement rolls. **-1 Speed**.
-* **Missing Leg**: **+2 Bane** to Movement rolls. **-2 Speed**. Cannot sprint.
-* **Missing Kidney**: **+1 Bane** vs poison/disease. Healing rate -25%.
+Record each lost part once. Use the [body-part and Speed table](chapter_04_combat_and_survival.md#body-part-banes-permanent) for hand, arm, foot, leg, eye and ear losses. Add the applicable penalties from distinct injuries.
+* **Missing Kidney**: **+1 Bane** vs poison/disease. Reduce each HP recovery by 25%, rounding the amount regained up to the next whole HP.
 * **Missing Lung**: **+1 Bane** on stamina rolls. Gain **+1 Stress** after exertion.
 * **Scars (Painful)**: Each scar imposes **-1 Mood**. 3+ scars adds **+1 Bane** to Social.
 
@@ -325,7 +332,7 @@ Apply the penalties below. These stack.
 * Injury sources are in [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md).
 
 **Example: Body Parts**
-A colonist missing a leg suffers **-2 Speed** and **+2 Bane** on Movement rolls until replaced.
+A missing leg gives −2 Speed and two Banes on movement checks. In combat the colonist can crawl one band for 3 AP before other costs, or a companion can carry them.
 
 ---
 
@@ -335,7 +342,7 @@ A colonist missing a leg suffers **-2 Speed** and **+2 Bane** on Movement rolls 
 When installing prosthetics or bionics.
 
 **How it works**
-* **Peg Leg/Hook Hand**: Cancels the missing state but keeps **+1 Bane**. Halves Speed penalty.
+* **Peg Leg/Hook Hand**: Cancels the missing state but keeps **+1 Bane**. Halve the missing part's Speed penalty, rounding the magnitude up. A peg replacing a missing leg permits walking at −1 Speed.
 * **Prosthetic**: Removes Banes and Speed penalties.
 * **Bionic**: Removes Banes and grants **Edge** once per Scene on a roll using that limb.
 
@@ -371,14 +378,11 @@ Viper has **5 Stress** and rolls **1d6 + 5 = 9**. She suffers a **Minor Break** 
 When traveling the world map.
 
 **How it works**
-* **Base Speed**: 1 Hex per day.
-* **Modifiers**: +1 if all have Mounts, -1 if carrying Heavy Load.
-
-**Edge cases**
-* Hex scale is in [Chapter 1: Core Mechanics](chapter_01_core.md).
+Use the [daily caravan procedure](chapter_04_combat_and_survival.md#travel-speed). Start at 1 hex, apply mounts, road and terrain, and carry half-hex progress forward. An Overburdened caravan travels 0.5 hex that day. Assign [pack loads](chapter_04_combat_and_survival.md#carrying-capacity) before marking distance.
 
 **Example: Travel**
-A caravan with mounts and no heavy load moves **2 Hexes per day**.
+
+On ordinary ground off-road, a caravan with mounts for every traveler and a normal load travels **2 hexes**. On a clear road it travels **3** and reaches an encounter test.
 
 ---
 
@@ -388,15 +392,11 @@ A caravan with mounts and no heavy load moves **2 Hexes per day**.
 Each day of caravan travel.
 
 **How it works**
-* Make a **Plants** check daily.
-* **Success**: Find enough food.
-* **Failure**: Consume rations. If empty, gain Stress.
-
-**Edge cases**
-* Foraging DCs are defined in [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md).
+Set aside the daily Meals before deciding who forages. If rations are short, one capable traveler rolls **Mind + Plants** against **DC 12** for the caravan. Apply the meal and Stress outcomes in [Foraging and Rations](chapter_04_combat_and_survival.md#foraging-and-rations).
 
 **Example: Foraging**
-The caravan fails a Plants check and consumes rations. If rations hit **0**, they start gaining Stress.
+
+Two travelers carrying 4 Meals spend all four that day. The journey continues without a foraging check.
 
 ---
 
@@ -480,7 +480,7 @@ Add points for each constructed facility.
 | **Solar Panel** | 12 |
 | **Battery** | 8 |
 
-**Power Bonus**: +2 points per powered facility.
+**Power Bonus**: +2 per facility currently supplied. Allocate supply at period start. Count actual consumers, excluding generators, panels and batteries. Each generator powers two consumers, a daylight panel one, and one stored battery charge supplies one consumer for one period.
 
 **Example: Building Points**
 A colony with **1 Kitchen (4)**, **1 Workshop (6)**, and **1 Solar Panel (12)** has **22 Building Points**, plus power bonuses for powered facilities.
@@ -591,7 +591,7 @@ When a new recruit joins during play.
 2. **Assign Attributes** using **+2, +1, 0, -1**.
 3. **Assign Skills**: one primary at **30 (+3)**, one secondary at **20 (+2)**, optional minors at **10 (+1)**.
 4. **Traits and Hooks**: Give 1–2 traits and a story hook.
-5. **Loyalty**: Set Loyalty from **0–5**.
+5. **Loyalty** runs from 0 to 5. Record the starting value from the recruitment scene.
 
 **Edge cases**
 * Traits are listed in [Chapter 2: Character Creation](chapter_02_character_creation.md).
@@ -637,7 +637,7 @@ During a raid, the Retainer grants **Edge** to Viper’s shot once this round, h
 * Once per session, grant **Double Edge** on a check that uses their expertise.
 
 **Example: Sage**
-A Sage adds **+1 RP** to Gunsmithing each day and grants **Double Edge** to a planning check before a raid.
+A Sage adds **+1 RP** to Gunsmithing each day (50→51 on one ordinary bench period, or 199→200 to finish a level). They can also staff their own bench period for the normal 20/50/100 RP and grant **Double Edge** to a planning check before a raid.
 
 ---
 
@@ -647,28 +647,22 @@ A Sage adds **+1 RP** to Gunsmithing each day and grants **Double Edge** to a pl
 When a potential Recruit appears.
 
 **How it works**
-1. The colonist with the highest **Social** rolls `2d10 + Spirit + Social`.
-2. Use the suggested DCs.
-3. Apply Tier results.
+1. Check for an open [Recruit slot](chapter_06_colony.md#colony-tiers-and-recruit-limit) and someone willing to hear an offer. For a captive, settle their objection using [wardening](chapter_03_skills_and_checks.md#social-spirit). Say what the colony offers. Spend one work period on this conversation.
+2. State the DC before rolling. Use **DC 13** for a neutral stranger and **DC 15** for a hostile prospect who will listen. The Storyteller can set a higher DC for a stated obstacle. Someone who refuses even to talk needs a change in circumstances first.
+3. The available, capable colonist with the highest Social leads. Players choose among ties. Roll **Spirit + Social** once using the [fixed-DC procedure](chapter_03_skills_and_checks.md#checks-with-a-fixed-dc). **Below the DC**, the recruit declines this offer and tells you one thing that could change their answer. Keep the slot open. A different speaker alone gives no retry.
+4. **On meeting or exceeding the DC**, fill one slot. Read the ordinary final tier on the same roll for starting Loyalty.
 
-Suggested difficulty:
-* **DC 13** for a neutral stranger.
-* **DC 15+** for someone hostile or unwilling.
+| Tier after meeting the DC | What the recruit agrees to |
+| --- | --- |
+| Struggle | Joins at **Loyalty 1** with a concrete demand the colony will owe, such as a private room. |
+| Success | Joins at **Loyalty 2** on an exact DC match or **Loyalty 3** above it. |
+| Triumph | Joins at **Loyalty 4** and brings a bonus. Name a useful contact, piece of gear or lead. |
 
-Tier results:
-* **Tier 1 (11-)**: They refuse, or join at **Loyalty 1** with a Complication.
-* **Tier 2 (12–16)**: They join at **Loyalty 2–3** with no major complications.
-* **Tier 3 (17+)**: They join at **Loyalty 4** and bring a bonus.
+Resolve the red face once on either outcome. A Twist can reveal an unexpected connection. A Complication can mean someone resents the offer. Neither changes whether the recruit accepted.
 
-Story Die effects:
-* **Story Die 1 (Twist)**: Unexpected connection or positive reveal.
-* **Story Die 10 (Complication)**: Someone is unhappy about the deal.
+**Example: The neutral stranger**
 
-**Edge cases**
-* Recruitment scenes are often tied to events in [Chapter 8: The Storyteller](chapter_08_storyteller.md).
-
-**Example: Recruitment Check**
-Mary rolls **2d10 + Spirit + Social** and totals **16**. The recruit joins at **Loyalty 3** with no major complications.
+Vale will hear the offer and a slot is open. Base 5 + red 4 + Spirit 1 + Social 2 = **12**. She declines and asks about a place for her brother. Record no Loyalty and keep the slot open. Later the colony offers him a bed. On an unmodified **13** Vale would join at Loyalty 2, **16** at Loyalty 3, and **17** at Loyalty 4 with a useful lead.
 
 ---
 

@@ -31,7 +31,7 @@ In this game, you will tell the story of your colony's struggle and triumph.
 * **Survive**: You will manage starvation, disease, and mental breaks.
 * **Defend**: You will fight off raids from savage Tribals, high-tech Pirates, swarming Insects, and cold Mechanoids.
 * **Explore**: You will form caravans to trade with neighbors, complete quests, and raid enemy outposts.
-* **Escape**: Your ultimate goal is to survive long enough to build a ship and leave this cursed planet... or die trying.
+* **Escape**: Build a ship and choose when to leave, or keep playing the colony you built. [Optional ship escape](chapter_08_storyteller.md#optional-ship-escape)
 
 ---
 
@@ -42,30 +42,30 @@ Purpose: Mark the core resolution system for quick scanning]
 
 ![../art/icons/ch01_story_die_system_01.png](../art/icons/ch01_story_die_system_01.png)
 
-When a Colonist attempts an action with an uncertain outcome—shooting a raider, performing surgery, or negotiating a trade—you make a **Colonist Roll (Skill Check)**.
+When a Colonist attempts something uncertain, say what they want and what it might cost. The two d10s tell you how the action goes. The red one also tells you whether fortune has something else in store.
 
 ### Colonist Roll
 
 **When it applies**
-Use a Colonist Roll for any action with an uncertain outcome.
+
+Use this procedure for an ordinary Skill Check. A subsystem can name an exception, such as Term Survival during character creation.
 
 **How it works**
-1. Roll **2d10**: one **Base Die** and one **Story Die (red d10)**.
-2. Add the relevant **Attribute**.
-3. Add the **Skill Modifier**.
-4. Compare the total to the **Tier of Success** table.
 
-[Art: diagrams/ch01_colonist_roll_flow_01.png
-Purpose: Flowchart of the Colonist Roll steps and Story Die triggers]
+1. **Set the stakes.** The player names a goal. The Storyteller names the Attribute, skill and likely cost of a Struggle. For an attack or a colony job, use its printed tier outcomes.
+2. **Set the dice.** Count the circumstances in the Modifiers table below. Roll one Base Die and one red Story Die. For Augmented or Impaired, roll a third d10 and keep the indicated pair. Leave the red die visible.
+3. **Find your total.** Add the two kept dice, your Attribute, your Skill Modifier (one per full 10 Skill Points) and any single Edge or Bane adjustment. You can accept the roll, spend banked Inspiration to adjust it, or Push. If using both, spend Inspiration first.
+4. **Decide whether to Push.** You may Push once after seeing your total. Mark **+1 Stress**, roll **1d6** and add it. If it shows 1, set it beside the red die as a reminder to make a Panic Check after this action.
+5. **Read the tier.** Look up the final total below. Apply any Double Edge or Double Bane shift once, stopping at Struggle or Triumph. Resolve the action at that tier.
+6. **Read the final red face once**, even if it was discarded from the sum. On **1**, the player chooses 1 Inspiration Point or Edge on their next roll. On **10**, the Storyteller gives Bane on the acting colonist's next roll or introduces a complication that leaves the achieved outcome intact. On **2–9**, play continues with the tier result alone. Now resolve any pending Panic Check.
 
-![../art/diagrams/ch01_colonist_roll_flow_01.png](../art/diagrams/ch01_colonist_roll_flow_01.png)
+**Example at the table**
 
-**Edge cases**
-* **Skill Modifier** = `Floor(Skill Points / 10)`. See [Chapter 3: Skills & Checks](chapter_03_skills_and_checks.md).
-* The Story Die effect applies even if its value is discarded by **Augmented** or **Impaired** rolls.
+> **Storyteller:** “You can get the freezer door open. On a Struggle, the seal tears and the food starts to thaw.”
+>
+> **Marla:** “Base 5, red 4, Vigor +2, no skill bonus. That's 11. I'll take the torn seal. I want everyone fed tonight.”
 
-**Example: Colonist Roll**
-Viper fires at a raider with **Dexterity +1** and **Shooting 20 (+2)**. She rolls **Base Die 6** and **Story Die 4**. Total = 6 + 4 + 1 + 2 = **13**, which is a **Tier 2 (Success)**. The Story Die is 4, so no special effect triggers.
+Marla opens the door at Tier 1. The red 4 adds no effect. She marks no Stress. The group can move the food or put someone to work on the seal.
 
 [Art: spot/ch01_colonist_roll_example_01.png
 Purpose: Visual anchor for the Colonist Roll example (Jax aiming from cover)]
@@ -85,8 +85,8 @@ After any Colonist Roll.
 | **17 or higher** | **Tier 3 (Triumph)** | **Critical Success**. You achieve your goal with style. You deal double damage, heal instantly, or get a discount. |
 
 **Edge cases**
-* **Double Edge** or **Double Bane** can shift the Tier up or down after you total the roll.
-* Combat outcomes are resolved in [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md). Colony outcomes are resolved in [Chapter 6: Colony Management](chapter_06_colony.md).
+* A tier shift stops at Tier 1 or Tier 3. The red die still resolves at either limit.
+* Use the attack outcomes in [Chapter 4, Attack Resolution](chapter_04_combat_and_survival.md#attack-resolution) and work yields in [Chapter 6, Daily Action Resolution](chapter_06_colony.md#daily-action-resolution).
 
 **Example: Tier 1 (Struggle)**
 Sana tries to pick a lock using **Dexterity +2** and **Crafting 10 (+1)**. She rolls **Base Die 3** and **Story Die 2**. Total = 3 + 2 + 2 + 1 = **8**, a **Tier 1 (Struggle)**. She gets the door open, but the picks break and she takes a minor cut.
@@ -99,44 +99,42 @@ Purpose: Flag Edge/Bane rules for quick reference]
 ![../art/icons/ch01_modifiers_01.png](../art/icons/ch01_modifiers_01.png)
 
 **When it applies**
-When circumstances help or hinder a roll.
+Before rolling, count the sources that help or hinder this action. A colonist spending Inspiration to give Edge or Bane declares it now.
 
 **How it works**
-* **Edge (+2)**: Minor advantage.
-* **Bane (-2)**: Minor disadvantage.
-* **Double Edge**: If you have 2+ sources of Edge, shift the result **up one Tier**.
-* **Double Bane**: If you have 2+ sources of Bane, shift the result **down one Tier**.
-* **Cancel**: If you have at least one Edge and at least one Bane, cancel one of each. If one side remains, apply **one** Edge or **one** Bane.
-* **Augmented (3d10)**: Major advantage. Roll **3d10 (keep highest 2)**. Replaces Edge and Bane.
-* **Impaired (3d10)**: Major disadvantage. Roll **3d10 (keep lowest 2)**. Replaces Edge and Bane.
+
+| Circumstances | Dice and adjustment |
+| --- | --- |
+| No Edge or Bane, or equal numbers of each | Roll 2d10. Use the total as rolled. |
+| Sources on both sides, one side stronger | Roll 2d10. The stronger side supplies a single **+2** for Edge or **−2** for Bane, however large the difference. |
+| One Edge or one Bane alone | Roll 2d10 and apply **+2** or **−2**, respectively. |
+| Two or more Edges alone | **Double Edge.** Roll 2d10 at the ordinary total, then shift up one tier. |
+| Two or more Banes alone | **Double Bane.** Roll 2d10 at the ordinary total, then shift down one tier. |
 
 **Edge cases**
-* Edge and Bane are additive before you check for Double Edge or Double Bane.
-* Augmented or Impaired replaces the standard 2d10 roll and does not stack with Edge or Bane.
-* The Story Die effect always applies, even if its value is discarded.
-* Cover, lighting, and terrain sources of Edge/Bane are defined in [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md).
 
-**Example: Edge and Bane**
-Marla shoots in darkness (**Bane**) but from high ground (**Edge**). The modifiers cancel. She rolls **Base Die 5** and **Story Die 7**, adds **Dexterity 0** and **Shooting 20 (+2)**. Total = 5 + 7 + 0 + 2 = **14**, a **Tier 2 (Success)**.
+An **Augmented** roll keeps the highest two of 3d10. An **Impaired** roll keeps the lowest two. Either mode replaces the entire Edge/Bane table, including tier shifts. If both modes apply, they cancel to ordinary 2d10 with no situational adjustment. In all modes, the designated red d10 supplies the Story Die effect.
 
-**Example: Augmented**
-Ivo performs surgery with a glitterworld kit (**Augmented**). He rolls **3d10**: **Base Die 9**, **Story Die 1**, and **extra die 7**. He keeps **9 + 7 = 16**, then adds **Mind +2** and **Medical 30 (+3)** for a total of **21**. That is a **Tier 3 (Triumph)**. The Story Die was **1**, so a **Twist of Fate** triggers.
+**Example of mixed sources**
+
+Ivo's crewmates steady a broken beam while he fits a brace. He has three Edges from their help, the right tools and good light, and one Bane from the cold. Base 5 + red 7 + Vigor 0 + Construction 0 = 12. With sources on both sides, he adds 2. His **14** is a **Success**. Move the job indoors and remove the cold, and his three unopposed Edges shift the original 12 from Success to **Triumph**.
+
+**Example of a discarded red die**
+
+Ivo performs surgery with an Augmented kit. He rolls Base 9, red 1 and extra 7. He keeps 9 + 7, adds Mind +2 and Medical +3, and reaches **21**, a Triumph. His patient stabilises. The discarded red 1 still gives a Twist. Ivo banks 1 Inspiration Point.
 
 ### Pushing Your Luck
 
 **When it applies**
-When you choose to risk extra stress for a better outcome.
+After seeing your total and before committing to its tier, decide whether the extra chance is worth the Stress.
 
 **How it works**
-1. Declare a **Push** on the roll.
-2. Roll **1d6** and add it to the total.
-3. If the **d6** shows **1**, you trigger a **Panic Check** after the action.
 
-**Edge cases**
-* Panic Checks are resolved in [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md).
+Mark **1 Stress**, then add **1d6** to the total. You keep the added Stress even if the tier stays the same. A **1** on this Stress Die also triggers a Panic Check after the action. The Push leaves the red Story Die as rolled. Use the [Panic Check table](chapter_04_combat_and_survival.md#panic-check-mental-break) for the consequence and check the [Mental Break Threshold](chapter_02_character_creation.md#mental-break-threshold) at scene end if Stress increased.
 
-**Example: Push**
-Oren is building a barricade with **Vigor +1** and **Construction 10 (+1)**. He rolls **Base Die 4** and **Story Die 3** for a total of 4 + 3 + 1 + 1 = **9** (Tier 1). He **Pushes**, rolls **1d6 = 5**, and the new total is **14** (Tier 2). If that d6 had been a **1**, he would trigger a Panic Check.
+**Example of pushing 11**
+
+Suppose Marla Pushes on the freezer door instead. Starting at 0 Stress, she marks 1. Her d6 shows **1**, lifting 11 to **12**. The door opens cleanly. Red 4 adds nothing. Only then does she roll for Panic. On a Panic die of 3, her 3 + 1 Stress = **4**, Anxious. If her Push die had shown **6**, the 11 would become **17**, a Triumph, with the same 1 Stress and no Push-triggered Panic Check.
 
 [Art: spot/ch01_push_example_01.png
 Purpose: Show the risk-reward moment of a Push (Tala building a barricade)]
@@ -160,14 +158,12 @@ The Story Die adds narrative twists beyond simple numbers.
 When the Story Die shows **1** on a Colonist Roll.
 
 **How it works**
-* Gain **1 Inspiration Point** or **Edge** on your next roll.
-* Resolve the Tier result normally.
+* The acting player chooses **1 Inspiration Point** to bank or **Edge** on their next roll. Keep the tier outcome, including its cost.
+* Use the final face of the designated red d10, even if another pair supplied the sum.
 
-**Edge cases**
-* The Twist triggers even if the Story Die result is discarded by Augmented or Impaired.
+**Example of a Twist on a Struggle**
 
-**Example: Twist of Fate**
-Tess tries to hack a console with **Mind +2** and **Intellectual 10 (+1)**. She rolls **Base Die 6** and **Story Die 1**. Total = 6 + 1 + 2 + 1 = **10** (Tier 1). She succeeds with a cost, but also gains **1 Inspiration Point** from the Twist.
+Tess opens a locked console with Base 6 + red 1 + Mind 2 + Intellectual 3 = **12** before a single Bane for the damaged keypad brings the total to **10**. The console unlocks, but the alarm wakes the night shift. Tess banks **1 Inspiration Point**. Someone will have to explain the noise.
 
 [Art: flavour/ch01_story_die_twist_01.png
 Purpose: Add narrative flavor for Twist/Complication moments]
@@ -180,32 +176,25 @@ Purpose: Add narrative flavor for Twist/Complication moments]
 When the Story Die shows **10** on a Colonist Roll.
 
 **How it works**
-* Gain **Bane** on your next roll or apply a narrative complication.
-* Resolve the Tier result normally.
-
-**Edge cases**
-* Complications that add Stress or Mood changes are resolved in [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md).
+* The Storyteller assigns **Bane** to the acting colonist's next roll or introduces one new problem. A complication on a Triumph changes what happens next. The colonist keeps everything the Triumph earned.
 
 **Example: Complication**
-Sana snipes a mechanoid with **Dexterity +2** and **Shooting 30 (+3)**. She rolls **Base Die 8** and **Story Die 10**. Total = 8 + 10 + 2 + 3 = **23** (Tier 3). The shot is a Triumph, but the Complication gives her **Bane** on her next attack as the rifle overheats.
+Sana fires with Dexterity +2 and Shooting 30 (+3). Base 8 + red 10 + 2 + 3 = **23**, a Triumph. Her shot drops the mechanoid. The flash gives away her position. The Storyteller assigns **Bane on her next roll**, whether she shoots again or scrambles for cover.
 
 ### Inspiration Points
 
 **When it applies**
-When you gain Inspiration from a Twist of Fate or other rewards.
+Spend a banked **Inspiration Point** at one of the moments below. Each point buys one listed effect. A point gained from this roll becomes available after its red effect resolves.
 
-**How it works**
-* **Reroll one die** in a future roll.
-* **Add +1d6** to a future roll.
-* **Avoid a Mental Break** by reducing **Stress by 1d4**.
-* **Give Edge** to a colonist.
-* **Give Bane** to an enemy.
+| When | What the point buys |
+| --- | --- |
+| Before any colonist or enemy rolls | Give one colonist Edge or one enemy Bane on that roll. Count the new source with the others. |
+| After seeing your d10s, before the Push decision | Reroll one of your d10s and use its new face, or add **1d6** to your total. Re-select the kept pair after a reroll on 3d10. Only a Push die carries a Panic trigger. |
+| When a Panic Check gives you a Mental Break, before applying it | Avert that break and reduce your Stress by **1d4**, to a minimum of 0. Catharsis applies when a break is completed. |
 
-**Edge cases**
-* Stress and Mental Break rules are in [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md).
+**Example of rerolling red**
 
-**Example: Spending Inspiration**
-Marla rolls **Base Die 2** and **Story Die 6** on a Construction check. With **Vigor +2** and **Construction 20 (+2)**, the total is 2 + 6 + 2 + 2 = **12** (Tier 2). She spends **1 Inspiration Point** to **reroll the Base Die**, gets a **9**, and the new total is 9 + 6 + 2 + 2 = **19** (Tier 3).
+Marla has 1 banked point. Her Base 8 + red 10 + Vigor 2 + Construction 3 gives **23**, but the red 10 threatens a Complication. She spends the point to reroll red and must keep the new **1**. Her total is now **14**, a Success. She accepts it and repairs the pump. The final red 1 gives a **Twist**. Marla chooses Edge on her next roll. She ends with 0 banked points and her Stress unchanged.
 
 ---
 
@@ -276,7 +265,7 @@ Purpose: Diagram of Melee/Close/Medium/Far with weapon icons]
 ![../art/diagrams/ch01_range_bands_01.png](../art/diagrams/ch01_range_bands_01.png)
 
 **Edge cases**
-* Entering **Melee** locks you in combat. Disengaging is defined in [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md).
+* Entering **Melee** engages the target. Use [Chapter 4, Action Points](chapter_04_combat_and_survival.md#action-points-ap) to move, disengage or attack.
 
 **Example: Range Bands**
 Viper starts at **Medium** range. She uses **Move** to shift to **Close** so her shotgun is in its optimal band.
@@ -288,24 +277,7 @@ Purpose: Mark combat action options quickly]
 
 ![../art/icons/ch01_tactical_actions_01.png](../art/icons/ch01_tactical_actions_01.png)
 
-**When it applies**
-On your turn in combat.
-
-**How it works**
-* **Move (1 AP)**: Shift **one band** closer or farther.
-* **Rush (2 AP)**: Shift **two bands**.
-* **Engage**: Move into **Melee** to lock with a target.
-* **Disengage (1 AP)**: Leave **Melee** (see Chapter 4 for risks).
-* **Attack (2 AP)**: Make a ranged or melee attack (see Chapter 4).
-* **Take Cover (1 AP)**: Gain cover within your band.
-* **Light Cover**: Grants **Edge** to defense.
-* **Heavy Cover**: Grants **Double Edge** to defense.
-
-**Edge cases**
-* Action Point economy and free attacks are defined in [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md).
-
-**Example: Tactical Actions**
-Marla has **4 AP**. She **Moves (1 AP)** from Medium to Close, **Takes Cover (1 AP)** behind sandbags, then **Attacks (2 AP)** with her rifle.
+Choose how to spend your **4 Action Points (AP)** in [Chapter 4, Action Points](chapter_04_combat_and_survival.md#action-points-ap). For example, Marla can move from Medium to Close (1 AP), take cover behind sandbags (1 AP), and fire her revolver (2 AP). Resolve the shot with a Colonist Roll and use [Attack Resolution](chapter_04_combat_and_survival.md#attack-resolution) for its effect.
 
 ### Weapon Range
 
@@ -340,10 +312,9 @@ When traveling between map tiles.
 * Detailed expedition rules are in [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md).
 
 **Example: Caravan Travel**
-A caravan needs to cross **3 Hexes** of road. At roughly **1 Hex per day**, they arrive in about **3 days**, faster if mounts or roads add speed.
+Three hexes of clear road take an unmounted, normally loaded caravan two travel days. With mounts for everyone it can cover all three in one day. [Travel Speed](chapter_04_combat_and_survival.md#travel-speed)
 
 [Art: spot/ch01_caravan_movement_01.png
 Purpose: Simple caravan travel across a hex map]
 
 ![../art/spot/ch01_caravan_movement_01.png](../art/spot/ch01_caravan_movement_01.png)
-

@@ -1,0 +1,4 @@
+interface:
+  display_name: "RPG Expert"
+  short_description: "Design and test tabletop RPG rules at the table"
+  default_prompt: "Use $rpg-expert to audit the odds, player choices, and edge cases in this tabletop rule."

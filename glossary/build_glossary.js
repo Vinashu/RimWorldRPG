@@ -24,7 +24,7 @@ function normalizeCasing(term) {
   const tokens = cleaned.split(' ');
   return tokens
     .map((token, index) => {
-      if (!token) return token;
+      if (!token || token === 'RimWorld') return token;
       if (/[0-9]/.test(token)) return token;
       if (/[^A-Za-z]/.test(token)) return token;
       if (token.toUpperCase() === token) return token;
@@ -191,8 +191,9 @@ function buildMarkdown(glossary) {
 
   sortedTerms.forEach(entry => {
     const anchor = slugify(entry.term);
-    lines.push(`<a id="${anchor}"></a>${entry.term}`);
-    lines.push(`: ${entry.definition}`);
+    lines.push(`<a id="${anchor}"></a>**${entry.term}**`);
+    lines.push('');
+    lines.push(entry.definition);
     lines.push('');
   });
 
