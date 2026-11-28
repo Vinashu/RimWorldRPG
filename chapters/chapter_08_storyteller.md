@@ -20,7 +20,7 @@ All sessions.
 * **Embrace Chaos**: Let player choices and the Story Die drive the narrative.
 
 **Example: Storyteller Role**
-A raid starts small, but a **Story Die 10** complication adds a second wave and forces a hard choice.
+A raid starts small, but a **Story Die 10** complication brings a budgeted reserve forward and forces a hard choice.
 
 [Art: spot/ch08_storyteller_role_01.png
 Purpose: Reinforce the “director of drama” role]
@@ -80,7 +80,7 @@ Roll **1d20**:
 * **1–5**: Minor event.
 * **6–18**: Nothing happens.
 * **19**: Major event.
-* **20**: Extreme event (even on Day 1).
+* **20**: Extreme event (even at the first scheduled check).
 
 **Example: Randy**
 On Day 3 you roll a **20**. An **Extreme Event** hits even though the colony is new.
@@ -120,7 +120,7 @@ When running a classic starting scenario.
 * **Starting Gear**: Basic weapons, some food, minimal materials.
 * **Challenge**: Balanced.
 * **First Goal**: Build beds, plant crops, construct walls.
-* **Starting Wealth Score**: **~35**.
+* **Starting Wealth Score**: 38 before construction (only the printed arrival category starts unlocked).
 
 **Example: Crashlanded**
 The players build a barracks and plant rice by Day 2.
@@ -137,7 +137,7 @@ When running a high-risk solo start.
 * **Starting Gear**: None.
 * **Challenge**: Extreme.
 * **First Goal**: Survive the first night.
-* **Starting Wealth Score**: **10**.
+* **Starting Wealth Score**: 11 before construction (only the printed arrival category starts unlocked).
 
 **Example: Naked Brutality**
 The player builds a lean-to and scavenges berries to survive the night.
@@ -154,7 +154,7 @@ When running a well-equipped solo start.
 * **Starting Gear**: Advanced weapons, armor, supplies.
 * **Challenge**: Moderate.
 * **First Goal**: Establish a base and recruit allies.
-* **Starting Wealth Score**: **~25**.
+* **Starting Wealth Score**: 18 before construction (only the printed arrival category starts unlocked).
 
 **Example: Rich Explorer**
 The explorer uses a **Charge Rifle** to hunt and trades for workers.
@@ -171,7 +171,7 @@ When running a group low-tech start.
 * **Starting Gear**: Neolithic weapons and clothing.
 * **Challenge**: Moderate.
 * **First Goal**: Research basics.
-* **Starting Wealth Score**: **~55**.
+* **Starting Wealth Score**: 54 before construction (only the printed arrival category starts unlocked).
 * **Research starts at Neolithic**.
 
 **Example: Tribal Start**
@@ -288,7 +288,7 @@ After determining an event.
 **How it works**
 Roll the **Story Die (1d10)**:
 * **1 (Twist of Fate)**: Event has a silver lining (bonus loot, early warning).
-* **10 (Complication)**: Event is worse than expected (more enemies, longer duration).
+* **10 (Complication)**: Event is worse than expected (budgeted reserves, longer duration).
 
 **Example: Story Die**
 A raid triggers and the Story Die shows **1**. The raiders arrive late, giving the colony time to prepare.
@@ -369,39 +369,16 @@ The colony’s points total **50**, so raid points are **50**.
 
 ### Threat Points System
 
-**When it applies**
-When building raids from a budget.
+Round Wealth down to the nearest whole point. The raid budget is that many Raid Points. Pick tokens at their [roster costs](chapter_07_world.md#encounter-roster), spend at most the budget and record any remainder. Cap simultaneous enemies at the number of active PCs. Hold the rest off-map; the next wave can arrive in the following round after a space opens. The players may retreat or yield the announced goods. On a colony setback lose the offered cargo or one facility's next work period. Surviving colonists, paid research and completed projects carry forward.
 
-**How it works**
-1. **Wealth Score = Raid Points**.
-2. Spend Raid Points to buy enemies.
+| Wealth | Legal force | Spent / left |
+| ---: | --- | --- |
+| 15 | One Lancer | 15 / 0 |
+| 30 | One Scyther and two Megascarabs | 30 / 0 |
+| 50 | Two Scythers and one Warg (mixed salvage-site encounter), or three Lancers | 50 / 0 or 45 / 5 |
+| 100 | One Centipede and two Scythers | 100 / 0 |
 
-| Wealth Score | Raid Points | Example Raid (Tribal) | Example Raid (Mech) |
-| :--- | :--- | :--- | :--- |
-| **15 (Start)** | **15 pts** | 3 Warriors (5 pts ea) | 1 Lancer (15 pts) |
-| **30 (Early)** | **30 pts** | 6 Warriors | 1 Scyther, 1 Lancer |
-| **50 (Mid)** | **50 pts** | 10 Warriors | 2 Scythers, 1 Lancer |
-| **100 (Late)** | **100 pts** | 20 Warriors | 1 Centipede, 2 Scythers |
-
-**Enemy Costs (Approx)**
-* **Tribal Warrior**: 5 pts
-* **Pirate Gunner**: 10 pts
-* **Elite Mercenary**: 25 pts
-* **Warg / Wolf**: 10 pts
-* **Lancer**: 15 pts
-* **Scyther**: 20 pts
-* **Centipede**: 60 pts
-
-[Art: diagrams/ch08_threat_points_01.png
-Purpose: Show Wealth Score converting to Raid Points and enemy costs]
-
-**Edge cases**
-* Enemy stat blocks are in [Chapter 7: The Rim](chapter_07_world.md).
-
-**Example: Threat Points**
-A 50-point raid could be **10 Tribal Warriors** or **2 Scythers + 1 Lancer**.
-
----
+For a normal faction raid use one faction's tokens. A base with three PCs, Industrial 2, one Barracks and two wooden walls has Wealth 30 + 8 + 2 + 1 = **41**, Security 2 and up to 2 DP. Four Pirate Gunners cost 40, leave 1. Three can act initially. If one PC is Downed start with two. At an enemy Success the players can spend 1 DP to cancel it. Wealth stays 41 when that point is spent. A red 10 may advance an existing reserve or end a warning early; any extra opponent must fit the same total budget.
 
 ### Balancing Tips
 
@@ -455,7 +432,7 @@ During key events.
 Let a **Story Die 1** create opportunity and a **Story Die 10** create pressure.
 
 **Example: Story Die Use**
-A Story Die **10** during a raid means the raiders brought a doomsday launcher.
+A Story Die **10** during a raid brings a budgeted reserve to the gate early.
 
 ---
 
@@ -469,3 +446,51 @@ Keep the pace sharp, the stakes clear, and the choices meaningful.
 
 **Example: Have Fun**
 End the session on a cliffhanger and ask players what they want to tackle next.
+
+## A calendar you can run
+
+Start each persona on arrival day 1 with the same three PCs, Industrial 2, no structures (Wealth 38). Count the stated interval from arrival or the last scheduled check, even when nothing happens. Roll one d10 for the gap: Cassandra 1–3/4–7/8–10 gives 4/5/6 days; Phoebe pairs of faces give 8/9/10/11/12 days; Randy odd/even gives 2/3 days. Then choose the event grade. Cassandra through day 10 gives Minor only, through day 30 odd gives Minor and even Major; afterward use 1–4 Minor, 5–9 Major, 10 Extreme if Wealth ≥50 (otherwise Major). Phoebe through day 20 gives Minor; afterward 1–7 Minor, 8–9 Major, 10 Extreme. Randy uses his printed d20. Roll once on the chosen grade. Schedule quest offers separately every 10–15 days (9 + d6).
+
+| Persona | First checks using gap die 5 each time | Fixed outcomes |
+| --- | --- | --- |
+| Cassandra | Days 6, 11, 16 | Minor 7 visitors; grade 2, Major 9 talks; grade 1, Minor 2 cargo. |
+| Phoebe | Days 11, 21, 31 | Minor 8 trade; grade 8, Major 5 cold snap; grade 10, Extreme 3 winter. |
+| Randy | Days 3, 5, 7 | d20s 8, 2, 19 give quiet, Minor 1 food, Major 2 pirates. |
+
+### Warnings, choices and recovery
+
+Show the warning one period before the consequence unless the event says immediate. A hired guest who was fed can radio a warning one extra period ahead. At Wealth 50 a trader offers a 150%-value order for two Components: deliver them for 90 Silver and Goodwill, or keep them for the workshop. Use each offer once. For ordinary visitors a player can spend a period hosting instead of trading and gain the hospitality Goodwill in Chapter 7.
+
+| Draw | Decision and settlement |
+| --- | --- |
+| Flare / eclipse | Store a battery charge or work unpowered. Flare lasts two hours, eclipse one day. Give −1 Mood during eclipse. |
+| Weather or fallout | Shelter or spend the outdoor period at risk. Cold snap/heat wave last one day and use the corresponding biome exposure. Fallout lasts 2 + d6 days (maximum 7); each outside hour costs 1 HP. |
+| Drone / prison escape | Rotate the affected workers indoors with company (cancel one daily Stress) or keep production. Drone lasts two days. For escape, a guard can spend the warned period wardening; otherwise a prisoner's Vigor Success opens the gate and they leave. |
+| Siege / hive / defoliator | Name the threatened facility or field. Evacuate it for a day or contest the console/hive site using the roster and budget. A siege disables one exposed facility each day until relief; each day the defoliator closes one more field. An uncontested hive closes its room. |
+| Volcanic winter / mass insanity | Winter closes Farming for three days; hunt, forage on a journey, trade or use stores. For insanity open the stock gate and lose one working pack animal for a day or face a budgeted herd. |
+| Visitors, caches, wanderer, inspiration | Claim the printed stock or forego it to keep your location quiet. A wanderer can be a guest when a recruit slot is closed. The inspired player chooses the work that gets the day's Edge. |
+
+For each quest announce destination, travel time and deadline before acceptance. Rescue: bring the guest home for +15 Goodwill or escort them to a neutral refuge for safe passage. Trade: deliver the stated quantity once for 150% of reference value and +10, or keep the stock. Raid assistance: send fighters or spend two colony periods evacuating residents; either saves the ally for +25 and 2 Components. Artifact: spend two site periods investigating or ask an ally for one period of assistance and share the find. Choose two Advanced Components or one named Spacer item on recovery. A missed deadline ends the reward; play the trip home.
+
+## Optional ship escape
+
+Draw three boxes on the colony sheet: **route, hull, drive**. The colony may keep investing in its home for as long as it wishes.
+
+| Achievement | Pay and mark it | What the colony gets |
+| --- | --- | --- |
+| Chart a route | At a Research Lab complete Industrial 2, then invest 100 RP in orbital charts. Visit a mapped relay or trade the charts to an ally for coordinates. | A destination and a launch window the crew can use on any later clear day. |
+| Build the hull | Reserve 100 Steel and 40 Wood. Deliver 50 Building CP to the pad. | A finished hull with berths for the current crew. Add later berths for 5 Steel and 5 CP each. |
+| Fit the drive | Reserve 4 Components and 2 Advanced Components. Deliver 30 Crafting CP. | A working drive. Buy advanced parts for printed stock prices, fabricate them at Spacer 1, or earn the pair on an artifact expedition. |
+
+Buying the next category's first level is possible after finishing the preceding category, or an ally can teach a missing category's first level for one completed faction quest and its normal RP cost. This gives isolated colonies a slower independent route. On a launch day show each passenger a berth and set aside two Meals per passenger. Players decide who boards and whether to commit the Meals. If they wait, keep all boxes and stores. Run the next ordinary period: staff the bench, welcome a guest, or defend the pad.
+
+Once committed, spend the Meals and roll one crew member's Mind + Intellectual. On a Struggle the crew lands back on the pad; cross off 5 drive CP, keep both parts and every other achievement. Repair those 5 CP and restock the Meals to try again. Success reaches the destination. Triumph also leaves a working relay for the people who stayed. Record who leaves and let the players continue the settlement with those who remain.
+
+| Starting route | First reachable milestone and next choice |
+| --- | --- |
+| Crashlanded | Meals buy time to cut timber and mine the lab steel. Industrial 2 already qualifies for charts. Trade medicine or take an artifact job for the drive. |
+| Lost Tribe | Use pemmican while building the unpowered lab. Neolithic 4 opens Medieval 1. Invest through the categories or earn an allied Industrial introduction. |
+| Rich Explorer | Exchange gold at a willing stall for meals and parts. The pod starts with Spacer 1: craft advanced parts or sell them for lab materials. Earn or research Industrial access for charts. |
+| Naked Brutality | Gather and cook first, then build a lean-to. Bank dry days for the unpowered lab and take a visitor's rescue job to build Goodwill. Each investment remains on return. |
+
+**Ready colony.** Three berths, six Meals, all boxes paid, pad at 30/30 drive CP. A launch total of 11 leaves 25/30 CP and no travel Meals. Two ordinary crafting periods restore 30/30. The crew can reload six Meals, or plant tomorrow's crop while the complete ship waits.

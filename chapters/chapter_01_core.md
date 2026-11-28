@@ -31,7 +31,7 @@ In this game, you will tell the story of your colony's struggle and triumph.
 * **Survive**: You will manage starvation, disease, and mental breaks.
 * **Defend**: You will fight off raids from savage Tribals, high-tech Pirates, swarming Insects, and cold Mechanoids.
 * **Explore**: You will form caravans to trade with neighbors, complete quests, and raid enemy outposts.
-* **Escape**: Your ultimate goal is to survive long enough to build a ship and leave this cursed planet... or die trying.
+* **Escape**: Build a ship and choose when to leave, or keep playing the colony you built. [Optional ship escape](chapter_08_storyteller.md#optional-ship-escape)
 
 ---
 
@@ -318,4 +318,3 @@ Three hexes of clear road take an unmounted, normally loaded caravan two travel 
 Purpose: Simple caravan travel across a hex map]
 
 ![../art/spot/ch01_caravan_movement_01.png](../art/spot/ch01_caravan_movement_01.png)
-
