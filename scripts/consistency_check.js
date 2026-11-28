@@ -53,7 +53,7 @@ function audit(pages, glossary, readme) {
             }
         }
     }
-    for(const term of ['Edge','Bane','Aid','Panic Check','Mental Break Threshold','Construction Points','Defense Pool','Defense Wealth','Concussion','Merciless','Frenzy','Chain','Incapable','Burning','Catharsis']) {
+    for(const term of ['Edge','Bane','Aid','Panic Check','Mental Break Threshold','Construction Points','Defense Pool','Defense Wealth','Concussion','Predator','Carry Off','Captive','Signal Console','Condition Bane','Cabin Fever','Burning Passion','Frenzy','Chain','Incapable','Burning','Catharsis']) {
         if(!terms.has(term)) fail('R-TERMS','glossary',term);
     }
     const seen = new Map();

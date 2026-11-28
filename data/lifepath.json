@@ -53,7 +53,7 @@
         "Social": 10
       },
       "trait": "Greedy",
-      "incapableOf": "Dumb Labor"
+      "incapableOf": "Skilled Labor"
     },
     {
       "name": "Midworld Student",
@@ -71,7 +71,7 @@
         "Plants": 10
       },
       "trait": "Wild",
-      "incapableOf": "Caring"
+      "incapableOf": "Social"
     },
     {
       "name": "War Refugee",
@@ -489,7 +489,7 @@
           ]
         }
       ],
-      "incapableOf": "Caring"
+      "incapableOf": "Animals"
     },
     "Assassin": {
       "survival_attr": "Dexterity",
@@ -675,7 +675,7 @@
           ]
         }
       ],
-      "incapableOf": "Caring"
+      "incapableOf": "Social"
     },
     "Drifter": {
       "survival_attr": "Dexterity",
@@ -1896,7 +1896,7 @@
         55,
         57
       ],
-      "effect": "One extra work activity each day. Gain 1 Stress at dawn and keep −4 Mood."
+      "effect": "One extra work activity every second day. Gain 1 Stress at dawn and keep −4 Mood."
     },
     {
       "name": "Pessimist",
@@ -1975,7 +1975,7 @@
         88,
         90
       ],
-      "effect": "One extra work activity each day. Gain 1 Stress at dawn and keep −8 Mood."
+      "effect": "One extra work activity every second day. Gain 1 Stress at dawn and keep −8 Mood."
     },
     {
       "name": "Volatile",
@@ -2045,8 +2045,13 @@
       "Shooting"
     ],
     "Caring": [
-      "Medical",
+      "Medical"
+    ],
+    "Animals": [
       "Animals"
+    ],
+    "Social": [
+      "Social"
     ],
     "Intellectual": [
       "Intellectual"
@@ -2054,13 +2059,25 @@
     "Artistic": [
       "Artistic"
     ],
-    "Dumb Labor": [
-      "Mining",
-      "Construction",
-      "Plants"
-    ],
     "Cooking": [
       "Cooking"
-    ]
-  }
+    ],
+    "Skilled Labor": [
+      "Mining",
+      "Construction",
+      "Plants",
+      "Crafting",
+      "Cooking"
+    ],
+    "Dumb Labor": []
+  },
+  "addictionDrugs": [
+    "Smokeleaf",
+    "Smokeleaf",
+    "Smokeleaf",
+    "Wake-up",
+    "Go-Juice",
+    "Yayo"
+  ],
+  "addictionStartingDoses": 3
 }

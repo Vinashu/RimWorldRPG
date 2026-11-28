@@ -128,7 +128,7 @@ terms:
     definition: A condition tracked from step 0 (recovered) to step 4 (crisis).
 
   - term: Execute
-    definition: A 2 AP action against a Downed or Helpless figure at Melee.
+    definition: A colonist's 2 AP action that kills a Downed or Helpless figure at Melee. Enemies never Execute.
 
   - term: Frenzy
     definition: Permission to take a second Attack action on the same turn with one Bane.
@@ -136,8 +136,29 @@ terms:
   - term: Threat Tier
     definition: An enemy classification that caps the attack modifier.
 
-  - term: Merciless
-    definition: A foe willing to Execute a Downed opponent.
+  - term: Predator
+    definition: An animal hunter, such as a Warg or Wolf, that keeps attacking a Downed target to feed. Other enemies ignore the Downed.
+
+  - term: Carry Off
+    definition: A human raider picks up a casualty once no colonist stands and carries them off the map at 2 AP per band.
+
+  - term: Captive
+    definition: A colonist carried off alive by raiders. The captors stabilise them, and a Rescue quest can bring them home.
+
+  - term: Signal Console
+    definition: The control point of a mechanoid raid at position 3. A 2 AP Mind + Intellectual check there shuts the linked mechanoids down.
+
+  - term: Condition Bane
+    definition: A Bane from Pain, Fatigued, drug withdrawal or a Chain step. Together they give at most one Bane on a roll.
+
+  - term: Cabin Fever
+    definition: −1 Mood after three or more days in a row without an outdoor period. Undergrounders never get it.
+
+  - term: Packaged Meal
+    definition: A sealed survival ration. It counts as one Simple Meal (0 Mood) per unit.
+
+  - term: Recreation
+    definition: A routine work period of leisure or relaxing socially. It removes 1 Stress once per day and gives +1 Mood.
 
   - term: Poor Meal
     definition: The lowest meal quality, including raw food and pemmican.
@@ -146,7 +167,7 @@ terms:
     definition: A Vigor check for carrying, climbing or running.
 
   - term: Pain
-    definition: A Bane on rolls at half maximum HP or less.
+    definition: A Condition Bane on rolls at half maximum HP or less.
 
   - term: Pass
     definition: A final total equal to or higher than the DC.
@@ -251,7 +272,10 @@ terms:
     definition: After a Major or Extreme event, cap the next scheduled check at Minor.
 
   - term: Passion
-    definition: A marked skill that earns a practice bonus and can grow past 30 points.
+    definition: A marked skill. A day spent working it gives +1 Mood, it earns a practice bonus and it can grow past 30 points. Every colonist starts with two.
+
+  - term: Burning Passion
+    definition: A Passion marked a second time. Working it gives +2 Mood instead of +1.
 
   - term: Mishap
     definition: A hardship on a Term Survival roll below DC 12.

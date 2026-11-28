@@ -127,7 +127,8 @@ When the Storyteller uses a creature in play.
 * **HP**: `15 + (Vigor × 2)`.
 * **Attack**: Weapon (Damage | Band | AP).
 * Use the printed **Atk** on standard attacks. Cap Attribute + Skill at +2 for Grunt, +3 for Regular, +4 for Veteran, +5 for Elite and +6 for Boss. For an alternate weapon, calculate its own modifier under the same cap.
-* **Frenzy** permits a second Attack action with one Bane. Insects and mechanoids are Merciless.
+* **Frenzy** permits a second Attack action with one Bane.
+* **Predator** (Warg, Wolf) keeps attacking a Downed target to feed. Every other enemy ignores the Downed. Only human raiders Carry Off a casualty ([Death and Downed](chapter_04_combat_and_survival.md#death-and-downed)).
 * If AP is not listed, use the weapon’s AP from [Chapter 5: Equipment & Economy](chapter_05_equipment.md).
 
 **Edge cases**
@@ -146,12 +147,12 @@ Purpose: Annotated stat block layout for quick reference]
 | Creature | Vig/Dex/Mnd/Spt | HP | Armor | Attack | Skills | Notes | Threat | Atk |
 | :--- | :--- | ---: | ---: | :--- | :--- | :--- | --- | ---: |
 | **Muffalo** | 4 / 0 / 0 / 1 | 23 | 2 | Headbutt (4 / Melee / 2) | - | Pack Animal. | Regular | +3 |
-| **Warg** | 3 / 2 / 1 / 0 | 21 | 1 | Bite (6 / Melee / 2) | Melee +2 | Fast. Carnivore. | Regular | +3 |
+| **Warg** | 3 / 2 / 1 / 0 | 21 | 1 | Bite (6 / Melee / 2) | Melee +2 | Fast. Predator. | Regular | +3 |
 | **Boomalope** | 2 / 0 / 0 / 0 | 19 | 0 | Bump (2 / Melee / 2) | - | On death, one Area burst of 6 damage ignites its cluster. | Grunt | +2 |
 | **Thrumbo** | 8 / 2 / 2 / 4 | 31 | 6 | Horn (10 / Melee / 2) | Melee +5 | Legendary. | Boss | +6 |
 | **Boar** | 1 / 2 / 0 / 0 | 17 | 1 | Bite (3 / Melee / 2) | Melee +1 | See encounter roster. | Grunt | +2 |
 | **Feral Dog** | 1 / 2 / 0 / 0 | 17 | 1 | Bite (3 / Melee / 2) | Melee +1 | See encounter roster. | Grunt | +2 |
-| **Wolf** | 3 / 2 / 1 / 0 | 21 | 1 | Bite (6 / Melee / 2) | Melee +2 | See encounter roster. | Regular | +3 |
+| **Wolf** | 3 / 2 / 1 / 0 | 21 | 1 | Bite (6 / Melee / 2) | Melee +2 | Predator. See encounter roster. | Regular | +3 |
 | **Alpaca** | 4 / 0 / 0 / 1 | 23 | 2 | Headbutt (4 / Melee / 2) | — | See encounter roster. | Grunt | +2 |
 
 [Art: spot/ch07_animal_example_01.png
@@ -218,10 +219,10 @@ An attack field reads Damage / Band / AP. Start colonists at position 0. Animals
 | Token | Raid Points each | What it wants and when it leaves |
 | --- | ---: | --- |
 | Muffalo / alpaca | 5 | Protect the herd; withdraw once the young reach the exit. |
-| Warg / wolf | 10 | An easy meal; leave when fed or below half HP. |
+| Warg / wolf | 10 | An easy meal; attacks the Downed. Leave when fed or below half HP. |
 | Boar / feral dog | 5 | Food or a clear exit; leave when given either. |
 | Boomalope | 5 | Reach grazing ground; flees when hurt. |
 | Thrumbo | 40 | Reach the next stand of trees; ignores a colony that opens the trail. |
 | Megascarab / Spelopede / Megaspider | 5 / 10 / 25 | Guard the hive; return underground when the party leaves the marked zone. |
-| Lancer / Scyther / Centipede | 15 / 20 / 60 | Hold a signal source; deactivate when its console is shut down (one Intellectual action at the console, 2 AP). |
+| Lancer / Scyther / Centipede | 15 / 20 / 60 | Guard the signal console at position 3, beside the drop site. A colonist at the console spends 2 AP and rolls Mind + Intellectual. Success or Triumph shuts every linked mechanoid down at once; a Struggle shuts them down at the end of the next round. |
 | Tribal Warrior / Pirate Gunner / Elite Mercenary | 5 / 10 / 25 | Demand supplies, loot or a contract respectively. Accept the demand or disengage when their leader is Downed. The Tribal Warrior uses 2 AP for either weapon; the Pirate uses 2 and the Elite 2. |

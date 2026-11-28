@@ -48,7 +48,7 @@ Start a new colonist at **0 Mood** (neutral) and **0 Stress**, then apply their 
 
 **Threshold = 6 + Mood shift + personal modifiers.** Read current Mood before each Panic Check. A change in Mood alone never triggers one.
 
-| Mood|−8 or lower|−7 to −4|−3 to +3|+4 to +7|+8 or higher|
+| Mood|−6 or lower|−5 to −2|−1 to +1|+2 to +5|+6 or higher|
 |---|---:|---:|---:|---:|---:|
 |Threshold shift|−2|−1|0|+1|+2|
 
@@ -59,9 +59,12 @@ At day end, record the following sources once each until next dawn. Use the last
 | Meal quality | Poor −2, Simple 0, Fine +1, Luxury +2 |
 | Room | Outdoors −1, private bedroom +1, ordinary shelter 0 |
 | Recreation or performance | +1 for spending a period participating |
+| Passion work | +1 for a day with a work period in a Passion skill, +2 for a Burning Passion. Count the best one only. |
 | Untended wounds | −1 while any remain |
+| Painful Scar | −1 for each scar, permanently. A scar never adds Stress. |
+| Cabin Fever | −1 after three or more days in a row without an outdoor period. Undergrounders never get it. |
 
-Renn has Pessimist (−4 Mood) and one Painful Scar (−1). A private bedroom and Recreation bring her to −3. Her threshold rises from 5 to 6. Track unmet Needs as Stress separately.
+Renn has Pessimist (−4 Mood) and one Painful Scar (−1). A private bedroom, a Fine Meal, Recreation and a period on her Plants Passion (+1 each) bring her to −1. Her threshold rises from 5 to 6. Track unmet Needs as Stress separately.
 
 ### Gaining Stress
 
@@ -77,7 +80,7 @@ Gain Stress from the triggers below.
 | Pushing a Roll | +1 Stress |
 | Witnessing Death (Stranger/Enemy) | +1 Stress |
 | Witnessing Death (Colonist/Bonded Animal) | +3 Stress |
-| One or more untended wounds or Painful Scars at day end | +1 Stress total |
+| One or more untended wounds at day end | +1 Stress total |
 
 **Edge cases**
 * "Bonded" is a Storyteller-assigned relationship tag (see [Chapter 2: Character Creation](chapter_02_character_creation.md)).
@@ -125,11 +128,11 @@ After an action in which a Stress Die showed 1, at a scene-end Mental Break Thre
 | 1d6 | Break | Effect |
 | ---: | --- | --- |
 | 1 | Sad Wander | Lose your next action wandering. Return at its end. |
-| 2 | Hide in a Room | Leave this scene to find a private place. Return when the scene ends. |
+| 2 | Hide in Room | Shut yourself in your bedroom until the scene ends. Without an assigned bedroom, resolve Sad Wander. |
 | 3 | Food Binge | Eat 3 Meals. If fewer remain, eat what is available and lose the next action searching. |
-| 4 | Social Fight | Both participants gain 1 Stress, then separate. |
-| 5 | Insulting Spree | Each ally present gains 1 Stress. |
-| 6 | Fixation | Set aside your next action to repeat a familiar task. |
+| 4 | Insulting Spree | Each other colonist present gains 1 Stress. With fewer than two others present, resolve Targeted Insulting Spree. |
+| 5 | Targeted Insulting Spree | The colonist who last caused you Stress gains 2 Stress. Without one, the Storyteller picks a colonist. |
+| 6 | Insults Turn to Blows | Resolve Insulting Spree. Then you and one insulted colonist have a Social Fight, which ends the break. |
 
 **Major Break**
 
@@ -137,27 +140,30 @@ After an action in which a Stress Die showed 1, at a scene-end Mental Break Thre
 | ---: | --- | --- |
 | 1 | Daze | Wander for one work period. An ally can escort you to shelter. |
 | 2 | Tantrum | Remove 10 completed CP from a nearby project or structure, minimum 0. |
-| 3 | Drug Binge | Consume one available dose and make its addiction check. With no dose, lose one period searching. |
-| 4 | Sadistic Outburst | A nearby ally takes 1d4 HP damage. Without a target, lose a period. |
-| 5 | Hoarding | Set aside goods worth up to 5 Silver. Return them after one work period. |
-| 6 | Abrasive Lashing | Start a Social Fight. Both participants take 1 additional Stress. |
+| 3 | Targeted Tantrum | The Storyteller names one structure or stockpile. Remove 20 CP from the structure or destroy up to 10 units of one stock. |
+| 4 | Bedroom Tantrum | Spend one work period smashing your room. Remove 10 CP from its furniture. Without a bedroom, resolve Tantrum. |
+| 5 | Sadistic Rage | Beat a prisoner for 1d4 HP damage. With no prisoner, resolve Tantrum. |
+| 6 | Social Drug Binge | Take one dose of Smokeleaf and make its dependency check. With none, resolve Corpse Obsession if the colony has a filled grave, otherwise Daze. |
+
+Corpse Obsession: dig up a buried body and leave it in the dining area. Each colonist who sees it gains 1 Stress until it is reburied.
 
 **Extreme Break**
 
 | 1d6 | Break | Effect |
 | ---: | --- | --- |
-| 1 | Berserk | Attack the nearest figure each turn until subdued or talked down. |
-| 2 | Catatonic | Unresponsive for the day. One Medical period wakes the patient the following morning. |
-| 3 | Give Up | Leave the colony unless someone talks you down before you reach the exit. |
-| 4 | Murderous Rage | Pursue the last colonist who caused you Stress until restrained or talked down. Without one, resolve Berserk. |
-| 5 | Fire Starter | A Pyromaniac ignites the nearest flammable cluster. Otherwise reroll this result. |
-| 6 | Run Wild | Leave camp for one day. A companion can spend a period bringing you back. Otherwise return next dawn with 1 Stress. |
+| 1–2 | Berserk | Attack the nearest figure each turn until Downed, restrained or talked down. Switch targets once yours is Downed. |
+| 3 | Catatonic Breakdown | Collapse where you stand. You count as Downed with no deadline until dawn after next, and someone must carry you to a bed. |
+| 4 | Murderous Rage | Attack one random other colonist until they die, even while they are Downed. It ends early if you are Downed, restrained or talked down. |
+| 5 | Run Wild | Leave for the wilds. You return only when a colonist spends a period and passes Spirit + Animals at DC 15. |
+| 6 | What is at hand | Take the first that fits: Hard Drug Binge (take one dose of Yayo, Go-Juice or Wake-up and check dependency), Slaughterer (kill one tame animal), Jailbreaker (open a prisoner's cell), Given Up and Leaving (only with 8+ colonists: walk away). Otherwise resolve Berserk. |
+
+**Small colonies.** Murderous Rage and Run Wild are rare in small groups. With six or fewer colonists, roll 1d10 when you draw either one. If the roll is higher than (colonists − 2) × 2, resolve Berserk instead. A Pyromaniac resolves Fire Starting Spree, igniting the nearest flammable cluster, in place of any Extreme result.
 
 To talk someone down, spend 2 AP or one uninterrupted exchange and roll Spirit + Social against DC 15. A Pass ends the break. Below 15 it continues. A colonist incapable of violence may flee or take cover instead of attacking. When an outcome requires a missing target or object and gives no fallback, lose your next action searching, then complete the break.
 
 **Renn at the freezer door.** Pessimist gives Renn threshold 5. At 5 Stress she Pushes an 11. Her Push die shows 1. The door opens at 12, and she now has 6 Stress. Her Panic die shows 3. The result is 3 + 6 − 5 = 4, a Minor Break. Her break die shows 3. She eats three of four Meals and resets to 0. She rolls once this scene.
 
-**Two checks.** With +5 Mood, the threshold is 7. Starting at 6 Stress, a Push die of 1 takes the colonist to 7. An immediate Panic die of 2 gives 2, Anxious. Stress stays at 7. At scene end a Panic die of 4 gives 4, a Minor Break. A 5 on the break die gives Insulting Spree. The allies gain 1 Stress and the speaker resets to 0.
+**Two checks.** With +5 Mood, the threshold is 7. Starting at 6 Stress, a Push die of 1 takes the colonist to 7. An immediate Panic die of 2 gives 2, Anxious. Stress stays at 7. At scene end a Panic die of 4 gives 4, a Minor Break. A 4 on the break die gives Insulting Spree. The two allies present gain 1 Stress each and the speaker resets to 0.
 
 ### Relieving Stress
 
@@ -170,7 +176,7 @@ Reduce Stress using the options below.
 | Method | Effect |
 | :--- | :--- |
 | **Luxury Meal** | Remove **2 Stress**. |
-| **Relaxing Socially** | On a **Success or Triumph** while relaxing together, remove **1 Stress** from the acting colonist. |
+| **Recreation** | Spend a work period on Recreation or relaxing socially. It is routine work: no roll, remove **1 Stress**, once per day. |
 | **Catharsis** | Completing a Mental Break resets Stress to **0**. |
 | **Sleep (Excellent+ Bed)** | A full night’s sleep removes **all Stress**. |
 
@@ -178,7 +184,7 @@ Reduce Stress using the options below.
 * Meal types and bed quality are in [Chapter 5: Equipment & Economy](chapter_05_equipment.md) and [Chapter 6: Colony Management](chapter_06_colony.md).
 
 **Example: Relieving Stress**
-Viper has **5 Stress**. She eats a **Luxury Meal** (down to **3**), then sleeps in an **Excellent** bed and returns to **0**.
+Viper has **5 Stress**. She spends the evening playing horseshoes (down to **4**) and eats a **Luxury Meal** (down to **2**). She then sleeps in an **Excellent** bed and returns to **0**.
 
 ---
 
@@ -222,7 +228,7 @@ Each acting combatant starts their turn with **4 AP** before traits or condition
 | **Assist (Aid action)** | 1 | Grant one Edge to an ally's next roll. |
 | **Field Tend** | 2 | At the patient's position, make one Mind + Medical check to stabilise a casualty or stop Bleeding. See Death and Downed. |
 | **Carry** | 2 | Bring a willing or helpless person with you one band from the same position. If either of you is engaged, spend 1 extra AP to disengage both safely or expose the carrier to the departure attack. |
-| **Execute** | 2 | At Melee, kill a Downed or Helpless target. This uses your Attack action. |
+| **Execute** | 2 | At Melee, kill a Downed or Helpless target. Only colonists can Execute. This uses your Attack action. |
 | **Use Item** | 1 | Reload, switch weapon, or use a consumable. |
 
 **Position and reactions**
@@ -258,11 +264,13 @@ Set the target and pay the listed AP. Roll the [ordinary Colonist Roll](chapter_
 ### Damage and Armor
 
 1. Take the attack's printed Damage, including applicable bonuses, and multiply by the **final tier**. Round down once.
-2. Subtract effective Armor and applicable flat reductions such as Tough. Armour penetration reduces Armor to a minimum of 0. Floor remaining damage at **0**. If an active shield absorbs damage, reduce its pool by what it absorbs. Only the remainder reaches HP.
+2. Subtract effective Armor and applicable flat reductions such as Tough. Armour penetration reduces Armor to a minimum of 0. Floor remaining damage at **0**, with one exception: if the multiplied damage is above 0, a solid hit (Success) costs at least **1** and a critical hit (Triumph) at least **2**. A weak hit can still be stopped completely. If an active shield absorbs damage, reduce its pool by what it absorbs. Only the remainder reaches HP.
 3. Subtract that remainder from current HP, to a minimum of **0**. Mark one wound for a hit that costs HP. At 0 HP begin the Downed procedure. A hit that costs **0 HP** causes no wound, Downed death or damage-triggered trait check.
 4. On a Triumph reduce cover that protected the target from this attack by one step (**Heavy → Light → None**) for subsequent attacks, even if armour absorbed the hit. Apply ordinary on-hit conditions only when HP was lost. An effect with its own trigger, such as EMP against a mech, uses that trigger even at zero damage. On a damaging Triumph roll one Major Injury on the wound just marked. Resolve the final red face once and then any pending Panic Check.
 
-**Five damage against heavy armour.** A Great Bow costs **3 AP** and has Damage 5. A weak hit deals floor(5 ÷ 2) = **2** before armour. Against Marine Armor 4 it deals **0 HP**. A solid hit deals **1 HP**. A critical hit deals **3 HP** and causes one Major Injury. The hit always lands. Armour can make the difference between a scar and a dent. [Great Bow](chapter_05_equipment.md#ranged-weapons) · [Marine Armor](chapter_05_equipment.md#armor-table)
+**Five damage against heavy armour.** A Great Bow costs **3 AP** and has Damage 5. A weak hit deals floor(5 ÷ 2) = **2** before armour. Against Marine Armor 4 it deals **0 HP**. A solid hit deals **1 HP**. A critical hit deals **3 HP** and causes one Major Injury. The hit always lands. Armour can make the difference between a scar and a dent.
+
+**A knife against a Scyther.** A Knife has Damage 3 and the Scyther Armor 3. A weak hit deals floor(3 ÷ 2) − 3, so **0**. A solid hit deals 3 − 3 = 0, raised to the minimum **1**. A critical hit deals 4 − 3 = 1, raised to **2**, with a Major Injury. At modifier +2 the tiers come up 36 / 43 / 21%. The knife now averages **0.85 HP** per attack instead of 0.21. [Great Bow](chapter_05_equipment.md#ranged-weapons) · [Marine Armor](chapter_05_equipment.md#armor-table)
 
 ### Critical Effects and Conditions
 
@@ -305,6 +313,8 @@ Marla rolls a **7** on the Major Injury table. She suffers **Organ Damage (Lung)
 
 **Pain.** At half maximum HP or less take one Bane on rolls. A Painstopper or a drug that suppresses Pain removes that source for its duration.
 
+**Condition Banes cap at one.** Pain, Fatigued, drug withdrawal and Chain steps are Condition Banes. Together they give at most **one Bane** on a roll, however many apply. Cover, missing parts, Organ Damage, traits and other sources still count normally. A hurt, tired and sick colonist with no other penalty rolls with one Bane, not a Double Bane.
+
 ### Body Part Banes (Permanent)
 
 **When it applies**
@@ -331,7 +341,9 @@ A conscious colonist missing a leg can **Crawl** one band (base 1 AP plus Speed 
 
 Maximum **HP = 15 + (2 × Vigor)**. When HP first reaches **0**, mark **Downed**, unconscious, and write the deadline on the sheet. Add **max(1, Vigor) hours** to the time of the hit. For heart damage, halve that interval after applying the minimum. A Vigor −1 colonist dropped at 19:00 has until **20:00**. A Vigor +2 colonist has until **21:00**. A companion must stabilise them **before** that deadline. If it expires, the patient dies. A full work period would be too late.
 
-A patient already at 0 HP dies if a damaging Triumph reaches them or an enemy at Melee spends 2 AP to Execute them. Other hits leave the deadline in place. Loot-seeking raiders pursue standing threats or take the goods. Insects, mechanoids and raiders announced as **Merciless** may target a casualty. Psychic shock at positive HP lasts until scene end.
+**Who attacks the Downed.** Enemies ignore Downed colonists and choose a standing target. Two exceptions keep attacking a casualty: a **Predator** (marked in the [Encounter roster](chapter_07_world.md#encounter-roster)) and a colonist in Murderous Rage. A patient already at 0 HP dies if a damaging Triumph reaches them or a colonist spends 2 AP to Execute them. Area attacks such as grenades and mortar shells still hit every figure in the band. Other hits leave the deadline in place. Psychic shock at positive HP lasts until scene end.
+
+**Carry Off.** Human raiders kidnap. Once no colonist is standing on the field, a raider at Melee with a casualty may pick them up instead of attacking. Carrying costs 2 AP per band toward the far edge. Leaving past Far takes the casualty as a **Captive**. Captors stabilise their captive. A carrier who is Downed drops the casualty. Mechanoids, insects and animals never carry anyone off. A Captive is a rescue hook: they wait, alive, at the raiders' camp ([Chapter 8](chapter_08_storyteller.md#threat-points-system)).
 
 **Field Tend under pressure.** At the patient's position, spend **2 AP** and roll **Mind + Medical** when someone is actively Bleeding or at 0 HP with a running clock. Anyone capable of Medical can try at 0 skill. A kit is optional. Outside combat a rescuer who is present can take the same action in about one round. Keep actual elapsed time for reaching the casualty.
 
@@ -357,7 +369,7 @@ Use one track per condition. Write the source and step, normally 1. Check illnes
 | ---: | --- |
 | 0 | Recovered. Erase the Chain. |
 | 1–2 | One Bane on other rolls. |
-| 3 | Two Banes on other rolls. |
+| 3 | One Bane on other rolls. You cannot Push and you take only indoor work. |
 | 4 | Crisis. Set HP to 0, mark Downed and start the usual deadline. Stabilising ends the crisis at step 1. |
 
 Chain penalties never apply to the Chain check itself. A medic spending a period tending gives one Edge on the next check that day. Glitterworld Medicine reduces the current step by two immediately, minimum zero.

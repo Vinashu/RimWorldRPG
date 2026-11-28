@@ -440,24 +440,24 @@
         "effect": "Lose your next action wandering. Return at its end."
       },
       {
-        "name": "Hide in a Room",
-        "effect": "Leave this scene to find a private place. Return when the scene ends."
+        "name": "Hide in Room",
+        "effect": "Shut yourself in your bedroom until the scene ends. Without an assigned bedroom, resolve Sad Wander."
       },
       {
         "name": "Food Binge",
         "effect": "Eat 3 Meals. If fewer remain, eat what is available and lose the next action searching."
       },
       {
-        "name": "Social Fight",
-        "effect": "Both participants gain 1 Stress, then separate."
-      },
-      {
         "name": "Insulting Spree",
-        "effect": "Each ally present gains 1 Stress."
+        "effect": "Each other colonist present gains 1 Stress. With fewer than two others present, resolve Targeted Insulting Spree."
       },
       {
-        "name": "Fixation",
-        "effect": "Set aside your next action to repeat a familiar task."
+        "name": "Targeted Insulting Spree",
+        "effect": "The colonist who last caused you Stress gains 2 Stress. Without one, the Storyteller picks a colonist."
+      },
+      {
+        "name": "Insults Turn to Blows",
+        "effect": "Resolve Insulting Spree. Then you and one insulted colonist have a Social Fight, which ends the break."
       }
     ],
     "Major": [
@@ -470,46 +470,46 @@
         "effect": "Remove 10 completed CP from a nearby project or structure, minimum 0."
       },
       {
-        "name": "Drug Binge",
-        "effect": "Consume one available dose and make its addiction check. With no dose, lose one period searching."
+        "name": "Targeted Tantrum",
+        "effect": "The Storyteller names one structure or stockpile. Remove 20 CP from the structure or destroy up to 10 units of one stock."
       },
       {
-        "name": "Sadistic Outburst",
-        "effect": "A nearby ally takes 1d4 HP damage. Without a target, lose a period."
+        "name": "Bedroom Tantrum",
+        "effect": "Spend one work period smashing your room. Remove 10 CP from its furniture. Without a bedroom, resolve Tantrum."
       },
       {
-        "name": "Hoarding",
-        "effect": "Set aside goods worth up to 5 Silver. Return them after one work period."
+        "name": "Sadistic Rage",
+        "effect": "Beat a prisoner for 1d4 HP damage. With no prisoner, resolve Tantrum."
       },
       {
-        "name": "Abrasive Lashing",
-        "effect": "Start a Social Fight. Both participants take 1 additional Stress."
+        "name": "Social Drug Binge",
+        "effect": "Take one dose of Smokeleaf and make its dependency check. With none, resolve Corpse Obsession if the colony has a filled grave, otherwise Daze."
       }
     ],
     "Extreme": [
       {
         "name": "Berserk",
-        "effect": "Attack the nearest figure each turn until subdued or talked down."
+        "effect": "Attack the nearest figure each turn until Downed, restrained or talked down. Switch targets once yours is Downed."
       },
       {
-        "name": "Catatonic",
-        "effect": "Unresponsive for the day. One Medical period wakes the patient the following morning."
+        "name": "Berserk",
+        "effect": "Attack the nearest figure each turn until Downed, restrained or talked down. Switch targets once yours is Downed."
       },
       {
-        "name": "Give Up",
-        "effect": "Leave the colony unless someone talks you down before you reach the exit."
+        "name": "Catatonic Breakdown",
+        "effect": "Collapse where you stand. You count as Downed with no deadline until dawn after next, and someone must carry you to a bed."
       },
       {
         "name": "Murderous Rage",
-        "effect": "Pursue the last colonist who caused you Stress until restrained or talked down. Without one, resolve Berserk."
-      },
-      {
-        "name": "Fire Starter",
-        "effect": "A Pyromaniac ignites the nearest flammable cluster. Otherwise reroll this result."
+        "effect": "Attack one random other colonist until they die, even while they are Downed. It ends early if you are Downed, restrained or talked down."
       },
       {
         "name": "Run Wild",
-        "effect": "Leave camp for one day. A companion can spend a period bringing you back. Otherwise return next dawn with 1 Stress."
+        "effect": "Leave for the wilds. You return only when a colonist spends a period and passes Spirit + Animals at DC 15."
+      },
+      {
+        "name": "What is at hand",
+        "effect": "Take the first that fits: Hard Drug Binge (take one dose of Yayo, Go-Juice or Wake-up and check dependency), Slaughterer (kill one tame animal), Jailbreaker (open a prisoner's cell), Given Up and Leaving (only with 8+ colonists: walk away). Otherwise resolve Berserk."
       }
     ]
   },
@@ -533,5 +533,11 @@
     "Jugust",
     "Septober",
     "Decembary"
-  ]
+  ],
+  "breakNotes": {
+    "source": "Base-game mental breaks, RimWorld Wiki 'Mental break' (DLC-only breaks omitted).",
+    "corpseObsession": "Dig up a buried body and leave it in the dining area. Each colonist who sees it gains 1 Stress until it is reburied.",
+    "smallColonies": "With six or fewer colonists, a drawn Murderous Rage or Run Wild happens only if 1d10 is at most (colonists - 2) x 2; otherwise resolve Berserk.",
+    "pyromaniac": "A Pyromaniac resolves Fire Starting Spree in place of any Extreme result."
+  }
 }

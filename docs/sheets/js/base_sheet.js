@@ -83,11 +83,13 @@ const BaseSheetManager = (function () {
             // Building Points (AUTO-CALCULATED from colonyFacilities array)
             const sources = new Set((buildingsData?.power || []).map(f => f.id));
             const supply = colonyFacilities.reduce((n,f) => n+(f.powerOutput || (f.storage ? 1 : 0))*(f.quantity || 1),0);
-            const consumers = colonyFacilities.filter(f => !sources.has(f.id)).reduce((n,f) => n+(f.quantity || 1),0);
+            const consumers = colonyFacilities.filter(f => !sources.has(f.id) && !f.wrecked).reduce((n,f) => n+(f.quantity || 1),0);
             const input = document.getElementById('powered-facilities');
             const powered = Math.max(0, Math.min(supply, consumers, safeParseInt(input.value)));
             input.value = powered;
+            // ch8 Losing the field: a wrecked facility leaves Wealth until it is repaired.
             const buildTotal = 2 * powered + colonyFacilities.reduce((sum, facility) => {
+                if (facility.wrecked) return sum;
                 const quantity = facility.quantity || 1;
                 return sum + ((facility.wealthPoints || 0) * quantity);
             }, 0);
@@ -121,9 +123,13 @@ const BaseSheetManager = (function () {
             updateElement('total-wealth-score', totalWealth);
             const later = Math.floor(totalWealth);
             const early = Math.min(later,Math.max(15,Math.floor(totalWealth*.75)));
+            const captives = Math.max(0, safeParseInt(document.getElementById('col-captives')?.value));
+            const wrecked = colonyFacilities.filter(f => f.wrecked).length;
             updateElement('raid-points', early+' / '+later);
             updateElement('raid-preview', early+' Raid Points during days 1–30, '+later+' later. Up to '+
-                safeParseInt(document.getElementById('col-pcs')?.value)+' enemies act at once. Reduce this cap for absent or Downed PCs.');
+                safeParseInt(document.getElementById('col-pcs')?.value)+' enemies act at once. Reduce this cap for absent or Downed PCs.'+
+                (captives ? ' '+captives+(captives === 1 ? ' Captive awaits' : ' Captives await')+' a Rescue quest at the next quest date.' : '')+
+                (wrecked ? ' Wrecked facilities: '+wrecked+'.' : ''));
 
             // Determine colony tier from JSON data
             if (gameData && gameData.wealthTiers) {
@@ -241,7 +247,7 @@ const BaseSheetManager = (function () {
             const item = catalogue.find(entry => entry.id === row?.id);
             if (!item) return [];
             return [{...item, quantity: Math.max(1, safeParseInt(row.quantity, 1)),
-                uniqueId: Number.isFinite(row.uniqueId) ? row.uniqueId : index + 1}];
+                uniqueId: Number.isFinite(row.uniqueId) ? row.uniqueId : index + 1, wrecked: row.wrecked === true}];
         });
     }
 
@@ -455,6 +461,17 @@ const BaseSheetManager = (function () {
 
         // Recalculate wealth
         calculateWealth();
+        debouncedAutosave();
+    }
+
+    // ch8 Losing the field: mark a facility wrecked (Wealth lost) or repaired (half its Building CP spent).
+    function toggleWrecked(uniqueId) {
+        const facility = colonyFacilities.find(f => f.uniqueId === uniqueId);
+        if (!facility) return;
+        facility.wrecked = !facility.wrecked;
+        renderFacilityList();
+        calculateWealth();
+        debouncedAutosave();
     }
 
     // Remove facility from colony
@@ -481,7 +498,9 @@ const BaseSheetManager = (function () {
 
         colonyFacilities.forEach(facility => {
             const card = document.createElement('div');
-            card.style.cssText = 'padding: 12px; background: rgba(100,100,100,0.2); border-radius: 5px; border-left: 3px solid var(--success);';
+            card.style.cssText = 'padding: 12px; background: rgba(100,100,100,0.2); border-radius: 5px; border-left: 3px solid ' + (facility.wrecked ? 'var(--error)' : 'var(--success)') + ';';
+            card.className = 'facility-card' + (facility.wrecked ? ' wrecked' : '');
+            const repair = Math.ceil((facility.cp || 0) / 2);
 
             card.innerHTML = `
                 <div style="display: flex; justify-content: space-between; align-items: start;">
@@ -495,7 +514,12 @@ const BaseSheetManager = (function () {
                             <span>CP: ${facility.cp}</span> |
                             <span>Materials: ${RimWorldData.formatMaterials(facility.materials)}</span>
                         </div>
+                        ${facility.wrecked ? `<div class="wrecked-note" style="font-size: 0.8em; margin-top: 4px; color: var(--error);">Wrecked by raiders: 0 Wealth until repaired for ${repair} CP.</div>` : ''}
                     </div>
+                    <button onclick="toggleWrecked(${facility.uniqueId})" class="wreck-toggle"
+                            style="padding: 4px 8px; margin-right: 4px; border: none; border-radius: 3px; cursor: pointer; font-size: 0.85em;">
+                        ${facility.wrecked ? 'Repaired' : 'Wrecked'}
+                    </button>
                     <button onclick="removeFacility(${facility.uniqueId})" 
                             style="padding: 4px 8px; background: var(--error); border: none; border-radius: 3px; cursor: pointer; font-size: 0.85em;">
                         Remove
@@ -647,21 +671,18 @@ const BaseSheetManager = (function () {
             const card = document.createElement('div');
             card.style.cssText = 'padding: 15px; background: rgba(80,80,120,0.2); border-radius: 8px; border-top: 3px solid var(--accent-color);';
 
-            const description = tech.description || 'No description';
-            const examples = tech.examples ? `<div style="font-size: 0.75em; color: #888; margin-top: 8px;"><em>Examples: ${tech.examples}</em></div>` : '';
-
+            // ch6 Research: each level costs (target level x the category's RP rate) and adds its Tech Points to Wealth.
+            const rate = Number(tech.rpCostMultiplier) || 0;
+            const ladder = Array.from({length: Math.min(3, tech.maxLevel)}, (_, i) => `L${i + 1} ${(i + 1) * rate} RP`).join(' · ');
+            card.dataset.tech = techKey;
             card.innerHTML = `
-                <div style="font-size: 1.1em; font-weight: bold; color: var(--accent-color); text-transform: capitalize;">
-                    ${techKey}
-                </div>
-                <div style="font-size: 0.9em; color: #aaa; margin-top: 6px;">
-                    ${description}
-                </div>
+                <div style="font-size: 1.1em; font-weight: bold; color: var(--accent-color);">${tech.name || techKey}</div>
                 <div style="margin-top: 10px; font-size: 0.85em;">
                     <div>Max Level: <strong>${tech.maxLevel}</strong></div>
-                    <div>RP Cost/Level: <strong>${tech.researchCost}</strong></div>
+                    <div>RP per level: <strong class="tech-rate">Level × ${rate}</strong></div>
+                    <div>Wealth per level: <strong>${tech.pointsPerLevel} pts</strong></div>
+                    <div style="font-size: 0.85em; color: #aaa; margin-top: 6px;">${ladder}${tech.maxLevel > 3 ? ' …' : ''}</div>
                 </div>
-                ${examples}
             `;
 
             container.appendChild(card);
@@ -733,9 +754,46 @@ const BaseSheetManager = (function () {
         console.log('Base Sheet Manager initialized!', dataLoaded ? '(Data loaded)' : '(Default values)');
     }
 
+    // Save the colony to a file, or load one, through the same autosave record.
+    function exportColony() {
+        saveData();
+        const record = localStorage.getItem(AUTOSAVE_KEY);
+        if (!record) return;
+        const name = (document.getElementById('colony-name')?.value || 'colony').trim().replace(/[^\w-]+/g, '_');
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(new Blob([record], {type: 'application/json'}));
+        link.download = name + '.rimworld-colony.json';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        const status = document.getElementById('colony-save-status');
+        if (status) status.textContent = 'Saved ' + link.download;
+    }
+
+    async function importColony(event) {
+        const file = event.target.files[0];
+        const status = document.getElementById('colony-save-status');
+        if (!file) return;
+        try {
+            const data = JSON.parse(await file.text());
+            if (!data || !Array.isArray(data.colonyFacilities) || !data.wealthInputs) throw Error('That file is not a saved colony sheet.');
+            localStorage.setItem(AUTOSAVE_KEY, JSON.stringify(data));
+            loadData();
+            renderFacilityList();
+            renderDefenseList();
+            calculateWealth();
+            calculateDefenseRating();
+            if (status) status.textContent = 'Loaded ' + file.name;
+        } catch (error) {
+            if (status) status.textContent = error.message;
+        }
+    }
+
     // Public API
     return {
         init,
+        exportColony,
+        importColony,
         calculateWealth,
         updateBar,
         addCP,
@@ -743,6 +801,7 @@ const BaseSheetManager = (function () {
         loadData,
         addFacility,
         removeFacility,
+        toggleWrecked,
         addDefense,
         removeDefense,
         increaseDefenseQuantity,
@@ -763,6 +822,9 @@ window.addCP = BaseSheetManager.addCP;
 window.calculateWealth = BaseSheetManager.calculateWealth;
 window.addFacility = BaseSheetManager.addFacility;
 window.removeFacility = BaseSheetManager.removeFacility;
+window.toggleWrecked = BaseSheetManager.toggleWrecked;
+window.exportColony = BaseSheetManager.exportColony;
+window.importColony = BaseSheetManager.importColony;
 window.addDefense = BaseSheetManager.addDefense;
 window.removeDefense = BaseSheetManager.removeDefense;
 window.increaseDefenseQuantity = BaseSheetManager.increaseDefenseQuantity;

@@ -16,7 +16,7 @@ function generateCharacter(options = {}) {
     const c = {
         attributes: options.attributes ? {...options.attributes} : Object.fromEntries(DATA.attributes.map(attr =>
             [attr, values.splice(die(values.length)-1, 1)[0]])),
-        skills: Object.fromEntries(allSkills.map(s => [s,0])), traits: [], passions: [], scars: [], incapableOf: [],
+        skills: Object.fromEntries(allSkills.map(s => [s,0])), traits: [], passions: [], burning: [], scars: [], incapableOf: [],
         titles: {}, history: [], mishaps: [], gear: [], equipmentAndInjuries: [], age: 14, xp: 0, stress: 0
     };
     const rolledTraits = new Set();
@@ -55,6 +55,15 @@ function generateCharacter(options = {}) {
             points -= assigned;
         }
     }
+    function passion(skill) {
+        // ch2 Passions: a new Passion is Interested; marking it again makes it Burning.
+        if (!skill) return;
+        if (!c.passions.includes(skill)) c.passions.push(skill);
+        else if (!c.burning.includes(skill)) c.burning.push(skill);
+    }
+    function drug(face) {
+        return DATA.addictionDrugs[(face || die(6))-1];
+    }
     function checkIncapable(group, face, careerSkills=[]) {
         if ((face ?? die(6)) !== 6 || c.incapableOf.includes(group)) return;
         c.incapableOf.push(group);
@@ -72,6 +81,10 @@ function generateCharacter(options = {}) {
         if (DATA.attributes.includes(key)) c.attributes[key] += value;
         else gain(key,value);
     }
+    // Creation Passion 1: a skill the childhood gave points to (most points first), else any usable skill.
+    const childSkills = Object.keys(childhood.bonuses).filter(k => !DATA.attributes.includes(k) && usable(k))
+        .sort((a,b) => childhood.bonuses[b]-childhood.bonuses[a]);
+    passion(options.childhoodPassion || childSkills[0] || allSkills.find(usable));
     const terms = options.terms || Array.from({length:die(4)},()=>({}));
     function age(term, choices = []) {
         if (term >= 3 && !c.traits.includes('Great Memory')) {
@@ -98,8 +111,10 @@ function generateCharacter(options = {}) {
         if (total < 12) {
             mishap = DATA.mishaps[(t.mishap || die(6))-1];
             c.mishaps.push(mishap);
-            if (mishap === 'Painful Scar' || (mishap === 'Addiction' && !legal('Addicted'))) c.scars.push('Painful Scar');
-            else if (mishap === 'Addiction') { named('Addicted'); c.addiction=t.addiction || 'Smokeleaf'; }
+            // Mishap 5-6: Addicted only on a further red 6-10, otherwise a Painful Scar.
+            const hooked = mishap === 'Addiction' && legal('Addicted') && (t.addictionRoll || die(10)) >= 6;
+            if (mishap === 'Painful Scar' || (mishap === 'Addiction' && !hooked)) c.scars.push('Painful Scar');
+            else if (mishap === 'Addiction') { named('Addicted'); c.addiction=t.addiction || drug(t.drugRoll); }
             else if (mishap === 'Injury') {
                 const injury = ['Bleeding','Bleeding','Bleeding','Stunned','Slowed','Concussion','Lung damage','Heart damage','Eye or ear loss','Severed part'][die(10)-1];
                 const part = injury==='Severed part' ? ': '+pick(['hand','arm','leg','head injury']) : '';
@@ -116,6 +131,8 @@ function generateCharacter(options = {}) {
             training=[first,pick(remaining.length ? remaining : career.skills.filter(s=>s!==first))];
         }
         for (const s of training) gain(s,5,career.skills,t.overflow);
+        // Creation Passion 2: one of the two skills trained in the first term.
+        if (index===0) passion(options.careerPassion || training.find(usable));
         if (mishap === 'Discharged') {
             age(index+1, t.aging);
             c.history.push({age:c.age, career:name, base, red, total, training, mishap});
@@ -131,8 +148,7 @@ function generateCharacter(options = {}) {
         if (stage.itemId) c.gear.push(stage.itemId);
         if (stage.skill) gain(stage.skill,stage.skillGain,career.skills,t.overflow);
         if (stage.allSkills) for (const s of career.skills) gain(s,stage.skillGain,career.skills,t.overflow);
-        const passion = stage.passion && (usable(stage.passion) ? stage.passion : career.skills.find(s=>usable(s) && !c.passions.includes(s)));
-        if (passion && !c.passions.includes(passion)) c.passions.push(passion);
+        passion(stage.passion && (usable(stage.passion) ? stage.passion : career.skills.find(s=>usable(s) && !c.passions.includes(s))));
         if (e.range[0]===1 || e.range[0]===10) {
             if (!stage.trait) c.equipmentAndInjuries.push(stage.effect);
         }
@@ -145,7 +161,7 @@ function generateCharacter(options = {}) {
         DATA.mixed.includes(options.swap.to)) {
         c.traits[c.traits.indexOf(options.swap.from)]=options.swap.to;
     }
-    if (c.traits.includes('Addicted') && !c.addiction) c.addiction='Smokeleaf';
+    if (c.traits.includes('Addicted') && !c.addiction) c.addiction=options.drug || drug(options.drugRoll);
     c.wounds=c.equipmentAndInjuries.filter(note=>/^(healed wound:|lose |crushed )/i.test(note));
     c.hp=c.maxHP=15+2*c.attributes.Vigor;
     const moods={Pessimist:-4,Optimist:4,Depressive:-8,Sanguine:8,Dull:4,Neurotic:-4,'Very Neurotic':-8};
@@ -153,6 +169,7 @@ function generateCharacter(options = {}) {
     c.arrival=options.arrival || pick(Object.keys(DATA.arrivals));
     c.colony=DATA.arrivals[c.arrival];
     if (c.arrival==='Naked Brutality') c.gear=c.gear.filter(id=>require('../data/items.json').bionics.some(item=>item.id===id));
+    else if (c.addiction) c.gear.push(c.addiction.toLowerCase().replace(/[^a-z]+/g,'_')+'_x'+DATA.addictionStartingDoses);
     if (c.arrival==='Naked Brutality') c.equipmentAndInjuries=c.equipmentAndInjuries.filter(
         item=>item.startsWith('Healed wound:') || /\b(lose|lost|crushed|bionic|prosthetic|peg leg|denture|cannot speak)\b/i.test(item));
     return c;

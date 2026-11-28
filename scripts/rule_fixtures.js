@@ -7,12 +7,14 @@ const game=require('../data/game_data.json');
 
 const renn=generateCharacter({attributes:{Mind:2,Spirit:1,Dexterity:0,Vigor:-1},childhood:6,childhoodTag:2,careerTag:3,
     terms:[{career:'Drifter',survival:[6,8],training:['Social','Plants'],event:10}],positive:15,negative:33,
-    swap:{from:'Gourmand',to:'Night Owl'},arrival:'Crashlanded'});
+    swap:{from:'Gourmand',to:'Night Owl'},arrival:'Crashlanded',childhoodPassion:'Medical',careerPassion:'Plants'});
+assert.deepEqual([renn.passions,renn.burning],[['Medical','Plants'],[]]);
 assert.deepEqual(renn.traits,['Pessimist','Beautiful','Fast Learner','Night Owl']);
 assert.equal(renn.hp,13);
 assert.equal(renn.titles.Drifter,'Vagabond');
 assert.equal(renn.skills.Plants,5);
 const brin={attributes:{Vigor:2,Dexterity:1,Mind:0,Spirit:-1},childhood:8,childhoodTag:2,careerTag:3,arrival:'Naked Brutality',positive:33,negative:37,
+    childhoodPassion:'Construction',careerPassion:'Social',
     terms:[[2,10,2,9],[9,1,3,42],[7,6,2],[5,7,3]].map(([base,red,event,critical],i)=>({
         career:'Drifter',survival:[base,red],mishap:3,aging:['Crafting'],training:[i===3?'Plants':'Construction','Social'],
         overflow:[i===3?'Melee':'Plants'],event,critical}))};
@@ -20,15 +22,16 @@ for(let copy=0;copy<2;copy++) {
     const b=generateCharacter(brin);
     assert.deepEqual([b.age,b.hp,b.mood,b.xp],[30,19,-1,0]);
     assert.deepEqual([b.skills.Construction,b.skills.Social,b.skills.Plants,b.skills.Crafting,b.skills.Melee],[30,20,15,0,10]);
-    assert.deepEqual(b.passions,['Construction']);
+    assert.deepEqual([b.passions,b.burning],[['Construction','Social'],['Construction']]);
     assert.deepEqual(b.traits,['Industrious','Annoying Voice','Kind','Iron-Willed','Jealous']);
     assert.equal(b.titles.Drifter,'Traveler');
 }
-for(const [name,first,second] of [['Cassandra',6,11],['Phoebe',11,21],['Randy',3,5]]) {
+for(const [name,first,second,expected] of [['Cassandra',6,11,[6,11]],['Phoebe',11,21,[11,20,21]],['Randy',3,5,[3,5]]]) {
+    // Phoebe adds day 20: no scheduled event fell in her first On window (days 13-20).
     const st=new Storyteller(name,undefined,()=>5);
     assert.equal(st.next,first);
     const dates=[];while(st.day<second) {const e=st.dailyUpdate();if(e.scheduled) dates.push(e.day);}
-    assert.deepEqual(dates,[first,second]);
+    assert.deepEqual(dates,expected);
 }
 const base={tech:{industrial:2},pcs:3,facilities:[buildings.facilities.find(x=>x.id==='barracks')],defenses:[{wealthPoints:.5,quantity:2}]};
 assert.equal(wealth(base),41);
@@ -66,6 +69,20 @@ assert.equal(panicCheck(3,6,5),'Minor');
 assert.equal(panicCheck(2,7,7),'Anxious');
 assert.equal(panicCheck(4,7,7),'Minor');
 assert.equal(game.breaks.Minor[2].name,'Food Binge');
+// The ch4 break tables, game_data.json and the ch9 cheat sheet name the same base-game breaks in the same order.
+{
+    const ch4=require('node:fs').readFileSync(require('node:path').join(__dirname,'../chapters/chapter_04_combat_and_survival.md'),'utf8');
+    const ch9=require('node:fs').readFileSync(require('node:path').join(__dirname,'../chapters/chapter_09_quickstart.md'),'utf8');
+    for (const grade of ['Minor','Major','Extreme']) {
+        const table=ch4.split('**'+grade+' Break**')[1].split('\n\n')[1];
+        const names=[...table.matchAll(/^\| (\d(?:–\d)?) \| ([^|]+?) \|/gm)].flatMap(m=>m[1].includes('–')?[m[2],m[2]]:[m[2]]);
+        assert.deepEqual(names,game.breaks[grade].map(b=>b.name),grade+' break table differs from game_data.json');
+    }
+    const sheet=[...ch9.matchAll(/^\| (\d) \| ([^:|]+)[:.|]/gm)].map(m=>m[2].trim());
+    for (const name of ['Sad Wander','Hide in Room','Food Binge','Insulting Spree','Targeted Insulting Spree','Insults Turn to Blows'])
+        assert.ok(sheet.includes(name),'ch9 cheat sheet is missing '+name);
+    for (const gone of ['Fixation','Hoarding','Abrasive Lashing','Sadistic Outburst']) assert.ok(!ch4.includes(gone) && !ch9.includes(gone),gone);
+}
 
 const lifeData = require('../data/lifepath.json');
 let seed = 20261128;

@@ -1,12 +1,24 @@
 {
   "name": "rimworldrpg",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "scripts": {
     "glossary:build": "node glossary/build_glossary.js",
     "glossary:validate": "node glossary/build_glossary.js --validate",
     "build": "npm run glossary:validate && npm run glossary:build && node scripts/build_rulebook.js",
     "check": "node scripts/consistency_check.js",
-    "test": "node scripts/test.js"
+    "test": "node scripts/test.js",
+    "pdf": "node scripts/export_pdf.js",
+    "pdf:a4": "node scripts/export_pdf.js --a4",
+    "pdf:proof": "node scripts/export_pdf.js --placeholders --png 1,3,5,8 --out output/print/RimWorldRPG_Rulebook_proof.pdf",
+    "pdf:setup": "npx puppeteer browsers install chrome-headless-shell",
+    "check:sheets": "node scripts/sheet_browser_check.js --require"
+  },
+  "devDependencies": {
+    "@fontsource/barlow": "^5.3.0",
+    "@fontsource/barlow-condensed": "^5.3.0",
+    "@fontsource/source-serif-4": "^5.3.1",
+    "pagedjs": "^0.4.3",
+    "puppeteer": "^25.19.0"
   }
 }

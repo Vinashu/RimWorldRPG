@@ -3,8 +3,6 @@
 [Art: chapter_art/ch09_quickstart_01.png
 Purpose: Chapter opener establishing crash-survival tone]
 
-> **Note**: This quickstart uses simplified mechanics for one-session play. See Chapters 1–8 for full rules.
-
 ---
 
 ## Quickstart Overview
@@ -28,8 +26,8 @@ Survive the first night and secure a defensible foothold.
 1. **Roll when the stakes call for it.** Use Base + red Story Die + Attribute + Skill Modifier. Through 11 is a Struggle at its stated cost, 12–16 a Success and 17+ a Triumph. Cancel Edge and Bane in pairs. One source left adjusts the total by 2. Two or more shift the tier one step. [Core roll](chapter_01_core.md#colonist-roll)
 2. **Push after seeing the total.** Mark 1 Stress and add 1d6. On a 1, finish the roll and make a Panic Check. Read the final red face once using Chapter 1. [Push](chapter_03_skills_and_checks.md#pushing-your-luck)
 3. **Place the tokens.** The camp is position 0. The path is 1 and the trees are 2. Use four AP, alternate whole turns, and make at most one Attack on your turn. A scenario instruction can set initiative. [Position and actions](chapter_04_combat_and_survival.md#action-points-ap)
-4. **Resolve damage.** Multiply by ½, 1 or 1.5 by final tier, round down, then subtract armour and Tough. Roll one Major Injury if a Triumph costs HP. Sana's rifle deals 3 / 6 / 9 before armour. A shot costs 2 AP and one of her ten rounds. The knives deal 3 at Melee for 2 AP.
-5. **Rescue someone.** At 0 HP, set a deadline of max(1, Vigor) hours, halved by heart damage. Spend 2 AP at the patient to Field Tend. Every tier stabilises them. Struggle costs the rescuer 1 Stress and Triumph restores 1 HP. An Industrial dose with the tend adds 1d8 HP. Carry costs 2 AP for one position, plus 1 AP to disengage safely if engaged. [Death and Downed](chapter_04_combat_and_survival.md#death-and-downed)
+4. **Resolve damage.** Multiply by ½, 1 or 1.5 by final tier, round down, then subtract armour and Tough. If damage remains above 0 before armour, a Success costs at least 1 HP and a Triumph at least 2. Roll one Major Injury if a Triumph costs HP. Sana's rifle deals 3 / 6 / 9 before armour. A shot costs 2 AP and one of her ten rounds. The knives deal 3 at Melee for 2 AP.
+5. **Rescue someone.** At 0 HP, set a deadline of max(1, Vigor) hours, halved by heart damage. Spend 2 AP at the patient to Field Tend. Every tier stabilises them. Struggle costs the rescuer 1 Stress and Triumph restores 1 HP. An Industrial dose with the tend adds 1d8 HP. Carry costs 2 AP for one position, plus 1 AP to disengage safely if engaged. Dogs and raiders ignore a Downed colonist. If no colonist is left standing, raiders carry a casualty off as a Captive. [Death and Downed](chapter_04_combat_and_survival.md#death-and-downed)
 
 **Example.** Sana rolls Base 5 + red 5 + Dexterity 2 + Shooting 3 = 15. Her rifle deals 6 damage to an unarmoured raider. She spends one round and has 2 AP left.
 
@@ -57,6 +55,7 @@ Use short stat blocks to keep play fast.
 **HP**: 19
 **Skills**: Construction 30 (+3), Shooting 20 (+2), Medical 10 (+1)
 **Trait**: Tough (reduce incoming HP damage by 1, minimum 0)
+**Passions**: Construction, Shooting
 **Incapable**: Intellectual
 **Gear**: Knife, simple toolkit, 1 medkit
 
@@ -66,6 +65,7 @@ Use short stat blocks to keep play fast.
 **HP**: 15
 **Skills**: Medical 30 (+3), Cooking 20 (+2), Social 10 (+1)
 **Trait**: Iron-Willed (threshold 8 at neutral Mood)
+**Passions**: Medical, Cooking
 **Incapable**: Violent
 **Gear**: 2 medkits, personal share of the common Meals
 
@@ -75,6 +75,7 @@ Use short stat blocks to keep play fast.
 **HP**: 17
 **Skills**: Shooting 30 (+3), Animals 20 (+2), Melee 10 (+1)
 **Trait**: Bloodlust (remove 1 Stress after killing an enemy)
+**Passions**: Shooting, Animals
 **Incapable**: Artistic
 **Gear**: Bolt-action rifle, 10 ammo, hunting knife
 
@@ -84,6 +85,7 @@ Use short stat blocks to keep play fast.
 **HP**: 13
 **Skills**: Social 30 (+3), Crafting 20 (+2), Cooking 10 (+1)
 **Trait**: Kind (once a day use Social to remove 1 Stress from an ally)
+**Passions**: Social, Crafting
 **Incapable**: Dumb Labor
 **Gear**: Trade goods worth 20 Silver, knife
 
@@ -93,12 +95,13 @@ Use short stat blocks to keep play fast.
 **HP**: 13
 **Skills**: Intellectual 30 (+3), Crafting 20 (+2), Shooting 10 (+1)
 **Trait**: Nervous (threshold 5 at neutral Mood)
+**Passions**: Intellectual, Crafting
 **Incapable**: Cooking
 **Gear**: Datapad, improvised tools
 
 ---
 
-All unlisted skills begin at 0 (+0). Marla carries the shared toolkit, Sana carries the only starting gun, Ivo carries his two doses, and Marla carries one more. Personal gear is counted once. A basic Medkit used at this table is one Industrial dose.
+All unlisted skills begin at 0 (+0). Each pregen has two Passions. A day with a work period in a Passion skill gives that colonist +1 Mood. Oren's Dumb Labor means he never hauls or cleans. Marla carries the shared toolkit, Sana carries the only starting gun, Ivo carries his two doses, and Marla carries one more. Personal gear is counted once. A basic Medkit used at this table is one Industrial dose.
 
 ### Quick Skill Rule (Pregens)
 
@@ -151,7 +154,7 @@ Purpose: Decision flow for Repair the Ruin vs Build a Lean-To]
 
 At Night account for the day’s Meals, rest, recreation, room and wounds once. Keep each pregen's Mood and Stress. Whenever Stress increased in a scene and still meets the personal threshold, check at scene end. A Push die of 1 calls for its own check. Roll 1d10 + Stress − Threshold. At 3 or less use Anxious. Otherwise roll the Minor, Major or Extreme break in [Chapter 4](chapter_04_combat_and_survival.md#panic-check-mental-break).
 
-If a Panic Check calls for a break, use the Chapter 4 table for its grade. Examples include Social Fight and Insulting Spree (Minor), Daze (Major) and Berserk (Extreme). The print packet includes the full tables.
+If a Panic Check calls for a break, roll 1d6 on the table for its grade in the [Storyteller Cheat Sheet](#storyteller-cheat-sheet). Examples include Insulting Spree (Minor), Daze (Major) and Berserk (Extreme).
 
 ## The Crash Site
 
@@ -166,7 +169,7 @@ Purpose: Mini terrain cue for the crash site features]
 
 ### Starting Supplies
 
-Record **two Meals and one bedroll per PC**, 30 Silver, one unit of scrap and the gear already on the pregen cards. Start at Mood 0, Stress 0 and full listed HP. Keep the scrap at the ruin or spend it on the lean-to frame. Mark any later use in trade or a barricade. With five PCs add four Meals and two bedrolls over the core three, Oren's 20 Silver of trade goods and Tess's datapad. Sana still carries the only starting gun. One fresh barricade supplies 1 DP to lower one enemy attack by a tier, then is spent.
+Record **two Packaged Meals and one bedroll per PC**. A Packaged Meal is Simple quality: one Meal, 0 Mood. Also record 30 Silver, one unit of scrap and the gear already on the pregen cards. Start at Mood 0, Stress 0 and full listed HP. Keep the scrap at the ruin or spend it on the lean-to frame. Mark any later use in trade or a barricade. With five PCs add four Meals and two bedrolls over the core three, Oren's 20 Silver of trade goods and Tess's datapad. Sana still carries the only starting gun. One fresh barricade supplies 1 DP to lower one enemy attack by a tier, then is spent.
 
 ### The First Choice (Morning)
 
@@ -243,6 +246,36 @@ Award normal session XP to survivors on every ending. On a win, earmark **50 RP*
 5. Morning: aftermath and hook
 
 Resolve the final red face once. Describe its consequence after the colonist’s tier or DC outcome.
+
+**Red face (read once per roll)**
+
+| Red Story Die | Effect |
+| ---: | --- |
+| 1 | Twist of Fate: the player takes 1 Inspiration Point or one Edge on their next roll. |
+| 2–9 | No extra effect. The tier stands alone. |
+| 10 | Complication: one Bane on the colonist's next roll, or a complication that leaves the outcome intact. |
+
+**Panic Check: 1d10 + Stress − Threshold**
+
+| Result | Outcome |
+| ---: | --- |
+| 3 or less | Anxious: one Bane on Dexterity and Shooting for an hour. Keep your Stress. |
+| 4–7 | Minor Break |
+| 8–10 | Major Break |
+| 11+ | Extreme Break |
+
+Completing a break resets Stress to 0 (Catharsis).
+
+| 1d6 | Minor Break | Major Break | Extreme Break |
+| ---: | --- | --- | --- |
+| 1 | Sad Wander: lose your next action. | Daze: wander one work period. | Berserk: attack the nearest figure until Downed, restrained or talked down. |
+| 2 | Hide in Room: shut yourself away until scene end. No bedroom: Sad Wander. | Tantrum: remove 10 CP from a nearby structure. | Berserk. |
+| 3 | Food Binge: eat 3 Meals. | Targeted Tantrum: remove 20 CP from one structure, or destroy 10 units of one stock. | Catatonic Breakdown: Downed with no deadline until dawn after next. |
+| 4 | Insulting Spree: each other colonist present gains 1 Stress. | Bedroom Tantrum: smash your room (10 CP). No bedroom: Tantrum. | Murderous Rage: attack one random colonist until they die. It happens only if 1d10 is at most (colonists − 2) × 2, so 1–2 with three colonists; otherwise Berserk. |
+| 5 | Targeted Insulting Spree: one colonist gains 2 Stress. | Sadistic Rage: beat a prisoner for 1d4. No prisoner: Tantrum. | Run Wild: gone until someone spends a period and passes Spirit + Animals at DC 15. Same small-colony roll as Murderous Rage. |
+| 6 | Insults Turn to Blows: Insulting Spree, then a Social Fight. | Social Drug Binge: smoke one Smokeleaf. None: Daze. | Nothing else at hand on the ridge: Berserk. |
+
+Talk someone down with 2 AP and Spirit + Social against DC 15. The full rules and fallbacks are in [Chapter 4](chapter_04_combat_and_survival.md#panic-check-mental-break).
 
 ### What to take into tomorrow
 

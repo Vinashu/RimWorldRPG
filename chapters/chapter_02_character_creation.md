@@ -94,7 +94,7 @@ After Attributes.
 | 4 | **Midworld Student** | +1 Mind (Attr), +10 Intellectual | **Fast Learner**: +1 XP gain per session. |
 | 5 | **Feral Child** | +10 Animals, +10 Plants | **Wild**: Cannot do Intellectual tasks. |
 | 6 | **War Refugee** | +10 Shooting, +10 Medical | **Pessimist**: -4 Mood permanently. |
-| 7 | **Caveworld Tender** | +10 Mining, +10 Plants | **Undergrounder**: Immune to "Cabin Fever". Recover Stress indoors. -1 Mood/Day if outdoors > 8h. |
+| 7 | **Caveworld Tender** | +10 Mining, +10 Plants | **Undergrounder**: Never gets Cabin Fever. +1 Mood on a day with at most one outdoor period, −1 Mood on a day with two or more. |
 | 8 | **Industrial Orphan** | +10 Crafting, +10 Construction | **Industrious**: one Edge to all Construction rolls. |
 | 9 | **Sheriff** | +10 Shooting, +10 Melee | **Trigger-Happy**: one Bane on Attack actions, but +1 Action Point per turn. |
 | 10 | **Pop Idol** | +20 Social | **Beautiful**: one Edge on Social checks with people who can see you. |
@@ -142,7 +142,7 @@ For each Term you take.
 | 1 | Discharged. Take this term’s training and four years. Skip the event and proceed to arrival. |
 | 2 | Injury. Roll on Chapter 4’s Major Injuries. Record a healed wound with any lasting consequences. |
 | 3–4 | Take one Painful Scar. |
-| 5–6 | Take Addicted and name the substance. If it conflicts or duplicates, take a Painful Scar. |
+| 5–6 | Roll the red die again. On 6–10 take Addicted and roll its drug (below). On 1–5, or if Addicted conflicts or duplicates, take a Painful Scar. |
 
 4. **Gain skills.** Choose two different skills on the career list. Add **5 points to each**. You earn both gains even when you miss DC 12. If fewer than two are available, allocate the remaining points using the skill limits below.
 5. **Roll a separate event d10.** Find its row in this career's table. Mark one visit to that row and apply only the numbered effect for this visit. A 2 and a 3 visit the same 2–3 row. Leaving and returning to a career preserves your tally. The event die can grant the trait named in a row. Only the red Survival die triggers a critical.
@@ -168,7 +168,8 @@ When a Term Survival check fails or an Event grants a Scar or Addiction.
 
 **How it works**
 * **Scar**: Mark a **Painful Scar** and apply its effects in [Chapter 6: Colony Management](chapter_06_colony.md).
-* **Addiction**: Take the **Addicted** trait from Table B and choose a drug from [Chapter 5: Equipment & Economy](chapter_05_equipment.md).
+* **Addiction**: Take the **Addicted** trait and roll 1d6 for the drug: **1–3 Smokeleaf, 4 Wake-up, 5 Go-Juice, 6 Yayo** ([Chapter 5: Drugs](chapter_05_equipment.md#drugs)). Write it next to Addicted. The same roll names the drug when Table B gives Addicted.
+* **Your supply**: arrive with **3 doses** of your drug in the shared lot (none in Naked Brutality). Buy more from any trader or settlement at the Chapter 5 price. Three days of supported withdrawal clear the dependency.
 
 **Edge cases**
 * Multiple Scars stack.
@@ -180,18 +181,21 @@ On a failed Survival roll, Viper gains a **Scar**. The group records a Painful S
 ### Passions
 
 **When it applies**
-When an Event grants a Passion in a skill.
+At creation, and when an Event grants a Passion in a skill.
 
 **How it works**
-* Mark that skill as a **Passion** on the character sheet.
+* **At creation mark two Passions.** Take one from a skill your childhood gave points to, and one from the two skills you trained in your first term. Choosing the same skill twice makes it a **Burning Passion**.
+* A new Passion is Interested. An Event that names a skill already marked makes it a **Burning Passion**.
+* **Passion work.** A day with at least one work period in a Passion skill gives **+1 Mood**, or **+2 Mood** for a Burning Passion. Count only the best one.
 * Passions affect **Session Advancement** (see below).
 
 **Edge cases**
-* A colonist can have several different Passions. Mark each once. A repeat leaves the existing Passion in place. Apply any accompanying skill points normally.
+* A colonist can have several different Passions. A third grant of the same skill changes nothing. Apply any accompanying skill points normally.
+* If the childhood skill is barred by an incapability, choose any usable skill for that Passion.
 * A Passion can stay marked at 30. If an event names a skill barred by an incapability, choose an unmarked, usable skill in that career for the Passion. If none remains, keep just the other effects of the event.
 
 **Example: Passion**
-During a Term, Viper gains a **Medical Passion**. At session end, she assigns XP to Medical and gains the Passion bonus described in Session Advancement.
+Viper's War Refugee childhood gave Shooting and Medical, so she marks **Medical**. Her first term trains Social and Plants, and she marks **Plants**. Later a Field Medic event names Medical again, so Medical becomes a **Burning Passion**. A day in the infirmary now gives her +2 Mood.
 
 ### Career List
 
@@ -323,20 +327,23 @@ Roll 1d6 when you take your childhood, then once when you enter your first caree
 
 | Group | Barred work |
 | --- | --- |
-| Violent | Melee, Shooting and intimidation |
-| Caring | Medical, Animals |
+| Violent | Melee, Shooting, hunting and intimidation |
+| Caring | Medical |
+| Animals | Animals: taming, training and handling |
+| Social | Social |
 | Intellectual | Intellectual |
-| Cooking | Cooking (also used on Tess’s pregen) |
 | Artistic | Artistic |
-| Dumb Labor | Mining, Construction, Plants |
+| Cooking | Cooking (also used on Tess’s pregen) |
+| Skilled Labor | Mining, Construction, Plants, Crafting, Cooking |
+| Dumb Labor | Carrying stock, cleaning and refuelling as a job. Bars no skill. Carrying a casualty or materials for your own task is still legal. |
 
 | Childhood | Tag on a 6 | First career | Tag on a 6 |
 | --- | --- | --- | --- |
 | Urchin | Intellectual | Space Marine | Artistic |
-| Vatgrown | Artistic | Planetary Miner | Caring |
-| Noble Scion | Dumb Labor | Assassin | Caring |
+| Vatgrown | Artistic | Planetary Miner | Animals |
+| Noble Scion | Skilled Labor | Assassin | Social |
 | Midworld Student | Violent | Drifter | Intellectual |
-| Feral Child | Caring | Glitterworld Surgeon | Violent |
+| Feral Child | Social | Glitterworld Surgeon | Violent |
 | War Refugee | Artistic | Starship Engineer | Artistic |
 | Caveworld Tender | Violent | Diplomat | Dumb Labor |
 | Industrial Orphan | Caring | Tribal Elder | Violent |
@@ -367,7 +374,7 @@ After completing all Terms.
 | Outlook | One of Sanguine, Optimist, Pessimist or Depressive. |
 | Learning | Fast Learner and Slow Learner conflict. Too Smart has its own benefit and cost. |
 | Other degrees | One of Neurotic/Very Neurotic, one of Steadfast/Iron-Willed and one of Fast Walker/Jogger/Slowpoke. |
-| Dependencies | Choose a drug whenever you gain Addicted. Chemical Interest and Chemical Fascination conflict with each other. Teetotaler conflicts with either and with Addicted. |
+| Dependencies | Roll the drug whenever you gain Addicted (see Scars and Addictions). Chemical Interest and Chemical Fascination conflict with each other. Teetotaler conflicts with either and with Addicted. |
 | Artificial parts and psychic traits | Body Purist conflicts with Prostophile (also called Transhumanist). Keep one of Psychic Sensitive, Psychically Dull or Psychically Deaf. |
 
 If a War Refugee's positive 58 gives Optimist, reroll it because they already have Pessimist. If a Pop Idol's first *Fortune* grants Beautiful again, keep one Beautiful and mark the first visit. A future 10 in that career advances to the second visit.
@@ -408,7 +415,7 @@ Mary rolls **1d100** and gets **15** for a Positive Trait (**Fast Learner**) and
 | d100 | Trait | Effect |
 | :--- | :--- | :--- |
 | 01-04 | **Abrasive** | **one Bane** on Social checks. On a Social Struggle, start a **Social Fight** unless you take 1 Stress to hold your tongue. |
-| 05-08 | **Addicted** | Start with a dependency. If not satisfied daily, suffer **one Bane** on all rolls. |
+| 05-08 | **Addicted** | Start with a dependency on a rolled drug. Without the daily dose, withdrawal gives **one Bane** on all rolls (a Condition Bane). |
 | 09-12 | **Annoying Voice** | One Bane on Social checks when addressing a group. |
 | 13-16 | **Body Purist** | **-2 Mood** per artificial part on self. **one Bane** on Social checks vs people with bionics. |
 | 17-20 | **Chemical Fascination** | Consume drug every **3 days** or gain **1 Stress/day**. On Mental Break, you will binge. |
@@ -421,10 +428,10 @@ Mary rolls **1d100** and gets **15** for a Positive Trait (**Fast Learner**) and
 | 45-48 | **Misandrist** | **one Bane** on Social checks with people the colonist reads as men. |
 | 49-51 | **Misogynist** | **one Bane** on Social checks with people the colonist reads as women. |
 | 52-54 | **Nervous** | **Mental Break Threshold** is decreased by **1**. |
-| 55-57 | **Neurotic** | One extra work activity each day. Gain 1 Stress at dawn and keep −4 Mood. |
+| 55-57 | **Neurotic** | One extra work activity every second day. Gain 1 Stress at dawn and keep −4 Mood. |
 | 58-60 | **Pessimist** | Permanent **-4 Mood** penalty. |
 | 61-63 | **PTSD** | When you hear a loud noise (gunshot, explosion), roll a **Panic Check** immediately. |
-| 64-66 | **Pyromaniac** | Gain 1 Stress when a fire starts nearby, once per fire. On an Extreme Fire Starter result, ignite a cluster. You cannot take the Firefight action. |
+| 64-66 | **Pyromaniac** | Gain 1 Stress when a fire starts nearby, once per fire. Every Extreme break you have becomes Fire Starting Spree: ignite a cluster. You cannot take the Firefight action. |
 | 67-69 | **Sickly** | One Bane on disease Chain checks. |
 | 70-72 | **Slothful** | Daily activities in the Colony are downgraded by 1 Tier. |
 | 73-75 | **Slow Learner** | -1 XP per session. |
@@ -432,7 +439,7 @@ Mary rolls **1d100** and gets **15** for a Positive Trait (**Fast Learner**) and
 | 79-81 | **Staggeringly Ugly** | **one Bane** on Social checks. Everyone starts with "Dislike" attitude. |
 | 82-84 | **Teetotaler** | Cannot consume drugs. If forced (e.g., surgery), gain **1d6 Stress**. |
 | 85-87 | **Ugly** | One Bane on Social checks where appearance matters, including courting or face-to-face trade. |
-| 88-90 | **Very Neurotic** | One extra work activity each day. Gain 1 Stress at dawn and keep −8 Mood. |
+| 88-90 | **Very Neurotic** | One extra work activity every second day. Gain 1 Stress at dawn and keep −8 Mood. |
 | 91-93 | **Volatile** | **Mental Break Threshold** decreased by **2**. |
 | 94-96 | **Wimp** | After any HP damage that leaves you above 0 HP, roll **2d10 + Vigor** against **DC 10**. At 10 or more, carry on. Below 10, pain knocks you down and you are **Stunned** for your next turn (0 AP). Use the [fixed-DC rules](chapter_03_skills_and_checks.md#checks-with-a-fixed-dc). At 0 HP use [Death and Downed](chapter_04_combat_and_survival.md#death-and-downed). |
 | 97-00 | **Player's Choice** | Pick any Negative Trait from the list. |
@@ -505,7 +512,7 @@ After rolling Personality traits.
 * **Psychic Sensitive**: Psychic events (Drones/Soothes) have **Double Effect** on you.
 * **Psychically Deaf**: Immune to Psychic events.
 * **Psychically Dull**: Psychic events have **Half Effect** on you.
-* **Undergrounder**: Immune to "Cabin Fever". Recover Stress indoors. -1 Mood/Day if outdoors > 8h.
+* **Undergrounder**: Never gets Cabin Fever. +1 Mood on a day with at most one outdoor period, −1 Mood on a day with two or more.
 
 **Example: Swapping Traits**
 Mary rolls **Gourmand** but swaps it for **Night Owl** with Storyteller approval. She keeps the rest of her traits unchanged.
@@ -544,7 +551,7 @@ Offer the players a job they can start as soon as they arrive. Each of these ope
 | Lost Tribe | The pemmican will keep. A seam of loose ore shows through the bank where the tribe sets down its packs. | Send one colonist to gather surface ore (Vigor + Mining). Add 1 Ore on a Struggle, 2 Ore on a Success, or 3 Ore and 1 Component on a Triumph. The others can each choose their own job. |
 | Naked Brutality | You wake beside a patch of ripe berries. By sundown you'll need two meals. | Gather by hand (Mind + Plants). Use the Farming yields for that period. With 2 Food, you can cook in camp (Dexterity + Cooking) next period. With only 1 Food, gather again before cooking. |
 
-**Renn at touchdown.** Age **18**, Drifter **Vagabond**, **13/13 HP**, **0 XP**. Shooting 10, Medical 10, Social 5, Plants 5. All other skills are 0. Her traits are Pessimist, Beautiful, Fast Learner and Night Owl. She has no scar or Passion. From the Crashlanded lot she takes one Medkit. The other two Medkits, three weapons, vest and 30 Packaged Meals are available to her crewmates. Renn spends the morning with the pilot. Base 6 + red 5 + Mind 2 + Medical 1 = **14**. She tends both wounds.
+**Renn at touchdown.** Age **18**, Drifter **Vagabond**, **13/13 HP**, **0 XP**. Shooting 10, Medical 10, Social 5, Plants 5. All other skills are 0. Her traits are Pessimist, Beautiful, Fast Learner and Night Owl. Her Passions are Medical (childhood) and Plants (first term). She has no scar. From the Crashlanded lot she takes one Medkit. The other two Medkits, three weapons, vest and 30 Packaged Meals are available to her crewmates. Renn spends the morning with the pilot. Base 6 + red 5 + Mind 2 + Medical 1 = **14**. She tends both wounds.
 
 ### Four terms and an empty landing site
 
@@ -552,12 +559,12 @@ Brin rolls childhood **8**, Industrial Orphan. They assign Vigor +2, Dexterity +
 
 | Age after term | Survival (Base + red + Dex) | Two training gains | Separate event die and result |
 | --- | --- | --- | --- |
-| 18 | 2 + **10** + 1 = 13. Vagabond. Negative 09 gives Annoying Voice. | +5 Construction, +5 Social | **2**, first visit. +5 Construction brings it to 20. |
-| 22 | 9 + **1** + 1 = 11. Mishap 3 gives a Painful Scar. Positive 42 gives Kind. | +5 Construction, +5 Social | **3**, second visit. Mark Construction Passion. |
+| 18 | 2 + **10** + 1 = 13. Vagabond. Negative 09 gives Annoying Voice. | +5 Construction, +5 Social. Brin marks Construction (childhood) and Social (first term) as Passions. | **2**, first visit. +5 Construction brings it to 20. |
+| 22 | 9 + **1** + 1 = 11. Mishap 3 gives a Painful Scar. Positive 42 gives Kind. | +5 Construction, +5 Social | **3**, second visit. Construction is already a Passion, so it becomes a Burning Passion. |
 | 26 | 7 + **6** + 1 = 14. Wanderer. | +5 Construction (now 30), +5 Social | **2**, third visit. Brin puts the 10 excess Construction points in Plants. Aging costs 5 Crafting. |
-| 30 | 5 + **7** + 1 = 13. Traveler. | +5 Plants, +5 Social | **3**, fourth visit. Put the 10 excess points in Melee. Construction Passion is already marked. Aging costs the last 5 Crafting. |
+| 30 | 5 + **7** + 1 = 13. Traveler. | +5 Plants, +5 Social | **3**, fourth visit. Put the 10 excess points in Melee. Construction is already a Burning Passion. Aging costs the last 5 Crafting. |
 
-Personality **33** gives Iron-Willed and **37** gives Jealous. Brin keeps both. At arrival they are **30**, a Drifter **Traveler** with **19/19 HP**, **0 XP**, no gear and **0 Food**. Their sheet reads Construction 30 (Passion), Social 20, Plants 15, Crafting 0, Melee 10, all others 0. Their five traits are Industrious, Kind, Annoying Voice, Iron-Willed and Jealous. One Painful Scar costs 1 Mood.
+Personality **33** gives Iron-Willed and **37** gives Jealous. Brin keeps both. At arrival they are **30**, a Drifter **Traveler** with **19/19 HP**, **0 XP**, no gear and **0 Food**. Their sheet reads Construction 30 (Burning Passion), Social 20 (Passion), Plants 15, Crafting 0, Melee 10, all others 0. Their five traits are Industrious, Kind, Annoying Voice, Iron-Willed and Jealous. One Painful Scar costs 1 Mood.
 
 On a temperate Naked Brutality start, Brin picks berries in the morning. Base 6 + red 5 + Mind 0 + Plants 1 = **12**, yielding **2 Food and 1 Textile**. In the afternoon Brin cooks both Food. Base 4 + red 4 + Dexterity 1 + Cooking 0 = **9**, yielding **2 Meals**. That covers today's food need and leaves **1 Textile** and an evening period to spend before sleep. Even two Struggles gathering would leave enough Food to cook in the evening.
 
@@ -570,6 +577,6 @@ At the end of a play session, name a skill you used or practised and say when. A
 3. Only a skill with Passion can advance from 30 to 40. Each point above 30 costs **2 XP**. At 40 the modifier is +4. At session end you may move one Passion to another usable skill for **5 XP**. Keep earned points when moving a Passion, but further growth above 30 requires the mark.
 4. Recalculate the modifier for each full ten points. A skill barred by an incapability stays at zero.
 
-**Renn’s first session.** Treating the pilot qualifies Medical. Three session XP plus Fast Learner buys four points. Medical rises from 10 to 14, still +1. Renn has 0 XP left.
+**Renn’s first session.** Treating the pilot qualifies Medical. Three session XP plus Fast Learner buys four points, and practising her Medical Passion adds one free point. Medical rises from 10 to 15, still +1. Renn has 0 XP left.
 
 **A specialist’s choice.** Brin has Construction 30 with Passion and saves 6 XP. After using Construction, Brin can spend all 6 to reach 33. Sana’s Shooting 30 has no Passion. She can keep those XP, redirect a Passion she already owns, or spend them on another skill she used.

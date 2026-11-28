@@ -8,6 +8,11 @@
 // ==========================================
 let weaponsData = null;
 let armorData = null;
+let gameData = null;
+let incapableGroups = null;
+const SAVE_KEY = 'rimworld_character_sheet_data';
+// Condition Banes (Pain, Fatigued, drug withdrawal, Chain steps) give at most one Bane together (Chapter 4).
+const CONDITION_BANE_CAP = 1;
 
 function updateHP() {
     const vigor = parseInt(document.getElementById('attr-vigor').value || 0);
@@ -21,11 +26,16 @@ function updateHP() {
     document.getElementById('hp-bar').style.width = (100 * current.value / maxHP) + '%';
 }
 
-function updateSkillMod(input) {
+function hasPassion(input) {
     const passion = input.parentElement.querySelector('.passion');
+    const burning = input.parentElement.querySelector('.burning');
+    return Boolean((passion && passion.checked) || (burning && burning.checked));
+}
+
+function updateSkillMod(input) {
     // Moving a Passion preserves points already earned above 30.
     const retained = Number(input.dataset.retained || 30);
-    input.max = passion && passion.checked ? 40 : retained;
+    input.max = hasPassion(input) ? 40 : retained;
     const points = Math.min(Number(input.max), Math.max(0, parseInt(input.value) || 0));
     input.value = points;
     input.dataset.retained = Math.max(30,points);
@@ -42,8 +52,9 @@ async function loadEquipmentData() {
         console.log('[Character Sheet] Loading equipment data...');
 
         // Load weapons and armor data
-        weaponsData = await RimWorldData.load('weapons.json');
-        armorData = await RimWorldData.load('armor.json');
+        [weaponsData, armorData, gameData] = await Promise.all(['weapons.json', 'armor.json', 'game_data.json'].map(f => RimWorldData.load(f)));
+        incapableGroups = (await RimWorldData.load('lifepath.json')).incapableGroups;
+        populateBreaks();
 
         // Populate weapon dropdown
         populateWeaponDropdown();
@@ -54,7 +65,8 @@ async function loadEquipmentData() {
         console.log('[Character Sheet] Equipment data loaded successfully');
     } catch (error) {
         console.error('[Character Sheet] Failed to load equipment data:', error);
-        alert('Warning: Could not load equipment data. Make sure the data files are accessible.');
+        const status = document.getElementById('save-status');
+        if (status) status.textContent = 'Could not load the data files. Open the sheet through a local web server (see README).';
     }
 }
 
@@ -131,7 +143,7 @@ function updateWeaponStats() {
     const select = document.getElementById('weapon-select');
     const statsDiv = document.getElementById('weapon-stats');
 
-    if (!select.value) {
+    if (!select.value || !weaponsData) {
         statsDiv.style.display = 'none';
         return;
     }
@@ -167,7 +179,7 @@ function updateArmorStats() {
     const select = document.getElementById('armor-select');
     const statsDiv = document.getElementById('armor-stats');
 
-    if (!select.value) {
+    if (!select.value || !armorData) {
         statsDiv.style.display = 'none';
         return;
     }
@@ -182,7 +194,7 @@ function updateArmorStats() {
     // Update stats display
     document.getElementById('armor-rating').textContent = armor.rating;
     document.getElementById('armor-speed').textContent = armor.speedPenalty || 0;
-    document.getElementById('armor-coverage').textContent = armor.coverage || 'Body';
+    document.getElementById('armor-coverage').textContent = (armor.coverage || 'Body') + (armor.vitalCover ? ' (covers the vitals)' : '');
     document.getElementById('armor-value').textContent = armor.marketValue;
     document.getElementById('armor-tech').textContent = RimWorldData.formatTech(armor.tech);
     document.getElementById('armor-materials').textContent = RimWorldData.formatMaterials(armor.materials);
@@ -218,13 +230,206 @@ function updateArmorStats() {
     statsDiv.style.display = 'block';
 }
 
+// A Burning Passion is also a Passion; clearing the Passion clears Burning.
+function passionChanged(box) {
+    const row = box.closest('.skill-row');
+    const passion = row.querySelector('.passion');
+    const burning = row.querySelector('.burning');
+    if (box === burning && burning.checked) passion.checked = true;
+    if (box === passion && !passion.checked) burning.checked = false;
+    updateSkillMod(row.querySelector('.skill-points'));
+    scheduleSave();
+}
+
+function effectiveMood() {
+    const mood = Number(document.getElementById('mood').value) || 0;
+    const passionWork = Number(document.getElementById('passion-today')?.value) || 0;
+    return mood + Math.max(0, Math.min(2, passionWork));
+}
+
+function conditionBanes() {
+    const marked = [...document.querySelectorAll('.condition-bane')].filter(box => box.checked).map(box => box.value);
+    return {marked, banes: Math.min(CONDITION_BANE_CAP, marked.length)};
+}
+
+function updateConditionBanes() {
+    const {marked, banes} = conditionBanes();
+    const out = document.getElementById('condition-banes');
+    if (out) out.textContent = banes ? marked.join(', ') + ' = one Bane (cap)' : 'No Condition Bane';
+    scheduleSave();
+}
+
+function skillsForGroups(text) {
+    const names = String(text || '').split(',').map(x => x.trim()).filter(Boolean);
+    const groups = incapableGroups || {};
+    const known = new Map(Object.keys(groups).map(g => [g.toLowerCase(), g]));
+    const barred = new Set(), unknown = [];
+    for (const name of names) {
+        const group = known.get(name.toLowerCase());
+        if (group) groups[group].forEach(skill => barred.add(skill));
+        else if (incapableGroups) unknown.push(name);
+    }
+    return {barred: [...barred], unknown};
+}
+
+// Grey out skills an Incapable group bars (lifepath.json incapableGroups, Chapter 2).
+function applyIncapable() {
+    const {barred, unknown} = skillsForGroups(document.getElementById('incapable')?.value);
+    for (const input of document.querySelectorAll('.skill-points')) {
+        const row = input.parentElement;
+        const off = barred.includes(input.dataset.skill);
+        if (row.classList) row.classList.toggle('incapable', off);
+        input.title = off ? 'Incapable: this colonist cannot do this work' : '';
+    }
+    const out = document.getElementById('incapable-skills');
+    if (out) out.textContent = (barred.length ? barred.join(', ') : 'None') +
+        (unknown.length ? ' (unknown group: ' + unknown.join(', ') + ')' : '');
+    scheduleSave();
+}
+
+function updateStatus() {
+    const status = document.getElementById('status')?.value;
+    const notes = {
+        Downed: 'Write the deadline: max(1, Vigor) hours after the hit. Enemies ignore you; Predators and Murderous Rage do not.',
+        Captive: 'Held alive at the raiders\' camp. Your Colonist Points leave Wealth until a Rescue quest brings you home.',
+        'Mental break': 'Choose the break below and follow its effect.'
+    };
+    const out = document.getElementById('status-note');
+    if (out) out.textContent = notes[status] || '';
+    scheduleSave();
+}
+
+function populateBreaks() {
+    const select = document.getElementById('current-break');
+    if (!select || !gameData?.breaks) return;
+    const keep = select.value;
+    while (select.options.length > 1) select.remove(1);
+    for (const grade of ['Minor', 'Major', 'Extreme']) {
+        const group = document.createElement('optgroup');
+        group.label = grade + ' break';
+        const seen = new Set();
+        for (const row of gameData.breaks[grade] || []) {
+            if (seen.has(row.name)) continue;
+            seen.add(row.name);
+            const option = document.createElement('option');
+            option.value = grade + ':' + row.name;
+            option.textContent = row.name;
+            option.dataset.effect = row.effect;
+            group.appendChild(option);
+        }
+        select.appendChild(group);
+    }
+    select.value = keep;
+}
+
+function updateBreak() {
+    const select = document.getElementById('current-break');
+    const option = select?.selectedOptions?.[0];
+    const out = document.getElementById('break-effect');
+    if (out) out.textContent = option?.dataset?.effect || '';
+    scheduleSave();
+}
+
 function updateThreshold() {
-    const mood = Number(document.getElementById('mood').value);
-    const shift = Number(mood >= 4) + Number(mood >= 8) - Number(mood <= -4) - Number(mood <= -8);
+    const mood = effectiveMood();
+    const moodOut = document.getElementById('effective-mood');
+    if (moodOut) moodOut.textContent = mood;
+    const shift = Number(mood >= 2) + Number(mood >= 6) - Number(mood <= -2) - Number(mood <= -6);
     const threshold = 6 + shift + Number(document.getElementById('threshold-offset').value);
     document.getElementById('threshold').textContent = threshold;
     const stress = Number(document.getElementById('current-stress').value);
     document.getElementById('stress-bar').style.width = Math.min(100,100*stress/Math.max(1,threshold))+'%';
+    scheduleSave();
+}
+
+// ==========================================
+// Save, load and print
+// ==========================================
+function sheetState() {
+    const fields = {};
+    document.querySelectorAll('input[id], textarea[id], select[id]').forEach(el => {
+        if (el.type === 'file') return;
+        fields[el.id] = el.type === 'checkbox' ? el.checked : el.value;
+    });
+    const skills = {};
+    document.querySelectorAll('.skill-points').forEach(input => {
+        skills[input.dataset.skill] = {points: Number(input.value) || 0,
+            passion: input.parentElement.querySelector('.passion').checked,
+            burning: input.parentElement.querySelector('.burning').checked};
+    });
+    const banes = [...document.querySelectorAll('.condition-bane')].filter(b => b.checked).map(b => b.value);
+    return {sheet: 'rimworld-rpg-character', version: 2, savedAt: new Date().toISOString(), fields, skills, conditionBanes: banes};
+}
+
+function applyState(state) {
+    if (!state || state.sheet !== 'rimworld-rpg-character') throw Error('That file is not a saved character sheet.');
+    for (const [id, value] of Object.entries(state.fields || {})) {
+        const el = document.getElementById(id);
+        if (!el || el.type === 'file') continue;
+        if (el.type === 'checkbox') el.checked = Boolean(value); else el.value = value;
+    }
+    document.querySelectorAll('.skill-points').forEach(input => {
+        const saved = state.skills?.[input.dataset.skill];
+        if (!saved) return;
+        input.parentElement.querySelector('.passion').checked = Boolean(saved.passion || saved.burning);
+        input.parentElement.querySelector('.burning').checked = Boolean(saved.burning);
+        input.dataset.retained = Math.max(30, saved.points);
+        input.value = saved.points;
+        updateSkillMod(input);
+    });
+    document.querySelectorAll('.condition-bane').forEach(box => { box.checked = (state.conditionBanes || []).includes(box.value); });
+    refreshAll();
+}
+
+let restoring = false;
+let saveTimer = null;
+function scheduleSave() {
+    if (restoring || typeof localStorage === 'undefined') return;
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => {
+        try { localStorage.setItem(SAVE_KEY, JSON.stringify(sheetState())); } catch (error) { console.warn('[Character Sheet] Autosave failed:', error); }
+    }, 300);
+}
+
+function refreshAll() {
+    restoring = true;
+    try {
+        updateHP();
+        updateThreshold();
+        updateConditionBanes();
+        applyIncapable();
+        updateStatus();
+        updateBreak();
+        updateWeaponStats();
+        updateArmorStats();
+    } finally { restoring = false; }
+}
+
+function saveCharacterFile() {
+    const state = sheetState();
+    const name = (document.getElementById('name').value || 'colonist').trim().replace(/[^\w-]+/g, '_');
+    const blob = new Blob([JSON.stringify(state, null, 2)], {type: 'application/json'});
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = name + '.rimworld-character.json';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    document.getElementById('save-status').textContent = 'Saved ' + link.download;
+}
+
+async function loadCharacterFile(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const status = document.getElementById('save-status');
+    try { applyState(JSON.parse(await file.text())); scheduleSave(); status.textContent = 'Loaded ' + file.name; }
+    catch (error) { status.textContent = error.message; }
+}
+
+function clearCharacter() {
+    try { localStorage.removeItem(SAVE_KEY); } catch (error) { /* storage unavailable */ }
+    document.getElementById('save-status').textContent = 'Saved sheet cleared. Reload for a blank sheet.';
 }
 
 async function importLifepath(event) {
@@ -242,7 +447,8 @@ async function importLifepath(event) {
         updateHP();
         document.getElementById('current-hp').value = Math.max(0,Math.min(c.hp,15+2*c.attributes.Vigor));
         updateHP();
-        const fields = {xp:c.xp, mood:c.mood, 'current-stress':c.stress, traits:c.traits.join(', '),
+        const traits = c.traits.map(t => t === 'Addicted' && c.addiction ? 'Addicted (' + c.addiction + ')' : t);
+        const fields = {xp:c.xp, mood:c.mood, 'current-stress':c.stress, traits:traits.join(', '), status:'Ready', 'passion-today':'0',
             'threshold-offset': (c.traits.includes('Iron-Willed')?2:0) + (c.traits.includes('Steadfast')?1:0)
                 - (c.traits.includes('Nervous')?1:0) - (c.traits.includes('Volatile')?2:0) - (c.traits.includes('Too Smart')?1:0),
             incapable:(c.incapableOf||[]).join(', '), wounds:[...(c.scars||[]),...(c.wounds||c.equipmentAndInjuries||[])].join(' / '),
@@ -251,11 +457,14 @@ async function importLifepath(event) {
         for (const [id,v] of Object.entries(fields)) document.getElementById(id).value = v ?? '';
         for (const input of document.querySelectorAll('.skill-points')) {
             const skill = input.dataset.skill;
-            input.parentElement.querySelector('.passion').checked = c.passions.includes(skill);
+            const burning = (c.burning || []).includes(skill);
+            input.parentElement.querySelector('.passion').checked = burning || c.passions.includes(skill);
+            input.parentElement.querySelector('.burning').checked = burning;
             input.value = c.skills[skill] || 0;
             updateSkillMod(input);
         }
-        updateThreshold();
+        refreshAll();
+        scheduleSave();
         status.textContent = 'Character imported.';
     } catch (error) { status.textContent = error.message; }
 }
@@ -263,13 +472,16 @@ async function importLifepath(event) {
 // Initialize on load
 window.onload = async function () {
     document.getElementById('lifepath-file').addEventListener('change',importLifepath);
-    updateThreshold();
-    updateHP();
-    // Update all skill modifiers
-    document.querySelectorAll('.skill-points').forEach(input => {
-        updateSkillMod(input);
-    });
+    document.getElementById('load-json')?.addEventListener('change',loadCharacterFile);
+    document.querySelectorAll('.skill-points').forEach(input => updateSkillMod(input));
+    refreshAll();
 
-    // Load equipment data
+    // Load equipment, breaks and Incapable groups, then restore the autosaved sheet.
     await loadEquipmentData();
+    try {
+        const saved = typeof localStorage !== 'undefined' && localStorage.getItem(SAVE_KEY);
+        if (saved) applyState(JSON.parse(saved)); else refreshAll();
+    } catch (error) { console.warn('[Character Sheet] Ignoring an unreadable autosave:', error); refreshAll(); }
+    document.querySelector('.container')?.addEventListener('input', scheduleSave);
+    document.querySelector('.container')?.addEventListener('change', scheduleSave);
 };

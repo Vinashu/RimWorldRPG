@@ -60,6 +60,22 @@ An Industrial Orphan with a Passion for Construction.
 
 Lose 3 HP at turn end. Spend 1 AP to extinguish yourself.
 
+<a id="burning-passion"></a>**Burning Passion**
+
+A Passion marked a second time. Working it gives +2 Mood instead of +1.
+
+<a id="cabin-fever"></a>**Cabin Fever**
+
+−1 Mood after three or more days in a row without an outdoor period. Undergrounders never get it.
+
+<a id="captive"></a>**Captive**
+
+A colonist carried off alive by raiders. The captors stabilise them, and a Rescue quest can bring them home.
+
+<a id="carry-off"></a>**Carry Off**
+
+A human raider picks up a casualty once no colonist stands and carries them off the map at 2 AP per band.
+
 <a id="catharsis"></a>**Catharsis**
 
 The relief that follows completing a mental break. Reset Stress to zero.
@@ -87,6 +103,10 @@ Negative Story Die effect when the Story Die shows 10.
 <a id="concussion"></a>**Concussion**
 
 A head injury that imposes the Mind Bane described in Chapter 4.
+
+<a id="condition-bane"></a>**Condition Bane**
+
+A Bane from Pain, Fatigued, drug withdrawal or a Chain step. Together they give at most one Bane on a roll.
 
 <a id="construction-points-cp"></a>**Construction Points (CP)**
 
@@ -130,7 +150,7 @@ One favourable source. A single net Edge adds 2.
 
 <a id="execute"></a>**Execute**
 
-A 2 AP action against a Downed or Helpless figure at Melee.
+A colonist's 2 AP action that kills a Downed or Helpless figure at Melee. Enemies never Execute.
 
 <a id="exertion-check"></a>**Exertion Check**
 
@@ -216,10 +236,6 @@ A consequence of high Stress resolved by a Panic Check.
 
 At scene end, check for Panic if Stress increased and now meets or exceeds this personal threshold.
 
-<a id="merciless"></a>**Merciless**
-
-A foe willing to Execute a Downed opponent.
-
 <a id="mishap"></a>**Mishap**
 
 A hardship on a Term Survival roll below DC 12.
@@ -240,9 +256,13 @@ Core survival requirement (Food, Rest, Recreation, Beauty, Comfort).
 
 The Greyhook trader. See the Chapter 9 pregen.
 
+<a id="packaged-meal"></a>**Packaged Meal**
+
+A sealed survival ration. It counts as one Simple Meal (0 Mood) per unit.
+
 <a id="pain"></a>**Pain**
 
-A Bane on rolls at half maximum HP or less.
+A Condition Bane on rolls at half maximum HP or less.
 
 <a id="panic-check"></a>**Panic Check**
 
@@ -258,11 +278,15 @@ A final total equal to or higher than the DC.
 
 <a id="passion"></a>**Passion**
 
-A marked skill that earns a practice bonus and can grow past 30 points.
+A marked skill. A day spent working it gives +1 Mood, it earns a practice bonus and it can grow past 30 points. Every colonist starts with two.
 
 <a id="poor-meal"></a>**Poor Meal**
 
 The lowest meal quality, including raw food and pemmican.
+
+<a id="predator"></a>**Predator**
+
+An animal hunter, such as a Warg or Wolf, that keeps attacking a Downed target to feed. Other enemies ignore the Downed.
 
 <a id="push"></a>**Push**
 
@@ -283,6 +307,10 @@ Melee, Close, Medium, or Far.
 <a id="rations"></a>**Rations**
 
 Meals set aside for travelers.
+
+<a id="recreation"></a>**Recreation**
+
+A routine work period of leisure or relaxing socially. It removes 1 Stress once per day and gives +1 Mood.
 
 <a id="recruit"></a>**Recruit**
 
@@ -315,6 +343,10 @@ The Greyhook hunter. See the Chapter 9 pregen.
 <a id="security"></a>**Security**
 
 Protection supplied by active defenses and terrain. It sets maximum DP.
+
+<a id="signal-console"></a>**Signal Console**
+
+The control point of a mechanoid raid at position 3. A 2 AP Mind + Intellectual check there shuts the linked mechanoids down.
 
 <a id="skill-check"></a>**Skill Check**
 

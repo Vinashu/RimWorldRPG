@@ -190,7 +190,7 @@ When a character takes damage.
 **How it works**
 Use the formula below.
 
-Subtract effective Armor from incoming damage after the tier multiplier and rounding. The minimum is **0 damage**. Apply any remaining reductions, shield absorption and HP loss in [Damage and Armor](chapter_04_combat_and_survival.md#damage-and-armor). Read the armour table's Speed column using [combat movement costs](chapter_04_combat_and_survival.md#body-part-banes-permanent).
+Subtract effective Armor from incoming damage after the tier multiplier and rounding. The minimum is **0 damage**, except that a solid hit (Success) costs at least **1** and a critical hit (Triumph) at least **2** when the multiplied damage is above 0. Apply any remaining reductions, shield absorption and HP loss in [Damage and Armor](chapter_04_combat_and_survival.md#damage-and-armor). Read the armour table's Speed column using [combat movement costs](chapter_04_combat_and_survival.md#body-part-banes-permanent).
 
 **Edge cases**
 * Armor values are listed below.
@@ -211,7 +211,7 @@ A raider takes **10 Damage** and has **Armor 3**. Final damage is **7**.
 | **Tuque** | 0 | - | 30 | 20 Cloth/Wool | 20 | Neolithic 1 | Cold Insul. |
 | **Parka** | 1 | - | 60 | 60 Leather/Cloth | 40 | Neolithic 2 | Extreme Cold Insul. |
 | **Duster** | 1 | - | 60 | 60 Leather/Cloth | 40 | Medieval 1 | Heat Insul. |
-| **Flak Vest** | 2 | - | 113 | 40 Cloth, 30 Steel | 60 | Industrial 3 | Chest only. |
+| **Flak Vest** | 2 | - | 113 | 40 Cloth, 30 Steel | 60 | Industrial 3 | **Vital cover**: reroll Organ Damage (7–8) on a Major Injury once. |
 | **Flak Jacket** | 2 | - | 150 | 50 Cloth, 20 Steel | 80 | Industrial 3 | Full body. |
 | **Shield Belt** | 0 | - | 400 | 50 Steel, 2 Comp | 150 | Spacer 1 | **15 HP Shield**. Recharges. No Shooting. |
 | **Marine Armor** | 4 | -1 | 1200 | 100 Plasteel, 5 Comp | 400 | Spacer 3 | Power Armor. |
@@ -278,6 +278,8 @@ When a Colonist consumes combat or mood-altering substances.
 **How it works**
 Use the token's price, duration and dependency die in [Using the equipment list](chapter_05_equipment.md#using-the-equipment-list). Roll for dependency after the effect. Record the named token next to Addicted.
 
+**Getting doses.** Every trade caravan and settlement sells the listed drugs at the printed price. An Addicted colonist arrives with three doses of their drug in the shared lot, except in Naked Brutality. Withdrawal is a Condition Bane: one Bane until a dose is taken.
+
 **Example: Drugs**
 Sana takes **Go-Juice** before a fight. She gains **one Edge** on Melee attacks and ignores Pain penalties for the scene.
 
@@ -319,9 +321,13 @@ A box of Components, a pouch of Herbal Medicine or a Medkit grants one unit of t
 
 ### Using the equipment list
 
-Equipping ordinary clothing or installing a facility happens between scenes. In combat a held consumable takes **1 AP**, lasts as specified and affects the user or an adjacent willing target. Field Tend includes one dose in its 2 AP. A Shield Belt begins with 15 shield HP. Absorb post-armour damage until empty. Refill after a full period without a hit while charging at a powered base. Covering armour overlaps by taking the highest applicable rating. A chest-only vest applies to an ordinary torso hit. Hats and coats grant their situational benefits once. Quality modifies only the piece in use.
+Equipping ordinary clothing or installing a facility happens between scenes. In combat a held consumable takes **1 AP**, lasts as specified and affects the user or an adjacent willing target. Field Tend includes one dose in its 2 AP. A Shield Belt begins with 15 shield HP. Absorb post-armour damage until empty. Refill after a full period without a hit while charging at a powered base. Covering armour overlaps by taking the highest applicable rating.
 
-A Shock Lance or Orbital Targeter costs 2 AP, one use. The orbital device covers one marked area at Far and uses one Dexterity + Shooting roll for the cluster. The Jump Pack starts charged, spends its charge on one jump, and takes 1 Chemfuel and one Use Item action to refuel. A basic tool kit counts as appropriate tools. Packaged Meals and Pemmican each count as one Meal per unit. A Fine Meal finished on a cooking Triumph counts as a Luxury Meal for Chapter 4. A diner removes 2 Stress once that day.
+**Vital cover.** A Flak Vest guards the neck, torso and internal organs, not the head. When a Major Injury roll shows 7 or 8 (Organ Damage), reroll it once and keep the second result. A Flak Jacket worn over it adds nothing more.
+
+Hats and coats grant their situational benefits once. Quality modifies only the piece in use.
+
+A Shock Lance or Orbital Targeter costs 2 AP, one use. The orbital device covers one marked area at Far and uses one Dexterity + Shooting roll for the cluster. The Jump Pack starts charged, spends its charge on one jump, and takes 1 Chemfuel and one Use Item action to refuel. A basic tool kit counts as appropriate tools. Packaged Meals and Pemmican each count as one Meal per unit. A Packaged Meal is Simple quality (0 Mood); Pemmican is Poor (−2). A Fine Meal finished on a cooking Triumph counts as a Luxury Meal for Chapter 4. A diner removes 2 Stress once that day.
 
 | Drug token (Silver per dose) | Effect and expiry | Dependency on a separate d10 after use |
 | --- | --- | --- |

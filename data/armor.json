@@ -103,8 +103,9 @@
         "category": "industrial",
         "level": 3
       },
-      "coverage": "chest",
-      "notes": "Chest only"
+      "coverage": "torso",
+      "notes": "Vital cover: reroll Organ Damage (7-8) on a Major Injury once",
+      "vitalCover": true
     },
     {
       "id": "flak_jacket",

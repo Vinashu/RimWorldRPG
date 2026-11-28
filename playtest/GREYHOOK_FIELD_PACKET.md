@@ -96,7 +96,7 @@ Next project if the crew stays ____________________  Who owns that decision? ___
 | Elapsed play / colony minutes / percentage | ____________________ |
 | Ruleset questions by player and exact wording | ____________________ |
 | Pushes / Panic Checks / colony rolls / single-attack deaths | ____________________ |
-| Raids / raids with a PC Downed by round three / any executions | ____________________ |
+| Raids / raids with a PC Downed by round three / deaths / Captives carried off | ____________________ |
 | Fixed-DC procedure, margin and resulting state | ____________________ |
 | Chain, steps before and after treatment | ____________________ |
 | XP earned, spent and banked / sessions to next skill step | ____________________ |

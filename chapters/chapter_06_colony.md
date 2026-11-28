@@ -16,18 +16,17 @@ When evaluating the colony’s overall strength and comfort.
 
 **How it works**
 * **Security**: Your ability to repel raids. **Security = Sum of Defenses**.
-* **Efficiency**: Bonus to work speed from **Workshops + Power**.
-* **Comfort**: Bonus to Stress recovery from **Bedrooms + Recreation**.
 * **Wealth Score**: Total points from Tech + Buildings + Defenses + Colonists. **Higher Score = Harder Raids**.
 
 **Edge cases**
 * Wealth Score calculations are detailed later in this chapter.
+* There are no separate Efficiency or Comfort scores. Each facility's own row gives its work, Mood or Stress benefit.
 
 **Example: Base Stats**
 A colony has **2 Mini Turrets (5 each)** and **10 Stone Walls (2 each)**. Security = 10 + 20 = **30**. Their Wealth Score is calculated using the full rules below.
 
 [Art: spot/ch06_base_stats_01.png
-Purpose: Visual overview of base stats: Security, Efficiency, Comfort, Wealth]
+Purpose: Visual overview of base stats: Security and Wealth]
 
 ---
 
@@ -100,7 +99,8 @@ A capable colonist doing **routine work** receives the Success yield for one per
 | **Artistic** | **Spirit + Artistic** | **1 CP** | **3 CP** | **5 CP** |
 
 **Edge cases**
-* Skill checks follow [Chapter 3: Skills & Checks](chapter_03_skills_and_checks.md). Healing here takes a work period. A casualty with a running clock can receive [Field Tend immediately](chapter_04_combat_and_survival.md#death-and-downed).
+* Skill checks follow [Chapter 3: Skills & Checks](chapter_03_skills_and_checks.md). Healing here takes a work period.
+* **Recreation** is routine work too: a period spent on it removes 1 Stress (once a day) and gives +1 Mood. A day with a period in a Passion skill gives +1 Mood, or +2 for a Burning Passion ([Mood and Stress](chapter_04_combat_and_survival.md#mood-and-stress)). A casualty with a running clock can receive [Field Tend immediately](chapter_04_combat_and_survival.md#death-and-downed).
 * Research progression is detailed later in this chapter.
 
 **Example: Daily Action**
@@ -190,10 +190,10 @@ On a Cooking Complication, one diner chosen by the Storyteller starts Food Poiso
 * Medical check rules are in [Chapter 3: Skills & Checks](chapter_03_skills_and_checks.md).
 
 **Example: Facility**
-The colony spends **60 CP** and **50 Wood + 10 Cloth** to build a **Rec Room**, gaining **+1 Comfort**.
+The colony spends **60 CP** and **50 Wood + 10 Cloth** to build a **Rec Room**. Each evening one colonist who relaxes there gains **+1 recreation Mood** until next dawn.
 
 [Art: spot/ch06_facilities_01.png
-Purpose: Visual snapshot of a facility and its comfort bonus]
+Purpose: Visual snapshot of a facility and its Mood bonus]
 
 ---
 
@@ -214,7 +214,7 @@ Build generators and storage.
 | **Battery** | 50 Steel, 2 Comp | 100 | Industrial 2 | Stores one unused facility-period of power; discharge for one facility in a later period. |
 
 **Edge cases**
-* Power affects Efficiency where applicable (Base Stats).
+* A powered facility uses the bonus printed in its own row.
 
 **Example: Power**
 A colony builds **1 Wood Generator** and powers a **Workshop** and **Research Lab** (2 facilities).
@@ -334,7 +334,7 @@ When a colonist loses a body part.
 Record each lost part once. Use the [body-part and Speed table](chapter_04_combat_and_survival.md#body-part-banes-permanent) for hand, arm, foot, leg, eye and ear losses. Add the applicable penalties from distinct injuries.
 * **Missing Kidney**: **one Bane** on Chain checks. Reduce each HP recovery by 25%, rounding the amount regained up to the next whole HP.
 * **Missing Lung**: **one Bane** on Exertion checks (Vigor alone to carry, climb or run). Gain **+1 Stress** after exertion.
-* **Scars (Painful)**: Each scar imposes **-1 Mood**. 3+ scars adds **one Bane** to Social.
+* **Scars (Painful)**: Each scar imposes **−1 Mood**, and never Stress. 3+ scars adds **one Bane** to Social.
 
 **Edge cases**
 * Injury sources are in [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md).

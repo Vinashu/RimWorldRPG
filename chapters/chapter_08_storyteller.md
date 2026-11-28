@@ -74,6 +74,8 @@ When using chaotic pacing.
 **How it works**
 * Roll for an event every **2–3 days**.
 * Apply Wealth to raids and to the Extreme gate.
+* **Raid size.** Roll 1d6 for each raid budget: 1 ×½, 2 ×¾, 3–4 ×1, 5 ×1¼, 6 ×1½. Round down.
+* **Forced threat.** If 13 days pass without a Major or Extreme event, his next check is Major.
 
 **Event Frequency**
 Roll **1d20**:
@@ -83,7 +85,7 @@ Roll **1d20**:
 * **20**: Extreme at Wealth 50 or above, otherwise Major.
 
 **Example: Randy**
-On Day 3 you roll a **20**. At Wealth 38 it becomes Major. Cap the next scheduled check at Minor.
+On Day 3 you roll a **20**. At Wealth 38 it becomes Major. A pirate raid has a budget of 28; the size die shows 6, so 28 × 1½ = **42**. Cap the next scheduled check at Minor.
 
 ---
 
@@ -94,14 +96,15 @@ When using relaxed pacing.
 
 **How it works**
 * Events every **8–12 days**.
-* Gentle difficulty curve.
+* Threats come in fixed **On windows** of 8 days: days 13–20, 29–36, 45–52, and every 16 days after.
 
 **Event Frequency**
-* **Days 1–20**: Minor events only, infrequent.
-* **Days 21+**: Occasional Major events. Extreme events are rare.
+* **Days 1–12**: Minor events only.
+* **Each On window**: exactly one Major event. It is the first scheduled event inside the window. If none falls inside, the window's last day becomes an event day.
+* **Everything else**: Minor. On a grade die of 10 at Wealth 50 or above, the window's event is Extreme instead.
 
 **Example: Phoebe**
-You run two weeks of colony building with only one Minor event.
+Her gap die gives events on days 11 and 21. Day 11 is Minor. No event falls in days 13–20, so day 20 becomes the window's Major event. Day 21 is Minor.
 
 [Art: diagrams/ch08_personas_timeline_01.png
 Purpose: Compare event cadence for Cassandra, Randy, and Phoebe]
@@ -369,14 +372,21 @@ The colony’s points total **50**. Its budget is **37** on day 20 and **50** on
 
 ### Threat Points System
 
-During days 1–30, budget three quarters of Wealth rounded down, with a minimum budget of 15 or current Wealth, whichever is lower. From day 31 use whole Wealth rounded down. Pick tokens at their [roster costs](chapter_07_world.md#encounter-roster), spend at most the budget and record any remainder. Cap simultaneous enemies at the number of active PCs. Hold the rest off-map; the next wave can arrive in the following round after a space opens. The players may retreat or yield the announced goods. On a colony setback lose the offered cargo or one facility's next work period. Surviving colonists, paid research and completed projects carry forward.
+During days 1–30, budget three quarters of Wealth rounded down, with a minimum budget of 15 or current Wealth, whichever is lower. From day 31 use whole Wealth rounded down. Pick tokens at their [roster costs](chapter_07_world.md#encounter-roster), spend at most the budget and record any remainder. A legal raid follows these limits:
+
+* Use one roster group: one faction's raiders (tribal, or pirates with their mercenaries), one mechanoid drop or one animal species. A manhunter pack is a single species.
+* Insects arrive only through an Infestation or hive event, never as a raid.
+* During days 1–30, field at most one Lancer and at most one Predator. Below Wealth 75 field at most one Veteran token and no Elite or Boss token. From Wealth 75 field up to two tokens of Veteran or higher.
+* Every mechanoid raid lands with its signal console at position 3, beside the drop site ([Encounter roster](chapter_07_world.md#encounter-roster)).
+
+ Cap simultaneous enemies at the number of active PCs. Hold the rest off-map; the next wave can arrive in the following round after a space opens. The players may retreat or yield the announced goods. **Losing the field.** If the colonists retreat or every colonist is Downed, the raid wins. The raiders wreck one facility or defense of the Storyteller's choice. Its Wealth Points leave Wealth until it is repaired for half its Building CP. Each colonist killed or carried off also takes their Colonist Points out of Wealth. A **Captive** is held alive at the raiders' camp; offer a Rescue quest at the next quest date. Surviving colonists, paid research and completed projects carry forward.
 
 | Wealth | Days 1–30 budget | Example force | Spent / left |
 | ---: | ---: | --- | ---: |
 | 15 | 15 | One Lancer | 15 / 0 |
 | 30 | 22 | One Scyther | 20 / 2 |
 | 41 | 30 | Three Pirate Gunners | 30 / 0 |
-| 50 | 37 | One Scyther, one Warg and one Megascarab at a contested salvage site | 35 / 2 |
+| 50 | 37 | Seven Tribal Warriors: three on the field, four in reserve | 35 / 2 |
 | 100 | 75 | One Centipede and one Lancer | 75 / 0 |
 
 For a normal faction raid use one faction's tokens. A base with three PCs, Industrial 2, one Barracks and two wooden walls has Wealth 30 + 8 + 2 + 1 = **41**, Security 2 and up to 2 DP. During the first month three Pirate Gunners cost all 30 Raid Points. One approaches at Close with a revolver while two rifle carriers cover the approach from Far.
@@ -454,14 +464,14 @@ End the session on a cliffhanger and ask players what they want to tackle next.
 
 1. Start on day 1. Roll a d10 for the gap. Cassandra uses 4/5/6 days on 1–3/4–7/8–10. Phoebe uses 8/9/10/11/12 days on successive pairs. Randy uses 2 days on odd faces and 3 on even.
 2. Cassandra gives Minor through day 10. In days 11–20, roll a d10. At 1–5 draw Minor and at 6+ Major. From day 21, 1–4 is Minor, 5–9 Major and 10 Extreme if Wealth is at least 50, otherwise Major. Add 1 to her grade die for each unresolved event from her last check, capped at 10.
-3. Phoebe gives Minor through day 20. Later, 1–7 is Minor, 8–9 Major, 10 Extreme. Randy uses his d20 and Wealth gate.
-4. **Relief.** After a Major or Extreme cap the next scheduled check at Minor for every persona. A quiet Randy check still consumes Relief. Roll within the chosen grade.
+3. Phoebe gives Minor through day 12. In each On window (days 13–20, 29–36, …) her first event is Major, or Extreme on a grade die of 10 at Wealth 50 or above. If no event falls in the window, add one on its last day. All her other events are Minor. Randy uses his d20 and Wealth gate. After 13 days without a Major or Extreme, his next check is Major.
+4. **Relief.** After a Major or Extreme cap the next scheduled check at Minor for Cassandra and Randy. Phoebe's Off windows replace Relief. A quiet Randy check still consumes Relief. Roll within the chosen grade.
 5. Schedule quest offers separately every 9 + 1d6 days.
 
 | Persona | First checks using gap die 5 each time | Fixed outcomes |
 | --- | --- | --- |
 | Cassandra | Days 6, 11, 16 | Minor 7 visitors; grade 8, Major 9 talks; grade 1, Minor 2 cargo. |
-| Phoebe | Days 11, 21, 31 | Minor 8 trade; grade 8, Major 5 cold snap; Relief caps grade 10 at Minor. |
+| Phoebe | Days 11, 20 (window), 21, 31 | Minor 8 trade; day 20 window event, grade 8, Major 5 cold snap; day 21 falls outside a window, Minor; day 31 opens the 29–36 window, Major. |
 | Randy | Days 3, 5, 7 | d20s 8, 2, 19 give quiet, Minor 1 food, Major 2 pirates. |
 
 ### Warnings, choices and recovery

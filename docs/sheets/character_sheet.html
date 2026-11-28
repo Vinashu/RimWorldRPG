@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RimWorld RPG - Character Sheet</title>
+    <link rel="icon" href="data:,">
     <link rel="stylesheet" href="css/styles.css">
     <script src="js/data-loader.js"></script>
     <script src="js/character_sheet.js"></script>
@@ -74,15 +75,52 @@
             </div>
         </div>
 
-        <section class="panel" style="grid-column:1/-1">
+        <section class="panel record-section" style="grid-column:1/-1">
             <h2>Colonist record</h2>
+            <div class="sheet-toolbar no-print">
+                <button type="button" id="save-json" onclick="saveCharacterFile()">Save to file</button>
+                <label class="file-button">Load from file <input id="load-json" type="file" accept=".json,application/json"></label>
+                <button type="button" id="print-sheet" onclick="window.print()">Print</button>
+                <button type="button" id="clear-sheet" onclick="clearCharacter()">Clear saved sheet</button>
+                <output id="save-status" role="status"></output>
+            </div>
             <label>Pronouns <input id="pronouns"></label>
+            <label>Status
+                <select id="status" onchange="updateStatus()">
+                    <option value="Ready">Ready</option>
+                    <option value="Downed">Downed (deadline running)</option>
+                    <option value="Captive">Captive (carried off by raiders)</option>
+                    <option value="Mental break">Mental break</option>
+                </select>
+            </label>
+            <output id="status-note" role="status"></output>
             <label>Mood <input id="mood" type="number" value="0" oninput="updateThreshold()"></label>
+            <label>Passion work today
+                <select id="passion-today" onchange="updateThreshold()">
+                    <option value="0">None</option>
+                    <option value="1">A Passion skill (+1 Mood)</option>
+                    <option value="2">A Burning Passion skill (+2 Mood)</option>
+                </select>
+            </label>
+            <p>Mood today <output id="effective-mood">0</output></p>
             <label>Trait or item threshold adjustment <input id="threshold-offset" type="number" value="0" oninput="updateThreshold()"></label>
             <p>Panic threshold <output id="threshold">6</output></p>
-            <label>Incapable groups <input id="incapable"></label>
+            <label>Incapable groups <input id="incapable" oninput="applyIncapable()" placeholder="Violent, Caring, Animals, Social, Intellectual, Artistic, Cooking, Skilled Labor, Dumb Labor"></label>
+            <p class="small-note">Barred skills <output id="incapable-skills">None</output></p>
+            <fieldset class="condition-banes">
+                <legend>Condition Banes (together at most one Bane)</legend>
+                <label><input type="checkbox" class="condition-bane" value="Pain" onchange="updateConditionBanes()"> Pain</label>
+                <label><input type="checkbox" class="condition-bane" value="Fatigued" onchange="updateConditionBanes()"> Fatigued</label>
+                <label><input type="checkbox" class="condition-bane" value="Withdrawal" onchange="updateConditionBanes()"> Withdrawal</label>
+                <label><input type="checkbox" class="condition-bane" value="Chain" onchange="updateConditionBanes()"> Chain step</label>
+                <output id="condition-banes">No Condition Bane</output>
+            </fieldset>
             <label>Edge, Bane and Aid sources <input id="sources"></label>
-            <label>Wounds and current break <textarea id="wounds"></textarea></label>
+            <label>Current break
+                <select id="current-break" onchange="updateBreak()"><option value="">None</option></select>
+            </label>
+            <output id="break-effect" role="status"></output>
+            <label>Wounds and scars <textarea id="wounds"></textarea></label>
             <label>Downed deadline <input id="deadline" placeholder="Day and time"></label>
             <label>Import lifepath JSON <input id="lifepath-file" type="file" accept=".json,application/json"></label>
             <output id="import-status" role="status"></output>
@@ -122,31 +160,34 @@
             <!-- <div
                 style="margin-top: 10px; padding: 10px; background: rgba(100,100,100,0.2); border-radius: 5px; font-size: 0.85em; color: #aaa;">
                 <h2>Skills <span style="font-size: 0.7em; color: #888;">(Points / Modifier)</span></h2>
-                Modifier = Floor(Points / 10). Max 30 points per skill.
+                Modifier = Floor(Points / 10). Max 30 points per skill, 40 with a Passion.
             </div> -->
             <div>
                 <h3>Vigor Skills</h3>
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
+                <div class="skill-row" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
                     <label style="margin-right: auto;">Melee</label>
-                    <label><input type="checkbox" class="passion" aria-label="Melee Passion" onchange="updateSkillMod(this.parentElement.nextElementSibling)"> Passion</label>
+                    <label><input type="checkbox" class="passion" aria-label="Melee Passion" onchange="passionChanged(this)"> Passion</label>
+                    <label><input type="checkbox" class="burning" aria-label="Melee Burning Passion" onchange="passionChanged(this)"> Burning</label>
                     <input type="number" class="skill-points" data-skill="Melee" value="20" min="0" max="30"
                         style="width: 50px; margin-right: 5px;" onchange="updateSkillMod(this)">
                     <span class="skill-mod"
                         style="width: 40px; text-align: center; font-weight: bold; color: var(--accent-color);">+2</span>
                     <small class="skill-next">10 to next step</small>
                 </div>
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
+                <div class="skill-row" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
                     <label style="margin-right: auto;">Construction</label>
-                    <label><input type="checkbox" class="passion" aria-label="Construction Passion" onchange="updateSkillMod(this.parentElement.nextElementSibling)"> Passion</label>
+                    <label><input type="checkbox" class="passion" aria-label="Construction Passion" onchange="passionChanged(this)"> Passion</label>
+                    <label><input type="checkbox" class="burning" aria-label="Construction Burning Passion" onchange="passionChanged(this)"> Burning</label>
                     <input type="number" class="skill-points" data-skill="Construction" value="0" min="0" max="30"
                         style="width: 50px; margin-right: 5px;" onchange="updateSkillMod(this)">
                     <span class="skill-mod"
                         style="width: 40px; text-align: center; font-weight: bold; color: var(--accent-color);">+0</span>
                     <small class="skill-next">10 to next step</small>
                 </div>
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
+                <div class="skill-row" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
                     <label style="margin-right: auto;">Mining</label>
-                    <label><input type="checkbox" class="passion" aria-label="Mining Passion" onchange="updateSkillMod(this.parentElement.nextElementSibling)"> Passion</label>
+                    <label><input type="checkbox" class="passion" aria-label="Mining Passion" onchange="passionChanged(this)"> Passion</label>
+                    <label><input type="checkbox" class="burning" aria-label="Mining Burning Passion" onchange="passionChanged(this)"> Burning</label>
                     <input type="number" class="skill-points" data-skill="Mining" value="0" min="0" max="30"
                         style="width: 50px; margin-right: 5px;" onchange="updateSkillMod(this)">
                     <span class="skill-mod"
@@ -156,27 +197,30 @@
             </div>
             <div>
                 <h3>Dexterity Skills</h3>
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
+                <div class="skill-row" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
                     <label style="margin-right: auto;">Shooting</label>
-                    <label><input type="checkbox" class="passion" aria-label="Shooting Passion" onchange="updateSkillMod(this.parentElement.nextElementSibling)"> Passion</label>
+                    <label><input type="checkbox" class="passion" aria-label="Shooting Passion" onchange="passionChanged(this)"> Passion</label>
+                    <label><input type="checkbox" class="burning" aria-label="Shooting Burning Passion" onchange="passionChanged(this)"> Burning</label>
                     <input type="number" class="skill-points" data-skill="Shooting" value="30" min="0" max="30"
                         style="width: 50px; margin-right: 5px;" onchange="updateSkillMod(this)">
                     <span class="skill-mod"
                         style="width: 40px; text-align: center; font-weight: bold; color: var(--accent-color);">+3</span>
                     <small class="skill-next">At cap</small>
                 </div>
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
+                <div class="skill-row" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
                     <label style="margin-right: auto;">Crafting</label>
-                    <label><input type="checkbox" class="passion" aria-label="Crafting Passion" onchange="updateSkillMod(this.parentElement.nextElementSibling)"> Passion</label>
+                    <label><input type="checkbox" class="passion" aria-label="Crafting Passion" onchange="passionChanged(this)"> Passion</label>
+                    <label><input type="checkbox" class="burning" aria-label="Crafting Burning Passion" onchange="passionChanged(this)"> Burning</label>
                     <input type="number" class="skill-points" data-skill="Crafting" value="0" min="0" max="30"
                         style="width: 50px; margin-right: 5px;" onchange="updateSkillMod(this)">
                     <span class="skill-mod"
                         style="width: 40px; text-align: center; font-weight: bold; color: var(--accent-color);">+0</span>
                     <small class="skill-next">10 to next step</small>
                 </div>
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
+                <div class="skill-row" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
                     <label style="margin-right: auto;">Cooking</label>
-                    <label><input type="checkbox" class="passion" aria-label="Cooking Passion" onchange="updateSkillMod(this.parentElement.nextElementSibling)"> Passion</label>
+                    <label><input type="checkbox" class="passion" aria-label="Cooking Passion" onchange="passionChanged(this)"> Passion</label>
+                    <label><input type="checkbox" class="burning" aria-label="Cooking Burning Passion" onchange="passionChanged(this)"> Burning</label>
                     <input type="number" class="skill-points" data-skill="Cooking" value="10" min="0" max="30"
                         style="width: 50px; margin-right: 5px;" onchange="updateSkillMod(this)">
                     <span class="skill-mod"
@@ -186,27 +230,30 @@
             </div>
             <div>
                 <h3>Mind Skills</h3>
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
+                <div class="skill-row" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
                     <label style="margin-right: auto;">Medical</label>
-                    <label><input type="checkbox" class="passion" aria-label="Medical Passion" onchange="updateSkillMod(this.parentElement.nextElementSibling)"> Passion</label>
+                    <label><input type="checkbox" class="passion" aria-label="Medical Passion" onchange="passionChanged(this)"> Passion</label>
+                    <label><input type="checkbox" class="burning" aria-label="Medical Burning Passion" onchange="passionChanged(this)"> Burning</label>
                     <input type="number" class="skill-points" data-skill="Medical" value="10" min="0" max="30"
                         style="width: 50px; margin-right: 5px;" onchange="updateSkillMod(this)">
                     <span class="skill-mod"
                         style="width: 40px; text-align: center; font-weight: bold; color: var(--accent-color);">+1</span>
                     <small class="skill-next">10 to next step</small>
                 </div>
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
+                <div class="skill-row" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
                     <label style="margin-right: auto;">Intellectual</label>
-                    <label><input type="checkbox" class="passion" aria-label="Intellectual Passion" onchange="updateSkillMod(this.parentElement.nextElementSibling)"> Passion</label>
+                    <label><input type="checkbox" class="passion" aria-label="Intellectual Passion" onchange="passionChanged(this)"> Passion</label>
+                    <label><input type="checkbox" class="burning" aria-label="Intellectual Burning Passion" onchange="passionChanged(this)"> Burning</label>
                     <input type="number" class="skill-points" data-skill="Intellectual" value="0" min="0" max="30"
                         style="width: 50px; margin-right: 5px;" onchange="updateSkillMod(this)">
                     <span class="skill-mod"
                         style="width: 40px; text-align: center; font-weight: bold; color: var(--accent-color);">+0</span>
                     <small class="skill-next">10 to next step</small>
                 </div>
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
+                <div class="skill-row" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
                     <label style="margin-right: auto;">Plants</label>
-                    <label><input type="checkbox" class="passion" aria-label="Plants Passion" onchange="updateSkillMod(this.parentElement.nextElementSibling)"> Passion</label>
+                    <label><input type="checkbox" class="passion" aria-label="Plants Passion" onchange="passionChanged(this)"> Passion</label>
+                    <label><input type="checkbox" class="burning" aria-label="Plants Burning Passion" onchange="passionChanged(this)"> Burning</label>
                     <input type="number" class="skill-points" data-skill="Plants" value="0" min="0" max="30"
                         style="width: 50px; margin-right: 5px;" onchange="updateSkillMod(this)">
                     <span class="skill-mod"
@@ -216,27 +263,30 @@
             </div>
             <div>
                 <h3>Spirit Skills</h3>
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
+                <div class="skill-row" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
                     <label style="margin-right: auto;">Social</label>
-                    <label><input type="checkbox" class="passion" aria-label="Social Passion" onchange="updateSkillMod(this.parentElement.nextElementSibling)"> Passion</label>
+                    <label><input type="checkbox" class="passion" aria-label="Social Passion" onchange="passionChanged(this)"> Passion</label>
+                    <label><input type="checkbox" class="burning" aria-label="Social Burning Passion" onchange="passionChanged(this)"> Burning</label>
                     <input type="number" class="skill-points" data-skill="Social" value="0" min="0" max="30"
                         style="width: 50px; margin-right: 5px;" onchange="updateSkillMod(this)">
                     <span class="skill-mod"
                         style="width: 40px; text-align: center; font-weight: bold; color: var(--accent-color);">+0</span>
                     <small class="skill-next">10 to next step</small>
                 </div>
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
+                <div class="skill-row" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
                     <label style="margin-right: auto;">Animals</label>
-                    <label><input type="checkbox" class="passion" aria-label="Animals Passion" onchange="updateSkillMod(this.parentElement.nextElementSibling)"> Passion</label>
+                    <label><input type="checkbox" class="passion" aria-label="Animals Passion" onchange="passionChanged(this)"> Passion</label>
+                    <label><input type="checkbox" class="burning" aria-label="Animals Burning Passion" onchange="passionChanged(this)"> Burning</label>
                     <input type="number" class="skill-points" data-skill="Animals" value="20" min="0" max="30"
                         style="width: 50px; margin-right: 5px;" onchange="updateSkillMod(this)">
                     <span class="skill-mod"
                         style="width: 40px; text-align: center; font-weight: bold; color: var(--accent-color);">+2</span>
                     <small class="skill-next">10 to next step</small>
                 </div>
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
+                <div class="skill-row" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
                     <label style="margin-right: auto;">Artistic</label>
-                    <label><input type="checkbox" class="passion" aria-label="Artistic Passion" onchange="updateSkillMod(this.parentElement.nextElementSibling)"> Passion</label>
+                    <label><input type="checkbox" class="passion" aria-label="Artistic Passion" onchange="passionChanged(this)"> Passion</label>
+                    <label><input type="checkbox" class="burning" aria-label="Artistic Burning Passion" onchange="passionChanged(this)"> Burning</label>
                     <input type="number" class="skill-points" data-skill="Artistic" value="0" min="0" max="30"
                         style="width: 50px; margin-right: 5px;" onchange="updateSkillMod(this)">
                     <span class="skill-mod"
@@ -310,16 +360,16 @@
         <!-- Bio / Health -->
         <div class="panel bio-section">
             <h2>Health & Bionics</h2>
-            <textarea rows="4" placeholder="List injuries or bionics here...">Missing Left Eye (Bane to Shooting)
+            <textarea id="health" rows="4" placeholder="List injuries or bionics here...">Missing Left Eye (Bane to Shooting)
 Scar on Chest (Painful)</textarea>
 
             <h2>Backstory</h2>
-            <label>Childhood</label>
-            <input type="text" value="Urchin">
-            <label>Adulthood</label>
-            <input type="text" value="Soldier">
-            <label>Major Event</label>
-            <input type="text" value="War Hero (Lost Eye)">
+            <label for="childhood">Childhood</label>
+            <input type="text" id="childhood" value="Urchin">
+            <label for="adulthood">Adulthood</label>
+            <input type="text" id="adulthood" value="Soldier">
+            <label for="major-event">Major Event</label>
+            <input type="text" id="major-event" value="War Hero (Lost Eye)">
         </div>
 
     </div>

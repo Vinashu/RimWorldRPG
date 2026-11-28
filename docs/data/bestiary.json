@@ -23,8 +23,9 @@
       "threat": "Regular",
       "attackMod": 3,
       "frenzy": false,
-      "merciless": false,
-      "startPosition": 1
+      "startPosition": 1,
+      "predator": false,
+      "carriesOff": false
     },
     {
       "id": "warg",
@@ -51,8 +52,9 @@
       "threat": "Regular",
       "attackMod": 3,
       "frenzy": false,
-      "merciless": false,
-      "startPosition": 1
+      "startPosition": 1,
+      "predator": true,
+      "carriesOff": false
     },
     {
       "id": "boomalope",
@@ -77,8 +79,9 @@
       "threat": "Grunt",
       "attackMod": 2,
       "frenzy": false,
-      "merciless": false,
-      "startPosition": 1
+      "startPosition": 1,
+      "predator": false,
+      "carriesOff": false
     },
     {
       "id": "thrumbo",
@@ -105,8 +108,9 @@
       "threat": "Boss",
       "attackMod": 6,
       "frenzy": false,
-      "merciless": false,
-      "startPosition": 1
+      "startPosition": 1,
+      "predator": false,
+      "carriesOff": false
     },
     {
       "id": "boar",
@@ -132,8 +136,9 @@
       "threat": "Grunt",
       "attackMod": 2,
       "frenzy": false,
-      "merciless": false,
-      "startPosition": 1
+      "startPosition": 1,
+      "predator": false,
+      "carriesOff": false
     },
     {
       "id": "feral_dog",
@@ -159,8 +164,9 @@
       "threat": "Grunt",
       "attackMod": 2,
       "frenzy": false,
-      "merciless": false,
-      "startPosition": 1
+      "startPosition": 1,
+      "predator": false,
+      "carriesOff": false
     },
     {
       "id": "wolf",
@@ -186,8 +192,9 @@
       "threat": "Regular",
       "attackMod": 3,
       "frenzy": false,
-      "merciless": false,
-      "startPosition": 1
+      "startPosition": 1,
+      "predator": true,
+      "carriesOff": false
     },
     {
       "id": "alpaca",
@@ -211,8 +218,9 @@
       "threat": "Grunt",
       "attackMod": 2,
       "frenzy": false,
-      "merciless": false,
-      "startPosition": 1
+      "startPosition": 1,
+      "predator": false,
+      "carriesOff": false
     }
   ],
   "insects": [
@@ -241,8 +249,9 @@
       "threat": "Grunt",
       "attackMod": 2,
       "frenzy": false,
-      "merciless": true,
-      "startPosition": 2
+      "startPosition": 2,
+      "predator": false,
+      "carriesOff": false
     },
     {
       "id": "spelopede",
@@ -269,8 +278,9 @@
       "threat": "Regular",
       "attackMod": 3,
       "frenzy": false,
-      "merciless": true,
-      "startPosition": 2
+      "startPosition": 2,
+      "predator": false,
+      "carriesOff": false
     },
     {
       "id": "megaspider",
@@ -297,8 +307,9 @@
       "threat": "Veteran",
       "attackMod": 4,
       "frenzy": true,
-      "merciless": true,
-      "startPosition": 2
+      "startPosition": 2,
+      "predator": false,
+      "carriesOff": false
     }
   ],
   "mechanoids": [
@@ -327,8 +338,9 @@
       "threat": "Veteran",
       "attackMod": 4,
       "frenzy": false,
-      "merciless": true,
-      "startPosition": 3
+      "startPosition": 3,
+      "predator": false,
+      "carriesOff": false
     },
     {
       "id": "scyther",
@@ -355,8 +367,9 @@
       "threat": "Veteran",
       "attackMod": 4,
       "frenzy": true,
-      "merciless": true,
-      "startPosition": 3
+      "startPosition": 3,
+      "predator": false,
+      "carriesOff": false
     },
     {
       "id": "centipede",
@@ -383,8 +396,9 @@
       "threat": "Boss",
       "attackMod": 3,
       "frenzy": false,
-      "merciless": true,
-      "startPosition": 3
+      "startPosition": 3,
+      "predator": false,
+      "carriesOff": false
     }
   ],
   "humans": [
@@ -417,8 +431,9 @@
       "threat": "Regular",
       "attackMod": 3,
       "frenzy": false,
-      "merciless": false,
-      "startPosition": 2
+      "startPosition": 2,
+      "predator": false,
+      "carriesOff": true
     },
     {
       "id": "pirate_gunner",
@@ -451,8 +466,9 @@
       "threat": "Regular",
       "attackMod": 3,
       "frenzy": false,
-      "merciless": false,
-      "startPosition": 2
+      "startPosition": 2,
+      "predator": false,
+      "carriesOff": true
     },
     {
       "id": "elite_mercenary",
@@ -485,8 +501,9 @@
       "threat": "Elite",
       "attackMod": 5,
       "frenzy": false,
-      "merciless": false,
-      "startPosition": 2
+      "startPosition": 2,
+      "predator": false,
+      "carriesOff": true
     }
   ]
 }

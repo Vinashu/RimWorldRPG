@@ -234,8 +234,22 @@ label {
   }
 }
 
+
+/* Sheet toolbar, Incapable skills and record helpers */
+.sheet-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+.sheet-toolbar button, .file-button { padding: 6px 10px; border: 1px solid var(--accent-color); border-radius: 4px;
+  background: rgba(255,255,255,0.06); color: inherit; cursor: pointer; font: inherit; font-size: 0.9em; }
+.file-button input[type="file"] { display: none; }
+.skill-row.incapable { opacity: 0.45; text-decoration: line-through; }
+.skill-row.incapable input { pointer-events: none; }
+.condition-banes { border: 1px solid #555; border-radius: 5px; padding: 8px; margin: 8px 0; }
+.condition-banes label { display: inline-block; margin-right: 10px; }
+.small-note { font-size: 0.85em; color: #aaa; }
+.facility-card.wrecked { opacity: 0.8; }
+
 /* Print Styles */
 @media print {
+  .no-print, .sheet-toolbar, input[type="file"], .wreck-toggle { display: none !important; }
   body {
     background: white;
     color: black;

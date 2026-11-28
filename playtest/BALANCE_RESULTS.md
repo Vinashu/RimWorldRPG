@@ -1,108 +1,107 @@
 # Balance results
 
-## v0.2.0 verification
+## v0.3.0 verification (AUDIT_2 fixes)
 
-**Observed human sessions: 0.** The following evidence comes from dice or simulations. Record dates, groups and timings in the field packet after actual play.
+**Observed human sessions: 0.** Everything below comes from dice enumeration or seeded simulation (seed 20261128). Record dates, groups and timings in the field packet after actual play. Rerun every number with `npm test`; the gates that fail the build are listed under each table.
+
+### What changed in the model
+
+* **Nobody executes the Downed.** Enemies ignore a Downed colonist and move on, as raiders do in RimWorld. Human raiders who reach a Downed colonist Carry Off instead: the colonist becomes a Captive and the colony gets a Rescue hook. Only Predators (Warg, Wolf) and a Murderous Rage break attack a Downed colonist. Sources: [Downed](https://rimworldwiki.com/wiki/Downed), [Raid](https://rimworldwiki.com/wiki/Raid), [Predator](https://rimworldwiki.com/wiki/Animals#Predators).
+* **Death is counted for the whole fight, not round three.** The old figures only looked at the first three rounds and missed a bleed-out deadline bug. Each fight now runs until the colony clears the map, the raid leaves, or the colonists withdraw. The release gate is a final colonist death rate of 10% or less, and a capture rate of 15% or less, for every printed composition, mechanoids included. No exemptions.
+* **Mechanoid drops carry a Signal Console** at range position 3 (ch7, ch8). Wrecking it sends the drop home.
+* **Minimum damage.** A Success that beats armour deals at least 1 damage and a Triumph at least 2, so low-damage weapons can wear down armour, as armour in RimWorld sometimes fails to stop a hit ([Armor](https://rimworldwiki.com/wiki/Armor)).
+* **Legal compositions.** One roster group per raid, one human faction, at most one Lancer, at most one Predator, no Elite or Boss tokens below Wealth 75 in days 1–30, and one Veteran below Wealth 75 (two from 75). A manhunter pack is one species, and insects come only from an Infestation.
 
 ### Simulated tactical results
 
-10,000 fights per cell, seed 20261128. Read each percentage as the chance at least one colonist went Down by round three. Same party kit and policy at each budget. Wealth 15 and the four-person low-Wealth cases are controlled budgets below the cost of the people alone.
+10,000 fights per cell, cautious party policy, the defences listed in ch8 for each Wealth. **Down** = at least one colonist Downed by round three. **Death**, **Captive** and **Lost** are final results for the whole fight; Lost means the colonists withdrew or the raid was not cleared in fifteen rounds (the colony then loses the field, see ch8).
 
-| Wealth | Three PCs | Four PCs | Force and defenses |
-| ---: | ---: | ---: | --- |
-| 15 | 66.63% | 61.73% | Lancer, no DP |
-| 30 | 66.26% | 72.15% | Scyther, no DP |
-| 41 | 54.25% | 49.06% | Three gunners, two DP |
-| 50 | 69.47% | 68.18% | Scyther, Warg, Megascarab, five DP and a turret |
-| 100 | 45.00% | 37.59% | Centipede, Lancer, five DP and a turret |
+| Wealth | Force (ch8 example) | 3 PCs: Down / Death / Captive / Lost | 4 PCs: Down / Death / Captive / Lost | Mean clear rounds (3 / 4) |
+| ---: | --- | --- | --- | --- |
+| 15 | One Lancer | 65.7 / 9.8 / 0 / 25.0 | 62.3 / 6.8 / 0 / 21.3 | 3.0 / 2.8 |
+| 30 | One Scyther | 32.7 / 0.1 / 0 / 0.6 | 46.7 / 0.1 / 0 / 3.2 | 2.7 / 2.7 |
+| 41 | Three Pirate Gunners, two DP | 49.2 / 0.1 / 13.1 / 13.8 | 33.3 / 0 / 1.0 / 2.9 | 3.1 / 2.6 |
+| 50 | Seven Tribal Warriors, five DP and a turret | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 | 2.9 / 2.6 |
+| 100 | Centipede and Lancer, five DP and a turret | 75.7 / 5.3 / 0 / 23.1 | 72.9 / 3.3 / 0 / 19.5 | 3.2 / 3.2 |
 
-At Wealth 41, three exposed colonists had a 71.03% chance of a knockdown. Two DP reduced it to 54.25%. Adding a powered turret reduced it to 49.63%. At Wealth 50 the three-person wipe rate was 0.01% by round three, but a Merciless execution killed someone in 47.97% of fights. The corresponding non-Merciless gunner death rate was zero. Clear times exclude uncleared trials. The simulator prints rates for each of the first five rounds.
+No cell had all colonists Downed by round three. Gates: Down between 30% and 80% at Wealth 15–41 and at most 80% above; final death ≤10%; captured ≤15%. All pass.
 
-The first-month budget uses 75% of Wealth, with a 15-point floor capped at actual Wealth. The original W50 force breached the upper limit even with a powered turret in exploratory trials. On the first tuned W41 pass four PCs in cover against three riflemen at Medium gave 28.04%, below the 30% target. Keeping the budget fixed and giving the raid a close lookout with two rifles at their proper Far distance brought that result to 49.06%.
+**A reckless party** (no cover-seeking, always aims) dies less often in the Lancer fights because it ends them sooner: W15 8.2% / 0.6% death (3 / 4 PCs), W41 1.7% death and 4.3% captured, W100 4.7% / 0.5%.
 
-#### Round-by-round exposure
+**The costliest legal alternatives** (`python scripts/combat_sim.py --maximal`). At Wealth 15–30 a four-muffalo manhunter pack is the deadliest legal pick (9.8% death with three PCs), then alpacas (5.6%). With W50's five DP and turret, three Pirate Gunners Down someone in 16% of fights (death 0%, captured 0.3%), the most of any legal W50 raid. The printed seven tribals are the easiest: see the decision list in `CHANGES_AUDIT2.md`.
 
-Each cell gives the percentage of runs with at least one PC Downed / all PCs Downed / at least one PC dead. Mean clear time includes only fights that cleared within the fifteen-round observation window.
+**Defences still matter.** At Wealth 41 three colonists facing three gunners had a 66.6% Down rate bare, 49.2% with two DP and 35.7% with two DP and a powered turret.
 
-| Wealth | PCs | Round 1 | Round 2 | Round 3 | Round 4 | Round 5 | Mean clear rounds |
-| ---: | ---: | --- | --- | --- | --- | --- | ---: |
-| 15 | 3 | 24.12 / 0.00 / 0.00 | 45.80 / 0.00 / 0.00 | 66.63 / 0.00 / 0.00 | 69.23 / 1.08 / 0.00 | 69.27 / 7.89 / 0.00 | 3.54 |
-| 15 | 4 | 26.35 / 0.00 / 0.00 | 46.81 / 0.00 / 0.00 | 61.73 / 0.00 / 0.00 | 62.29 / 0.00 / 0.00 | 62.29 / 0.15 / 0.00 | 3.28 |
-| 30 | 3 | 0.00 / 0.00 / 0.00 | 32.48 / 0.00 / 0.00 | 66.26 / 0.00 / 31.72 | 86.83 / 0.00 / 64.88 | 91.28 / 0.00 / 81.10 | 5.25 |
-| 30 | 4 | 0.00 / 0.00 / 0.00 | 40.20 / 0.00 / 0.00 | 72.15 / 0.00 / 39.27 | 87.50 / 0.00 / 69.04 | 89.47 / 0.00 / 78.10 | 4.99 |
-| 41 | 3 | 0.59 / 0.00 / 0.00 | 18.01 / 0.00 / 0.00 | 54.25 / 0.00 / 0.00 | 78.52 / 0.08 / 0.00 | 91.52 / 3.04 / 0.00 | 9.31 |
-| 41 | 4 | 1.44 / 0.00 / 0.00 | 18.29 / 0.00 / 0.00 | 49.06 / 0.00 / 0.00 | 73.67 / 0.00 / 0.00 | 86.00 / 0.10 / 0.00 | 8.43 |
-| 50 | 3 | 0.00 / 0.00 / 0.00 | 21.76 / 0.00 / 18.59 | 69.47 / 0.01 / 47.97 | 94.23 / 1.87 / 78.03 | 99.31 / 15.18 / 95.02 | 8.84 |
-| 50 | 4 | 0.00 / 0.00 / 0.00 | 23.69 / 0.00 / 19.92 | 68.18 / 0.00 / 43.52 | 93.07 / 0.03 / 76.73 | 98.86 / 0.36 / 93.13 | 8.94 |
-| 100 | 3 | 3.46 / 0.00 / 0.00 | 21.79 / 0.00 / 0.00 | 45.00 / 0.00 / 0.00 | 54.52 / 0.02 / 0.00 | 61.47 / 0.93 / 0.00 | 13.08 |
-| 100 | 4 | 4.13 / 0.00 / 0.00 | 20.78 / 0.00 / 0.00 | 37.59 / 0.00 / 0.00 | 44.50 / 0.00 / 0.00 | 50.44 / 0.01 / 0.00 | 12.95 |
+**Before these fixes.** The same printed rosters under the old Merciless rules, with the bleed-out bug fixed and fights run to the end, killed a colonist in 27% (W15), 56% (W30), 56% (W41, 85% captured or executed), 99.8% (W50, then Scyther, Warg and Megascarab) and 52% (W100) of three-PC fights. The pre-FIX_PLAN rosters (`--baseline`) still kill 51%, 53% and 45% at W30, W50 and W100 under the new rules. Each mixes roster groups or brings more Veterans than its Wealth allows, so none is a legal example.
 
-For the campaign comparison, Sana has the rifle and Marla has the revolver and flak vest. The four-person combat fixture gives the fourth colonist a personal revolver. Greyhook uses its own kit. The cautious party takes available light cover, focuses a nearby opponent and assigns Ivo to aid or stabilise. The simulator uses fixed opening lanes and loadouts. For these short fights it represents a completed break as one lost turn, uses fixed protective ratings, and omits long-term injury recovery. Those choices limit how far the estimates transfer to a different party or battlefield.
+For the campaign comparison, Sana has the rifle and Marla has the revolver and flak vest. The four-person fixture gives the fourth colonist a revolver. The cautious party takes light cover, focuses a nearby opponent, assigns Ivo to aid or stabilise, carries a Downed ally toward the exit, and withdraws once every colonist on the field is Downed or carried. Enemies act in a shuffled order each round. A completed break costs one turn. Armour ratings are fixed and long-term recovery is omitted. These choices limit how far the estimates transfer to a different party or battlefield.
 
 ### Greyhook at the contested ruin
 
-Each cell represents 10,000 fights with the printed pregens and the enemy side opening. The dog pack enters in pairs. The raiders break when the lookout falls.
+10,000 fights per cell with the printed pregens, the enemy side opening, and the printed enemy order (the dogs enter in pairs). The raiders break when the lookout falls. They came for a price: once a colonist is Downed, Ivo pays and the raiders leave, which is the scene's printed exit.
 
-| Party | Dogs, a PC Downed by round 3 | Raiders, a PC Downed by round 3 | All Downed by round 3, either finale |
-| --- | ---: | ---: | ---: |
-| Three | 20.81% | 39.54% | 0% |
-| Five | 29.66% | 41.49% | 0% |
+| Party | Dogs: Down by round 3 / final death | Raiders: Down by round 3 / final death / captured |
+| --- | --- | --- |
+| Three | 21.9% / 0% | 39.3% / 0% / 0.06% |
+| Five | 30.0% / 0% | 42.0% / 0% / 0% |
 
-These figures apply when the group fights. Paying the raiders' accepted demand ends the standoff without an attack. With the warning at the lean-to, a colonist at the gate can spend 2 AP to open it and 2 AP to ring the bell before the dogs act. Neither exit requires Ivo to attack.
+Gate: Down between 20% and 80%, death ≤10%, captured ≤15%. All pass. Paying the raiders' demand before the fight ends the standoff without an attack. With the warning at the lean-to, a colonist at the gate can spend 2 AP to open it and 2 AP to ring the bell before the dogs act.
 
-One unarmoured 17-HP target in the open had a 36% risk from a Lancer shot. Spending one available DP to reduce a Triumph to Success reduced that risk to 0%. The corresponding unassisted results in light and heavy cover were 21% and 0%.
+One unarmoured 17-HP target in the open had a 36% risk from a Lancer shot. Spending one DP to reduce a Triumph to Success reduced that risk to 0%. The unassisted results in light and heavy cover were 21% and 0%.
+
+**Minimum damage, knife against a Scyther.** At +2 the tiers are 36 / 43 / 21%. Under the old rules a knife averaged 0.21 HP per attack against the Scyther's armour; with the minimum it averages 0.85.
+
+**Flak Vest.** It now covers the vitals: on a Major Injury the chance of an internal-organ result falls from 20% to 4% ([Flak vest](https://rimworldwiki.com/wiki/Flak_vest): neck, torso and internal organs, not the head).
 
 ### Mood and work
 
-Across 1,000 three-person colonies over 22 days, the neutral colonist averaged 1.159 breaks in the first 15 days, with zero Extreme breaks in the first week. Pessimist averaged 1.436 and Optimist 1.073, a ratio of 1.34 against the proposed 1.40. Neurotic averaged 3.935 breaks and 75.97 available work periods against 58.77 for neutral. Some Neurotic colonists did have early Extreme breaks. Roger retained the recommended traits for human testing. Ask whether an extra daily action feels worth the breaks and tally jobs actually lost.
+2,000 three-person colonies over 22 days (`python scripts/needs_sim.py --check`). The scenario: sleeping on the ground on nights 1–2, bedrooms from day 10, pressure, watch and ugly-room days from day 8, raid days 11 / 16 / 21, and visitors fed every third day. The breaks are rolled on the ch4 tables. Passion work gives +1 Mood. The party follows the **adaptive** Recreation policy: a colonist spends a work period on Recreation when Stress is within 1 of their threshold. Recreation removes 1 Stress.
 
-These estimates use the printed Mood thresholds and a specified shelter, watch, meal and room schedule. The food schedule assumes two routine hunts and two routine cooking jobs every day. Missed jobs reduce the available-work measure. They do not interrupt that baseline food supply. Severe incidents charge three work periods in this model. Different support and recovery choices will change the comparison.
+| Trait | Breaks in 15 days | Early Extreme | Work periods in 22 days | Minor / Major / Extreme |
+| --- | ---: | ---: | ---: | --- |
+| Neutral | 0.780 | 0 | 57.45 | 1.05 / 0.65 / 0.06 |
+| Pessimist | 1.052 | 0 | 56.55 | 1.40 / 0.92 / 0.09 |
+| Optimist | 0.670 | 0 | 58.58 | 0.93 / 0.57 / 0.05 |
+| Neurotic | 2.401 | 0 | 56.72 | 2.45 / 1.68 / 0.50 |
+| Very Neurotic | 2.611 | 0 | 53.53 | 2.66 / 1.89 / 0.53 |
+
+Gates: no Extreme break in the first week, Pessimist/Optimist break ratio ≥1.40 (measured 1.57), and Neurotic and Very Neurotic must not gain net work (measured −0.74 and −3.93 periods against Neutral). All pass. Under the old model Neurotic gained +17.2 periods and the ratio was 1.34; that model also never counted the extra activity against the colonist's Stress.
+
+**Sensitivity: a party that never takes Recreation** (`--policy routine`, report only, not gated). Neutral 0.457 breaks, but Neurotic 3.10 and Very Neurotic 3.84 breaks with an early Extreme in 11–12% of colonies, and Neurotic nets **+4.63** periods. A Neurotic colonist pays off only if the table ignores their Stress. This is listed for Rogério's decision.
+
+Mood bands are narrower than before (ch4): ≤−6 shifts the threshold −2, −5 to −2 shifts −1, −1 to +1 is neutral, +2 to +5 shifts +1, ≥+6 shifts +2. With the old ±4 / ±8 bands a single Mood thought rarely moved the threshold, and the Pessimist/Optimist gap could not reach the target.
 
 ### Thirty-day Storyteller campaigns
 
-1,000 seeds per persona. The three Crashlanded colonists started at 38 Wealth with 30 Meals. Two hunts and two cooking periods cover daily food. One daytime job goes to care or recreation. Remaining workers fund buildings from gathered materials, then staff the lab. A casualty costs two project periods the following day. Combat estimates use the actual composed roster. A pressured cooking assignment replaces an ordinary batch on raid days.
+1,000 seeds per persona (`node scripts/storyteller_sim.js`). The three Crashlanded colonists start at 38 Wealth with 30 Meals. Each raid is composed legally from the day's budget and resolved with the tactical simulator (400 fights per roster). A death or a capture removes a colonist (−10 Wealth) until a Captive is rescued at the next quest offer. A lost field wrecks the most valuable facility, which goes into a rebuild queue. A Siege or Infestation forces an evacuation: a lost work day, no fight.
 
-| Persona | Wealth day 1 / 7 / 15 / 22 / 30 (mean) | Day 24 mean [10th–90th] | Campaigns with Extreme | Most colony rolls in five days |
-| --- | --- | --- | ---: | ---: |
-| Cassandra | 38 / 43 / 51 / 54 / 59 | 58.10 [54–59] | 10.9% | 1 |
-| Phoebe | 38 / 43 / 51 / 54 / 59 | 58.84 [59–59] | 9.7% | 1 |
-| Randy | 38 / 43 / 51 / 54 / 59 | 58.33 [54–59] | 28.1% | 2 |
+| Persona | Campaigns with a death | With a Captive | Lost field | Wealth drops (mean size) | Wealth day 15 / 30 (mean) | Campaigns with Extreme | Colony rolls per 5 days (p95 / max) |
+| --- | ---: | ---: | ---: | ---: | --- | ---: | --- |
+| Cassandra | 0.5% | 1.4% | 19.6% | 206 (9.5) | 50.7 / 58.5 | 11.9% | 3 / 4 |
+| Phoebe | 0.5% | 0.4% | 14.5% | 148 (9.8) | 51.0 / 58.7 | 10.5% | 3 / 4 |
+| Randy | 0.5% | 1.7% | 23.0% | 249 (9.4) | 50.4 / 58.4 | 19.7% | 3 / 7 |
 
-All three calendars used 1,000 seeds spread across the 32-bit generator state. Measured grade frequencies were within one percentage point of the printed dice after accounting for day, Wealth, unresolved events and Relief. No Extreme event occurred before day 7. Every scheduled check after a Major or Extreme applied Relief.
+No campaign was wiped out. No Extreme event fell before day 7. Gates: every grade within 1.5 points of the printed dice, no early Extreme, Relief after every Major or Extreme for Cassandra and Randy, Randy's Extreme campaigns ≤30% and longest gap between threats ≤15 days (measured 15: the forced threat after 13 quiet days, [Randy](https://rimworldwiki.com/wiki/Randy_Random)), Phoebe one threat per On window with the first window always used (1.26 windows per campaign before day 30, [Phoebe](https://rimworldwiki.com/wiki/Phoebe_Chillax)), death campaigns ≤10%, no wipe-outs, colony rolls per five days at p95 ≤8, and at least one Wealth drop. All pass. Randy's raid size is multiplied by a d6 (½, ¾, 1, 1, 1¼, 1½), matching the 0.5–1.5 range Randy uses in RimWorld.
 
-#### Thirty-day Wealth curve
-
-Each cell gives mean Wealth and its 10th–90th percentile interval. Adjacent in-game days are grouped only when all three distributions report the same figures.
-
-| Days | Cassandra | Phoebe | Randy |
-| --- | ---: | ---: | ---: |
-| 1–2 | 38.00 [38–38] | 38.00 [38–38] | 38.00 [38–38] |
-| 3–5 | 40.00 [40–40] | 40.00 [40–40] | 40.00 [40–40] |
-| 6 | 43.00 [43–43] | 43.00 [43–43] | 42.91 [43–43] |
-| 7–13 | 43.00 [43–43] | 43.00 [43–43] | 43.00 [43–43] |
-| 14 | 51.00 [51–51] | 51.00 [51–51] | 50.75 [51–51] |
-| 15–17 | 51.00 [51–51] | 51.00 [51–51] | 51.00 [51–51] |
-| 18 | 53.76 [54–54] | 54.00 [54–54] | 53.78 [54–54] |
-| 19 | 54.00 [54–54] | 54.00 [54–54] | 53.99 [54–54] |
-| 20–23 | 54.00 [54–54] | 54.00 [54–54] | 54.00 [54–54] |
-| 24 | 58.10 [54–59] | 58.84 [59–59] | 58.33 [54–59] |
-| 25 | 58.98 [59–59] | 59.00 [59–59] | 58.95 [59–59] |
-| 26 | 59.00 [59–59] | 59.00 [59–59] | 58.99 [59–59] |
-| 27–30 | 59.00 [59–59] | 59.00 [59–59] | 59.00 [59–59] |
+The old campaign table showed identical Wealth for all three personas because raids never cost anything and deaths were not counted. The Wealth curve now dips after raids that are lost or that take a colonist.
 
 ### Lifepath calibration
 
-With published career awards the seeded generator earns about 13.7, 26.1, 33.5 and 39.8 skill points beyond childhood for one to four planned terms. Discharge and aging reduce the marginal gain of the last two terms. The planning estimates used a higher mean event award. Roger chose that series as the regression baseline, with the plan’s ±1.5-point tolerance. The final 40,000-character run measured 13.68 / 26.08 / 33.41 / 40.00 earned points and 0.49 / 0.94 / 1.37 / 1.76 Mishaps. At least one Incapable group appeared on 30.19% of characters.
+40,000 generated characters. Earned skill points beyond childhood for one to four terms: 13.65 / 26.24 / 33.23 / 40.13; Mishaps 0.50 / 0.95 / 1.35 / 1.74. At least one Incapable group appeared on 30.7% of characters. Two or more Passions at creation: 90.4% (was 4.2%). Addicted: 21% overall (was 35%), 10% after one term and 34% after four, and the generator names the drug and adds three starting doses unless the scenario is Naked Brutality.
 
 ### Setting checks
 
-Daze is a Major result here, Insulting Spree is Minor, and Run Wild is Extreme. Social Fight and Hoarding are tabletop adaptations. The work groups map video-game restrictions onto the twelve tabletop skills. Season names describe northern temperate latitudes. [Mental breaks](https://rimworldwiki.com/wiki/Mental_break) · [Backstories](https://rimworldwiki.com/wiki/Backstories) · [Time](https://rimworldwiki.com/wiki/Time)
+The break tables use only names from the base game's [Mental break](https://rimworldwiki.com/wiki/Mental_break) list. Minor: Sad Wander, Hide in Room, Food Binge, Insulting Spree, Targeted Insulting Spree, Insults Turn to Blows. Major: Daze, Tantrum, Targeted Tantrum, Bedroom Tantrum, Sadistic Rage, Social Drug Binge, Corpse Obsession as a fallback. Extreme: Berserk, Catatonic Breakdown, Murderous Rage, Run Wild, Hard Drug Binge, Slaughterer, Jailbreaker, Given Up and Leaving. 
+
+Crying, Giggling, Dark Visions and Insane Ramblings belong to the Biotech and Anomaly expansions and are left out. Murderous Rage and Run Wild are much rarer in small colonies, Given Up and Leaving needs eight or more colonists, and a Pyromaniac's Extreme break is a Fire Starting Spree, as in the game. Fixation, Hoarding, Abrasive Lashing and Sadistic Outburst were invented for the tabletop and are gone.
+
+The work groups follow [Work](https://rimworldwiki.com/wiki/Work); Passion Mood follows [Skills](https://rimworldwiki.com/wiki/Skills#Passion). Season names describe northern temperate latitudes. [Backstories](https://rimworldwiki.com/wiki/Backstories) · [Time](https://rimworldwiki.com/wiki/Time)
 
 ### Four continuing settlements, on paper
 
 Each row follows the named arrival through the same 22 days, with ordinary work results and a neutral visitor on day 5. The highest Social spends that morning's job, rolls 13 and offers the visitor the open slot. The new Specialist joins for supper and begins work tomorrow.
 
-On day 12 a public thank-you raises Loyalty from 2 to 3. The leading worker Pushes once on day 15 (11 plus a 4), marks 1 Stress, then spends a job relaxing successfully on day 16 and removes it. We hold other Stress triggers neutral and assume bedrolls or prepared ground; these are worked campaign snapshots, not random events.
+On day 12 a public thank-you raises Loyalty from 2 to 3. The leading worker Pushes once on day 15 (11 plus a 4), marks 1 Stress, then spends a job on Recreation on day 16 and removes it. We hold other Stress triggers neutral and assume bedrolls or prepared ground; these are worked campaign snapshots, not random events.
 
 Book one job per worker per period. Cook each 2 Food into 3 Meals. Hunt for 2 Food when the pantry is short. Earlier-period outputs can fund later work. After rations, cut timber, reserve and complete enough lean-tos for three sleepers each, convert 15 Ore into 75 Steel, and reserve 25 Wood and the Steel for the lab. Building adds 5 CP per period. The lab unlocks at 100 CP, then one researcher per period can earn 50 RP. Spare hands hunt or rest.
 
@@ -129,7 +128,7 @@ Zero sessions recorded for this revision. Use the [field record](GREYHOOK_FIELD_
 
 ## Earlier manuscript baseline
 
-The following fixtures describe the preceding revision. Use the v0.2.0 results above when the rules differ.
+The following fixtures describe the preceding revision. Use the v0.3.0 results above when the rules differ.
 
 
 Reproduce with `python scripts/balance_fixtures.py`. All records below are enumerations or simulations. Human sessions recorded here: 0.
@@ -191,6 +190,6 @@ For each manifest run seeds 0–99 independently through day 15 and seven furthe
 | Rich Explorer (1, 0, 18) | 36 | 64 | 0 | 0 / 3 | 100 |
 | Lost Tribe (5, 100, 54) | 86 | 14 | 0 | 2 / 11 | 100 |
 
-**Continuation probes for each arrival.** At the first lean-to each colony has unlocked shelter. Take a subsequent social scene with one open slot: 13 at neutral DC 13 recruits a Specialist at Loyalty 2. Public recognition brings Loyalty to 3. Add the recruit's 5 Wealth: 43 / 16 / 23 / 59 in manifest order before other improvements. For the same known Push at starting Stress 0 and 5, the paid values are 1 and 6. A successful relaxing Social period removes 1 Stress, leaving 0 or 5 if Panic did not change Stress. An Excellent bed resets either value to 0. These fixed snapshots are distinct from the food simulation.
+**Continuation probes for each arrival.** At the first lean-to each colony has unlocked shelter. Take a subsequent social scene with one open slot: 13 at neutral DC 13 recruits a Specialist at Loyalty 2. Public recognition brings Loyalty to 3. Add the recruit's 5 Wealth: 43 / 16 / 23 / 59 in manifest order before other improvements. For the same known Push at starting Stress 0 and 5, the paid values are 1 and 6. A Recreation period removes 1 Stress, leaving 0 or 5 if Panic did not change Stress. An Excellent bed resets either value to 0. These fixed snapshots are distinct from the food simulation.
 
 **Advanced fork.** A capped builder uses Construction 30 on the hull. Preserve the completed drive, lab and charts on a launch Struggle. Spend the Ch. 8 replacement Meals and 5 repair CP before the next attempt. If the crew stays, spend the very same builder period on a private room for the recruit and carry the ready ship forward. Record training in a different used skill with room. The opportunity cost is a night's stores, one work period and the promise the colony chose to keep.

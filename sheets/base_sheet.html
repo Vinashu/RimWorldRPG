@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Interactive character sheet for RimWorld RPG - Base/Colony Management">
     <title>RimWorld RPG - Base/Colony Sheet</title>
+    <link rel="icon" href="data:,">
     <link rel="stylesheet" href="css/styles.css">
     <script src="js/data-loader.js"></script>
     <script src="js/base_sheet.js"></script>
@@ -31,6 +32,14 @@
             </div>
         </header>
 
+        <div class="panel sheet-toolbar no-print" style="grid-column: span 12;">
+            <button type="button" id="save-colony" onclick="exportColony()">Save to file</button>
+            <label class="file-button">Load from file <input id="load-colony" type="file" accept=".json,application/json" onchange="importColony(event)"></label>
+            <button type="button" id="print-colony" onclick="window.print()">Print</button>
+            <span class="small-note">The sheet also autosaves in this browser.</span>
+            <output id="colony-save-status" role="status"></output>
+        </div>
+
         <!-- Base Stats -->
         <section class="panel" style="grid-column: span 12;" aria-labelledby="colony-stats-heading">
             <h2 id="colony-stats-heading">Colony Stats</h2>
@@ -38,14 +47,6 @@
                 <div class="vital-box" style="border-color: var(--danger);">
                     <label for="security-value">SECURITY</label>
                     <div class="vital-value" id="security-value" aria-label="Security Rating">8</div>
-                </div>
-                <div class="vital-box" style="border-color: var(--success);">
-                    <label for="efficiency-value">EFFICIENCY</label>
-                    <div class="vital-value" id="efficiency-value" aria-label="Efficiency Bonus">+1</div>
-                </div>
-                <div class="vital-box" style="border-color: var(--accent-color);">
-                    <label for="comfort-value">COMFORT</label>
-                    <div class="vital-value" id="comfort-value" aria-label="Comfort Bonus">+2</div>
                 </div>
                 <div class="vital-box" style="border-color: var(--warning);">
                     <label for="total-wealth-score">WEALTH SCORE</label>
@@ -124,9 +125,12 @@
                         <input type="number" min="0" id="powered-facilities" name="powered-facilities" value="0">
                         <label for="offline-turrets">Disabled mini turrets this period</label>
                         <input type="number" min="0" id="offline-turrets" name="offline-turrets" value="0">
-                        <label for="col-pcs">Player Characters (10pts):</label>
+                        <label for="col-pcs">Player Characters at home (10pts):</label>
                         <input type="number" id="col-pcs" name="col-pcs" value="3" min="0"
                             aria-label="Number of Player Characters">
+                        <label for="col-captives">Captives held by raiders (0 pts until rescued):</label>
+                        <input type="number" id="col-captives" name="col-captives" value="0" min="0"
+                            aria-label="Colonists carried off as Captives" title="Carried-off colonists leave Wealth. Offer a Rescue quest at the next quest date (Chapter 8).">
                         <label for="col-recruits">Recruits (5pts):</label>
                         <input type="number" id="col-recruits" name="col-recruits" value="0" min="0" max="4"
                             aria-label="Number of Recruits" title="Maximum 4 recruits">
@@ -153,7 +157,7 @@
         </section>
 
         <!-- Facility Builder -->
-        <section class="panel" id="facility-builder" style="margin-top: 20px;">
+        <section class="panel" id="facility-builder" style="grid-column: span 4;">
             <h2>Facility Builder</h2>
             <p style="color: #aaa; font-size: 0.9em;">Select facilities to add to your colony</p>
 
@@ -173,7 +177,7 @@
         </section>
 
         <!-- Defense Builder -->
-        <section class="panel" id="defense-builder" style="margin-top: 20px;">
+        <section class="panel" id="defense-builder" style="grid-column: span 4;">
             <h2>Defense Builder</h2>
             <p style="color: #aaa; font-size: 0.9em;">Build defensive structures for your colony</p>
 
@@ -193,7 +197,7 @@
         </section>
 
         <!-- Tech Tree Display -->
-        <section class="panel" id="tech-tree" style="margin-top: 20px;">
+        <section class="panel" id="tech-tree" style="grid-column: span 4;">
             <h2>Technology Tree</h2>
             <p style="color: #aaa; font-size: 0.9em;">Current research progress and available technologies</p>
 
@@ -204,7 +208,7 @@
         </section>
 
         <!-- Defense Pool (AUTO-CALCULATED) -->
-        <section class="panel defense-pool" aria-labelledby="defense-pool-heading">
+        <section class="panel defense-pool" style="grid-column: span 12;" aria-labelledby="defense-pool-heading">
             <h2 id="defense-pool-heading" style="color: #ffaaaa; font-size: 1.2em; margin: 0;">DEFENSE POOL
                 <span style="font-size: 0.7em; color: var(--accent-color); font-weight: normal;"> (Auto)</span>
             </h2>
