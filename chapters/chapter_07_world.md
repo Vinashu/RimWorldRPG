@@ -67,7 +67,7 @@ When negotiating with factions or prisoners.
 
 **How it works**
 * **Trading**: Improve prices by **+2% per Social Skill Point**, max **±40%**.
-* **Recruitment**: Break down a prisoner’s Will, then test Social to recruit.
+* **Recruitment.** A captive's Will is the objection they need heard before considering an offer. Use [wardening](chapter_03_skills_and_checks.md#social-spirit) to hear it and [recruitment](chapter_06_colony.md#recruitment-checks) when they are ready. Each roll settles a different decision.
 * **Peace Talks**: Attend talks to raise Goodwill (**+50**) or worsen it (**-20**).
 
 **Edge cases**

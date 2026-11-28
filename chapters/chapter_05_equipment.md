@@ -268,7 +268,7 @@ When a Colonist uses a special tool in combat.
 **How it works**
 Use the item’s listed effect.
 
-* **Psychic Shock Lance**: **Range Medium**. Target makes a **Spirit Save (DC 15)**. On failure, they are **Downed** instantly. Risk of brain damage (1 on d10). One-use. **Value 500**.
+* **Psychic Shock Lance.** Range Medium, one use, value 500. The target rolls **2d10 + Spirit** against **DC 15**. On 15 or more they resist. Below 15 they are Downed by psychic shock until scene end. Their HP stays at its current value. If damage reduces it to 0, use the usual bleed-out rules. After a failed save, roll a separate d10. On 1, record **Concussion** from the Major Injuries table. The save's tier adds no further effect. [Fixed-DC checks](chapter_03_skills_and_checks.md#checks-with-a-fixed-dc) · [Major Injuries](chapter_04_combat_and_survival.md#major-injuries)
 * **Orbital Targeter**: **Range Far**. Calls a beam of destruction (**10d10 Damage** in a 3x3 area). One-use. **Value 1500**.
 * **Jump Pack**: **Action Jump**. Spend **1 AP** to move to **any Range Band**. **Value 400**. Refuel with Chemfuel.
 

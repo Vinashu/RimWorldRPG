@@ -373,16 +373,17 @@ A caravan with mounts on roads moves **3 Hexes** in **1 day** (base 1 + mounts 1
 Each day of travel.
 
 **How it works**
-1. Each colonist consumes **2 Meals**.
-2. If you have no rations, make a **Plants** check vs **DC 12**.
-3. On Success, find enough wild food.
-4. On **Tier 1 (Struggle)**, everyone gains **+1 Stress** and **Starvation** begins.
+1. Set aside **2 Meals per traveler** for the day. The players allocate any short supply before the roll. If there is enough for everyone, consume the Meals and continue the journey.
+2. If anyone is short, choose one capable forager. Roll **Mind + Plants** against **DC 12** once for the caravan. On 12 or more the forager covers today's shortfall. Consume the set-aside Meals and the gathered food today.
+3. Below 12, consume the set-aside Meals. Each traveler still short gains **1 Stress** and marks a day toward Starvation. Use this travel penalty once per hungry traveler for the day. With no capable forager, apply the same shortfall.
 
 **Edge cases**
-* This subsystem uses a DC as written, even though most checks use Tiers.
+
+The [fixed-DC procedure](chapter_03_skills_and_checks.md#checks-with-a-fixed-dc) decides whether the party eats. A tier shift supplies no extra Food. Resolve the ordinary red die once. The [core needs table](chapter_04_combat_and_survival.md#core-needs) gives the consequences of continued Starvation.
 
 **Example: Foraging**
-The caravan is out of rations. Tess rolls **2d10 + Mind + Plants** and totals **10** (Tier 1). Everyone gains **+1 Stress** and Starvation starts.
+
+Two travelers have 2 Meals. They set them aside for the injured traveler. A roll of **12** feeds them both for the day. A **10** leaves the other traveler hungry with +1 Stress and one day toward Starvation.
 
 ---
 

@@ -399,7 +399,7 @@ Mary rolls **1d100** and gets **15** for a Positive Trait (**Fast Learner**) and
 | 73-75 | **Ugly** | **+1 Bane** on Social checks. |
 | 76-78 | **Very Neurotic** | +1 daily activity in the Colony with upgraded Tier, but **Mental Break Threshold** decreased by **2**. |
 | 79-81 | **Volatile** | **Mental Break Threshold** decreased by **2**. |
-| 82-84 | **Wimp** | If you take **any Damage**, make a **Vigor** check (`2d10 + Vigor`) vs DC 10 or be **Downed** (Stunned) 1 round. |
+| 82-84 | **Wimp** | After any HP damage that leaves you above 0 HP, roll **2d10 + Vigor** against **DC 10**. At 10 or more, carry on. Below 10, pain knocks you down and you are **Stunned** for your next turn (0 AP). Use the [fixed-DC rules](chapter_03_skills_and_checks.md#checks-with-a-fixed-dc). At 0 HP use [Death and Downed](chapter_04_combat_and_survival.md#death-and-downed). |
 | 85-00 | **Player's Choice** | Pick any Negative Trait from the list. |
 
 ---

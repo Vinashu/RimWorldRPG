@@ -971,7 +971,7 @@ Mary rolls **1d100** and gets **15** for a Positive Trait (**Fast Learner**) and
 | 73-75 | **Ugly** | **+1 [Bane](#bane)** on Social checks. |
 | 76-78 | **Very Neurotic** | +1 daily activity in the Colony with upgraded Tier, but **[Mental Break](#mental-break) Threshold** decreased by **2**. |
 | 79-81 | **Volatile** | **[Mental Break](#mental-break) Threshold** decreased by **2**. |
-| 82-84 | **Wimp** | If you take **any Damage**, make a **Vigor** check (\`2d10 + Vigor\`) vs DC 10 or be **Downed** (Stunned) 1 round. |
+| 82-84 | **Wimp** | After any HP damage that leaves you above 0 HP, roll **2d10 + Vigor** against **DC 10**. At 10 or more, carry on. Below 10, pain knocks you down and you are **Stunned** for your next turn (0 AP). Use the [fixed-DC rules](#chapter_03_skills_and_checks--checks-with-a-fixed-dc). At 0 HP use [Death and Downed](#chapter_04_combat_and_survival--death-and-downed). |
 | 85-00 | **Player's Choice** | Pick any Negative Trait from the list. |
 
 ---
@@ -1155,6 +1155,7 @@ When a [Colonist](#colonist) attempts an action with uncertain results and a ski
 Use the [Colonist Roll in Chapter 1](#chapter_01_core--colonist-roll). Set the stakes and dice, add [Attribute](#attribute) and [Skill Modifier](#skill-modifier), then decide on Inspiration and a Push before reading the tier. Resolve the final red face once, even when it falls outside the kept pair.
 
 **[Edge](#edge) cases**
+* Use the rule that answers the actual question. An offer to join uses recruitment. A dispute over who gets a bunk uses opposed intentions. Helpers on either roll use Working Together. Settle the stakes once.
 * The [Story Die](#story-die) can trigger a **[Twist of Fate](#twist-of-fate)** or **Complication** even if its value is discarded by **[Augmented](#augmented)** or **[Impaired](#impaired)** rolls.
 * Skill Modifiers are based on Skill Points (see below).
 
@@ -1168,7 +1169,7 @@ Viper attempts a Social check with **Spirit +1** and **Social 25 (+2)**. She rol
 ## Tiers of Success
 
 **When it applies**
-After any [Skill Check](#skill-check).
+After an ordinary [Skill Check](#skill-check). The fixed-DC procedures below give their own outcomes.
 
 **How it works**
 | Result | Tier | Outcome |
@@ -1182,7 +1183,7 @@ After any [Skill Check](#skill-check).
 * Colony task outputs (Food, CP, RP) are listed in [Chapter 6: Colony Management](#chapter_06_colony).
 
 **Example: Tier Result**
-Marla rolls a total of **10** on a Construction check. She succeeds with a **Tier 1 (Struggle)** result and finishes the job, but uses extra materials.
+Marla rolls **10** while repairing a wall that still needs 5 Construction Points (CP). A Struggle gives her **2 CP** this period. She closes the bottom of the breach. The top still needs **3 CP**.
 
 ---
 
@@ -1199,12 +1200,50 @@ When the Storyteller needs to adjust how hard a check is.
 3. For extreme tasks, use **Double [Edge](#edge)** or **Double [Bane](#bane)** shifts.
 
 **[Edge](#edge) cases**
-* Some subsystems list specific DCs (for example, Term Survival in [Chapter 2: Character Creation](#chapter_02_character_creation)). Use those rules as written.
+* Use the fixed DCs below only for the named procedures. Most difficulty comes from circumstances and from what a Struggle will cost.
 
 **Example: Difficulty Without DCs**
 A simple lock is old and rusted. The Storyteller rules it opens automatically without a roll. A high-tech vault in combat gets **[Bane](#bane)** and a harsh Tier 1 cost.
 
 ---
+
+<div id="chapter_03_skills_and_checks--checks-with-a-fixed-dc"></div>
+
+### Checks with a fixed DC
+
+A **difficulty class (DC)** is a number you must meet. A tie meets the DC. Use the final dice after any permitted Inspiration or Push. For the **DC comparison**, add the relevant [Attribute](#attribute), any listed [Skill Modifier](#skill-modifier) and a single +2 or −2 if one side has more Edges or Banes. Even two unopposed sources count as just +2 or −2 for this comparison. [Augmented](#augmented) and [Impaired](#impaired) replace circumstances as usual. Term Survival uses only its two dice and career [Attribute](#attribute).
+
+| Procedure | Check | What the roll settles |
+| --- | --- | --- |
+| [Term Survival](#chapter_02_character_creation--term-sequence) | Base + red + career [Attribute](#attribute), DC 12 | At 12 or more earn a title. Below 12 take a hardship. Red 1 or 10 also grants the term trait, independent of the total. |
+| [Wimp](#chapter_02_character_creation--table-b-negative-traits-d100) | Vigor, DC 10 after taking damage while still above 0 HP | At 10 or more stay on your feet. Below 10 lose your next turn. |
+| [Caravan foraging](#chapter_04_combat_and_survival--foraging-and-rations) | Mind + Plants, DC 12 when short of rations | At 12 or more cover today's meal shortfall. Below 12 apply the travel hunger consequence. |
+| [Psychic Shock Lance](#chapter_05_equipment--battlefield-utilities) | Target's Spirit, DC 15 | At 15 or more resist the effect. Below 15 the target is Downed. |
+| [Recruitment](#chapter_06_colony--recruitment-checks) | Spirit + Social, DC 13 neutral, 15 or higher hostile | Below the DC the recruit declines this offer. If the total meets the DC, the tier sets starting Loyalty. |
+
+A save uses the named [Attribute](#attribute) alone. Outside Term Survival, resolve the ordinary red effect once. Only recruitment also reads a **tier**. For that reading use Chapter 1's ordinary total and tier shifts on the same dice. For example, raw 11 with two unopposed Edges compares as **13** against a neutral recruit's DC. Its ordinary tier shifts from Struggle to **Success**, so the recruit joins at Loyalty 2. On an unmodified **12** they decline.
+
+<div id="chapter_03_skills_and_checks--opposed-intentions"></div>
+
+## Opposed intentions
+
+Use one roll when two sides want incompatible things. Name the disputed thing and each side's demand. The player trying to change the current arrangement leads. If two players have equal claims and act at the same moment, use the existing turn order, or the next player clockwise from the Storyteller outside combat. Give the other player first say on the terms of a Struggle.
+
+1. Say what the lead can secure on a Struggle and what the other side gets in return. For an indivisible prize, agree who keeps it and what the other side can actually use. If there is no acceptable deal, the holder keeps the prize on a Struggle and the challenger learns a concrete way to pursue it later. For an unclaimed prize in that deadlock, it goes to the side opposing the lead.
+2. Roll once with the lead's [Attribute](#attribute) and skill. A better relevant [Skill Modifier](#skill-modifier) on the opposing side counts as one [Bane](#bane). Equal skill modifiers give no adjustment. Use +0 for an unrated opponent. A barred task cannot lead or supply skilled resistance. Apply other circumstances normally. The opponent supplies the resistance and makes no counter-roll.
+3. **Struggle** delivers the announced terms. On **Success** the lead gets their demand. On **Triumph** the lead gets it plus one agreed advantage. Apply the lead's final red effect once. A new exchange needs changed terms, circumstances or stakes.
+
+**The last bunk.** Oren wants a trader's passenger bunk for the colony medic tonight. The trader wants it for her courier. Both have Social 30. Their compromise gives the medic the bunk in return for unloading tomorrow's caravan. Oren rolls Base 3 + red 3 + Spirit 2 + Social 3 = **11**. The medic travels tonight and the colony owes the morning's labour. At 12 the medic would travel free of that promise. At 17 the trader would also hold a bunk for the return trip.
+
+<div id="chapter_03_skills_and_checks--working-together"></div>
+
+## Working together
+
+For one shared task, name a lead who can do it. One helper can supply **one [Edge](#edge)** by describing a useful contribution and committing the same time as the lead. Extra hands give no further help bonus. A skill at 0 is usable. An incapability bars only the work it names. Someone who cannot haul can hold a level, if that genuinely helps, or choose a different job.
+
+Roll the lead's skill once. Only the lead can spend Inspiration on their own reroll or Push this roll, and only the lead takes Push [Stress](#stress). Use the final tier for **one** job's yield or consequence. Compare that option with assigning two people separate jobs, each with its own time, roll and output. If nobody can perform the lead task, choose a different approach. In combat use [Aid and its AP cost](#chapter_04_combat_and_survival--action-points-ap). The [Greyhook Dawn shelter](#chapter_09_quickstart--the-first-choice-dawn) has its own best-tier group rule.
+
+**The last gap in the wall.** Set aside 5 Wood for one 5-CP wooden wall. Marla has Vigor +2 and Construction 30 (+3). Oren is incapable of Hauling, so he spends the period holding the level while she works. Base 3 + red 3 + 2 + 3 + 2 for help = **13**, a Success worth **5 CP**. Cross off 5 Wood and add one wall. With the same dice and Oren trading instead, Marla earns **2 CP** at 11. The reserved wood and unfinished wall carry over. [Work yields](#chapter_06_colony--daily-action-resolution) · [Wall cost](#chapter_06_colony--defensive-structures)
 
 <div id="chapter_03_skills_and_checks--skill-modifiers"></div>
 
@@ -1223,16 +1262,13 @@ Your **Skill Points** (0–30) determine your **[Skill Modifier](#skill-modifier
 | 20–29 | +2 |
 | 30 | +3 |
 
-[Art: diagrams/ch03_skill_modifiers_01.png
-Purpose: Quick visual mapping of Skill Points to Modifiers]
-
-![../art/diagrams/ch03_skill_modifiers_01.png](../art/diagrams/ch03_skill_modifiers_01.png)
+![Skill point bands and their modifiers](../art/diagrams/ch03_modifiers_map_01.png)
 
 **[Edge](#edge) cases**
 * The starting **Skill Cap** is **30** (see [Chapter 2: Character Creation](#chapter_02_character_creation)).
 
 **Example: [Skill Modifier](#skill-modifier)**
-Sana has **Animals 22**. Her [Skill Modifier](#skill-modifier) is **+2**.
+Sana has **Animals 20**. Her [Skill Modifier](#skill-modifier) is **+2**.
 
 ---
 
@@ -1309,12 +1345,9 @@ When a circumstance grants a major advantage or disadvantage.
 Ivo performs surgery with a glitterworld kit. He rolls **3d10**: **[Story Die](#story-die) 1**, **[Base Die](#base-die) 8**, extra die **9**. He keeps **9 + 8 = 17**, then adds **Mind +2** and **Medical 30 (+3)** for a total of **22** (Tier 3). The **[Story Die](#story-die) 1** triggers a [Twist of Fate](#twist-of-fate).
 
 **Example: [Impaired](#impaired)**
-Sana fires while suppressed (**[Impaired](#impaired)**). She rolls **3d10**: **[Story Die](#story-die) 10**, **[Base Die](#base-die) 4**, extra die **7**. She keeps **4 + 7 = 11**, then adds **Dexterity +2** and **Shooting 20 (+2)** for a total of **15** (Tier 2). The **[Story Die](#story-die) 10** triggers a Complication.
+Sana fires while suppressed (**[Impaired](#impaired)**). She rolls **3d10**: **[Story Die](#story-die) 10**, **[Base Die](#base-die) 4**, extra die **7**. She keeps **4 + 7 = 11**, then adds **Dexterity +2** and **Shooting 30 (+3)** for a total of **16** (Tier 2). The **[Story Die](#story-die) 10** triggers a Complication.
 
-[Art: diagrams/ch03_modifiers_map_01.png
-Purpose: Summarize [Edge](#edge)/[Bane](#bane), Double [Edge](#edge)/[Bane](#bane), Cancel, [Augmented](#augmented)/[Impaired](#impaired)]
-
-![../art/diagrams/ch03_modifiers_map_01.png](../art/diagrams/ch03_modifiers_map_01.png)
+![Edge, Bane, tier shifts and major modifiers](../art/diagrams/ch03_skill_modifiers_01.png)
 
 [Art: spot/ch03_[Augmented](#augmented)_example_01.png
 Purpose: Show a major advantage check in action ([Augmented](#augmented) example)]
@@ -1353,197 +1386,109 @@ Purpose: Capture the risk-reward moment of a Push]
 
 ## Skill List
 
+Pick the row that matches what the player wants to change. Read the **final tier** across that row. Each colony job below takes one work period. A low yield already prices the Struggle in lost time or output. The red die can still change what happens next. [Colony work periods and yields](#chapter_06_colony--daily-action-resolution)
+
+| Skill ([Attribute](#attribute)) | What's at stake | Struggle | Success | Triumph |
+| --- | --- | --- | --- | --- |
+| Shooting (Dexterity) | Hit a target at range before it reaches cover. | Half weapon damage. | Full weapon damage. | Double damage and a Major Injury roll. |
+| Melee (Vigor) | Strike a foe who has closed to Melee. | Half weapon damage. | Full weapon damage. | Double damage and a Major Injury roll. |
+| Construction (Vigor) | Close a breach before the next storm. | Add 2 CP. | Add 5 CP. | Add 10 CP. |
+| Mining (Vigor) | Work a seam before the light goes. | Gain 1 Ore. | Gain 2 Ore. | Gain 3 Ore and 1 Component. |
+| Cooking (Dexterity) | Make today's 2 Food feed as many people as possible. | Make 2 Meals. | Make 3 Meals. | Make 4 Meals. |
+| Plants (Mind) | Bring in the crop before the frost. | Gain 1 Food. | Gain 2 Food and 1 Textile. | Gain 4 Food and 2 Textile. |
+| Animals (Spirit) | Get a frightened pack animal across a flooded threshold. | It crosses. The handler must stay with it for the rest of this period. | It crosses and settles. The handler is free to act. | It settles and leads a second animal across, or will follow the handler back without another check. |
+| Crafting (Dexterity) | Finish enough work on a project to use it soon. | Add 1 CP. | Add 3 CP. | Add 5 CP. |
+| Artistic (Spirit) | Lift spirits with a performance during a work period. | One listener gains 1 Mood. The performer gains 1 [Stress](#stress) from the effort. | Each listener gains 1 Mood. | Each listener gains 2 Mood. |
+| Medical (Mind) | Tend a patient's wounds during a work period. | Tend one wound. | Tend up to two wounds. | Tend all of the patient's wounds. |
+| Social (Spirit) | Secure the last bunk on a departing caravan. | Get the bunk in exchange for a morning's labour. | Get the bunk on the requested terms. | Get the bunk and a reservation for the return trip. |
+| Intellectual (Mind) | Locate a failing signal beacon while there's time to reach it. | Find the sector now. One extra period pinpoints the beacon. | Locate it and identify an approach in the first period. | Also learn one hazard on the approach and a way around it. |
+
 <div id="chapter_03_skills_and_checks--shooting-dexterity"></div>
 
 ### Shooting (Dexterity)
 
-**When it applies**
-Ranged attacks, turrets, and mortars.
-
-**How it works**
-Make a [Skill Check](#skill-check) using **Dexterity + Shooting**. Tier results determine hit quality and damage in [Chapter 4: Survival & Combat](#chapter_04_combat_and_survival).
-
-**[Edge](#edge) cases**
-* Cover and range bands apply (Chapter 4).
-
-**Example: Shooting**
-Viper rolls **[Base Die](#base-die) 7** and **[Story Die](#story-die) 4** with **Dexterity +1** and **Shooting 20 (+2)**. Total = 7 + 4 + 1 + 2 = **14** (Tier 2). She deals standard weapon damage.
+Use Shooting for ranged attacks, including turrets and mortars. Pay the weapon's AP cost. Viper rolls Base 7 + red 4 + Dexterity 1 + Shooting 2 = **14**, a solid hit for full damage before armour. A colony hunt uses its own food and textile yields. [Attack resolution](#chapter_04_combat_and_survival--attack-resolution) · [Weapon stats](#chapter_05_equipment--weapon-stats) · [Hunting yields](#chapter_06_colony--daily-action-resolution)
 
 <div id="chapter_03_skills_and_checks--melee-vigor"></div>
 
 ### Melee (Vigor)
 
-**When it applies**
-Hand-to-hand combat with blades or blunt weapons.
-
-**How it works**
-Make a [Skill Check](#skill-check) using **Vigor + Melee**. Tier results determine hit quality and damage in Chapter 4.
-
-**[Edge](#edge) cases**
-* Entering Melee range is defined in [Chapter 4: Survival & Combat](#chapter_04_combat_and_survival).
-
-**Example: Melee**
-Marla rolls **[Base Die](#base-die) 5** and **[Story Die](#story-die) 6** with **Vigor +2** and **Melee 10 (+1)**. Total = 5 + 6 + 2 + 1 = **14** (Tier 2).
+Use Melee for hand-to-hand attacks. Position and AP decide whether the attack is available. Marla, with Vigor +2 and an untrained Melee modifier of 0, rolls Base 5 + red 6 = **13** after adding Vigor. She deals full weapon damage before armour. [Action costs and engagement](#chapter_04_combat_and_survival--action-points-ap) · [Attack resolution](#chapter_04_combat_and_survival--attack-resolution)
 
 <div id="chapter_03_skills_and_checks--construction-vigor"></div>
 
 ### Construction (Vigor)
 
-**When it applies**
-Building, repairing, or dismantling structures.
-
-**How it works**
-Make a [Skill Check](#skill-check) using **Vigor + Construction**. Convert the Tier to **Construction Points (CP)** in [Chapter 6: Colony Management](#chapter_06_colony).
-
-**[Edge](#edge) cases**
-* Some Facilities require specific Tech Levels (Chapter 6).
-
-**Example: Construction**
-Marla rolls **[Base Die](#base-die) 8** and **[Story Die](#story-die) 3** with **Vigor +2** and **Construction 20 (+2)**. Total = 8 + 3 + 2 + 2 = **15** (Tier 2), yielding **5 CP**.
+Build, repair or dismantle a structure. Put building CP toward the named project and check its materials and tech requirements. In the shared wall example, the difference between 2 CP and 5 CP is whether the colony sleeps behind a closed wall tonight. [Construction points](#chapter_06_colony--construction-points-cp) · [Defensive structures](#chapter_06_colony--defensive-structures)
 
 <div id="chapter_03_skills_and_checks--mining-vigor"></div>
 
 ### Mining (Vigor)
 
-**When it applies**
-Digging, extracting ore, and smoothing stone.
-
-**How it works**
-Make a [Skill Check](#skill-check) using **Vigor + Mining**. Convert the Tier to resource yields in Chapter 6.
-
-**[Edge](#edge) cases**
-* Certain biomes grant Mining modifiers (see [Chapter 7: The Rim](#chapter_07_world)).
-
-**Example: Mining**
-Oren rolls **[Base Die](#base-die) 6** and **[Story Die](#story-die) 2** with **Vigor +1** and **Mining 10 (+1)**. Total = 6 + 2 + 1 + 1 = **10** (Tier 1), yielding **1 Ore**.
+Use Mining to dig, extract ore or smooth stone. Apply the yield in the table when extracting a seam. With Vigor −1 and Mining 0, Oren rolls Base 6 + red 5 − 1 = **10** and brings home 1 Ore. [Mining yields](#chapter_06_colony--daily-action-resolution) · [Biome modifiers](#chapter_06_colony--biome-modifiers)
 
 <div id="chapter_03_skills_and_checks--cooking-dexterity"></div>
 
 ### Cooking (Dexterity)
 
-**When it applies**
-Preparing meals, butchering, and processing food.
-
-**How it works**
-Make a [Skill Check](#skill-check) using **Dexterity + Cooking**. Use the Cooking conversion outputs in Chapter 6.
-
-**[Edge](#edge) cases**
-* Food poisoning risks are handled in [Chapter 4: Survival & Combat](#chapter_04_combat_and_survival).
-
-**Example: Cooking**
-Ivo rolls **[Base Die](#base-die) 7** and **[Story Die](#story-die) 5** with **Dexterity -1** and **Cooking 20 (+2)**. Total = 7 + 5 - 1 + 2 = **13** (Tier 2), converting **2 Food** into **3 Meals**.
+Cook, butcher or process food. For the meal conversion, deduct **2 Food once per batch**. Ivo rolls Base 7 + red 5 + Dexterity (−1) + Cooking 2 = **13**. Two Food become three Meals. Each extra diner served is one fewer person who needs another cook to spend a period at the fire. [Cooking yields](#chapter_06_colony--daily-action-resolution) · [Daily meal needs](#chapter_04_combat_and_survival--core-needs)
 
 <div id="chapter_03_skills_and_checks--plants-mind"></div>
 
 ### Plants (Mind)
 
-**When it applies**
-Sowing, harvesting, foraging, and cutting trees.
-
-**How it works**
-Make a [Skill Check](#skill-check) using **Mind + Plants**. Use the yield table in Chapter 6.
-
-**[Edge](#edge) cases**
-* Biome modifiers can apply (Chapter 7).
-
-**Example: Plants**
-Sana rolls **[Base Die](#base-die) 9** and **[Story Die](#story-die) 4** with **Mind +0** and **Plants 20 (+2)**. Total = 9 + 4 + 0 + 2 = **15** (Tier 2).
+Use Plants for sowing, harvesting, gathering wild plants and cutting trees. At the colony, a harvest of **12** fills the stores with 2 Food and 1 Textile. On the road, a hungry caravan rolls against DC 12 once for the party's meal shortfall. Use the procedure that matches the day's activity. [Colony yields](#chapter_06_colony--daily-action-resolution) · [Caravan foraging](#chapter_04_combat_and_survival--foraging-and-rations)
 
 <div id="chapter_03_skills_and_checks--animals-spirit"></div>
 
 ### Animals (Spirit)
 
-**When it applies**
-Taming, training, and handling animals.
-
-**How it works**
-Make a [Skill Check](#skill-check) using **Spirit + Animals**. The Storyteller applies the Tier to the animal’s response.
-
-**[Edge](#edge) cases**
-* Failed checks against predators can trigger a Manhunter reaction (Chapter 4).
-
-**Example: Animals**
-Tess rolls **[Base Die](#base-die) 5** and **[Story Die](#story-die) 2** with **Spirit +0** and **Animals 10 (+1)**. Total = 5 + 2 + 0 + 1 = **8** (Tier 1). The muffalo resists and wanders off.
+Tame, train or handle an animal by asking for one observable behaviour. Crossing the threshold is a short handling scene. The handler's lost period is the price of a Struggle. Sana rolls Base 5 + red 2 + Spirit (−1) + Animals 2 = **8**. The muffalo and its medicine reach the dry room. Sana spends the afternoon keeping it calm and someone else must unpack the caravan. [Caravan scouting](#chapter_04_combat_and_survival--ambushes)
 
 <div id="chapter_03_skills_and_checks--crafting-dexterity"></div>
 
 ### Crafting (Dexterity)
 
-**When it applies**
-Smithing, tailoring, machining, and assembly work.
-
-**How it works**
-Make a [Skill Check](#skill-check) using **Dexterity + Crafting**. The result determines **Item Quality** in [Chapter 5: Equipment & Economy](#chapter_05_equipment).
-
-**[Edge](#edge) cases**
-* Crafting Points (CP) are earned through colony work in Chapter 6.
-
-**Example: Crafting**
-Oren rolls **[Base Die](#base-die) 8** and **[Story Die](#story-die) 8** with **Dexterity +1** and **Crafting 30 (+3)**. Total = 8 + 8 + 1 + 3 = **20** (Tier 3), producing **Masterwork** quality.
+Smithing, tailoring and assembly earn CP toward a recipe. Once its material and CP requirements are met, the crafter makes the separate **quality** roll. That roll settles a new question about the finished item. On a Struggle it is Normal, on a Success Good, on a Triumph Masterwork. Chapter 5 gives the special red-10 Legendary result. A finished vest with Base 8 + red 8 + Dexterity 0 + Crafting 2 = **18** is Masterwork. [CP per period](#chapter_06_colony--daily-action-resolution) · [Crafting quality](#chapter_05_equipment--crafting-quality-roll)
 
 <div id="chapter_03_skills_and_checks--artistic-spirit"></div>
 
 ### Artistic (Spirit)
 
-**When it applies**
-Creating sculptures, music, or morale-boosting art.
-
-**How it works**
-Make a [Skill Check](#skill-check) using **Spirit + Artistic**. The Tier sets the art’s quality and Mood impact.
-
-**[Edge](#edge) cases**
-* Mood effects are handled in [Chapter 4: Survival & Combat](#chapter_04_combat_and_survival).
-
-**Example: Artistic**
-Marla rolls **[Base Die](#base-die) 6** and **[Story Die](#story-die) 6** with **Spirit -1** and **Artistic 20 (+2)**. Total = 6 + 6 - 1 + 2 = **13** (Tier 2). The art grants a modest Mood bonus.
+Before the period starts, choose between working on a physical piece and performing for people who can stop to listen. A physical project earns **1 / 3 / 5 CP** by tier. A performance uses the Mood outcomes in the skill table. Listeners spend the period there and the Mood benefit lasts until the next morning. Overlapping performances give each listener only the highest current bonus. If you play without Mood, everyone who spends the period listening can count it as Recreation. Marla rolls Base 6 + red 7 + Spirit (−1) + Artistic 0 = **12**. Both listeners at her evening fiddle set mark +1 Mood until morning. [Colony art projects](#chapter_06_colony--daily-action-resolution) · [Beauty and Recreation](#chapter_04_combat_and_survival--core-needs)
 
 <div id="chapter_03_skills_and_checks--medical-mind"></div>
 
 ### Medical (Mind)
 
-**When it applies**
-Tending wounds, surgery, and disease treatment.
-
-**How it works**
-Make a [Skill Check](#skill-check) using **Mind + Medical**. Apply healing effects and risks per Chapter 4.
-
-**[Edge](#edge) cases**
-* Medicine items are in [Chapter 5: Equipment & Economy](#chapter_05_equipment).
-
-**Example: Medical**
-Ivo rolls **[Base Die](#base-die) 6** and **[Story Die](#story-die) 6** with **Mind +2** and **Medical 30 (+3)**. Total = 6 + 6 + 2 + 3 = **17** (Tier 3). The patient stabilizes quickly.
+Choose the patient and mark each wound tended. With three wounds, Ivo's Base 6 + red 6 + Mind 2 + Medical 3 = **17** tends all three this period. When using a dose of medicine, Chapter 5 gives its HP effect. A character at 0 HP is also subject to the bleed-out clock. [Work-period tending](#chapter_06_colony--daily-action-resolution) · [Medicine](#chapter_05_equipment--medicine) · [Death and Downed](#chapter_04_combat_and_survival--death-and-downed)
 
 <div id="chapter_03_skills_and_checks--social-spirit"></div>
 
 ### Social (Spirit)
 
-**When it applies**
-Trading, recruiting, peace talks, and calming others.
+Say what you are asking someone to do. An ordinary purchase or sale uses the posted price calculation. If a trader resists a separate request, such as reserving the last bunk, roll once for those terms. On a Market Value 500 sale, Social 10 raises the base sell rate from 60% to 80%, for **400 Silver**. Settling the bunk dispute does not change that price. [Trading prices](#chapter_05_equipment--trading-prices) · [Faction relations and peace talks](#chapter_07_world--social-interactions)
 
-**How it works**
-Make a [Skill Check](#skill-check) using **Spirit + Social**. Apply effects using the relevant subsystem (trade in Chapter 5, recruitment in Chapter 6, factions in Chapter 7).
+For a captive or guest, pick **one** purpose for the period. The Storyteller speaks for NPCs. Players decide what their own colonists believe.
 
-**[Edge](#edge) cases**
-* Some Social outcomes depend on Goodwill (Chapter 7).
+| Purpose and stakes | Struggle | Success | Triumph |
+| --- | --- | --- | --- |
+| **Wardening.** Spend a period hearing what keeps a captive from considering an offer. Record their chief objection as their **Will**, in their own words. | They name the objection and a condition. Meet it before they will hear an offer. | They explain the objection and agree to hear an offer next period. | They agree to hear it next period and suggest a term that would help. Including it gives one [Edge](#edge) on that offer. |
+| **Conversion.** Discuss one named belief and a practice the listener is willing to consider. Spend a period together. | They try the practice once and name a reservation. Address it before reopening the question. | They adopt the belief and its practice. Record both. | They also volunteer a concrete act that expresses the belief. Carry it into the next scene. |
 
-**Example: Social**
-Viper rolls **[Base Die](#base-die) 7** and **[Story Die](#story-die) 5** with **Spirit +1** and **Social 20 (+2)**. Total = 7 + 5 + 1 + 2 = **15** (Tier 2). The trader agrees to a fair price.
+**At the infirmary door.** Vale refuses to discuss joining while her brother is missing. On a wardening Struggle she tells the warden, “Get me word from his camp and I'll hear you out.” A radio reply satisfies that condition. If Vale later agrees to discuss joining and a slot is open, the colony can spend another period making an offer under Chapter 6. Conversion changes a belief, wardening opens a conversation, and only a successful recruitment check fills the slot. A second attempt at the same request needs a changed offer, new evidence or a met condition. [Recruitment checks](#chapter_06_colony--recruitment-checks)
+
+**At the memorial.** Vale asks why the colony rings a bell for strangers who die here. She agrees to try its custom of remembering every traveler by name. A Social total of **12** means she adopts the practice. On a Triumph, she also offers to carve the missing names on the memorial herself.
 
 <div id="chapter_03_skills_and_checks--intellectual-mind"></div>
 
 ### Intellectual (Mind)
 
-**When it applies**
-Research, scanning, and solving technical problems.
+For research, assign a researcher to a bench in a Research Lab for one period. Add **20 / 50 / 100 RP** by tier to the chosen project. For instance, Tess rolls Base 8 + red 3 + Mind 2 + Intellectual 3 = **16** and logs **50 RP**. [Research process](#chapter_06_colony--research-process) · [Technology costs](#chapter_06_colony--tech-categories)
 
-**How it works**
-Make a [Skill Check](#skill-check) using **Mind + Intellectual**. Apply research progress in Chapter 6.
+For a **local scan**, name a signal or site, a specific question, and a working scanner or accessible console that could answer it. Spend one period on the survey. On a Struggle give a truthful partial answer now (such as the sector containing the signal). The colony can commit one extra period, now or later, for the exact answer without another roll. On a Success give the answer and a usable approach in the first period. On a Triumph also reveal an obstacle and a way around it. Checking the same reading again gives the same answer. A new signal, site or question can justify another scan.
 
-**[Edge](#edge) cases**
-* Long tasks like Research require cumulative progress (Chapter 6).
-
-**Example: Intellectual**
-Tess rolls **[Base Die](#base-die) 9** and **[Story Die](#story-die) 3** with **Mind +2** and **Intellectual 20 (+2)**. Total = 9 + 3 + 2 + 2 = **16** (Tier 2), granting **50 RP**.
+**The relay on the ridge.** The receiver hears the same six notes every minute. Tess asks where the beacon is. Base 5 + red 4 + Mind 2 + Intellectual 3 = **14**. After one period she marks the old pump house and a dry approach along the ditch. The group can go now or leave the signal for tomorrow. Resolving this survey earns information. Use the caravan's encounter procedure if scanning for an ambush on the road. [Caravan ambushes](#chapter_04_combat_and_survival--ambushes)
 
 
 <div id="chapter_04_combat_and_survival"></div>
@@ -1961,16 +1906,17 @@ A caravan with mounts on roads moves **3 Hexes** in **1 day** (base 1 + mounts 1
 Each day of travel.
 
 **How it works**
-1. Each [Colonist](#colonist) consumes **2 Meals**.
-2. If you have no rations, make a **Plants** check vs **DC 12**.
-3. On Success, find enough wild food.
-4. On **Tier 1 (Struggle)**, everyone gains **+1 [Stress](#stress)** and **Starvation** begins.
+1. Set aside **2 Meals per traveler** for the day. The players allocate any short supply before the roll. If there is enough for everyone, consume the Meals and continue the journey.
+2. If anyone is short, choose one capable forager. Roll **Mind + Plants** against **DC 12** once for the caravan. On 12 or more the forager covers today's shortfall. Consume the set-aside Meals and the gathered food today.
+3. Below 12, consume the set-aside Meals. Each traveler still short gains **1 [Stress](#stress)** and marks a day toward Starvation. Use this travel penalty once per hungry traveler for the day. With no capable forager, apply the same shortfall.
 
 **[Edge](#edge) cases**
-* This subsystem uses a DC as written, even though most checks use Tiers.
+
+The [fixed-DC procedure](#chapter_03_skills_and_checks--checks-with-a-fixed-dc) decides whether the party eats. A tier shift supplies no extra Food. Resolve the ordinary red die once. The [core needs table](#chapter_04_combat_and_survival--core-needs) gives the consequences of continued Starvation.
 
 **Example: Foraging**
-The caravan is out of rations. Tess rolls **2d10 + Mind + Plants** and totals **10** (Tier 1). Everyone gains **+1 [Stress](#stress)** and Starvation starts.
+
+Two travelers have 2 Meals. They set them aside for the injured traveler. A roll of **12** feeds them both for the day. A **10** leaves the other traveler hungry with +1 [Stress](#stress) and one day toward Starvation.
 
 ---
 
@@ -2325,7 +2271,7 @@ When a [Colonist](#colonist) uses a special tool in combat.
 **How it works**
 Use the item’s listed effect.
 
-* **Psychic Shock Lance**: **Range Medium**. Target makes a **Spirit Save (DC 15)**. On failure, they are **Downed** instantly. Risk of brain damage (1 on d10). One-use. **Value 500**.
+* **Psychic Shock Lance.** Range Medium, one use, value 500. The target rolls **2d10 + Spirit** against **DC 15**. On 15 or more they resist. Below 15 they are Downed by psychic shock until scene end. Their HP stays at its current value. If damage reduces it to 0, use the usual bleed-out rules. After a failed save, roll a separate d10. On 1, record **Concussion** from the Major Injuries table. The save's tier adds no further effect. [Fixed-DC checks](#chapter_03_skills_and_checks--checks-with-a-fixed-dc) · [Major Injuries](#chapter_04_combat_and_survival--major-injuries)
 * **Orbital Targeter**: **Range Far**. Calls a beam of destruction (**10d10 Damage** in a 3x3 area). One-use. **Value 1500**.
 * **Jump Pack**: **Action Jump**. Spend **1 AP** to move to **any [Range Band](#range-band)**. **Value 400**. Refuel with Chemfuel.
 
@@ -2855,15 +2801,11 @@ A caravan with mounts and no heavy load moves **2 Hexes per day**.
 Each day of caravan travel.
 
 **How it works**
-* Make a **Plants** check daily.
-* **Success**: Find enough food.
-* **Failure**: Consume rations. If empty, gain [Stress](#stress).
-
-**[Edge](#edge) cases**
-* Foraging DCs are defined in [Chapter 4: Survival & Combat](#chapter_04_combat_and_survival).
+Set aside the daily Meals before deciding who forages. If rations are short, one capable traveler rolls **Mind + Plants** against **DC 12** for the caravan. Apply the meal and [Stress](#stress) outcomes in [Foraging and Rations](#chapter_04_combat_and_survival--foraging-and-rations).
 
 **Example: Foraging**
-The caravan fails a Plants check and consumes rations. If rations hit **0**, they start gaining [Stress](#stress).
+
+Two travelers carrying 4 Meals spend all four that day. The journey continues without a foraging check.
 
 ---
 
@@ -3080,7 +3022,7 @@ When a new recruit joins during play.
 2. **Assign Attributes** using **+2, +1, 0, -1**.
 3. **Assign Skills**: one primary at **30 (+3)**, one secondary at **20 (+2)**, optional minors at **10 (+1)**.
 4. **Traits and Hooks**: Give 1–2 traits and a story hook.
-5. **Loyalty**: Set Loyalty from **0–5**.
+5. **Loyalty** runs from 0 to 5. Record the starting value from the recruitment scene.
 
 **[Edge](#edge) cases**
 * Traits are listed in [Chapter 2: Character Creation](#chapter_02_character_creation).
@@ -3146,28 +3088,22 @@ A Sage adds **+1 RP** to Gunsmithing each day and grants **Double [Edge](#edge)*
 When a potential Recruit appears.
 
 **How it works**
-1. The [Colonist](#colonist) with the highest **Social** rolls \`2d10 + Spirit + Social\`.
-2. Use the suggested DCs.
-3. Apply Tier results.
+1. Check for an open [Recruit slot](#chapter_06_colony--colony-tiers-and-recruit-limit) and someone willing to hear an offer. For a captive, settle their objection using [wardening](#chapter_03_skills_and_checks--social-spirit). Say what the colony offers. Spend one work period on this conversation.
+2. State the DC before rolling. Use **DC 13** for a neutral stranger and **DC 15** for a hostile prospect who will listen. The Storyteller can set a higher DC for a stated obstacle. Someone who refuses even to talk needs a change in circumstances first.
+3. The available, capable [Colonist](#colonist) with the highest Social leads. Players choose among ties. Roll **Spirit + Social** once using the [fixed-DC procedure](#chapter_03_skills_and_checks--checks-with-a-fixed-dc). **Below the DC**, the recruit declines this offer and tells you one thing that could change their answer. Keep the slot open. A different speaker alone gives no retry.
+4. **On meeting or exceeding the DC**, fill one slot. Read the ordinary final tier on the same roll for starting Loyalty.
 
-Suggested difficulty:
-* **DC 13** for a neutral stranger.
-* **DC 15+** for someone hostile or unwilling.
+| Tier after meeting the DC | What the recruit agrees to |
+| --- | --- |
+| Struggle | Joins at **Loyalty 1** with a concrete demand the colony will owe, such as a private room. |
+| Success | Joins at **Loyalty 2** on an exact DC match or **Loyalty 3** above it. |
+| Triumph | Joins at **Loyalty 4** and brings a bonus. Name a useful contact, piece of gear or lead. |
 
-Tier results:
-* **Tier 1 (11-)**: They refuse, or join at **Loyalty 1** with a Complication.
-* **Tier 2 (12–16)**: They join at **Loyalty 2–3** with no major complications.
-* **Tier 3 (17+)**: They join at **Loyalty 4** and bring a bonus.
+Resolve the red face once on either outcome. A Twist can reveal an unexpected connection. A Complication can mean someone resents the offer. Neither changes whether the recruit accepted.
 
-[Story Die](#story-die) effects:
-* **[Story Die](#story-die) 1 (Twist)**: Unexpected connection or positive reveal.
-* **[Story Die](#story-die) 10 (Complication)**: Someone is unhappy about the deal.
+**Example: The neutral stranger**
 
-**[Edge](#edge) cases**
-* Recruitment scenes are often tied to events in [Chapter 8: The Storyteller](#chapter_08_storyteller).
-
-**Example: Recruitment Check**
-Mary rolls **2d10 + Spirit + Social** and totals **16**. The recruit joins at **Loyalty 3** with no major complications.
+Vale will hear the offer and a slot is open. Base 5 + red 4 + Spirit 1 + Social 2 = **12**. She declines and asks about a place for her brother. Record no Loyalty and keep the slot open. Later the colony offers him a bed. On an unmodified **13** Vale would join at Loyalty 2, **16** at Loyalty 3, and **17** at Loyalty 4 with a useful lead.
 
 ---
 
@@ -3303,7 +3239,7 @@ When negotiating with factions or prisoners.
 
 **How it works**
 * **Trading**: Improve prices by **+2% per Social Skill Point**, max **±40%**.
-* **Recruitment**: Break down a prisoner’s Will, then test Social to recruit.
+* **Recruitment.** A captive's Will is the objection they need heard before considering an offer. Use [wardening](#chapter_03_skills_and_checks--social-spirit) to hear it and [recruitment](#chapter_06_colony--recruitment-checks) when they are ready. Each roll settles a different decision.
 * **Peace Talks**: Attend talks to raise Goodwill (**+50**) or worsen it (**-20**).
 
 **[Edge](#edge) cases**

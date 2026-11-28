@@ -388,15 +388,11 @@ A caravan with mounts and no heavy load moves **2 Hexes per day**.
 Each day of caravan travel.
 
 **How it works**
-* Make a **Plants** check daily.
-* **Success**: Find enough food.
-* **Failure**: Consume rations. If empty, gain Stress.
-
-**Edge cases**
-* Foraging DCs are defined in [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md).
+Set aside the daily Meals before deciding who forages. If rations are short, one capable traveler rolls **Mind + Plants** against **DC 12** for the caravan. Apply the meal and Stress outcomes in [Foraging and Rations](chapter_04_combat_and_survival.md#foraging-and-rations).
 
 **Example: Foraging**
-The caravan fails a Plants check and consumes rations. If rations hit **0**, they start gaining Stress.
+
+Two travelers carrying 4 Meals spend all four that day. The journey continues without a foraging check.
 
 ---
 
@@ -591,7 +587,7 @@ When a new recruit joins during play.
 2. **Assign Attributes** using **+2, +1, 0, -1**.
 3. **Assign Skills**: one primary at **30 (+3)**, one secondary at **20 (+2)**, optional minors at **10 (+1)**.
 4. **Traits and Hooks**: Give 1–2 traits and a story hook.
-5. **Loyalty**: Set Loyalty from **0–5**.
+5. **Loyalty** runs from 0 to 5. Record the starting value from the recruitment scene.
 
 **Edge cases**
 * Traits are listed in [Chapter 2: Character Creation](chapter_02_character_creation.md).
@@ -647,28 +643,22 @@ A Sage adds **+1 RP** to Gunsmithing each day and grants **Double Edge** to a pl
 When a potential Recruit appears.
 
 **How it works**
-1. The colonist with the highest **Social** rolls `2d10 + Spirit + Social`.
-2. Use the suggested DCs.
-3. Apply Tier results.
+1. Check for an open [Recruit slot](chapter_06_colony.md#colony-tiers-and-recruit-limit) and someone willing to hear an offer. For a captive, settle their objection using [wardening](chapter_03_skills_and_checks.md#social-spirit). Say what the colony offers. Spend one work period on this conversation.
+2. State the DC before rolling. Use **DC 13** for a neutral stranger and **DC 15** for a hostile prospect who will listen. The Storyteller can set a higher DC for a stated obstacle. Someone who refuses even to talk needs a change in circumstances first.
+3. The available, capable colonist with the highest Social leads. Players choose among ties. Roll **Spirit + Social** once using the [fixed-DC procedure](chapter_03_skills_and_checks.md#checks-with-a-fixed-dc). **Below the DC**, the recruit declines this offer and tells you one thing that could change their answer. Keep the slot open. A different speaker alone gives no retry.
+4. **On meeting or exceeding the DC**, fill one slot. Read the ordinary final tier on the same roll for starting Loyalty.
 
-Suggested difficulty:
-* **DC 13** for a neutral stranger.
-* **DC 15+** for someone hostile or unwilling.
+| Tier after meeting the DC | What the recruit agrees to |
+| --- | --- |
+| Struggle | Joins at **Loyalty 1** with a concrete demand the colony will owe, such as a private room. |
+| Success | Joins at **Loyalty 2** on an exact DC match or **Loyalty 3** above it. |
+| Triumph | Joins at **Loyalty 4** and brings a bonus. Name a useful contact, piece of gear or lead. |
 
-Tier results:
-* **Tier 1 (11-)**: They refuse, or join at **Loyalty 1** with a Complication.
-* **Tier 2 (12–16)**: They join at **Loyalty 2–3** with no major complications.
-* **Tier 3 (17+)**: They join at **Loyalty 4** and bring a bonus.
+Resolve the red face once on either outcome. A Twist can reveal an unexpected connection. A Complication can mean someone resents the offer. Neither changes whether the recruit accepted.
 
-Story Die effects:
-* **Story Die 1 (Twist)**: Unexpected connection or positive reveal.
-* **Story Die 10 (Complication)**: Someone is unhappy about the deal.
+**Example: The neutral stranger**
 
-**Edge cases**
-* Recruitment scenes are often tied to events in [Chapter 8: The Storyteller](chapter_08_storyteller.md).
-
-**Example: Recruitment Check**
-Mary rolls **2d10 + Spirit + Social** and totals **16**. The recruit joins at **Loyalty 3** with no major complications.
+Vale will hear the offer and a slot is open. Base 5 + red 4 + Spirit 1 + Social 2 = **12**. She declines and asks about a place for her brother. Record no Loyalty and keep the slot open. Later the colony offers him a bed. On an unmodified **13** Vale would join at Loyalty 2, **16** at Loyalty 3, and **17** at Loyalty 4 with a useful lead.
 
 ---
 
