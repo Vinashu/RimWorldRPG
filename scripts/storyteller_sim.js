@@ -1,95 +1,62 @@
-const fs = require('fs');
-const path = require('path');
+const events = require('../data/events.json');
+const buildings = require('../data/buildings.json');
 
-// --- Load Data ---
-const dataPath = path.join(__dirname, '../data', 'events.json');
-const rawData = fs.readFileSync(dataPath);
-const EVENTS = JSON.parse(rawData);
+function wealth({tech={},facilities=[],defenses=[],pcs=0,recruits=0,powered=0}) {
+    const rates=buildings.wealthCalculation.techPoints;
+    const technology=Object.entries(tech).reduce((sum,[key,n])=>sum+n*rates[key],0);
+    const structures=[...facilities,...defenses].reduce((sum,x)=>sum+x.wealthPoints*(x.quantity ?? 1),0);
+    return technology+structures+10*pcs+5*recruits+2*powered;
+}
 
 class Storyteller {
-    constructor(name = "Cassandra") {
-        this.name = name;
-        this.daysPassed = 0;
-        this.wealth = 1000;
-        this.lastMajorEventDay = -10;
+    constructor(persona='Cassandra',colony={tech:{industrial:2},pcs:3},die=s=>1+Math.floor(Math.random()*s)) {
+        this.name=persona.split(' ')[0];
+        if (!['Cassandra','Phoebe','Randy'].includes(this.name)) throw Error('Choose Cassandra, Phoebe or Randy');
+        this.colony=colony; this.die=die; this.day=1;
+        this.next=1+this.gap(); this.quest=1+9+die(6);
     }
-
+    gap() {
+        const roll=this.die(10);
+        if (this.name==='Phoebe') return 8+Math.floor((roll-1)/2);
+        if (this.name==='Randy') return roll%2 ? 2 : 3;
+        return roll<=3 ? 4 : roll<=7 ? 5 : 6;
+    }
+    grade() {
+        if (this.name==='Randy') {
+            const r=this.die(20);
+            return r<=5 ? 'minor' : r<=18 ? null : r===19 ? 'major' : 'extreme';
+        }
+        if (this.name==='Phoebe') {
+            if (this.day<=20) return 'minor';
+            const r=this.die(10);return r<=7?'minor':r<=9?'major':'extreme';
+        }
+        if (this.day<=10) return 'minor';
+        const r=this.die(10);
+        if (this.day<=30) return r%2 ? 'minor':'major';
+        return r<=4 ? 'minor' : r===10 && wealth(this.colony)>=50 ? 'extreme':'major';
+    }
     dailyUpdate() {
-        this.daysPassed++;
-        this.wealth += Math.floor(Math.random() * 150) + 50;
-
-        console.log(`\n--- Day ${this.daysPassed} (Wealth: ${this.wealth}) ---`);
-
-        let chance = 0;
-        if (this.name === "Cassandra") {
-            const daysSinceMajor = this.daysPassed - this.lastMajorEventDay;
-            chance = daysSinceMajor > 4 ? 80 : 10;
-        } else if (this.name === "Randy") {
-            chance = 50;
-        }
-
-        const roll = Math.floor(Math.random() * 100) + 1;
-        if (roll <= chance) {
-            this.triggerEvent();
-        } else {
-            console.log("  No major events. The colony works quietly.");
-        }
-    }
-
-    triggerEvent() {
-        const threatLevel = this.wealth / 1000;
-        let eventType = "minor";
-
-        if (threatLevel > 5 && Math.random() < 0.5) eventType = "major";
-        if (threatLevel > 10) {
-            const r = Math.random();
-            if (r < 0.3) eventType = "extreme";
-            else if (r < 0.6) eventType = "major";
-        }
-
-        const possibleEvents = EVENTS[eventType];
-        const eventName = possibleEvents[Math.floor(Math.random() * possibleEvents.length)];
-
-        console.log(`  [ALERT] ${eventType.toUpperCase()} Event: ${eventName}`);
-
-        // Story Die Roll
-        const baseDie = Math.floor(Math.random() * 10) + 1;
-        const storyDie = Math.floor(Math.random() * 10) + 1;
-        console.log(`  > Story Die Roll: [${baseDie}, ${storyDie}]`);
-
-        if (storyDie === 1) {
-            console.log("  > TWIST OF FATE! Something unexpected but positive happens.");
-            this.wealth += 20; // Bonus wealth or luck
-        } else if (storyDie === 10) {
-            console.log("  > COMPLICATION! Something dangerous happens.");
-            this.wealth -= 20; // Minor setback
-        }
-
-        if (eventType === "major" || eventType === "extreme") {
-            this.lastMajorEventDay = this.daysPassed;
-            const damage = Math.floor(Math.random() * 100);
-
-            // Story Die affects outcome
-            let finalDamage = damage;
-            if (storyDie === 1) finalDamage = Math.floor(damage / 2);
-            if (storyDie === 10) finalDamage = Math.floor(damage * 1.5);
-
-            if (finalDamage > 50) {
-                console.log(`  > The colony took damage (${finalDamage}).`);
-                this.wealth -= finalDamage * 2;
-            } else {
-                console.log("  > The colony defended successfully.");
-                this.wealth += 50;
+        this.day++;
+        const result={day:this.day,wealth:wealth(this.colony),scheduled:this.day===this.next};
+        if (result.scheduled) {
+            result.grade=this.grade();
+            if (result.grade) {
+                const table=events[result.grade]; result.event=table[this.die(table.length)-1];
             }
+            this.next=this.day+this.gap();
+        }
+        if (this.day===this.quest) { result.questOffer=true; this.quest=this.day+9+this.die(6); }
+        return result;
+    }
+}
+if(require.main===module) {
+    for(const name of (process.argv[2] ? [process.argv[2]] : ['Cassandra','Phoebe','Randy'])) {
+        const storyteller=new Storyteller(name);
+        console.log(name,'arrival on day 1');
+        for(let day=2;day<=31;day++) {
+            const result=storyteller.dailyUpdate();
+            if(result.scheduled || result.questOffer) console.log(result);
         }
     }
 }
-
-// --- Run ---
-if (require.main === module) {
-    const st = new Storyteller("Cassandra");
-    console.log(`Simulation Start: ${st.name}`);
-    for (let i = 0; i < 15; i++) {
-        st.dailyUpdate();
-    }
-}
+module.exports={wealth,Storyteller};

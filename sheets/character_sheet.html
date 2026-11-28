@@ -47,7 +47,7 @@
         <div class="panel vitals-section">
             <div class="vital-box">
                 <label>Hit Points</label>
-                <div class="vital-value"><span id="current-hp">19</span> / <span id="max-hp">19</span></div>
+                <div class="vital-value"><input aria-label="Current HP" type="number" id="current-hp" min="0" value="19" oninput="updateHP()" style="width:4em"> / <span id="max-hp">19</span></div>
                 <div class="bar-container">
                     <div class="bar-fill" id="hp-bar" style="width: 100%; background: var(--success);"></div>
                 </div>

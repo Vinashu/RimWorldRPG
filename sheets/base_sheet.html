@@ -120,6 +120,10 @@
                     <fieldset style="border: 1px solid #444; padding: 10px; border-radius: 5px;">
                         <legend style="margin-top: 0; color: var(--warning); font-weight: bold;">Colonist Points
                         </legend>
+                        <label for="powered-facilities">Facilities receiving power this period (+2 each)</label>
+                        <input type="number" min="0" id="powered-facilities" name="powered-facilities" value="0">
+                        <label for="offline-turrets">Disabled mini turrets this period</label>
+                        <input type="number" min="0" id="offline-turrets" name="offline-turrets" value="0">
                         <label for="col-pcs">Player Characters (10pts):</label>
                         <input type="number" id="col-pcs" name="col-pcs" value="3" min="0"
                             aria-label="Number of Player Characters">
@@ -253,6 +257,13 @@
         <section class="panel" style="grid-column: span 12;" aria-labelledby="resources-heading">
             <h2 id="resources-heading">Resources</h2>
             <div class="resource-grid">
+<div class="resource-box"><label for="resource-meals">Meals</label><input type="number" min="0" value="0" id="resource-meals"></div>
+<div class="resource-box"><label for="resource-wood">Wood</label><input type="number" min="0" value="0" id="resource-wood"></div>
+<div class="resource-box"><label for="resource-steel">Steel</label><input type="number" min="0" value="0" id="resource-steel"></div>
+<div class="resource-box"><label for="resource-cloth">Cloth</label><input type="number" min="0" value="0" id="resource-cloth"></div>
+<div class="resource-box"><label for="resource-silver">Silver</label><input type="number" min="0" value="0" id="resource-silver"></div>
+<div class="resource-box"><label for="resource-advanced-components">Advanced-Components</label><input type="number" min="0" value="0" id="resource-advanced-components"></div>
+
                 <div class="resource-box">
                     <label for="resource-food">Food</label>
                     <input type="number" id="resource-food" name="resource-food" value="50" min="0"

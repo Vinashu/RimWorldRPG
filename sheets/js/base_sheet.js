@@ -22,7 +22,7 @@ const BaseSheetManager = (function () {
     let projectState = {};
     let colonyFacilities = [];
     let colonyDefenses = [];
-    let currentDefensePool = 0;  // Track spent defense points
+    let currentDefensePool = null;  // Track spent defense points
 
     // Load game data
     async function loadGameData() {
@@ -81,7 +81,13 @@ const BaseSheetManager = (function () {
             const techTotal = techNeo + techMed + techInd + techSpacer;
 
             // Building Points (AUTO-CALCULATED from colonyFacilities array)
-            const buildTotal = colonyFacilities.reduce((sum, facility) => {
+            const sources = new Set((buildingsData?.power || []).map(f => f.id));
+            const supply = colonyFacilities.reduce((n,f) => n+(f.powerOutput || (f.storage ? 1 : 0))*(f.quantity || 1),0);
+            const consumers = colonyFacilities.filter(f => !sources.has(f.id)).reduce((n,f) => n+(f.quantity || 1),0);
+            const input = document.getElementById('powered-facilities');
+            const powered = Math.max(0, Math.min(supply, consumers, safeParseInt(input.value)));
+            input.value = powered;
+            const buildTotal = 2 * powered + colonyFacilities.reduce((sum, facility) => {
                 const quantity = facility.quantity || 1;
                 return sum + ((facility.wealthPoints || 0) * quantity);
             }, 0);
@@ -113,7 +119,7 @@ const BaseSheetManager = (function () {
             // Update total displays
             updateElement('wealth-score-display', totalWealth);
             updateElement('total-wealth-score', totalWealth);
-            updateElement('raid-points', totalWealth);
+            updateElement('raid-points', Math.floor(totalWealth));
 
             // Determine colony tier from JSON data
             if (gameData && gameData.wealthTiers) {
@@ -205,6 +211,7 @@ const BaseSheetManager = (function () {
 
     // Save data to localStorage
     function saveData() {
+        if (!buildingsData) return;
         try {
             const formData = new FormData(document.getElementById('wealth-calculator-form'));
             const data = {
@@ -214,6 +221,7 @@ const BaseSheetManager = (function () {
                 techLevel: document.getElementById('tech-level-display')?.value || '',
                 wealthInputs: Object.fromEntries(formData),
                 projects: projectState,
+                colonyFacilities, colonyDefenses, currentDefensePool,
                 resources: getResourceData()
             };
             localStorage.setItem(AUTOSAVE_KEY, JSON.stringify(data));
@@ -223,6 +231,16 @@ const BaseSheetManager = (function () {
         }
     }
 
+    function restoreStructures(saved, catalogue) {
+        if (!Array.isArray(saved) || !catalogue) return [];
+        return saved.flatMap((row,index) => {
+            const item = catalogue.find(entry => entry.id === row?.id);
+            if (!item) return [];
+            return [{...item, quantity: Math.max(1, safeParseInt(row.quantity, 1)),
+                uniqueId: Number.isFinite(row.uniqueId) ? row.uniqueId : index + 1}];
+        });
+    }
+
     // Load data from localStorage
     function loadData() {
         try {
@@ -230,6 +248,9 @@ const BaseSheetManager = (function () {
             if (!savedData) return false;
 
             const data = JSON.parse(savedData);
+            colonyFacilities = restoreStructures(data.colonyFacilities, [...(buildingsData?.facilities || []), ...(buildingsData?.power || [])]);
+            colonyDefenses = restoreStructures(data.colonyDefenses, buildingsData?.defenses);
+            currentDefensePool = Number.isFinite(data.currentDefensePool) ? Math.max(0, data.currentDefensePool) : null;
 
             // Restore basic info
             if (data.colonyName) document.getElementById('colony-name').value = data.colonyName;
@@ -297,13 +318,20 @@ const BaseSheetManager = (function () {
 
     function calculateDefenseRating() {
         // Calculate total defense points from all defenses (accounting for quantities)
-        const totalDefense = colonyDefenses.reduce((sum, defense) => {
+        const biome = document.getElementById('biome').value.trim().toLowerCase().replace(/\s+/g,'_');
+        const terrain = gameData?.biomes?.find(b => b.id === biome);
+        const bonus = (terrain?.securityModifier || terrain?.defenseModifier || 0);
+        const disabled = document.getElementById('offline-turrets');
+        const turrets = colonyDefenses.find(d => d.id === 'mini_turret');
+        const offline = Math.min(turrets?.quantity || 0, Math.max(0, safeParseInt(disabled.value)));
+        disabled.value = offline;
+        const totalDefense = Math.max(0, bonus - offline * (turrets?.defensePoints || 0) + colonyDefenses.reduce((sum, defense) => {
             const quantity = defense.quantity || 1;
             return sum + ((defense.defensePoints || 0) * quantity);
-        }, 0);
+        }, 0));
 
         // Initialize current pool if not set or if max changed
-        if (currentDefensePool === 0 || currentDefensePool > totalDefense) {
+        if (currentDefensePool === null || currentDefensePool > totalDefense) {
             currentDefensePool = totalDefense;
         }
 
@@ -417,10 +445,10 @@ const BaseSheetManager = (function () {
 
     // Spend defense points (during combat)
     function spendDefensePoint(amount = 1) {
-        if (currentDefensePool >= amount) {
+        if (Number.isInteger(amount) && amount > 0 && currentDefensePool >= amount) {
             currentDefensePool -= amount;
             updateElement('defense-rating-current', currentDefensePool);
-            debouncedAutosave();
+            saveData();
             showNotification(`Spent ${amount} defense point(s)`);
         } else {
             showNotification('Not enough defense points!');
@@ -429,14 +457,9 @@ const BaseSheetManager = (function () {
 
     // Reset defense pool to maximum
     function resetDefensePool() {
-        const maxDefense = colonyDefenses.reduce((sum, defense) => {
-            const quantity = defense.quantity || 1;
-            return sum + ((defense.defensePoints || 0) * quantity);
-        }, 0);
-        currentDefensePool = maxDefense;
-        updateElement('defense-rating-current', currentDefensePool);
-        updateElement('defense-rating-max', maxDefense);
-        debouncedAutosave();
+        currentDefensePool = null;
+        calculateDefenseRating();
+        saveData();
         showNotification('Defense pool restored');
     }
 
@@ -456,7 +479,7 @@ const BaseSheetManager = (function () {
 
         // Add facilities
         if (buildingsData.facilities) {
-            buildingsData.facilities.forEach(facility => {
+            [...buildingsData.facilities, ...buildingsData.power].forEach(facility => {
                 const option = document.createElement('option');
                 option.value = facility.id;
                 const techReq = facility.tech ? ` [${RimWorldData.formatTech(facility.tech)}]` : '';
@@ -494,7 +517,7 @@ const BaseSheetManager = (function () {
         const select = document.getElementById('facility-select');
         if (!select.value) return;
 
-        const facility = RimWorldData.getItemById(buildingsData, 'facilities', select.value);
+        const facility = [...buildingsData.facilities, ...buildingsData.power].find(item => item.id === select.value);
         if (!facility) return;
 
         // Add to colony list
@@ -732,6 +755,7 @@ const BaseSheetManager = (function () {
 
         // Try to load saved data
         const dataLoaded = loadData();
+        window.addEventListener('pagehide', saveData);
 
         // Calculate initial wealth (will use loaded or default values)
         calculateWealth();
@@ -741,6 +765,7 @@ const BaseSheetManager = (function () {
         if (wealthForm) {
             wealthForm.addEventListener('input', (e) => {
                 if (e.target.tagName === 'INPUT') {
+                    calculateDefenseRating();
                     calculateWealth();
                 }
             });
@@ -750,7 +775,7 @@ const BaseSheetManager = (function () {
         ['colony-name', 'biome', 'tech-level-display'].forEach(id => {
             const input = document.getElementById(id);
             if (input) {
-                input.addEventListener('input', debouncedAutosave);
+                input.addEventListener('input', () => { calculateDefenseRating(); debouncedAutosave(); });
             }
         });
 

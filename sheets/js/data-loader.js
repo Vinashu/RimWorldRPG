@@ -189,7 +189,7 @@ const RimWorldData = (function () {
         if (!gameData.wealthTiers) return null;
 
         return gameData.wealthTiers.find(tier =>
-            score >= tier.min && score <= tier.max
+            score >= tier.min && (tier.max == null || Math.floor(score) <= tier.max || tier.name === 'Powerhouse')
         );
     }
 
