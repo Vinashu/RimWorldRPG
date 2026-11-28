@@ -283,7 +283,7 @@ Before the period starts, choose between working on a physical piece and perform
 
 ### Medical (Mind)
 
-Choose the patient and mark each wound tended. With three wounds, Ivo's Base 6 + red 6 + Mind 2 + Medical 3 = **17** tends all three this period. When using a dose of medicine, Chapter 5 gives its HP effect. A character at 0 HP is also subject to the bleed-out clock. [Work-period tending](chapter_06_colony.md#daily-action-resolution) · [Medicine](chapter_05_equipment.md#medicine) · [Death and Downed](chapter_04_combat_and_survival.md#death-and-downed)
+Choose the patient and mark each wound tended. With three wounds, Ivo's Base 6 + red 6 + Mind 2 + Medical 3 = **17** tends all three this period. When using a dose of medicine, Chapter 5 gives its HP effect. At 0 HP the bleed-out clock is already running. Field Tend costs 2 AP in combat and can stabilise a patient before the next work period. [Work-period tending](chapter_06_colony.md#daily-action-resolution) · [Medicine](chapter_05_equipment.md#medicine) · [Death and Downed](chapter_04_combat_and_survival.md#death-and-downed)
 
 ### Social (Spirit)
 

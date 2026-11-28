@@ -312,7 +312,7 @@ When traveling between map tiles.
 * Detailed expedition rules are in [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md).
 
 **Example: Caravan Travel**
-A caravan needs to cross **3 Hexes** of road. At roughly **1 Hex per day**, they arrive in about **3 days**, faster if mounts or roads add speed.
+Three hexes of clear road take an unmounted, normally loaded caravan two travel days. With mounts for everyone it can cover all three in one day. [Travel Speed](chapter_04_combat_and_survival.md#travel-speed)
 
 [Art: spot/ch01_caravan_movement_01.png
 Purpose: Simple caravan travel across a hex map]

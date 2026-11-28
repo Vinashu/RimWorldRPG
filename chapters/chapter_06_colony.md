@@ -100,7 +100,7 @@ Make the listed Skill Check and apply the Tier result.
 | **Artistic** | **Spirit + Artistic** | **1 CP** | **3 CP** | **5 CP** |
 
 **Edge cases**
-* Skill checks follow [Chapter 3: Skills & Checks](chapter_03_skills_and_checks.md).
+* Skill checks follow [Chapter 3: Skills & Checks](chapter_03_skills_and_checks.md). Healing here takes a work period. A casualty with a running clock can receive [Field Tend immediately](chapter_04_combat_and_survival.md#death-and-downed).
 * Research progression is detailed later in this chapter.
 
 **Example: Daily Action**
@@ -311,13 +311,8 @@ Industrial **Level 2** costs **2 × 600 = 1200 RP**.
 When a colonist loses a body part.
 
 **How it works**
-Apply the penalties below. These stack.
-
-* **Missing Hand**: **+1 Bane** to Shooting, Crafting, Medical. Cannot dual-wield.
-* **Missing Arm**: **+2 Bane** to fine motor skills and heavy lifting. Cannot use two-handed weapons.
-* **Missing Foot**: **+1 Bane** to Movement rolls. **-1 Speed**.
-* **Missing Leg**: **+2 Bane** to Movement rolls. **-2 Speed**. Cannot sprint.
-* **Missing Kidney**: **+1 Bane** vs poison/disease. Healing rate -25%.
+Record each lost part once. Use the [body-part and Speed table](chapter_04_combat_and_survival.md#body-part-banes-permanent) for hand, arm, foot, leg, eye and ear losses. Add the applicable penalties from distinct injuries.
+* **Missing Kidney**: **+1 Bane** vs poison/disease. Reduce each HP recovery by 25%, rounding the amount regained up to the next whole HP.
 * **Missing Lung**: **+1 Bane** on stamina rolls. Gain **+1 Stress** after exertion.
 * **Scars (Painful)**: Each scar imposes **-1 Mood**. 3+ scars adds **+1 Bane** to Social.
 
@@ -325,7 +320,7 @@ Apply the penalties below. These stack.
 * Injury sources are in [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md).
 
 **Example: Body Parts**
-A colonist missing a leg suffers **-2 Speed** and **+2 Bane** on Movement rolls until replaced.
+A missing leg gives −2 Speed and two Banes on movement checks. In combat the colonist can crawl one band for 3 AP before other costs, or a companion can carry them.
 
 ---
 
@@ -335,7 +330,7 @@ A colonist missing a leg suffers **-2 Speed** and **+2 Bane** on Movement rolls 
 When installing prosthetics or bionics.
 
 **How it works**
-* **Peg Leg/Hook Hand**: Cancels the missing state but keeps **+1 Bane**. Halves Speed penalty.
+* **Peg Leg/Hook Hand**: Cancels the missing state but keeps **+1 Bane**. Halve the missing part's Speed penalty, rounding the magnitude up. A peg replacing a missing leg permits walking at −1 Speed.
 * **Prosthetic**: Removes Banes and Speed penalties.
 * **Bionic**: Removes Banes and grants **Edge** once per Scene on a roll using that limb.
 
@@ -371,14 +366,11 @@ Viper has **5 Stress** and rolls **1d6 + 5 = 9**. She suffers a **Minor Break** 
 When traveling the world map.
 
 **How it works**
-* **Base Speed**: 1 Hex per day.
-* **Modifiers**: +1 if all have Mounts, -1 if carrying Heavy Load.
-
-**Edge cases**
-* Hex scale is in [Chapter 1: Core Mechanics](chapter_01_core.md).
+Use the [daily caravan procedure](chapter_04_combat_and_survival.md#travel-speed). Start at 1 hex, apply mounts, road and terrain, and carry half-hex progress forward. An Overburdened caravan travels 0.5 hex that day. Assign [pack loads](chapter_04_combat_and_survival.md#carrying-capacity) before marking distance.
 
 **Example: Travel**
-A caravan with mounts and no heavy load moves **2 Hexes per day**.
+
+On ordinary ground off-road, a caravan with mounts for every traveler and a normal load travels **2 hexes**. On a clear road it travels **3** and reaches an encounter test.
 
 ---
 

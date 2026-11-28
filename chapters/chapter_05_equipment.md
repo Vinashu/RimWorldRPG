@@ -225,7 +225,7 @@ When a character takes damage.
 **How it works**
 Use the formula below.
 
-**Damage Taken = Incoming Damage - Armor Rating**
+Subtract effective Armor from incoming damage after the tier multiplier and rounding. The minimum is **0 damage**. Apply any remaining reductions, shield absorption and HP loss in [Damage and Armor](chapter_04_combat_and_survival.md#damage-and-armor). Read the armour table's Speed column using [combat movement costs](chapter_04_combat_and_survival.md#body-part-banes-permanent).
 
 **Edge cases**
 * Armor values are listed below.

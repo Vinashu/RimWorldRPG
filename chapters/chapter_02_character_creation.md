@@ -52,7 +52,7 @@ At the start of character creation.
 
 **How it works**
 1. Assign the array **+2, +1, +0, -1** to your four Attributes.
-2. Record the modifiers. Start all twelve skills at **0 points** and XP at **0**.
+2. Record the modifiers. Start all twelve skills at **0 points**, XP at **0**, Mood at **0** and Stress at **0**. Record Mood changes from the traits and scars you gain below. [Mood and Stress](chapter_04_combat_and_survival.md#mood-and-stress)
 
 **Attributes**
 * **Vigor**: Physical power and endurance.
