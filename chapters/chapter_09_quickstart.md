@@ -1,4 +1,4 @@
-# Chapter 9: Quickstart One-Shot
+# Chapter 9: Greyhook Ridge
 
 [Art: chapter_art/ch09_quickstart_01.png
 Purpose: Chapter opener establishing crash-survival tone]
@@ -10,7 +10,7 @@ Purpose: Chapter opener establishing crash-survival tone]
 ## Quickstart Overview
 
 **Premise**
-Your shuttle breaks apart over a frozen-forest Rimworld. You crash near **Greyhook Ridge** with almost nothing. The first day decides everything: get shelter, food, and a basic defense before nightfall.
+Your shuttle breaks apart over a frozen-forest Rimworld. You crash near **Greyhook Ridge** with almost nothing. By dawn you need two living colonists, a shelter you still hold, and either food or a basic defense.
 
 [Art: spot/ch09_premise_crash_01.png
 Purpose: Visual anchor for the crash-site survival premise]
@@ -77,7 +77,7 @@ When a circumstance gives a small advantage or disadvantage.
 * This quickstart version is different from the full rules (see Chapter 1).
 
 **Example: Edge and Bane**
-Viper has Edge for high ground. She rerolls her **Base Die 3** and gets a **7**, improving her total.
+Sana has Edge for high ground. She rerolls her **Base Die 3** and gets a **7**, improving her total.
 
 [Art: spot/ch09_edge_bane_reroll_01.png
 Purpose: Show the quickstart Edge/Bane reroll mechanic]
@@ -98,6 +98,8 @@ Oren rolls a **10** on the Story Die. He succeeds, but the Storyteller introduce
 
 ---
 
+**Push at Greyhook.** After seeing the dice, a player may mark 1 Stress and add 1d6 once. On a 1, resolve the action and make the light break roll if now at 3+ Stress. A final red 10 at 3+ Stress and a Push-triggered break on the same action produce only one break. At total 11, even a Push die of 1 reaches Success. Bank a red-1 Inspiration to reroll one die or add 1d6 on a later check, before choosing to Push.
+
 ### Action Points and Range Bands
 
 **When it applies**
@@ -111,7 +113,7 @@ During combat.
 | :--- | ---: | :--- |
 | **Move** | 1 | Shift one band. |
 | **Attack** | 2 | Make a ranged or melee attack. |
-| **Take Cover** | 1 | Gain defensive Edge. |
+| **Take Cover** | 1 | Give attacks through this cover one Bane. |
 | **Use Item** | 1 | Reload, switch, or heal. |
 
 [Art: diagrams/ch09_day_loop_01.png
@@ -133,7 +135,7 @@ After a successful attack roll.
 **How it works**
 * **Struggle**: Half damage
 * **Success**: Full damage
-* **Triumph**: Double damage and roll Major Injury
+* **Triumph**: Double damage and roll Major Injury if HP was lost
 
 **Edge cases**
 * Weapon stats are in [Chapter 5: Equipment & Economy](chapter_05_equipment.md).
@@ -142,6 +144,8 @@ After a successful attack roll.
 A rifle deals **6 damage**. On a **Triumph**, it deals **12 damage** before armor.
 
 ---
+
+**At the crash site.** Everyone has four AP. Roll one d10 for opening side (6–10 colonists), unless the site sets it. Alternate whole turns, then finish any remaining actors. A solid hit uses printed Damage less Armor and flat reductions, minimum 0. For a Struggle halve base Damage (round down) before Armour; for a Triumph double it first. Marla, Sana and Oren use their knives at Melee, Damage 3 for 2 AP. Sana's rifle has Damage 6, reaches Far and uses 2 AP and one of her ten rounds per shot. At 0 HP mark a deadline max(1, Vigor) hours from the hit, halved for heart damage. Further damage reaching someone already at 0 kills them. Roll one Major Injury only when a Triumph costs HP. At the patient's position, Field Tend costs 2 AP. On any tier stop the clock; Struggle gives the rescuer 1 Stress, Triumph restores 1 HP. A dose spent with the tend restores 1d8 HP. A Downed patient can act again after the encounter once above 0. Carry someone at your position one band for 2 AP; pay 1 more if engaged to leave safely.
 
 ### HP
 
@@ -162,51 +166,53 @@ A colonist with **Vigor +1** has **17 HP**.
 Use short stat blocks to keep play fast.
 
 ### Marla Kade - Tough Builder
-![Marla Kade](../images/MarlaKade.png)
+![Marla Kade](../images/old/MarlaKade.png)
 **Attributes**: Vigor +2, Mind +1, Dexterity 0, Spirit -1
 **HP**: 19
-**Skills**: Construction 30 (+3), Shooting 20 (+2), Medicine 10 (+1)
-**Trait**: Tough (reduce incoming damage)
+**Skills**: Construction 30 (+3), Shooting 20 (+2), Medical 10 (+1)
+**Trait**: Tough (reduce incoming HP damage by 1, minimum 0)
 **Incapable**: Intellectual
 **Gear**: Knife, simple toolkit, 1 medkit
 
 ### Ivo Thorne - Calm Medic
-![Ivo Thorne](../images/IvoThorne.png)
+![Ivo Thorne](../images/old/IvoThorne.png)
 **Attributes**: Mind +2, Spirit +1, Vigor 0, Dexterity -1
 **HP**: 15
-**Skills**: Medicine 30 (+3), Cooking 20 (+2), Social 10 (+1)
-**Trait**: Iron-Willed (higher Mental Break threshold)
-**Incapable**: Violence (or Reluctant Shooter)
-**Gear**: 2 medkits, basic rations
+**Skills**: Medical 30 (+3), Cooking 20 (+2), Social 10 (+1)
+**Trait**: Iron-Willed (campaign threshold 8; use the light rule today)
+**Incapable**: Violence
+**Gear**: 2 medkits, personal share of the common rations
 
 ### Sana Voss - Trigger-Happy Hunter
-![Sana Voss](../images/SanaVoss.png)
+![Sana Voss](../images/old/SanaVoss.png)
 **Attributes**: Dexterity +2, Vigor +1, Mind 0, Spirit -1
 **HP**: 17
 **Skills**: Shooting 30 (+3), Animals 20 (+2), Melee 10 (+1)
-**Trait**: Bloodlust (benefits under combat stress)
+**Trait**: Bloodlust (remove 1 Stress after killing an enemy)
 **Incapable**: Artistic
 **Gear**: Bolt-action rifle, 10 ammo, hunting knife
 
 ### Oren Pell - Smooth Talker (Optional 4th)
-![Oren Pell](../images/OrenPell.png)
+![Oren Pell](../images/old/OrenPell.png)
 **Attributes**: Spirit +2, Mind +1, Dexterity 0, Vigor -1
 **HP**: 13
 **Skills**: Social 30 (+3), Crafting 20 (+2), Cooking 10 (+1)
-**Trait**: Kind (helps morale)
+**Trait**: Kind (once a day use Social to remove 1 Stress from an ally)
 **Incapable**: Hauling
-**Gear**: Trade goods, sidearm
+**Gear**: Trade goods worth 20 Silver, knife
 
 ### Tess Rook - Scrappy Researcher (Optional 5th)
-![Tess Rook](../images/TessRook.png)
+![Tess Rook](../images/old/TessRook.png)
 **Attributes**: Mind +2, Dexterity +1, Spirit 0, Vigor -1
 **HP**: 13
 **Skills**: Intellectual 30 (+3), Crafting 20 (+2), Shooting 10 (+1)
-**Trait**: Nervous (more susceptible to stress)
+**Trait**: Nervous (campaign threshold 5; use the light rule today)
 **Incapable**: Cooking
 **Gear**: Datapad, improvised tools
 
 ---
+
+All unlisted skills begin at 0 (+0). Marla carries the shared toolkit, Sana carries the only starting gun, Ivo carries his two doses, and Marla carries one more. Personal gear is counted once. A basic Medkit used at this table is one Industrial dose.
 
 ### Quick Skill Rule (Pregens)
 
@@ -239,7 +245,7 @@ Each in-game day.
 * Gather Resources (Mining or Plants)
 * Hunt (Shooting or Animals)
 * Cook (Cooking)
-* Treat Wounds (Medicine)
+* Treat Wounds (Medical)
 * Research Basics (Intellectual)
 * Scout (Dexterity + Plants/Animals)
 * Social Support (Social)
@@ -248,7 +254,7 @@ Each in-game day.
 * Full colony actions are in [Chapter 6: Colony Management](chapter_06_colony.md).
 
 **Example: Day Loop**
-At Dawn, Marla builds, Sana hunts, and Ivo treats wounds. At Night, everyone sleeps.
+At Dawn, all three choose a site. At midday Marla prepares the frame, Sana hunts, and Ivo treats wounds. At Night, everyone sleeps.
 
 [Art: diagrams/ch09_first_choice_flow_01.png
 Purpose: Decision flow for Repair the Ruin vs Build a Lean-To]
@@ -275,7 +281,7 @@ If the group skips Food and Rest in a period, each colonist gains **-1 Mood** an
 When Stress accumulates quickly.
 
 **How it works**
-Trigger a Mental Break if a colonist reaches **3 Stress** and rolls a **Complication (Story Die 10)**.
+At **3 or more Stress**, a final red **10** or a **1** on a Push die triggers one light break after resolving the action.
 
 **Quick Mental Break Table (1d6)**
 | d6 | Result |
@@ -306,164 +312,72 @@ Purpose: Mini terrain cue for the crash site features]
 
 ### Starting Supplies
 
-* 6 simple rations
-* 1 bedroll per colonist
-* Scrap metal (enough for 1 barricade or 1 simple room)
-* 1 basic tool kit
-* 1 ranged weapon total for the team plus knives
-
----
+Record **two Meals and one bedroll per PC**, 30 Silver, one unit of scrap and the gear already on the pregen cards. Start at Mood 0, Stress 0 and full listed HP. Keep the scrap at the ruin or spend it on the lean-to frame. Mark any later use in trade or a barricade. With five PCs add four Meals and two bedrolls over the core three, Oren's 20 Silver of trade goods and Tess's datapad. Sana still carries the only starting gun. One fresh barricade supplies one defensive cancellation against a solid hit, then is spent.
 
 ### The First Choice (Dawn)
 
-**When it applies**
-The first scene of the session.
+Read aloud: *The shack has three walls and a roof. The woods start at its door. Up on the rocks you can see both trails; you can also feel the wind through your shirt. The sled has one piece of hull left.*
 
-**How it works**
-The group chooses **Repair the Ruin** or **Build a New Lean-To** near the rocks, then makes a **group check** using **Construction** or **Survival**.
+Tell the players both site effects. Everyone able to contribute rolls Construction, Plants or Animals for a specific job; a barred task can be exchanged for a legal contribution. Keep the best final tier once. A spectator can watch the trail. On Struggle mark weak shelter, on Success sound shelter, on Triumph sound shelter and one free barricade.
 
-Group check (quickstart):
-* Everyone rolls.
-* Take the **best Tier** rolled and apply that outcome.
-
-Outcomes:
-* **Struggle**: Shelter is weak. Night defense is harder.
-* **Success**: Decent shelter.
-* **Triumph**: Shelter plus a basic barricade.
-
-**Edge cases**
-* If your table does not use **Survival**, substitute the most relevant skill (usually **Plants** or **Animals**).
-
-**Example: Group Check**
-Marla rolls a **Success** and Sana rolls a **Struggle**. The best Tier is **Success**, so the shelter is decent.
-
----
+| Site | Payoff in weather | Payoff at night |
+| --- | --- | --- |
+| Repair the ruin | Intact roof protects everyone from the Weather Knife even on a Struggle. | Blind approach: opposition opens. Keep the scrap; spend it at dusk for one barricade or bargain with it. |
+| Build the lean-to | Spend the scrap on the frame. Weak shelter needs one extra repair assignment before the storm. | The lookout sees the arrival early. Take one preparation action (4 AP) before initiative, even if the group later retreats. |
 
 ## Scripted Events (Use 2 of 3)
 
+At midday and dusk, each colonist gets one job per period. An event occupies only the participants' jobs. Other workers can cook, hunt, repair a weak shelter (one assignment, automatic), build a barricade with the scrap, or rest. Hunting yields 1/2/4 Food by tier; cooking spends 2 Food for 2/3/4 Meals. Outputs are available next period. Announce which two events are in play before the second period. The third stays offstage.
+
 ### Event A - The Injured Wanderer (Midday)
 
-**When it applies**
-Midday, after the first major action.
-
-**How it works**
-A bleeding survivor arrives with **medicine and a pistol**. The group must decide to help, rob, or refuse.
-
-**Twist (Story Die 1)**: They reveal a cache location.
-**Complication (Story Die 10)**: They are being tracked.
-
-**Example: Event A**
-The group helps the wanderer, gaining medicine and a future recruit lead.
-
----
+*A stranger sets a pistol on the ground and asks whether the shaking will stop before dark.* They have 0 HP, a one-hour clock, one industrial dose and a pistol (Damage 4, Close, 2 AP). One colonist can Field Tend using Chapter 4 and give the stranger's dose. A saved guest shares a route around the pack or vouches for the colony at the standoff (one Edge). At dawn they offer a recruitment meeting. If refused, record their departure and lose that lead. If robbed, add the pistol and dose and mark −20 Goodwill with their home faction. A red 1 reveals 2 cached Meals. A red 10 brings the night threat one period closer: forfeit one preparation job of the group's choice.
 
 ### Event B - The Trader with Bad Timing (Dusk)
 
-**When it applies**
-Dusk, before final preparations.
-
-**How it works**
-A small caravan offers ammo, a heater, or food. Use a quick **Market Value** trade.
-
-**Twist (Story Die 1)**: Trader offers a cheap turret blueprint.
-**Complication (Story Die 10)**: Trader leads danger to the camp.
-
-**Example: Event B**
-Oren trades spare scrap for a heater and keeps the group warm at night.
-
----
+The caravan leaves after one worker's trade assignment. Fixed quickstart prices: 2 Meals for 10 Silver, 5 rifle rounds for 5, a heater for 20, one Industrial Medicine for 50. Sell unused scrap for 20 or Oren's goods for 20. A heater protects the occupied shelter through dawn. On red 1 during negotiation a turret blueprint costs 10 Silver; on red 10 the visitor attracts the finale's attention, giving the first opponent Edge. Ordinary posted purchases need no roll.
 
 ### Event C - The Weather Knife (Any Time)
 
-**When it applies**
-Whenever you want to push tension.
-
-**How it works**
-A sudden cold snap and windstorm.
-* If shelter is weak, everyone gains **+1 Stress**.
-* Cooking and Rest actions are harder.
-* Hypothermia risk in the night fight.
-
-**Example: Event C**
-The storm hits at Dusk. The group rushes to finish a barricade before night.
-
----
+Announce a storm before the next job. In weak unheated open shelter everyone marks +1 Stress and takes Bane on the next cooking or rest check. A working heater or the ruin's roof cancels this exposure. Someone may spend their job completing an emergency windbreak to protect one bedroll per PC. Record which job was lost.
 
 ## The Night Threat (Finale)
 
+At night pay two Meals per PC, assign one bedroll each, and run one finale. State a safe exit one band away before rolling. A character can carry a casualty through it with the Chapter 4 action. End when the opposition's demand is met, it withdraws or the last survivor leaves. A nonviolent PC can treat, carry, negotiate, open the pen or spend the barricade.
+
 ### Option 1 - Manhunter Pack
 
-**When it applies**
-When you want a chaotic beast fight.
-
-**How it works**
-A pack of **6–10 maddened wolves or feral dogs** charges at night and targets the weakest colonist.
-
-**Example: Manhunter Pack**
-Sana kites the pack while Marla covers from behind the barricade.
-
----
+Six feral dogs appear with three PCs, ten with five (two per PC). Only **one pair** reaches the camp at a time. Each dog has 17 HP, Armor 1, Vigor +1, Melee +1, attack 3 / Melee / 2 AP. Start the first pair at Close. The rest mill at the pen rather than gaining combat turns. A single colonist with 4 AP can do both jobs. Each round choose to face the pair, divert the whole pack with two Meals, or spend two separate 2-AP actions opening the stock gate and ringing the far bell. Once both jobs are done the dogs follow the noise and leave, including reserves. If both active dogs flee or fall, the next pair enters next round. The pack breaks when half the original number leave or fall. A saved wanderer can perform one bell or gate job. A barricade can hold back a pair for one round instead of cancelling a hit.
 
 ### Option 2 - Desperate Raiders
 
-**When it applies**
-When you want a social standoff that turns violent.
-
-**How it works**
-**2–4 raiders** attempt intimidation, then attack if refused.
-
-**Twist**: One raider is barely a teenager.
-**Complication**: They set fire to the shelter.
-
-**Example: Desperate Raiders**
-The group refuses demands and a short Social showdown erupts into combat.
-
-[Art: spot/ch09_night_threats_01.png
-Purpose: Visual cue for finale threat options]
-
----
+Two raiders arrive with three PCs, three with four, four with five. Use Tribal Warrior for the lookout (19 HP, Armor 0, Vigor +2, Melee +1, 4 / Melee / 2 AP). The others use Pirate Gunner (19 HP, Armor 2, Dexterity +2, Shooting +2, 4 / Close / 2 AP). They want four Meals, one unused scrap or 20 Silver. Pay and they leave. A Social check can settle on better terms: on Struggle pay one listed demand but get tomorrow's route; on Success offer two Meals or 10 Silver; on Triumph they withdraw in exchange for a future trade meeting. Their leader going Downed ends the exchange. If the colony retreats, the raiders take the uncarried stock and occupy the site. The people who escape can return to negotiate next day.
 
 ## Victory, Fallout, and Debrief
 
 ### Win Conditions
 
-**When it applies**
-At dawn after the night threat.
-
-**How it works**
-The colony wins if:
-* At least **two colonists** are alive.
-* The group has **shelter** and either **food** or **basic defenses**.
-
-**Example: Win Conditions**
-Two colonists survive and the shelter holds. The group wins even if supplies are low.
-
----
+At dawn count living PCs, usable shelter, Meals and unspent barricades. The printed victory requires two living colonists and shelter plus either food or a basic defense. A held sound or weak shelter counts; an abandoned shelter belongs to whoever holds it. Record the outcome on any ending. A refugee camp with empty stores still gets another morning.
 
 ### Rewards (Light Campaign Hook)
 
-**When it applies**
-After a successful one-shot.
+On a win each survivor receives the one-time quickstart **+10 points** in a used, permitted skill up to 30. Redirect overflow to another used skill with room. This replaces the ordinary session XP award. Award **50 RP** to an earmarked project, usable when the colony has lab access. On any other outcome use Chapter 2's ordinary session award. Sana, who hunted with Shooting 30 and handled the pack with Animals 20, can advance Animals to 30. Keep actual HP, gear, Stress, current Mood, relationships and stock. For the next morning use normal periods, personal thresholds, Chapter 1 modifiers, Chapter 6 Wealth and recruitment. Choose a persona; escape remains optional.
 
-**How it works**
-* Everyone gains **+10 Skill Points** in one used skill.
-* The colony gains **1 Research Point**.
-* The group chooses a Storyteller mode for the next session.
+### Quickstart overrides
 
-**Edge cases**
-* Full advancement rules are in [Chapter 2: Character Creation](chapter_02_character_creation.md).
-
-**Example: Rewards**
-Sana adds **+10 Skill Points** to Shooting, and the group chooses **Cassandra Classic** for Session 2.
-
----
+| At this table | On transfer |
+| --- | --- |
+| Edge/Bane rerolls one d10 once; equal sources cancel. Only the final red face triggers. On the shared shelter roll resolve the chosen best die pair's red effect once; players break ties. | Use Chapter 1's numeric and tier modifiers. |
+| At 3+ Stress and final red 10 or a Push die of 1 use the light break d6 once. Wander loses next action; binge spends 2 Meals; berserk or outburst costs the next action and gives a nearby ally 1 Stress. Reset Stress to 0 on completing the break. | Record current Stress and switch to personal scene-end thresholds and Push timing. |
+| Check Needs once per period; neglect costs 1 Mood, two neglected Needs also cost 1 Stress. Resolve the two-Meal day only once at Night. | Use the full daily Needs and Mood bands. |
+| The site check, posted prices, scripted forces and one-use barricade govern this crash. | Convert each surviving barricade to one sandbag emplacement; transfer its spent state until dawn. Normal campaign XP resumes next session. |
 
 ## Storyteller Cheat Sheet
 
 **Pacing Outline**
 1. Dawn: crash, shelter decision
-2. Midday: injured wanderer
-3. Dusk: trader, last preparations
+2. Midday: first chosen event and jobs
+3. Dusk: second chosen event and last preparations
 4. Night: raid or manhunters
 5. Morning: aftermath and hook
 
@@ -473,16 +387,6 @@ Sana adds **+10 Skill Points** to Shooting, and the group chooses **Cassandra Cl
 
 ---
 
-## Why This One-Shot Works
+### What to take into tomorrow
 
-* Shows the Story Die identity.
-* Proves Struggle still moves the story forward.
-* Delivers the RimWorld pressure loop.
-* Introduces colony play without heavy bookkeeping.
-
----
-
-## Optional Add-Ons (If You Have Time)
-
-* Add a single-page printable **Colony Sheet Lite** with Food, Shelter, Defenses, Research, Goodwill.
-* Add a teaser quest: “A muffalo herd migrates near your valley tomorrow.”
+Ask each player what they protected and what job they left undone. Write down one debt, one person they want to see again and the first morning's assignments. A follow-up can start with a guest waiting for an answer while the cook counts the last Meals.
