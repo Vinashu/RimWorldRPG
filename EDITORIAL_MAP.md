@@ -1,5 +1,7 @@
 # Editorial map
 
+The [28 November chapter review](EDITORIAL_REVIEW.md) records the prose revision, the mechanics checked during editing, the illustrated PDF proof and the seven completed illustrations.
+
 **Current human gate.** Four observed sessions are pending. Use the Greyhook field record for the designer-led game, continuing colony and two independent groups. Results and outstanding calibration decisions are recorded in [Balance results](playtest/BALANCE_RESULTS.md).
 
 ## v0.2.0 revision

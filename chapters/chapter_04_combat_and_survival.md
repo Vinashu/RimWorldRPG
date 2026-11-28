@@ -5,7 +5,7 @@ Purpose: Chapter opener establishing survival + combat tone and stakes]
 
 ![../art/chapter_art/ch04_survival_combat_01.png](../art/chapter_art/ch04_survival_combat_01.png)
 
-Life on the Rim is a constant struggle against hunger, madness, and violent death. This chapter covers the rules for keeping your colonists alive—both physically and mentally.
+Oren is bleeding, the last cart is through the freight door, and Ivo has time to reach him. For the next few seconds, count Action Points. Once they are safe, the questions change. Where will Oren sleep? Who will take his shift? This chapter follows a colonist across both timescales.
 
 ---
 
@@ -13,11 +13,9 @@ Life on the Rim is a constant struggle against hunger, madness, and violent deat
 
 ### Core Needs
 
-**When it applies**
-All day, every day.
+At supper and again when the colony beds down, ask who ate, where each person slept and which Needs went unmet.
 
-**How it works**
-Record each Meal as Poor (raw food or pemmican), Simple, Fine or Luxury. Use the requirements below. If a requirement is not met, apply the listed penalty.
+Record each Meal as Poor (raw food or pemmican), Simple, Fine or Luxury. Check each Need at the interval in its row and mark the penalty on the affected colonist.
 
 | Need | Requirement | Penalty |
 | :--- | :--- | :--- |
@@ -32,7 +30,6 @@ Purpose: Visual anchor for daily survival needs]
 
 ![../art/spot/ch04_core_needs_01.png](../art/spot/ch04_core_needs_01.png)
 
-**Edge cases**
 * Two or more Colonists working on the same activity in the same period count as **Socializing** for Recreation.
 * Traits can modify Rest or Comfort (see [Chapter 2: Character Creation](chapter_02_character_creation.md)).
 * Check each unmet Need once at the end of its listed interval. A night can be both uncomfortable and short. A full night of sleep clears Fatigued. [Colony schedules and periods](chapter_06_colony.md#daily-planning)
@@ -44,7 +41,7 @@ Viper misses **one meal** (+1 Stress) and gets a full night's sleep on the groun
 
 ### Mood and Stress
 
-Start a new colonist at **0 Mood** (neutral) and **0 Stress**, then apply their traits, scars and other listed modifiers. Mood describes how the colonist is doing over time. Stress records what they have to cope with right now. Mark Stress when a trigger occurs, to a minimum of 0 after relief.
+Start at **0 Mood** and **0 Stress**, then apply the colonist’s traits and scars. A bad bedroom can lower Mood and make the next crisis harder to bear. A missed meal adds Stress immediately. Keep both figures on the sheet. Relief can bring Stress down to 0.
 
 **Threshold = 6 + Mood shift + personal modifiers.** Read current Mood before each Panic Check. A change in Mood alone never triggers one.
 
@@ -70,10 +67,6 @@ Renn has Pessimist (−4 Mood) and one Painful Scar (−1). A private bedroom, a
 
 ### Gaining Stress
 
-**When it applies**
-Whenever a Colonist experiences strain, danger, or deprivation.
-
-**How it works**
 Gain Stress from the triggers below.
 
 | Trigger | Stress |
@@ -84,7 +77,6 @@ Gain Stress from the triggers below.
 | Witnessing Death (Colonist/Bonded Animal) | +3 Stress |
 | One or more untended wounds at day end | +1 Stress total |
 
-**Edge cases**
 * "Bonded" is a Storyteller-assigned relationship tag (see [Chapter 2: Character Creation](chapter_02_character_creation.md)).
 
 **Example: Gaining Stress**
@@ -94,18 +86,13 @@ Marla pushes a roll (+1 Stress) and then watches a bonded muffalo die (+3 Stress
 
 ### Stress Die
 
-**When it applies**
-When a rule tells you to roll a **Stress Die**.
-
-**How it works**
 * Roll **1d6** and add it to your total.
 * If **any Stress Die** shows **1**, trigger a **Panic Check**.
 
-**Edge cases**
 * The **Push** adds a Stress Die (see [Chapter 3: Skills & Checks](chapter_03_skills_and_checks.md)).
 
 **Example: Stress Die**
-Oren rolls a Stress Die and gets a **1**. He adds the **1** to his total, then immediately makes a **Panic Check** after the action.
+Oren gets a **1** on his Stress Die. Add it to his total and finish the action, including the red die. Now make his **Panic Check**.
 
 [Art: spot/ch04_stress_die_01.png
 Purpose: Show the Stress Die triggering a Panic Check]
@@ -116,10 +103,8 @@ Purpose: Show the Stress Die triggering a Panic Check]
 
 ### Panic Check (Mental Break)
 
-**When it applies**
 After an action in which a Stress Die showed 1, at a scene-end Mental Break Threshold trigger, or when a trait or event calls for a check. Pushing adds 1 Stress. Its immediate Panic Check occurs only on a Stress Die of 1.
 
-**How it works**
 1. Finish the action and its red effect. Roll **1d10 + (Stress − Threshold)**.
 2. At **3 or less**, mark Anxious. Take one Bane on Dexterity and Shooting for an hour and keep your Stress. At **4–7** roll a Minor Break, **8–10** Major, **11+** Extreme. Roll 1d6 on the named table.
 3. On completing a break gain **Catharsis** and reset Stress to 0. A prevented break gives no Catharsis. Resolve only one break at a time.
@@ -169,16 +154,12 @@ Corpse Obsession: dig up a buried body and leave it in the dining area. Each col
 
 To talk someone down, spend 2 AP or one uninterrupted exchange and roll Spirit + Social against DC 15. A Pass ends the break. Below 15 it continues. A colonist incapable of violence may flee or take cover instead of attacking. When an outcome requires a missing target or object and gives no fallback, lose your next action searching, then complete the break.
 
-**Renn at the freezer door.** Pessimist gives Renn threshold 5. At 5 Stress she Pushes an 11. Her Push die shows 1. The door opens at 12, and she now has 6 Stress. Her Panic die shows 3. The result is 3 + 6 − 5 = 4, a Minor Break. Her break die shows 3. She eats three of four Meals and resets to 0. She rolls once this scene.
+**Renn at the freezer door.** Pessimist gives Renn threshold 5. At 5 Stress she Pushes an 11. Her Push die shows 1. The door opens at 12, and she now has 6 Stress. Her Panic die shows 3. The result is 3 + 6 − 5 = 4, a Minor Break. Her break die shows 3. She eats three of four Meals and resets to 0. Renn has completed the break, so her Stress is below threshold when the scene ends.
 
 **Two checks.** With +5 Mood, the threshold is 7. Starting at 6 Stress, a Push die of 1 takes the colonist to 7. An immediate Panic die of 2 gives 2, Anxious. Stress stays at 7. At scene end a Panic die of 4 gives 4, a Minor Break. A 4 on the break die gives Insulting Spree. The two allies present gain 1 Stress each and the speaker resets to 0.
 
 ### Relieving Stress
 
-**When it applies**
-After crises, during downtime, or through special actions.
-
-**How it works**
 Reduce Stress using the options below.
 
 | Method | Effect |
@@ -202,10 +183,8 @@ Viper has **5 Stress**. She spends the evening playing horseshoes (down to **4**
 
 ### Initiative
 
-**When it applies**
-At the start of combat.
+When an encounter becomes a fight, put the participants on the lane and name a way out if one exists.
 
-**How it works**
 Roll **one ordinary d10 for the whole encounter**. On **6–10** the players choose the first colonist to act. On **1–5** the Storyteller chooses the first enemy. A scenario that assigns initiative, such as an ambush, supplies the opening side directly.
 
 A powered Mini Turret acts after the colonists finish their turns each round. It targets the nearest eligible enemy at Close or Medium, modifier +3, damage 4. It has 40 HP and takes no Stress. During a siege a crew member may spend 2 AP to load a Mortar for one Area shot at Far per round, modifier +2, damage 8.
@@ -220,10 +199,6 @@ For example, on initiative 7 with three colonists and one enemy, the order could
 
 ### Action Points (AP)
 
-**When it applies**
-On a Colonist’s turn.
-
-**How it works**
 Each acting combatant starts their turn with **4 AP** before traits or conditions. Take one Attack action per turn. Frenzy allows a second at one Bane. Pay both attack costs. A departure reaction occurs outside your own turn. Unspent AP expire at turn end. Use a creature's or weapon's listed attack cost even when it differs from the 2-AP default.
 
 | Action | AP | Effect |
@@ -259,11 +234,7 @@ Purpose: Visualize Move + Take Cover + Attack in one turn]
 
 ### Attack Resolution
 
-**When it applies**
-When you take the Attack action.
-
-**How it works**
-Set the target and pay the listed AP. Roll the [ordinary Colonist Roll](chapter_01_core.md#colonist-roll) with Dexterity + Shooting or Vigor + Melee. An eligible attack hits. Its final tier sets the damage.
+Name a target you can reach and pay the weapon’s listed AP. Roll the [ordinary Colonist Roll](chapter_01_core.md#colonist-roll) with Dexterity + Shooting or Vigor + Melee. An eligible attack hits. Its final tier sets the damage.
 
 | Final tier | Base damage multiplier | Additional effect |
 | --- | ---: | --- |
@@ -273,7 +244,7 @@ Set the target and pay the listed AP. Roll the [ordinary Colonist Roll](chapter_
 
 ### Damage and Armor
 
-1. Take the attack's printed Damage, including applicable bonuses, and multiply by the **final tier**. Round down once.
+1. Take the weapon’s Damage, add any applicable damage bonuses, then use the multiplier for the **final tier** in the attack table. Round down once.
 2. Subtract effective Armor and applicable flat reductions such as Tough. Armour penetration reduces Armor to a minimum of 0. Floor remaining damage at **0**, with one exception: if the multiplied damage is above 0, a solid hit (Success) costs at least **1** and a critical hit (Triumph) at least **2**. A weak hit can still be stopped completely. If an active shield absorbs damage, reduce its pool by what it absorbs. Only the remainder reaches HP.
 3. Subtract that remainder from current HP, to a minimum of **0**. Mark one wound for a hit that costs HP. At 0 HP begin the Downed procedure. A hit that costs **0 HP** causes no wound, Downed death or damage-triggered trait check.
 4. On a Triumph reduce cover that protected the target from this attack by one step (**Heavy → Light → None**) for subsequent attacks, even if armour absorbed the hit. Apply ordinary on-hit conditions only when HP was lost. An effect with its own trigger, such as EMP against a mech, uses that trigger even at zero damage. On a damaging Triumph roll one Major Injury on the wound just marked. Resolve the final red face once and then any pending Panic Check.
@@ -282,7 +253,7 @@ Set the target and pay the listed AP. Roll the [ordinary Colonist Roll](chapter_
 
 ![Minimum damage against armour](../art/diagrams/ch04_minimum_damage_01.png)
 
-**A knife against a Scyther.** A Knife has Damage 3 and the Scyther Armor 3. A weak hit deals floor(3 ÷ 2) − 3, so **0**. A solid hit deals 3 − 3 = 0, raised to the minimum **1**. A critical hit deals 4 − 3 = 1, raised to **2**, with a Major Injury. At modifier +2 the tiers come up 36 / 43 / 21%. The knife now averages **0.85 HP** per attack instead of 0.21. [Great Bow](chapter_05_equipment.md#ranged-weapons) · [Marine Armor](chapter_05_equipment.md#armor-table)
+**A knife against a Scyther.** A Knife has Damage 3 and the Scyther Armor 3. A weak hit deals floor(3 ÷ 2) − 3, so **0**. A solid hit deals 3 − 3 = 0, raised to the minimum **1**. A critical hit deals 4 − 3 = 1, raised to **2**, with a Major Injury. At modifier +2 the tiers come up 36 / 43 / 21%. Across those rolls the knife averages **0.85 HP** per attack. Even against the Scyther’s plating, a clean hit matters. [Great Bow](chapter_05_equipment.md#ranged-weapons) · [Marine Armor](chapter_05_equipment.md#armor-table)
 
 ### Critical Effects and Conditions
 
@@ -298,10 +269,8 @@ A repeated copy of the same condition uses the longer remaining duration. On a d
 
 ### Major Injuries
 
-**When it applies**
 After a **Triumph that costs the target HP**, or when another rule specifies an injury. An explicit injury from an item or event gets a wound entry even if it cost no HP.
 
-**How it works**
 Roll **1d10** and apply the result.
 
 | d10 | Injury | Effect |
@@ -315,7 +284,6 @@ Roll **1d10** and apply the result.
 | **9** | **Eye/Ear Loss** | Record the lost eye or ear and use its permanent penalty below. |
 | **10** | **Severed Part** | Roll **1d4**. On 1 lose a hand, on 2 an arm, on 3 a leg. On 4, a Head injury causes Concussion and a lasting Bane on Mind checks. If HP remains, the patient stays conscious. |
 
-**Edge cases**
 * Prosthetics and bionics are in [Chapter 5: Equipment & Economy](chapter_05_equipment.md).
 
 **Example: Major Injury**
@@ -331,10 +299,6 @@ Marla rolls a **7** on the Major Injury table. She suffers **Organ Damage (Lung)
 
 ### Body Part Banes (Permanent)
 
-**When it applies**
-When a character loses a body part.
-
-**How it works**
 Apply the relevant penalty until the part is replaced. A Bane on a movement **check** matters when the move also calls for a roll. Ordinary movement costs AP and needs no check.
 
 | Lost part | Effect |
@@ -353,9 +317,9 @@ A conscious colonist missing a leg can **Crawl** one band (base 1 AP plus Speed 
 
 ### Death and Downed
 
-Maximum **HP = 15 + (2 × Vigor)**. When HP first reaches **0**, mark **Downed**, unconscious, and write the deadline on the sheet. Add **max(1, Vigor) hours** to the time of the hit. For heart damage, halve that interval after applying the minimum. A Vigor −1 colonist dropped at 19:00 has until **20:00**. A Vigor +2 colonist has until **21:00**. A companion must stabilise them **before** that deadline. If it expires, the patient dies. A full work period would be too late.
+Maximum **HP = 15 + (2 × Vigor)**. When HP first reaches **0**, mark **Downed**, unconscious, and write the deadline on the sheet. Add **max(1, Vigor) hours** to the time of the hit. For heart damage, halve that interval after applying the minimum. A Vigor −1 colonist dropped at 19:00 has until **20:00**. A Vigor +2 colonist has until **21:00**. A companion must stabilise them **before** that deadline. If it expires, the patient dies. Start the rescue now. A colonist already beside the patient can Field Tend in about one round.
 
-**Who attacks the Downed.** Enemies ignore Downed colonists and choose a standing target. Two exceptions keep attacking a casualty: a **Predator** (marked in the [Encounter roster](chapter_07_world.md#encounter-roster)) and a colonist in Murderous Rage. A patient already at 0 HP dies if a damaging Triumph reaches them or a colonist spends 2 AP to Execute them. Area attacks such as grenades and mortar shells still hit every figure in the band. Other hits leave the deadline in place. Psychic shock at positive HP lasts until scene end.
+**Who attacks the Downed.** Enemies ignore Downed colonists and choose a standing target. Two exceptions keep attacking a casualty: a **Predator** (marked in the [Encounter roster](chapter_07_world.md#encounter-roster)) and a colonist in Murderous Rage. A patient already at 0 HP dies if a damaging Triumph reaches them or a colonist spends 2 AP to Execute them. A Downed colonist can be one of the three figures caught in an [Area attack](chapter_05_equipment.md#weapon-stats). Other hits leave the deadline in place. Psychic shock at positive HP lasts until scene end.
 
 ![Who attacks the Downed](../art/diagrams/ch04_downed_targets_01.png)
 
@@ -381,7 +345,7 @@ Any stable patient who gains HP after the encounter wakes as soon as they have p
 
 ### Chains
 
-Use one track per condition. Write the source and step, normally 1. Check illness at the end of each day and exposure once per affected outdoor period. Roll Vigor alone. A Struggle buys time to act or seek aid but advances the condition one step. Success moves back one step and Triumph moves back two.
+A Chain tracks one illness or exposure as it worsens or clears. Write its name and current step on the patient’s sheet. Most begin at step 1. Check illness at the end of each day and exposure once per affected outdoor period. Roll Vigor alone. A Struggle buys time to act or seek aid but advances the condition one step. Success moves back one step and Triumph moves back two.
 
 | Step | Effect |
 | ---: | --- |
@@ -428,10 +392,6 @@ Ivo could have spent a Medkit on the same tend. With an industrial healing die o
 
 ### Travel Speed
 
-**When it applies**
-When traveling across the world map.
-
-**How it works**
 1. At departure, assign mounts and pack loads, then name the day's route. Start at **1 hex per day**. Add **1** if every traveler has a mount and **1** if following a road all day. Subtract **1** if the route has difficult terrain or winter conditions (once even if both apply).
 2. Minimum progress on a passable route is **0.5 hex per travel day**. An **Overburdened** party moves at **0.5 hex per day** with any combination of mounts, road or terrain. Carry half-hex progress forward.
 3. Run **Foraging and Rations** once for the day. Mark the distance and test for an encounter each time the caravan completes its next **3 hexes**. Preserve the distance since the last test across days.
@@ -442,15 +402,11 @@ When traveling across the world map.
 
 ### Foraging and Rations
 
-**When it applies**
 Each day of travel. **Rations** are Meals set aside for a journey. One ration feeds one traveler for one meal.
 
-**How it works**
 1. Set aside **2 Meals per traveler** for the day. The players allocate any short supply before the roll. If there is enough for everyone, consume the Meals and continue the journey.
 2. If anyone is short, choose one capable forager. Roll **Mind + Plants** against **DC 12** once for the caravan. On 12 or more the forager covers today's shortfall. Consume the set-aside Meals and the gathered food today.
 3. Below 12, consume the set-aside Meals. Each traveler still short gains **1 Stress** and marks a day toward Starvation. Use this travel penalty once per hungry traveler for the day. With no capable forager, apply the same shortfall.
-
-**Edge cases**
 
 The [fixed-DC procedure](chapter_03_skills_and_checks.md#checks-with-a-fixed-dc) decides whether the party eats. A tier shift supplies no extra Food. Resolve the ordinary red die once. The [core needs table](chapter_04_combat_and_survival.md#core-needs) gives the consequences of continued Starvation.
 
@@ -462,16 +418,13 @@ Two travelers have 2 Meals. They set them aside for the injured traveler. A roll
 
 ### Ambushes
 
-**When it applies**
-For every **3 Hexes** traveled.
+Check for an encounter each time the caravan completes another **3 hexes**.
 
-**How it works**
 1. The Storyteller rolls for an event.
 2. If the event is an ambush, one scout rolls Mind + Intellectual or Spirit + Animals against DC 12.
 3. On a Pass, spot the enemy and take cover before initiative, evade if the route permits, or choose the opening distance.
 4. Below 12, enemies start with initiative and cover.
 
-**Edge cases**
 * Enemy stats are in [Chapter 7: The Rim](chapter_07_world.md).
 
 **Example: Ambush**
@@ -486,10 +439,6 @@ Purpose: Illustrate scouting/ambush risk during caravan travel]
 
 ### Carrying Capacity
 
-**When it applies**
-When transporting heavy goods.
-
-**How it works**
 Personal gear and travel Meals go with each traveler. For bulky freight, count **one load per 10 bulk resource units or fraction thereof** (pool loose goods), plus one load per indivisible bulky item. A pack animal such as a muffalo or alpaca carries one load at normal pace, or a second at the Overburdened pace. Assign each animal to cargo or to a rider for the day. To move more than two loads per pack animal, cache the excess or make another trip.
 
 **A day on the road.** Two walkers, one pack muffalo, 12 Ore and 4 Meals leave on a clear road. Twelve Ore makes two loads. They travel **0.5 hex**, spend their 4 Meals and make **no** foraging roll. Caching 2 Ore before departure leaves one normal load. They could then cover **2 hexes** that day (base 1 + road 1). If they take the full load and leave with only 2 Meals, set those aside for one walker. A foraging **11** leaves the other at +1 Stress and one short-food day. At **12**, both eat. The load still moves half a hex.

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2816" height="1536" viewBox="0 0 2816 1536" role="img" aria-labelledby="title desc">
+  <title id="title">Skill Points to Skill Modifier</title>
+  <desc id="desc">Read across each band to find its modifier. A colonist can start at 30 points. A Passion allows further advancement to 40.</desc>
+  <style>
+    text { font-family: "Barlow Condensed", sans-serif; fill: #2a2622; }
+    .title { font-size: 132px; font-weight: 700; fill: #fbf8f2; }
+    .band { font-size: 108px; font-weight: 700; }
+    .note { font-size: 88px; font-weight: 600; }
+  </style>
+  <rect width="2816" height="1536" fill="#f5f0e6"/>
+  <rect x="42" y="42" width="2732" height="1452" rx="32" fill="#fbf8f2" stroke="#cfc5b4" stroke-width="6"/>
+  <path d="M74 42H2742Q2774 42 2774 74V306H42V74Q42 42 74 42Z" fill="#2f3236"/>
+  <path d="M42 306H2774" stroke="#c26a2e" stroke-width="16"/>
+  <text class="title" x="148" y="228">Skill Points · Modifier</text>
+  <g stroke="#cfc5b4" stroke-width="5">
+    <path d="M128 563H2688 M128 776H2688 M128 989H2688"/>
+  </g>
+  <rect x="115" y="1001" width="2586" height="194" rx="22" fill="#e9c9a8"/>
+  <rect x="115" y="1214" width="2586" height="197" rx="22" fill="#dbe4ec"/>
+  <g class="band">
+    <text x="178" y="499">0–9 · +0</text>
+    <text x="178" y="712">10–19 · +1</text>
+    <text x="178" y="925">20–29 · +2</text>
+    <text x="178" y="1138">30–39 · +3</text>
+    <text x="178" y="1351">40 (Passion advancement) · +4</text>
+  </g>
+  <g fill="#4f6f8f">
+    <path d="M2285 663h64v64h-64z"/>
+    <path d="M2285 876h64v64h-64z M2370 876h64v64h-64z"/>
+    <path d="M2285 1089h64v64h-64z M2370 1089h64v64h-64z M2455 1089h64v64h-64z"/>
+    <path d="M2285 1302h64v64h-64z M2370 1302h64v64h-64z M2455 1302h64v64h-64z M2540 1302h64v64h-64z"/>
+  </g>
+  <text class="note" x="850" y="1083">Creation stops at 30.</text>
+  <text class="note" x="850" y="1170">A Passion opens 31–40.</text>
+</svg>

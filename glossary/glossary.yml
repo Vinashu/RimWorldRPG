@@ -16,7 +16,7 @@ terms:
   - term: Impaired
     definition: Major disadvantage; roll 3d10 and keep the lowest 2.
   - term: Inspiration Point
-    definition: Bank a Twist to reroll a die, add 1d6 or grant Edge or Bane at the timing in Chapter 1.
+    definition: Banked luck. Spend one point at the time listed in Chapter 1 to grant Edge or Bane, reroll a d10, add 1d6 or avert a Mental Break.
   - term: Mental Break
     definition: A consequence of high Stress resolved by a Panic Check.
   - term: Panic Check
@@ -206,7 +206,7 @@ terms:
     definition: The challenge presented by a foe. See Threat Tier.
 
   - term: Concussion
-    definition: A head injury that imposes the Mind Bane described in Chapter 4.
+    definition: Mental actions are Impaired and omit the Skill Modifier. Clears after tending and a full rest.
 
   - term: Catharsis
     definition: The relief that follows completing a mental break. Reset Stress to zero.
@@ -245,7 +245,7 @@ terms:
     definition: The d6 added when a colonist Pushes. On 1, make a Panic Check after resolving the action.
 
   - term: Push
-    definition: Spend 1 Stress for a d6 added to the current roll before the outcome resolves.
+    definition: After seeing your total, gain 1 Stress and add 1d6. On a 1, finish the action and its red effect before making a Panic Check.
 
   - term: Downed
     definition: Unable to act for the encounter. At zero HP, record the bleed-out deadline.
@@ -269,10 +269,10 @@ terms:
     definition: The budget the Storyteller spends when building a raid.
 
   - term: Relief
-    definition: After a Major or Extreme event, cap the next scheduled check at Minor.
+    definition: After a Major or Extreme event, Cassandra and Randy cap the next scheduled check at Minor. Phoebe uses her Off windows.
 
   - term: Passion
-    definition: A marked skill. A day spent working it gives +1 Mood, it earns a practice bonus and it can grow past 30 points. Every colonist starts with two.
+    definition: A skill the colonist loves to practise. Working it for at least one period gives +1 Mood for the day. It earns a practice bonus and can grow past 30. Both starting marks may go to the same skill.
 
   - term: Burning Passion
     definition: A Passion marked a second time. Working it gives +2 Mood instead of +1.

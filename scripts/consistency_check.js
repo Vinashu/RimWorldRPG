@@ -102,7 +102,7 @@ function audit(pages, glossary, readme) {
         });
     }
     for(const grade of ['minor','major','extreme']) {
-        const section=pages[7].split('### '+grade[0].toUpperCase()+grade.slice(1)+' Events')[1]?.split('**Edge cases**')[0] || '';
+        const section=pages[7].split('### '+grade[0].toUpperCase()+grade.slice(1)+' Events')[1]?.split(/^#{2,3} /m)[0] || '';
         const actual=tableRows(section).filter(r=>/^\d+$/.test(r[0])).map(r=>r[1]);
         if(JSON.stringify(actual)!==JSON.stringify(data.events[grade])) fail('R-TABLES',names[7],grade+' events');
     }

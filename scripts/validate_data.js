@@ -209,7 +209,7 @@ function validateEvents(tables) {
     const chapter=fs.readFileSync(path.join(DATA_DIR,'../chapters/chapter_08_storyteller.md'),'utf8');
     for(const [grade,length] of Object.entries({minor:10,major:10,extreme:6})) {
         const title=grade[0].toUpperCase()+grade.slice(1)+' Events';
-        const section=chapter.split('### '+title)[1]?.split('**Edge cases**')[0] || '';
+        const section=chapter.split('### '+title)[1]?.split(/^#{2,3} /m)[0] || '';
         const names=[...section.matchAll(/^\| \*\*\d+\*\* \| \*\*(.+?)\*\* \|/gm)].map(m=>m[1]);
         if(tables[grade]?.length!==length || JSON.stringify(names)!==JSON.stringify(tables[grade])) error(grade+' event table differs from Ch. 8');
     }

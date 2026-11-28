@@ -3,7 +3,9 @@
 [Art: chapter_art/ch07_world_factions_01.png
 Purpose: Chapter opener establishing the broader world tone]
 
-The Rim is a dangerous place, populated by diverse groups struggling for dominance.
+![A caravan trader and her pack animal greet Rurik and Jax at the colony gate.](../art/chapter_art/ch07_world_factions_01.png)
+
+The caravan at the river has medicine. Whether it will stop for you depends on what happened the last time its people came this way. Mark their settlement on the map, put a name beside its Goodwill and give the travellers a reason to remember this visit.
 
 ---
 
@@ -11,10 +13,6 @@ The Rim is a dangerous place, populated by diverse groups struggling for dominan
 
 ### Goodwill
 
-**When it applies**
-When tracking your relationship with a faction.
-
-**How it works**
 * Goodwill ranges from **-100 to +100**.
 * Use the table below to interpret the relationship.
 
@@ -37,17 +35,13 @@ A faction at **+80 Goodwill** is an **Ally**. They will trade and may send aid d
 
 ### Major Factions
 
-**When it applies**
-When choosing nearby groups or encounter tables.
-
-**How it works**
 Use the faction list below to frame encounters and trading.
 
-1. **Civil Outlander Union** (Tech: **Industrial 2**) — Survivors rebuilding society. Friendly. Source of Components and Medicine.
-2. **Rough Pig Union** (Tech: **Industrial 2**) — Tough, xenophobic pig-people. Tense interactions.
-3. **Savage Tribe** (Tech: **Neolithic 2**) — Aggressive warriors. Low tech, high numbers. Source of Pemmican/Jade.
-4. **The Shattered Empire** (Tech: **Spacer 3**) — Honor-bound remnants of a stellar empire. High-tech trade (Title required).
-5. **Pirate Gangs** (Tech: **Industrial 3**) — Always Hostile. Raiders who live to plunder.
+1. **Civil Outlander Union** (Industrial 2). Settlers trade Components and Medicine between towns. A driver with a broken axle might be every bit as glad to see the colony as the colony is to see her.
+2. **Rough Pig Union** (Industrial 2). Its pigskin settlements are wary of outsiders. At the gate, a sentry wants to know who sent the travellers and whether anyone in town will vouch for them.
+3. **Savage Tribe** (Neolithic 2). Its warriors can outnumber a small caravan. A party guarding the pass might demand a toll. A pack of Pemmican or a piece of Jade gives both sides something to bargain over.
+4. **The Shattered Empire** (Spacer 3). The Empire’s traders observe rank even at a frontier landing pad. Earn the title of Freeholder and keep the peace to gain access to their wares.
+5. **Pirate Gangs** (Industrial 3). Pirates remain Hostile. Decide what they came to take. If they demand the cargo, the players have a choice about the price of keeping it.
 
 [Art: spot/ch07_major_factions_01.png
 Purpose: Add visual flavor for major faction types]
@@ -62,23 +56,20 @@ The party meets a **Civil Outlander Union** caravan and trades for **Industrial 
 
 ### When a relationship changes
 
-Record Goodwill after each transaction or incident, clamped to −100…+100. Ordinary trade leaves it unchanged. Sharing two colony Meals with a visiting group earns +5 once per visit. Keeping an agreed delivery earns +10; taking their goods by force costs 20. For peace talks roll Spirit + Social against DC 13, or DC 15 at Hostile. A Pass gains 50 Goodwill and a total of 17+ secures safe passage. Below the DC lose 20 Goodwill.
+Keep one Goodwill score per faction, between −100 and +100. An ordinary purchase leaves it unchanged. Share two colony Meals with visitors for +5 once that visit. Deliver goods as agreed for +10. Taking their goods by force costs 20.
 
-A hostile faction can offer a truce for talks. At +75 an ally will once per quadrum send one Retainer for the next base defense, arriving one period after the call. Mark the call spent. Pirates remain hostile. For Imperial access, complete one Empire quest to earn the title Freeholder; both title and non-hostile standing are required. The other factions use the ordinary bands. Captives use the wardening and recruitment procedures.
+A hostile faction can offer a truce for peace talks. Roll Spirit + Social against DC 13, or **DC 15** while Hostile. A Pass adds 50 Goodwill. A total of 17+ also secures safe passage. Below the DC, subtract 20 Goodwill.
 
-**A border crossing.** Start at −9. Seizing a crate drops the Union to −29 and closes its stall. A truce and successful peace talks raise it to +21. Later talks with changed stakes bring it to +71. Sharing supper reaches +76, unlocking allied prices and the aid call. Two walkers travel one hex into a difficult pass in two half-hex days, consuming eight Meals. At Social 10 they pay 55 Silver for Industrial Medicine, then return by a two-hex road in one day with four more Meals. If the meal purse holds only ten, the final day may require one foraging check.
+At +75, an ally will answer one call per quadrum for help defending the base. Mark the call when made. One Retainer arrives a period later for the next defense. Pirates remain Hostile. To trade with the Empire, complete one Empire quest for the title of Freeholder and maintain non-hostile standing.
+
+**A border crossing.** Start at −9. Seizing a crate drops the Union to −29 and closes its stall. A truce and successful peace talks raise it to +21. Later talks with changed stakes bring it to +71. Sharing supper reaches +76, unlocking allied prices and the aid call. Two walkers travel one hex into a difficult pass in two half-hex days, consuming eight Meals. At Social 10 they pay 55 Silver for Industrial Medicine, then return by a two-hex road in one day with four more Meals. If the travellers packed only ten Meals for the journey, they start the trip home with two. That final day calls for one foraging check. Count any Meals given to the Union separately.
 
 ### Social Interactions
 
-**When it applies**
-When negotiating with factions or prisoners.
-
-**How it works**
-* **Trading**: Improve prices by **+2% per Social Skill Point**, max **±40%**.
+* **Trading**: Each Social point improves the colony’s buying and selling rates by **2 percentage points**, up to 40 points before faction adjustments and limits. [Trading Prices](chapter_05_equipment.md#trading-prices)
 * **Recruitment.** A captive's Will is the objection they need heard before considering an offer. Use [wardening](chapter_03_skills_and_checks.md#social-spirit) to hear it and [recruitment](chapter_06_colony.md#recruitment-checks) when they are ready. Each roll settles a different decision.
 * **Peace Talks**: Attend talks to raise Goodwill (**+50**) or worsen it (**-20**).
 
-**Edge cases**
 * Recruitment rules appear in [Chapter 6: Colony Management](chapter_06_colony.md).
 
 **Example: Social Interaction**
@@ -103,16 +94,16 @@ Use these circumstances once. Structural adjustments affect available defense at
 Seasons below assume a northern temperate settlement. Reverse summer and winter in the southern hemisphere.
 
 ### Temperate Forest
-Choose the riverbank for timber or the clearing for a field. Both use the baseline work table.
+At the riverbank, a stand of trees will supply the next building. In the clearing the soil is ready to plant. Both use ordinary yields. If the colony spends the morning cutting timber, ask what the cook can serve tonight.
 
 ### Arid Shrubland and Desert
 A duster or cowboy hat grants one Edge on daytime heat Chain checks.
 
 ### Boreal Forest and Tundra
-A heated refuge grants a recovery check with one Edge. a sheltered night still consumes meals.
+In the pass, an abandoned hut has a stove. Reaching it means unloading the sled before dark. A heated refuge grants a recovery check with one Edge. Count the night’s Meals even when the travellers sleep under a roof.
 
 ### Tropical Rainforest
-An illness starts a [disease Chain](chapter_04_combat_and_survival.md#chains) at step 1. The rainforest supplies one Bane unless the group makes dry camp.
+After a day on the trail, the party can work another period or stop to make dry camp. An illness starts a [disease Chain](chapter_04_combat_and_survival.md#chains) at step 1. The rainforest supplies one Bane unless the group makes dry camp.
 
 ### Mountain
 A special seam discovered with Intellectual can produce named rare material instead of Ore. [Colony work](chapter_06_colony.md#gathering-and-committing-work)
@@ -121,10 +112,6 @@ A special seam discovered with Intellectual can produce named rare material inst
 
 ### Stat Block Legend
 
-**When it applies**
-When the Storyteller uses a creature in play.
-
-**How it works**
 * **Attributes**: Vigor / Dexterity / Mind / Spirit.
 * **HP**: `15 + (Vigor × 2)`.
 * **Attack**: Weapon (Damage | Band | AP).
@@ -137,7 +124,7 @@ When the Storyteller uses a creature in play.
 * Combat resolution is in [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md).
 
 **Example: Stat Block**
-A creature with **Vigor 3** has **HP 21** (15 + 3×2).
+A Warg has **21 HP** from Vigor 3. Its bite reads **6 / Melee / 2**. Once it closes to Melee, spend 2 AP and roll the dice with its printed **Atk +3**. A Success deals 6 damage before armour. For what makes it break off, read its entry in the [encounter roster](chapter_07_world.md#encounter-roster).
 
 [Art: diagrams/ch07_stat_block_legend_01.png
 Purpose: Annotated stat block layout for quick reference]
@@ -198,10 +185,6 @@ A **Lancer** fires its **C-Lance** from **Far** range for **12 Damage** on a Tie
 
 ### Human Threats
 
-**When it applies**
-When the colony faces human raiders.
-
-**How it works**
 Apply Atk to the attack roll. The skill bonuses describe other uses of those skills. Choose one listed weapon per attack.
 
 | Raider | Vig/Dex/Mnd/Spt | HP | Armor | Primary attack | Skills | Other gear and tactics | Threat | Atk |

@@ -5,29 +5,24 @@ Purpose: Chapter opener establishing lifepath/creation tone and core cast]
 
 ![../art/chapter_art/ch02_character_creation_01.png](../art/chapter_art/ch02_character_creation_01.png)
 
-In RimWorld, no one is a blank slate. Every colonist has a history—a childhood on a glitterworld, a career as a space marine, or a dark past as a pirate.
-
-We use a **Lifepath System** to generate your Colonist. You will roll for your background, survive terms of service, and emerge as a scarred but capable survivor.
+Before you choose what to pack, find out who is packing it. A former surgeon and a drifter might both take the last medkit. Their sheets will tell you what each can do with it. The lifepath gives you a childhood, the work that followed and the part of that life you bring to the colony.
 
 [Art: spot/ch02_lifepath_theme_01.png
 Purpose: Reinforce “no blank slate” lifepath theme]
 
 ![../art/spot/ch02_lifepath_theme_01.png](../art/spot/ch02_lifepath_theme_01.png)
 
-**Example: The Table**
-
 ![Renn portrait](../art/portraits/renn.png)
 
-John is the Storyteller. Mary plays **Renn**. Follow Renn from her first roll through the end of her first session.
+**Example: The Table**
+John is the Storyteller. Mary plays **Renn**. Follow Mary’s choices to see how one Drifter term turns into a place on the Crashlanded manifest, then into Renn’s first job as a medic.
 
 ---
 
 ## Lifepath Overview
 
-**When it applies**
-At the start of a campaign or when a new player character joins.
+Use this sequence before the campaign begins or whenever a new player brings a colonist to an established settlement.
 
-**How it works**
 1. Assign Attributes.
 2. Choose or roll a Childhood.
 3. Take 1–4 Terms of Adulthood.
@@ -44,16 +39,12 @@ Purpose: Flowchart of the Lifepath steps]
 * The Storyteller can allow a new Colonist to skip or shorten steps for pacing.
 
 **Example: Lifepath Overview**
-Mary follows the steps in order: Attributes, Childhood, one Term, Personality traits, then the Crashlanded Arrival Scenario.
+Mary wants to play the person the others call when somebody gets hurt. She can put her best Attribute in Mind now. Childhood and career will tell her where Renn learned to treat a wound.
 
 ---
 
 ## Step 1: Attributes
 
-**When it applies**
-At the start of character creation.
-
-**How it works**
 1. Assign the array **+2, +1, +0, -1** to your four Attributes.
 2. Record the modifiers. Start all twelve skills at **0 points**, XP at **0**, Mood at **0** and Stress at **0**. Record Mood changes from the traits and scars you gain below. [Mood and Stress](chapter_04_combat_and_survival.md#mood-and-stress)
 
@@ -63,11 +54,10 @@ At the start of character creation.
 * **Mind**: Intellect and analysis.
 * **Spirit**: Empathy and willpower.
 
-**Edge cases**
 * Attribute modifiers are added to rolls as defined in [Chapter 3: Skills & Checks](chapter_03_skills_and_checks.md).
 
 **Example: Choosing Attributes**
-Mary assigns **Mind +2**, **Spirit +1**, **Dexterity +0**, **Vigor -1**. Those modifiers will be added to her rolls later.
+Mary assigns **Mind +2**, **Spirit +1**, **Dexterity +0**, **Vigor -1**. A Medical check will use Renn’s Mind +2. Her Vigor of −1 will also matter when Mary fills in HP.
 
 [Art: spot/ch02_attributes_assignment_01.png
 Purpose: Visualize assigning the attribute array on a character sheet]
@@ -78,15 +68,10 @@ Purpose: Visualize assigning the attribute array on a character sheet]
 
 ## Step 2: Childhood
 
-**When it applies**
-After Attributes.
-
-**How it works**
 1. Choose a Childhood or roll **1d10** on the table.
-2. Apply the listed Skill Points and Trait.
+2. Roll 1d6 for the childhood’s [incapable work group](chapter_02_character_creation.md#incapable-work). Apply the childhood’s skill points and trait with that result in hand. Mark one skill your childhood gave points to as your first Passion. If that skill is barred, choose a usable one.
 3. If a Childhood grants **+1 Attribute**, add it to your assigned value. Using your final Vigor, record current and maximum **HP = 15 + (2 × Vigor)**.
 
-**Edge cases**
 * **Skill Modifier** = `Floor(Skill Points / 10)`. See [Chapter 3: Skills & Checks](chapter_03_skills_and_checks.md).
 
 | d10 | Backstory | Skill Points | Trait |
@@ -112,230 +97,11 @@ Mary rolls **1d10** and gets a **6**, making her a **War Refugee**. She adds **+
 
 ---
 
-## Step 3: Adulthood (Terms)
-
-**When it applies**
-After Childhood.
-
-**How it works**
-1. Take **1–4 Terms**, each lasting **4 years**.
-2. Start at age **14**. Add **4 years** for each completed term. One term brings you to 18 and four terms bring you to 30.
-3. For each Term, follow the sequence below.
-
-### Term Sequence
-
-**When it applies**
-For each Term you take.
-
-**How it works**
-1. **Choose a career.** You may stay in your last career or change. Keep a separate count of promotions and events for each career on your own sheet.
-2. **Roll Survival once.** Roll the Base Die and red Story Die. Add both faces and the career's listed Attribute. Use just these dice and the Attribute.
-3. **Read both results below.** The total decides your promotion or hardship. The red face can also give you a trait. These are the only Story Die effects during Term Survival.
-
-| Read | Result | Write on the sheet |
-| --- | --- | --- |
-| Total of 12 or more | Promotion | Take the next title in this career, starting with its first. |
-| Total of 11 or less | Hard years | Keep your titles and roll 1d6 on the Mishap table. |
-| Red Story Die shows 1 | Twist | Also roll one positive trait on Table A. |
-| Red Story Die shows 10 | Complication | Also roll one negative trait on Table B. |
-| Red Story Die shows 2–9 | Ordinary term | The total settles Survival. |
-
-| Mishap d6 | Apply after reading the red die |
-| ---: | --- |
-| 1 | Discharged. Take this term’s training and four years. Skip the event and proceed to arrival. |
-| 2 | Injury. Roll on Chapter 4’s Major Injuries. Record a healed wound with any lasting consequences. |
-| 3–4 | Take one Painful Scar. |
-| 5–6 | Roll the red die again. On 6–10 take Addicted and roll its drug (below). On 1–5, or if Addicted conflicts or duplicates, take a Painful Scar. |
-
-4. **Gain skills.** Choose two different skills on the career list. Add **5 points to each**. You earn both gains even when you miss DC 12. If fewer than two are available, allocate the remaining points using the skill limits below.
-5. **Roll a separate event d10.** Find its row in this career's table. Mark one visit to that row and apply only the numbered effect for this visit. A 2 and a 3 visit the same 2–3 row. Leaving and returning to a career preserves your tally. The event die can grant the trait named in a row. Only the red Survival die triggers a critical.
-6. **Age.** At the end of terms three and four, remove 5 points from skills of your choice, stopping at zero. Great Memory cancels this loss. **Add four years.** Decide whether to arrive now or take another term. Arrive after your fourth.
-
-**Edge cases**
-* **Skill limits.** Each skill holds **0–30 points**. An incapability bars the tasks it names. If it bars an entire skill, that skill cannot receive points or a Passion. First place each gain in its named skill up to 30. The player distributes blocked or excess points among other usable skills in the same career. Once those are full, put the rest in any usable skill with room. If every usable skill is full, any remaining points expire. Use this order for both training and event awards.
-* A Wild colonist can still become a Starship Engineer. On a first **Sensor Arrays** event, Intellectual is barred. Put its 5 points into Construction, Crafting or Shooting. If all three are at 30, the engineer can put those 5 into Plants and describe tending the ship's grow beds.
-* The two Survival results can pull in opposite directions. Base 10 + red 1 + Dexterity 1 = **12** earns a title and a positive trait. Base 1 + red 10 + Dexterity 0 = **11** gives a Mishap and a negative trait. Both colonists still train.
-
-**Example: First Term**
-Mary chooses **Drifter**. Base **6** + red **8** + Dexterity **0** = **14**. Renn earns the first title, **Vagabond**. Mary puts 5 points each into Social and Plants. Her separate event die shows **10**, the first visit to *Fortune*. Renn gains **Beautiful**. That is her whole event. At **18**, she leaves the freight yards for good.
-
-[Art: spot/ch02_first_term_example_01.png
-Purpose: Show the feel of a career term and survival roll]
-
-![../art/spot/ch02_first_term_example_01.png](../art/spot/ch02_first_term_example_01.png)
-
-### Scars and Addictions
-
-**When it applies**
-When a Term Survival check fails or an Event grants a Scar or Addiction.
-
-**How it works**
-* **Scar**: Mark a **Painful Scar** and apply its effects in [Chapter 6: Colony Management](chapter_06_colony.md).
-* **Addiction**: Take the **Addicted** trait and roll 1d6 for the drug: **1–3 Smokeleaf, 4 Wake-up, 5 Go-Juice, 6 Yayo** ([Chapter 5: Drugs](chapter_05_equipment.md#drugs)). Write it next to Addicted. The same roll names the drug when Table B gives Addicted.
-* **Your supply**: arrive with **3 doses** of your drug in the shared lot (none in Naked Brutality). Buy more from any trader or settlement at the Chapter 5 price. Three days of supported withdrawal clear the dependency.
-
-![The doses in a pack](../art/spot/ch02_addiction_doses_01.png)
-
-**Edge cases**
-* Multiple Scars stack.
-* If an Event grants a prosthetic or bionic, apply its effects from Chapter 5.
-
-**Example: Scar**
-On a failed Survival roll, Viper gains a **Scar**. The group records a Painful Scar and applies the **-1 Mood** effect from Chapter 6.
-
-### Passions
-
-![Burning Passion icon](../art/icons/ch02_burning_passion_01.png)
-
-![Passion flame icon](../art/icons/ch02_passion_flame_01.png)
-
-**When it applies**
-At creation, and when an Event grants a Passion in a skill.
-
-**How it works**
-* **At creation mark two Passions.** Take one from a skill your childhood gave points to, and one from the two skills you trained in your first term. Choosing the same skill twice makes it a **Burning Passion**.
-* A new Passion is Interested. An Event that names a skill already marked makes it a **Burning Passion**.
-* **Passion work.** A day with at least one work period in a Passion skill gives **+1 Mood**, or **+2 Mood** for a Burning Passion. Count only the best one.
-* Passions affect **Session Advancement** (see below).
-
-**Edge cases**
-* A colonist can have several different Passions. A third grant of the same skill changes nothing. Apply any accompanying skill points normally.
-* If the childhood skill is barred by an incapability, choose any usable skill for that Passion.
-* A Passion can stay marked at 30. If an event names a skill barred by an incapability, choose an unmarked, usable skill in that career for the Passion. If none remains, keep just the other effects of the event.
-
-**Example: Passion**
-
-![Viper portrait](../art/portraits/viper.png)
-
-Viper's War Refugee childhood gave Shooting and Medical, so she marks **Medical**. Her first term trains Social and Plants, and she marks **Plants**. Later a Field Medic event names Medical again, so Medical becomes a **Burning Passion**. A day in the infirmary now gives her +2 Mood.
-
-### Career List
-
-#### Space Marine
-- **Titles**: Marine (1) -> Sergeant (2) -> Veteran (3) -> War Hero (4).
-- **Survival**: Vigor (DC 12)
-- **Skills**: Shooting, Melee, Medical, Construction.
-- **Events (1d10)**:
-
-| Roll | Event | Effect |
-| :--- | :--- | :--- |
-| 1 | **Disaster** | (1) Unit wiped out; gain **PTSD** (Trait). (2) Salvage a shotgun from the wreckage. (3) Lose your left eye. (4) Receive a bionic eye and **+5** to each Space Marine skill. |
-| 2-3 | **Live Fire Drills** | (1) **+5** Shooting. (2) Gain a **Shooting Passion**. (3) **+10** Shooting. (4) **+10** Shooting and a Shooting Passion. |
-| 4-5 | **Boarding Action** | (1) **+5** Melee. (2) Gain a **Melee Passion**. (3) **+10** Melee. (4) **+10** Melee and a Melee Passion. |
-| 6-7 | **Field Medic** | (1) **+5** Medical. (2) Gain a **Medical Passion**. (3) **+10** Medical. (4) **+10** Medical and a Medical Passion. |
-| 8-9 | **Combat Engineer** | (1) **+5** Construction. (2) Gain a **Construction Passion**. (3) **+10** Construction. (4) **+10** Construction and a Construction Passion. |
-| 10 | **Legend of the Rim** | (1) Gain **Iron-Willed** (Table A). (2) Lose your left hand. (3) Gain a prosthetic hand. (4) Gain a bionic hand and **+5** to each Space Marine skill. |
-
-#### Planetary Miner
-- **Titles**: Digger (1) -> Blaster (2) -> Foreman (3) -> Deep Driller (4).
-- **Survival**: Vigor (DC 12)
-- **Skills**: Mining, Construction, Melee, Plants.
-- **Events (1d10)**:
-
-| Roll | Event | Effect |
-| :--- | :--- | :--- |
-| 1 | **Mine Collapse** | (1) Trapped for days; gain **Claustrophobia** (Trait). (2) Find a **Steel Pickaxe** (Weapon). (3) Crushed leg (Lose Leg). (4) Gain a **Bionic Leg** and **+5** to each Miner skill. |
-| 2-3 | **Deep Vein** | (1) **+5** Mining. (2) Gain a **Mining Passion**. (3) **+10** Mining. (4) **+10** Mining and a Mining Passion. |
-| 4-5 | **Tunnel Reinforcement** | (1) **+5** Construction. (2) Gain a **Construction Passion**. (3) **+10** Construction. (4) **+10** Construction and a Construction Passion. |
-| 6-7 | **Hydroponics Pilot** | (1) **+5** Plants. (2) Gain a **Plants Passion**. (3) **+10** Plants. (4) **+10** Plants and a Plants Passion. |
-| 8-9 | **Wildlife Lookout** | (1) **+5** Shooting. (2) Gain a **Shooting Passion**. (3) **+10** Shooting. (4) **+10** Shooting and a Shooting Passion. |
-| 10 | **Motherlode** | (1) Gain **Tough** (Trait). (2) Lose your right leg. (3) Gain a **Prosthetic Leg**. (4) Gain a **Bionic Leg** and **+5** to each Miner skill. |
-
-#### Assassin
-- **Titles**: Killer (1) -> Hitman (2) -> Slayer (3) -> Reaper (4).
-- **Survival**: Dexterity (DC 12)
-- **Skills**: Shooting, Melee, Crafting, Social.
-- **Events (1d10)**:
-
-| Roll | Event | Effect |
-| :--- | :--- | :--- |
-| 1 | **Hunted** | (1) Hunters are everywhere; gain **Nervous** (Trait). (2) Keep a **Plasteel Knife** from a target. (3) Lose your left arm escaping a trap. (4) Gain a **Bionic Arm** and **+5** to each Assassin skill. |
-| 2-3 | **Contract** | (1) **+5** Shooting. (2) Gain a **Shooting Passion**. (3) **+10** Shooting. (4) **+10** Shooting and a Shooting Passion. |
-| 4-5 | **Close Work** | (1) **+5** Melee. (2) Gain a **Melee Passion**. (3) **+10** Melee. (4) **+10** Melee and a Melee Passion. |
-| 6-7 | **Black Market Tools** | (1) **+5** Crafting. (2) Gain a **Crafting Passion**. (3) **+10** Crafting. (4) **+10** Crafting and a Crafting Passion. |
-| 8-9 | **Social Integration** | (1) **+5** Social. (2) Gain a **Social Passion**. (3) **+10** Social. (4) **+10** Social and a Social Passion. |
-| 10 | **Legend** | (1) Gain **Bloodlust** (Trait). (2) Lose your right arm in a duel. (3) Gain a **Prosthetic Arm**. (4) Gain a **Bionic Arm** and **+5** to each Assassin skill. |
-
-#### Drifter
-- **Titles**: Vagabond (1) -> Wanderer (2) -> Traveler (3) -> Cosmopolitan (4).
-- **Survival**: Dexterity (DC 12)
-- **Skills**: Social, Melee, Plants, Construction.
-- **Events (1d10)**:
-
-| Roll | Event | Effect |
-| :--- | :--- | :--- |
-| 1 | **Mugged** | (1) Beaten badly; gain **Wimp** (Trait). (2) Keep a **Shiv** used for defense. (3) Lose your left eye in a brawl. (4) Gain a **Bionic Eye** and **+5** to each Drifter skill. |
-| 2-3 | **Scavenged Tools** | (1) **+5** Construction. (2) Gain a **Construction Passion**. (3) **+10** Construction. (4) **+10** Construction and a Construction Passion. |
-| 4-5 | **Farmhand for Hire** | (1) **+5** Plants. (2) Gain a **Plants Passion**. (3) **+10** Plants. (4) **+10** Plants and a Plants Passion. |
-| 6-7 | **Streetwise** | (1) **+5** Social. (2) Gain a **Social Passion**. (3) **+10** Social. (4) **+10** Social and a Social Passion. |
-| 8-9 | **Bar Brawls** | (1) **+5** Melee. (2) Gain a **Melee Passion**. (3) **+10** Melee. (4) **+10** Melee and a Melee Passion. |
-| 10 | **Fortune** | (1) Gain **Beautiful** (Trait) after a makeover. (2) Lose your right eye to infection. (3) Gain a **Prosthetic Eye**. (4) Gain a **Bionic Eye** and **+5** to each Drifter skill. |
-
-#### Glitterworld Surgeon
-- **Titles**: Intern (1) -> Resident (2) -> Specialist (3) -> Head Surgeon (4).
-- **Survival**: Mind (DC 12)
-- **Skills**: Medical, Intellectual, Social, Crafting.
-- **Events (1d10)**:
-
-| Roll | Event | Effect |
-| :--- | :--- | :--- |
-| 1 | **Malpractice** | (1) Patient died; gain **Exiled** (Trait). (2) Steal a **Medkit** before fleeing. (3) Lose your left hand in a punishment ritual. (4) Gain a **Bionic Hand** and **+5** to each Surgeon skill. |
-| 2-3 | **Emergency Rotation** | (1) **+5** Medical. (2) Gain a **Medical Passion**. (3) **+10** Medical. (4) **+10** Medical and a Medical Passion. |
-| 4-5 | **Research Sabbatical** | (1) **+5** Intellectual. (2) Gain an **Intellectual Passion**. (3) **+10** Intellectual. (4) **+10** Intellectual and an Intellectual Passion. |
-| 6-7 | **Bedside Diplomacy** | (1) **+5** Social. (2) Gain a **Social Passion**. (3) **+10** Social. (4) **+10** Social and a Social Passion. |
-| 8-9 | **Prototype Implants** | (1) **+5** Crafting. (2) Gain a **Crafting Passion**. (3) **+10** Crafting. (4) **+10** Crafting and a Crafting Passion. |
-| 10 | **Breakthrough** | (1) Gain **Prostophile** (Trait). (2) Lose your right hand to experiment. (3) Gain a **Prosthetic Hand**. (4) Gain a **Bionic Hand** and **+5** to each Surgeon skill. |
-
-#### Starship Engineer
-- **Titles**: Greasemonkey (1) -> Tech (2) -> Chief Engineer (3) -> Shipwright (4).
-- **Survival**: Mind (DC 12)
-- **Skills**: Construction, Intellectual, Crafting, Shooting.
-- **Events (1d10)**:
-
-| Roll | Event | Effect |
-| :--- | :--- | :--- |
-| 1 | **Reactor Leak** | (1) Radiation burns; gain **Sickly** (Trait). (2) Salvage a box of **Components**. (3) Lose your left hand to plasma burn. (4) Gain a **Bionic Hand** and **+5** to each Engineer skill. |
-| 2-3 | **Jury-Rigging** | (1) **+5** Construction. (2) Gain a **Construction Passion**. (3) **+10** Construction. (4) **+10** Construction and a Construction Passion. |
-| 4-5 | **Sensor Arrays** | (1) **+5** Intellectual. (2) Gain an **Intellectual Passion**. (3) **+10** Intellectual. (4) **+10** Intellectual and an Intellectual Passion. |
-| 6-7 | **Fabrication** | (1) **+5** Crafting. (2) Gain a **Crafting Passion**. (3) **+10** Crafting. (4) **+10** Crafting and a Crafting Passion. |
-| 8-9 | **Turret Calibration** | (1) **+5** Shooting. (2) Gain a **Shooting Passion**. (3) **+10** Shooting. (4) **+10** Shooting and a Shooting Passion. |
-| 10 | **Archeotech Discovery** | (1) Gain **Transhumanist** (Trait). (2) Lose your right hand to a security bot. (3) Gain a **Prosthetic Hand**. (4) Gain a **Bionic Hand** and **+5** to each Engineer skill. |
-
-#### Diplomat
-- **Titles**: Envoy (1) -> Consul (2) -> Ambassador (3) -> High Chancellor (4).
-- **Survival**: Spirit (DC 12)
-- **Skills**: Social, Intellectual, Melee, Artistic.
-- **Events (1d10)**:
-
-| Roll | Event | Effect |
-| :--- | :--- | :--- |
-| 1 | **International Scandal** | (1) Disgraced; gain **Staggeringly Ugly** (Trait - Reputation). (2) Keep a **Fine Suit** from your old life. (3) Lose your jaw/tongue (cannot speak). (4) Gain a **Bionic Jaw** and **+5** to each Diplomat skill. |
-| 2-3 | **Treaty Negotiation** | (1) **+5** Social. (2) Gain a **Social Passion**. (3) **+10** Social. (4) **+10** Social and a Social Passion. |
-| 4-5 | **Legal Studies** | (1) **+5** Intellectual. (2) Gain an **Intellectual Passion**. (3) **+10** Intellectual. (4) **+10** Intellectual and an Intellectual Passion. |
-| 6-7 | **Honor Duels** | (1) **+5** Melee. (2) Gain a **Melee Passion**. (3) **+10** Melee. (4) **+10** Melee and a Melee Passion. |
-| 8-9 | **Cultural Exchange** | (1) **+5** Artistic. (2) Gain an **Artistic Passion**. (3) **+10** Artistic. (4) **+10** Artistic and an Artistic Passion. |
-| 10 | **Peacebringer** | (1) Gain **Kind** (Trait). (2) Lose your jaw to an assassin. (3) Gain a **Denture** (Prosthetic). (4) Gain a **Bionic Jaw** and **+5** to each Diplomat skill. |
-
-#### Tribal Elder
-- **Titles**: Gatherer (1) -> Healer (2) -> Shaman (3) -> High Chieftain (4).
-- **Survival**: Spirit (DC 12)
-- **Skills**: Medical, Animals, Plants, Social.
-- **Events (1d10)**:
-
-| Roll | Event | Effect |
-| :--- | :--- | :--- |
-| 1 | **Raid** | (1) Tribe wiped out; gain **Depressive** (Trait). (2) Save a pouch of **Herbal Medicine**. (3) Lose your left leg fleeing. (4) Gain a **Bionic Leg** (Archeotech gift) and **+5** to each Elder skill. |
-| 2-3 | **Herbalism** | (1) **+5** Medical. (2) Gain a **Medical Passion**. (3) **+10** Medical. (4) **+10** Medical and a Medical Passion. |
-| 4-5 | **Beast Taming** | (1) **+5** Animals. (2) Gain an **Animals Passion**. (3) **+10** Animals. (4) **+10** Animals and an Animals Passion. |
-| 6-7 | **Sacred Groves** | (1) **+5** Plants. (2) Gain a **Plants Passion**. (3) **+10** Plants. (4) **+10** Plants and a Plants Passion. |
-| 8-9 | **Council Meetings** | (1) **+5** Social. (2) Gain a **Social Passion**. (3) **+10** Social. (4) **+10** Social and a Social Passion. |
-| 10 | **Spirit Vision** | (1) Gain **Psychic Sensitive** (Neutral/Mixed trait). (2) Lose your right leg to a spirit beast. (3) Gain a **Peg Leg**. (4) Gain a **Bionic Leg** (Archeotech gift) and **+5** to each Elder skill. |
-
----
-
 ### Incapable work
 
-Roll 1d6 when you take your childhood, then once when you enter your first career. On a 6 mark the listed group. Duplicate groups count once. These are the two rolls for your whole lifepath. Mark them before allocating that backstory’s points. Move earlier points in newly barred skills to usable career skills, then to other usable skills with room.
+Use the first table to see what each group bars and the second to find the group for your background. Roll 1d6 for childhood and once more for your first career, each time before allocating its points. On a 6, mark the listed group. A duplicate counts once. Those are the only two rolls, however many careers you enter.
+
+If your first career bars a skill that already holds points, move those points to usable career skills with room. When those fill, put the remainder in other usable skills.
 
 | Group | Barred work |
 | --- | --- |
@@ -366,19 +132,215 @@ Roll 1d6 when you take your childhood, then once when you enter your first caree
 
 Barred skills stay at 0. A character can still contribute with a different legal action. A Violent incapability bars attacking, while carrying a wounded friend to cover is legal. As a group variant, replace both rolls with the option to choose one tag and gain 1 Inspiration. Renn and Brin each rolled 2 and 3 and received no tag.
 
+## Step 3: Adulthood (Terms)
+
+1. Take **1–4 Terms**, each lasting **4 years**.
+2. Start at age **14**. Add **4 years** for each completed term. One term brings you to 18 and four terms bring you to 30.
+3. For each term, use the sequence below. Keep the base and red dice for Survival, then roll a fresh d10 for the career event.
+
+### Term Sequence
+
+1. **Choose a career.** For your first career, roll the second and final incapability d6 before assigning points. In later terms you may stay in the same career or change. Keep each career’s titles and event visits on its own line.
+2. **Roll Survival once.** Roll the Base Die and red Story Die. Add both faces and the career's listed Attribute. Use just these dice and the Attribute.
+3. **Read both results below.** The total decides your promotion or hardship. The red face can also give you a trait. These are the only Story Die effects during Term Survival.
+
+| Read | Result | Write on the sheet |
+| --- | --- | --- |
+| Total of 12 or more | Promotion | Take the next title in this career, starting with its first. |
+| Total of 11 or less | Hard years | Keep your titles and roll 1d6 on the Mishap table. |
+| Red Story Die shows 1 | Twist | Also roll one positive trait on Table A. |
+| Red Story Die shows 10 | Complication | Also roll one negative trait on Table B. |
+| Red Story Die shows 2–9 | Ordinary term | The total settles Survival. |
+
+| Mishap d6 | Apply after reading the red die |
+| ---: | --- |
+| 1 | Discharged. Finish training and ageing for this term. Skip its event and end your career here. Continue with personality and arrival. |
+| 2 | Injury. Roll on Chapter 4’s Major Injuries. Record a healed wound with any lasting consequences. |
+| 3–4 | Take one Painful Scar. |
+| 5–6 | Roll the red die again. On 6–10 take Addicted and roll its drug (below). On 1–5, or if Addicted conflicts or duplicates, take a Painful Scar. |
+
+4. **Gain skills.** Choose two different skills on the career list. Add **5 points to each**. You earn both gains even when you miss DC 12. In your first term, mark one of the skills you trained as your second Passion. If it already has your childhood mark, make it Burning. If fewer than two are available, allocate the remaining points using the skill limits below.
+5. **Roll a separate event d10.** Find its row in this career's table. Mark one visit to that row and apply only the effect in that visit's column. A 2 and a 3 visit the same 2–3 row. Leaving and returning to a career preserves your tally. The event die can grant the trait named in a row. Only the red Survival die triggers a critical.
+6. **Age.** At the end of terms three and four, remove 5 points from skills of your choice, stopping at zero. Great Memory cancels this loss. **Add four years.** Decide whether to arrive now or take another term. Arrive after your fourth.
+
+**Edge cases**
+* **Skill limits.** Each skill holds **0–30 points**. An incapability bars the tasks it names. If it bars an entire skill, that skill cannot receive points or a Passion. First place each gain in its named skill up to 30. The player distributes blocked or excess points among other usable skills in the same career. Once those are full, put the rest in any usable skill with room. If every usable skill is full, any remaining points expire. Use this order for both training and event awards.
+* A Wild colonist can still become a Starship Engineer. On a first **Sensor Arrays** event, Intellectual is barred. Put its 5 points into Construction, Crafting or Shooting. If all three are at 30, the engineer can put those 5 into Plants and describe tending the ship's grow beds.
+* The two Survival results can pull in opposite directions. Base 10 + red 1 + Dexterity 1 = **12** earns a title and a positive trait. Base 1 + red 10 + Dexterity 0 = **11** gives a Mishap and a negative trait. Both colonists still train.
+
+**Example: First Term**
+Mary chooses **Drifter**. Base **6** + red **8** + Dexterity **0** = **14**. Renn earns the first title, **Vagabond**. Mary puts 5 points each into Social and Plants. Her separate event die shows **10**, the first visit to *Fortune*. Renn gains **Beautiful**. The 10 was on the event die, so Mary records Beautiful and moves on. At **18**, she leaves the freight yards for good.
+
+[Art: spot/ch02_first_term_example_01.png
+Purpose: Show the feel of a career term and survival roll]
+
+![../art/spot/ch02_first_term_example_01.png](../art/spot/ch02_first_term_example_01.png)
+
+### Scars and Addictions
+
+* **Scar**: Mark a **Painful Scar** and apply its effects in [Chapter 6: Colony Management](chapter_06_colony.md).
+* **Addiction**: Take the **Addicted** trait and roll 1d6 for the drug: **1–3 Smokeleaf, 4 Wake-up, 5 Go-Juice, 6 Yayo** ([Chapter 5: Drugs](chapter_05_equipment.md#drugs)). Write it next to Addicted. The same roll names the drug when Table B gives Addicted.
+* **Your supply**: arrive with **3 doses** of your drug in the shared lot (none in Naked Brutality). Buy more from any trader or settlement at the Chapter 5 price. Three days of supported withdrawal clear the dependency.
+
+![The doses in a pack](../art/spot/ch02_addiction_doses_01.png)
+
+**Edge cases**
+* Multiple Scars stack.
+* If an Event grants a prosthetic or bionic, apply its effects from Chapter 5.
+
+**Example: Scar**
+Viper misses DC 12 on Term Survival and rolls a **3** for her Mishap. She writes **Painful Scar** on her sheet and subtracts 1 Mood.
+
+### Passions
+
+![Burning Passion icon](../art/icons/ch02_burning_passion_01.png)
+
+![Passion flame icon](../art/icons/ch02_passion_flame_01.png)
+
+* **At creation mark two Passions.** Take one from a skill your childhood gave points to, and one from the two skills you trained in your first term. Choosing the same skill twice makes it a **Burning Passion**.
+* A new Passion is Interested. An Event that names a skill already marked makes it a **Burning Passion**.
+* **Passion work.** A day with at least one work period in a Passion skill gives **+1 Mood**, or **+2 Mood** for a Burning Passion. Count only the best one.
+* Passions affect **Session Advancement** (see below).
+
+* A colonist can have several different Passions. A third grant of the same skill changes nothing. Apply any accompanying skill points normally.
+* If the childhood skill is barred by an incapability, choose any usable skill for that Passion.
+* A Passion can stay marked at 30. If an event names a skill barred by an incapability, choose an unmarked, usable skill in that career for the Passion. If none remains, keep just the other effects of the event.
+
+![Viper portrait](../art/portraits/viper.png)
+
+**Example: Passion**
+Viper's War Refugee childhood gave Shooting and Medical, so she marks **Medical**. Her first term trains Social and Plants, and she marks **Plants**. Later a Field Medic event names Medical again, so Medical becomes a **Burning Passion**. A day in the infirmary now gives her +2 Mood.
+
+### Career List
+
+Choose a career for this term. Its Survival Attribute is the one you add to the two dice. Read titles from left to right each time you earn a promotion in that career.
+
+For an event, find the row matching the separate event d10 and read one visit column. The first time a Drifter rolls either 2 or 3, read **First visit** for *Scavenged Tools*. The next time that same Drifter rolls either face, read **Second visit**. A change of career pauses the tally until you return.
+
+#### Space Marine
+- **Titles**: Marine (1) → Sergeant (2) → Veteran (3) → War Hero (4).
+- **Survival**: Vigor (DC 12)
+- **Skills**: Shooting, Melee, Medical, Construction.
+
+| d10 | Event | First visit | Second visit | Third visit | Fourth visit |
+| ---: | --- | --- | --- | --- | --- |
+| 1 | **Disaster** | Unit wiped out; gain **PTSD** (Trait). | Salvage a shotgun from the wreckage. | Lose your left eye. | Receive a bionic eye and **+5** to each Space Marine skill. |
+| 2-3 | **Live Fire Drills** | **+5** Shooting. | Gain a **Shooting Passion**. | **+10** Shooting. | **+10** Shooting and a Shooting Passion. |
+| 4-5 | **Boarding Action** | **+5** Melee. | Gain a **Melee Passion**. | **+10** Melee. | **+10** Melee and a Melee Passion. |
+| 6-7 | **Field Medic** | **+5** Medical. | Gain a **Medical Passion**. | **+10** Medical. | **+10** Medical and a Medical Passion. |
+| 8-9 | **Combat Engineer** | **+5** Construction. | Gain a **Construction Passion**. | **+10** Construction. | **+10** Construction and a Construction Passion. |
+| 10 | **Legend of the Rim** | Gain **Iron-Willed** (Table A). | Lose your left hand. | Gain a prosthetic hand. | Gain a bionic hand and **+5** to each Space Marine skill. |
+
+#### Planetary Miner
+- **Titles**: Digger (1) → Blaster (2) → Foreman (3) → Deep Driller (4).
+- **Survival**: Vigor (DC 12)
+- **Skills**: Mining, Construction, Melee, Plants.
+
+| d10 | Event | First visit | Second visit | Third visit | Fourth visit |
+| ---: | --- | --- | --- | --- | --- |
+| 1 | **Mine Collapse** | Trapped for days; gain **Claustrophobia** (Trait). | Find a **Steel Pickaxe** (Weapon). | Crushed leg (Lose Leg). | Gain a **Bionic Leg** and **+5** to each Miner skill. |
+| 2-3 | **Deep Vein** | **+5** Mining. | Gain a **Mining Passion**. | **+10** Mining. | **+10** Mining and a Mining Passion. |
+| 4-5 | **Tunnel Reinforcement** | **+5** Construction. | Gain a **Construction Passion**. | **+10** Construction. | **+10** Construction and a Construction Passion. |
+| 6-7 | **Hydroponics Pilot** | **+5** Plants. | Gain a **Plants Passion**. | **+10** Plants. | **+10** Plants and a Plants Passion. |
+| 8-9 | **Wildlife Lookout** | **+5** Shooting. | Gain a **Shooting Passion**. | **+10** Shooting. | **+10** Shooting and a Shooting Passion. |
+| 10 | **Motherlode** | Gain **Tough** (Trait). | Lose your right leg. | Gain a **Prosthetic Leg**. | Gain a **Bionic Leg** and **+5** to each Miner skill. |
+
+#### Assassin
+- **Titles**: Killer (1) → Hitman (2) → Slayer (3) → Reaper (4).
+- **Survival**: Dexterity (DC 12)
+- **Skills**: Shooting, Melee, Crafting, Social.
+
+| d10 | Event | First visit | Second visit | Third visit | Fourth visit |
+| ---: | --- | --- | --- | --- | --- |
+| 1 | **Hunted** | Hunters are everywhere; gain **Nervous** (Trait). | Keep a **Plasteel Knife** from a target. | Lose your left arm escaping a trap. | Gain a **Bionic Arm** and **+5** to each Assassin skill. |
+| 2-3 | **Contract** | **+5** Shooting. | Gain a **Shooting Passion**. | **+10** Shooting. | **+10** Shooting and a Shooting Passion. |
+| 4-5 | **Close Work** | **+5** Melee. | Gain a **Melee Passion**. | **+10** Melee. | **+10** Melee and a Melee Passion. |
+| 6-7 | **Black Market Tools** | **+5** Crafting. | Gain a **Crafting Passion**. | **+10** Crafting. | **+10** Crafting and a Crafting Passion. |
+| 8-9 | **Social Integration** | **+5** Social. | Gain a **Social Passion**. | **+10** Social. | **+10** Social and a Social Passion. |
+| 10 | **Legend** | Gain **Bloodlust** (Trait). | Lose your right arm in a duel. | Gain a **Prosthetic Arm**. | Gain a **Bionic Arm** and **+5** to each Assassin skill. |
+
+#### Drifter
+- **Titles**: Vagabond (1) → Wanderer (2) → Traveler (3) → Cosmopolitan (4).
+- **Survival**: Dexterity (DC 12)
+- **Skills**: Social, Melee, Plants, Construction.
+
+| d10 | Event | First visit | Second visit | Third visit | Fourth visit |
+| ---: | --- | --- | --- | --- | --- |
+| 1 | **Mugged** | Beaten badly; gain **Wimp** (Trait). | Keep a **Shiv** used for defense. | Lose your left eye in a brawl. | Gain a **Bionic Eye** and **+5** to each Drifter skill. |
+| 2-3 | **Scavenged Tools** | **+5** Construction. | Gain a **Construction Passion**. | **+10** Construction. | **+10** Construction and a Construction Passion. |
+| 4-5 | **Farmhand for Hire** | **+5** Plants. | Gain a **Plants Passion**. | **+10** Plants. | **+10** Plants and a Plants Passion. |
+| 6-7 | **Streetwise** | **+5** Social. | Gain a **Social Passion**. | **+10** Social. | **+10** Social and a Social Passion. |
+| 8-9 | **Bar Brawls** | **+5** Melee. | Gain a **Melee Passion**. | **+10** Melee. | **+10** Melee and a Melee Passion. |
+| 10 | **Fortune** | Gain **Beautiful** (Trait) after a makeover. | Lose your right eye to infection. | Gain a **Prosthetic Eye**. | Gain a **Bionic Eye** and **+5** to each Drifter skill. |
+
+#### Glitterworld Surgeon
+- **Titles**: Intern (1) → Resident (2) → Specialist (3) → Head Surgeon (4).
+- **Survival**: Mind (DC 12)
+- **Skills**: Medical, Intellectual, Social, Crafting.
+
+| d10 | Event | First visit | Second visit | Third visit | Fourth visit |
+| ---: | --- | --- | --- | --- | --- |
+| 1 | **Malpractice** | Patient died; gain **Exiled** (Trait). | Steal a **Medkit** before fleeing. | Lose your left hand in a punishment ritual. | Gain a **Bionic Hand** and **+5** to each Surgeon skill. |
+| 2-3 | **Emergency Rotation** | **+5** Medical. | Gain a **Medical Passion**. | **+10** Medical. | **+10** Medical and a Medical Passion. |
+| 4-5 | **Research Sabbatical** | **+5** Intellectual. | Gain an **Intellectual Passion**. | **+10** Intellectual. | **+10** Intellectual and an Intellectual Passion. |
+| 6-7 | **Bedside Diplomacy** | **+5** Social. | Gain a **Social Passion**. | **+10** Social. | **+10** Social and a Social Passion. |
+| 8-9 | **Prototype Implants** | **+5** Crafting. | Gain a **Crafting Passion**. | **+10** Crafting. | **+10** Crafting and a Crafting Passion. |
+| 10 | **Breakthrough** | Gain **Prostophile** (Trait). | Lose your right hand to experiment. | Gain a **Prosthetic Hand**. | Gain a **Bionic Hand** and **+5** to each Surgeon skill. |
+
+#### Starship Engineer
+- **Titles**: Greasemonkey (1) → Tech (2) → Chief Engineer (3) → Shipwright (4).
+- **Survival**: Mind (DC 12)
+- **Skills**: Construction, Intellectual, Crafting, Shooting.
+
+| d10 | Event | First visit | Second visit | Third visit | Fourth visit |
+| ---: | --- | --- | --- | --- | --- |
+| 1 | **Reactor Leak** | Radiation burns; gain **Sickly** (Trait). | Salvage a box of **Components**. | Lose your left hand to plasma burn. | Gain a **Bionic Hand** and **+5** to each Engineer skill. |
+| 2-3 | **Jury-Rigging** | **+5** Construction. | Gain a **Construction Passion**. | **+10** Construction. | **+10** Construction and a Construction Passion. |
+| 4-5 | **Sensor Arrays** | **+5** Intellectual. | Gain an **Intellectual Passion**. | **+10** Intellectual. | **+10** Intellectual and an Intellectual Passion. |
+| 6-7 | **Fabrication** | **+5** Crafting. | Gain a **Crafting Passion**. | **+10** Crafting. | **+10** Crafting and a Crafting Passion. |
+| 8-9 | **Turret Calibration** | **+5** Shooting. | Gain a **Shooting Passion**. | **+10** Shooting. | **+10** Shooting and a Shooting Passion. |
+| 10 | **Archeotech Discovery** | Gain **Transhumanist** (Trait). | Lose your right hand to a security bot. | Gain a **Prosthetic Hand**. | Gain a **Bionic Hand** and **+5** to each Engineer skill. |
+
+#### Diplomat
+- **Titles**: Envoy (1) → Consul (2) → Ambassador (3) → High Chancellor (4).
+- **Survival**: Spirit (DC 12)
+- **Skills**: Social, Intellectual, Melee, Artistic.
+
+| d10 | Event | First visit | Second visit | Third visit | Fourth visit |
+| ---: | --- | --- | --- | --- | --- |
+| 1 | **International Scandal** | Disgraced; gain **Staggeringly Ugly** (Trait - Reputation). | Keep a **Fine Suit** from your old life. | Lose your jaw/tongue (cannot speak). | Gain a **Bionic Jaw** and **+5** to each Diplomat skill. |
+| 2-3 | **Treaty Negotiation** | **+5** Social. | Gain a **Social Passion**. | **+10** Social. | **+10** Social and a Social Passion. |
+| 4-5 | **Legal Studies** | **+5** Intellectual. | Gain an **Intellectual Passion**. | **+10** Intellectual. | **+10** Intellectual and an Intellectual Passion. |
+| 6-7 | **Honor Duels** | **+5** Melee. | Gain a **Melee Passion**. | **+10** Melee. | **+10** Melee and a Melee Passion. |
+| 8-9 | **Cultural Exchange** | **+5** Artistic. | Gain an **Artistic Passion**. | **+10** Artistic. | **+10** Artistic and an Artistic Passion. |
+| 10 | **Peacebringer** | Gain **Kind** (Trait). | Lose your jaw to an assassin. | Gain a **Denture** (Prosthetic). | Gain a **Bionic Jaw** and **+5** to each Diplomat skill. |
+
+#### Tribal Elder
+- **Titles**: Gatherer (1) → Healer (2) → Shaman (3) → High Chieftain (4).
+- **Survival**: Spirit (DC 12)
+- **Skills**: Medical, Animals, Plants, Social.
+
+| d10 | Event | First visit | Second visit | Third visit | Fourth visit |
+| ---: | --- | --- | --- | --- | --- |
+| 1 | **Raid** | Tribe wiped out; gain **Depressive** (Trait). | Save a pouch of **Herbal Medicine**. | Lose your left leg fleeing. | Gain a **Bionic Leg** (Archeotech gift) and **+5** to each Elder skill. |
+| 2-3 | **Herbalism** | **+5** Medical. | Gain a **Medical Passion**. | **+10** Medical. | **+10** Medical and a Medical Passion. |
+| 4-5 | **Beast Taming** | **+5** Animals. | Gain an **Animals Passion**. | **+10** Animals. | **+10** Animals and an Animals Passion. |
+| 6-7 | **Sacred Groves** | **+5** Plants. | Gain a **Plants Passion**. | **+10** Plants. | **+10** Plants and a Plants Passion. |
+| 8-9 | **Council Meetings** | **+5** Social. | Gain a **Social Passion**. | **+10** Social. | **+10** Social and a Social Passion. |
+| 10 | **Spirit Vision** | Gain **Psychic Sensitive** (Neutral/Mixed trait). | Lose your right leg to a spirit beast. | Gain a **Peg Leg**. | Gain a **Bionic Leg** (Archeotech gift) and **+5** to each Elder skill. |
+
+---
+
 ## Step 4: Personality
 
 ![Trait card strip](../art/flavour/ch02_trait_cards_01.png)
 
-**When it applies**
-After completing all Terms.
+Once the last term ends, give your colonist the two traits below.
 
-**How it works**
 1. Roll **1d100** on **Table A (Positive Traits)**.
 2. Roll **1d100** on **Table B (Negative Traits)**.
 3. Gain both traits.
 
-**Edge cases**
 * **Random traits.** Apply these rules to Personality and both term criticals. Read percentile 00 as 100. Reroll a duplicate or conflicting result on the same table. On Player's Choice, pick a legal entry. If none remains, skip that draw.
 * **Named traits.** Childhoods and events grant the named trait once. If it duplicates or conflicts with an earlier trait, keep the earlier trait and apply the rest of the event. A job, scar or event still happened, even if its trait is already on the sheet.
 * **Conflicts.** Use the groups below. Other differently named traits may coexist, even when their effects pull in different directions. A Kind colonist can have an Annoying Voice.
@@ -424,7 +386,7 @@ Mary rolls **1d100** and gets **15** for a Positive Trait (**Fast Learner**) and
 | 81-84 | **Steadfast** | Your **Mental Break Threshold** is increased by **1**. |
 | 85-88 | **Super-Immune** | One Edge on disease Chain checks. |
 | 89-92 | **Too Smart** | Gain two extra skill points at session end, subject to the ordinary 30-point cap. Reduce your threshold by 1. |
-| 93-96 | **Tough** | Reduce all incoming HP damage by **1** (Minimum 0). |
+| 93-96 | **Tough** | Reduce incoming damage by **1**, to a minimum of 0, before applying the minimum for a solid or critical hit. |
 | 97-00 | **Player's Choice** | Pick any Positive Trait from the list. |
 
 ### Table B: Negative Traits (d100)
@@ -464,10 +426,6 @@ Mary rolls **1d100** and gets **15** for a Positive Trait (**Fast Learner**) and
 
 ### Mental Break Threshold
 
-**When it applies**
-When your Stress increases during play.
-
-**How it works**
 * **Default Threshold**: **6 Stress** before the [Mood shift](chapter_04_combat_and_survival.md#mood-and-stress) and trait modifiers.
 * If your **current Stress** is **equal to or higher** than your threshold at the end of a scene where Stress increased, make a **Panic Check**.
 * Traits in Tables A and B can increase or decrease the threshold.
@@ -482,16 +440,12 @@ Purpose: Visual gauge for the default stress threshold and trigger]
 * This threshold does not replace other Panic Check triggers (such as a Push).
 
 **Example: Mental Break Threshold**
-Viper gains **+1 Stress** from witnessing a death, bringing her to **6 Stress** before the [Mood shift](chapter_04_combat_and_survival.md#mood-and-stress) and trait modifiers. At the end of the scene she makes a **Panic Check** because she is at the threshold.
+At neutral Mood and with no threshold-changing trait, Viper has a threshold of **6**. She witnesses a stranger’s death and gains **1 Stress**, bringing her from 5 to 6. If she still has 6 at scene end, she makes a **Panic Check**.
 
 ---
 
 ## Trait Notes
 
-**When it applies**
-When a career event or trait uses one of these terms.
-
-**How it works**
 * **Social Fight**: A brief verbal clash. Both participants gain **+1 Stress**. If it happens in a group scene, the Storyteller may apply **-1 Mood** to the room for the scene.
 * **Bonded**: A Storyteller-assigned relationship tag (often with an animal). It only matters when another rule calls it out (see [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md)).
 * **Take Aim.** Spend 1 AP on [Aim](chapter_04_combat_and_survival.md#action-points-ap). A Careful Shooter chooses either the usual Augmented roll or two sources of Edge on their next shot. Choose before rolling and use one benefit. In a clear shot with no other modifiers, the two Edges raise a total of 11 from Struggle to Success.
@@ -499,24 +453,17 @@ When a career event or trait uses one of these terms.
 * **Exiled.** Name the settlement that expelled you. Take one Bane on Social checks with its officials when they recognise you.
 * **Transhumanist.** Use the Prostophile effects in Table A. Count these names as the same trait when checking for duplicates.
 
-**Edge cases**
 * If your table is not tracking Mood, ignore the Mood penalty on Social Fights.
-
-**Example: Social Fight**
 
 ![Vale portrait](../art/portraits/vale.png)
 
+**Example: Social Fight**
 Vale has Abrasive. Her Social total of 11 secures a bunk in return for unloading the caravan. She lets the argument run. Vale and the courier each gain 1 Stress from their Social Fight.
 
 ## Step 5: Other Traits (Neutral/Mixed)
 
-**When it applies**
-After rolling Personality traits.
-
-**How it works**
 * With Storyteller approval, replace **one** randomly rolled trait (from Personality or a term critical) with a trait from this list. Check the replacement against the traits you keep.
 
-**Edge cases**
 * Trait effects that mention Stress or Mental Breaks use [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md).
 
 **Neutral/Mixed Traits**
@@ -540,10 +487,8 @@ Mary rolls **Gourmand** but swaps it for **Night Owl** with Storyteller approval
 
 ## Step 6: Arrival Scenario
 
-**When it applies**
-After all Colonists are created. The group chooses one scenario.
+Once everyone has a colonist, choose together how the group arrived.
 
-**How it works**
 Choose one Arrival Scenario. Write its Tech Level and **one shared lot** of starting equipment on the colony sheet, then divide that gear among the survivors. Personal items earned in events come with their owner. In Naked Brutality, leave loose gear behind. Scars and installed replacements come with you in every scenario.
 
 | Scenario | Tech Level | Starting Equipment |
@@ -555,6 +500,8 @@ Choose one Arrival Scenario. Write its Tech Level and **one shared lot** of star
 
 [Art: spot/ch02_arrival_scenarios_01.png
 Purpose: Make the scenario choice feel tangible]
+
+![Colonists consider their four arrival scenarios](../art/spot/ch02_arrival_scenarios_01.png)
 
 **Edge cases**
 * Scenario play guidance appears in [Chapter 8: The Storyteller](chapter_08_storyteller.md).
@@ -570,13 +517,13 @@ Offer the players a job they can start as soon as they arrive. Each of these ope
 | Lost Tribe | The pemmican will keep. A seam of loose ore shows through the bank where the tribe sets down its packs. | Send one colonist to gather surface ore (Vigor + Mining). Add 1 Ore on a Struggle, 2 Ore on a Success, or 3 Ore and 1 Component on a Triumph. The others can each choose their own job. |
 | Naked Brutality | You wake beside a patch of ripe berries. By sundown you'll need two meals. | Gather by hand (Mind + Plants). Use the Farming yields for that period. With 2 Food, you can cook in camp (Dexterity + Cooking) next period. With only 1 Food, gather again before cooking. |
 
-**Renn at touchdown.** Age **18**, Drifter **Vagabond**, **13/13 HP**, **0 XP**. Shooting 10, Medical 10, Social 5, Plants 5. All other skills are 0. Her traits are Pessimist, Beautiful, Fast Learner and Night Owl. Her Passions are Medical (childhood) and Plants (first term). She has no scar. From the Crashlanded lot she takes one Medkit. The other two Medkits, three weapons, vest and 30 Packaged Meals are available to her crewmates. Renn spends the morning with the pilot. Base 6 + red 5 + Mind 2 + Medical 1 = **14**. She tends both wounds.
+**Renn at touchdown.** Age **18**, Drifter **Vagabond**, **13/13 HP**, **0 XP**. Shooting 10, Medical 10, Social 5, Plants 5. All other skills are 0. Her traits are Pessimist, Beautiful, Fast Learner and Night Owl. Her Passions are Medical (childhood) and Plants (first term). She has no scar. From the Crashlanded lot she takes one Medkit. The other two Medkits, three weapons, vest and 30 Packaged Meals are available to her crewmates. The pilot needs help before the camp can move. Renn spends the morning tending the wounds. Base 6 + red 5 + Mind 2 + Medical 1 = **14**. She tends both wounds.
 
 ### Four terms and an empty landing site
 
 ![Brin portrait](../art/portraits/brin.png)
 
-Brin rolls childhood **8**, Industrial Orphan. They assign Vigor +2, Dexterity +1, Mind 0 and Spirit −1. They start with Construction 10, Crafting 10 and Industrious. Brin stays a Drifter for all four terms. Read down the table to follow the same *Scavenged Tools* row from its first visit to its fourth.
+Brin rolls childhood **8**, Industrial Orphan. They assign Vigor +2, Dexterity +1, Mind 0 and Spirit −1. They start with Construction 10, Crafting 10 and Industrious. Brin stays a Drifter for all four terms. Read down the table to see why two different die faces can train the same skill. Both 2 and 3 land on *Scavenged Tools*. Each return to that row picks up where Brin left off.
 
 | Age after term | Survival (Base + red + Dex) | Two training gains | Separate event die and result |
 | --- | --- | --- | --- |
@@ -591,7 +538,7 @@ On a temperate Naked Brutality start, Brin picks berries in the morning. Base 6 
 
 ## Session Advancement
 
-At the end of a play session, name a skill you used or practised and say when. A check or a scene of deliberate training counts, including an attempt that went badly.
+At session end, look back over the jobs your colonist actually did. Name each skill you want to improve and the moment you used or practised it. A check or a scene of deliberate training counts, including an attempt that went badly.
 
 1. Bank **3 XP**. Fast Learner adds 1 XP and Slow Learner subtracts 1. Keep unspent XP.
 2. Spend 1 XP per point in a used or practised skill through 30. Once per session, practising a Passion gives one free point in it through 30. Too Smart gives two extra points through 30.

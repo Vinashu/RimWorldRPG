@@ -82,6 +82,13 @@ article:focus, main:focus { outline: 0; }
 .chapter-header.illustrated { min-height: clamp(17rem, 26vw, 21rem); }
 .illustrated .art-opener { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 43%; z-index: -2; }
 .illustrated::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(14,22,19,.95), rgba(14,22,19,.72) 32%, transparent 80%); }
+@media screen {
+    /* The coin exchange and the event token both sit below the characters' faces. */
+    :is(#chapter_05_equipment, #chapter_08_storyteller) .chapter-header.illustrated { aspect-ratio: 1.8; }
+    :is(#chapter_05_equipment, #chapter_08_storyteller) .illustrated::before {
+        background: linear-gradient(36deg, rgba(14,22,19,.97) 3%, rgba(14,22,19,.76) 24%, transparent 60%);
+    }
+}
 .chapter-number { display: block; margin-bottom: .55rem; color: #ffc28e; }
 h1 { max-width: 19ch; margin: 0; font: 700 clamp(2.2rem, 4vw, 3.65rem)/1.04 var(--book); letter-spacing: -.04em; text-wrap: balance; }
 .chapter-body { display: flow-root; max-width: 72ch; margin-inline: auto; overflow-wrap: break-word; }

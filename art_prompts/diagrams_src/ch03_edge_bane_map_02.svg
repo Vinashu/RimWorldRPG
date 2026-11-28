@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2816" height="1536" viewBox="0 0 2816 1536" role="img" aria-labelledby="title desc">
+  <title id="title">How Edge, Bane and tier shifts combine</title>
+  <desc id="desc">Cancel sources first, then use the branch for an ordinary roll or a fixed DC. Augmented and Impaired have their own dice procedure.</desc>
+  <style>
+    text { font: 600 82px "Barlow Condensed", sans-serif; fill: #2a2622; }
+    .head { font-size: 99px; font-weight: 700; }
+    .accent { font-weight: 700; }
+    .light { fill: #fbf8f2; }
+    .join { fill: none; stroke: #766d61; stroke-width: 12; stroke-linejoin: round; }
+  </style>
+  <rect width="2816" height="1536" fill="#f5f0e6"/>
+  <rect x="42" y="42" width="2732" height="1452" rx="32" fill="#fbf8f2" stroke="#cfc5b4" stroke-width="6"/>
+  <path d="M74 42H2742Q2774 42 2774 74V220H42V74Q42 42 74 42Z" fill="#2f3236"/>
+  <text class="head light" x="132" y="164">Cancel in pairs: one Edge cancels one Bane</text>
+  <text x="136" y="332">Edge: +2 to the roll</text>
+  <text x="1435" y="332">Bane: subtract 2 from the total</text>
+  <path d="M135 379H2681" stroke="#cfc5b4" stroke-width="4"/>
+  <text x="136" y="483">No sources left: use the unadjusted roll</text>
+  <text x="136" y="583">One source left: change the total by 2</text>
+  <path class="join" d="M1408 607V645 M867 695V645H2030V695"/>
+  <rect x="106" y="685" width="1486" height="439" rx="23" fill="#e1e8d8" stroke="#829275" stroke-width="5"/>
+  <rect x="1627" y="685" width="1083" height="439" rx="23" fill="#dbe4ec" stroke="#788e9e" stroke-width="5"/>
+  <text class="accent" aria-label="Ordinary roll, two or more left: shift the tier one step"><tspan x="156" y="786">Ordinary roll, two or more left:</tspan> <tspan x="156" y="873">shift the tier one step</tspan></text>
+  <text x="156" y="983">Double Edge: tier up one, at most Triumph</text>
+  <text x="156" y="1081">Double Bane: tier down one, at least Struggle</text>
+  <text class="accent" aria-label="Fixed DC: add or subtract 2 per net source, to a maximum of +4 or −4"><tspan x="1682" y="808">Fixed DC: add or subtract 2</tspan> <tspan x="1682" y="912">per net source, to a maximum</tspan> <tspan x="1682" y="1016">of +4 or −4</tspan></text>
+  <path d="M108 1173H2708" stroke="#c26a2e" stroke-width="8"/>
+  <text class="head" x="138" y="1300">Augmented or Impaired replaces Edge and Bane</text>
+  <text x="138" y="1415">Augmented: 3d10, keep the highest 2</text>
+  <text x="1460" y="1415">Impaired: 3d10, keep the lowest 2</text>
+</svg>

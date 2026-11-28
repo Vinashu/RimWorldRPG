@@ -5,7 +5,7 @@ Purpose: Chapter opener establishing skills-and-checks training tone]
 
 ![../art/chapter_art/ch03_skills_checks_01.png](../art/chapter_art/ch03_skills_checks_01.png)
 
-When the outcome of an action is uncertain, you make a **Skill Check** (also called a **Colonist Roll** in Chapter 1). This chapter explains how checks work and what each skill covers.
+Start with what the colonist wants. Opening a bunkroom door calls for a different skill from persuading its occupant to give up the last bed. Once everyone agrees on the goal, decide whether the colonist can simply do it, whether an ordinary roll settles the price, or whether a rule gives a fixed DC.
 
 [Art: spot/ch03_intro_skill_check_01.png
 Purpose: Visual anchor for “uncertain outcomes → roll a check”]
@@ -16,35 +16,27 @@ Purpose: Visual anchor for “uncertain outcomes → roll a check”]
 
 ## Skill Check
 
-**When it applies**
-When a Colonist attempts an action with uncertain results and a skill is relevant.
-
-**How it works**
 Use the [Colonist Roll in Chapter 1](chapter_01_core.md#colonist-roll). Set the stakes and dice, add Attribute and Skill Modifier, then decide on Inspiration and a Push before reading the tier. Resolve the final red face once, even when it falls outside the kept pair.
 
-**Edge cases**
-* Use the rule that answers the actual question. An offer to join uses recruitment. A dispute over who gets a bunk uses opposed intentions. Helpers on either roll use Working Together. Settle the stakes once.
+* If the stranger is deciding whether to join the colony, use recruitment. If two people want the last bunk, use opposed intentions. A helper can contribute to either roll under Working Together.
 * The Story Die can trigger a **Twist of Fate** or **Complication** even if its value is discarded by **Augmented** or **Impaired** rolls.
 * Skill Modifiers are based on Skill Points (see below).
 
 **Example: Skill Check**
-Viper attempts a Social check with **Spirit +1** and **Social 25 (+2)**. She rolls **Base Die 6** and **Story Die 7**. Total = 6 + 7 + 1 + 2 = **16**, a **Tier 2 (Success)**.
+Viper asks a caravan driver to wait while the colony loads a patient. The driver wants to leave before the rain. Viper rolls base 6 + red 7 + Spirit 1 + Social 2 (from 25 points) = **16**. The driver waits. On a Struggle, Viper would have owed them help unloading at the other end.
 
 ---
 
 ## Tiers of Success
 
-**When it applies**
-After an ordinary Skill Check. The fixed-DC procedures below give their own outcomes.
+Use these tiers for ordinary checks. Fixed-DC procedures give their own outcomes.
 
-**How it works**
 | Result | Tier | Outcome |
 | :--- | :--- | :--- |
 | **11 or lower** | **Tier 1 (Struggle)** | **Success with a Major Cost**. You achieve the goal, but it costs time, resources, or safety. |
 | **12-16** | **Tier 2 (Success)** | **Standard Success**. You achieve the goal cleanly. |
 | **17 or higher** | **Tier 3 (Triumph)** | **Triumph**. You achieve the goal with extra benefits. |
 
-**Edge cases**
 * Combat outcomes use the combat rules in [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md).
 * Colony task outputs (Food, CP, RP) are listed in [Chapter 6: Colony Management](chapter_06_colony.md).
 
@@ -55,7 +47,7 @@ Marla rolls **10** while repairing a wall that still needs 5 Construction Points
 
 ## Difficulty Without DCs
 
-Before rolling, the Storyteller names the difficulty. Count the Banes it supplies once. Preparation, tools and a helper can supply Edges. The odds below assume ordinary dice, no help and no Push. Read them as Struggle / Success / Triumph.
+The Storyteller sets the difficulty before anyone rolls. A routine task gives its Success outcome straight away. For harder tasks, count the Banes for difficulty once. Preparation, tools and a helper can supply Edges. The odds below assume ordinary dice, no help and no Push. Read them as Struggle / Success / Triumph.
 
 | Difficulty | What to do | Modifier +3 | Modifier +5 |
 | --- | --- | --- | --- |
@@ -75,6 +67,7 @@ A **Fixed-DC procedure** can end in a Fail. Roll the named Attribute and skill a
 | --- | --- | --- | --- |
 | [Term Survival](chapter_02_character_creation.md#term-sequence) | 12, career Attribute | Gain a title. | Take the term hardship. |
 | [Talk down a break](chapter_04_combat_and_survival.md#panic-check-mental-break) | 15, Spirit + Social | End the break. | It continues. |
+| [Bring back a colonist who ran wild](chapter_04_combat_and_survival.md#panic-check-mental-break) | 15, Spirit + Animals after spending a period | The colonist returns. | They remain in the wilds. |
 | [Wimp](chapter_02_character_creation.md#table-b-negative-traits-d100) | 10, Vigor after damage above 0 HP | Remain ready. | Stunned for the next turn. |
 | [Caravan foraging](chapter_04_combat_and_survival.md#foraging-and-rations) | 12, Mind + Plants | Cover today's shortfall. | Apply travel hunger. |
 | [Ambush spotting](chapter_04_combat_and_survival.md#ambushes) | 12, Mind + Intellectual or Spirit + Animals | Take cover before initiative. | Enemies start in cover with initiative. |
@@ -83,7 +76,7 @@ A **Fixed-DC procedure** can end in a Fail. Roll the named Attribute and skill a
 | [Shock Lance](chapter_05_equipment.md#battlefield-utilities) | 13, target's Spirit | Resist. | Downed until scene end. |
 | [Recruitment](chapter_06_colony.md#recruitment-checks) | 13 neutral or 15 hostile, Spirit + Social | Join. Margin 0–3 gives Loyalty 2, 4–7 gives 3, 8+ gives 4 and a lead. | Decline this offer. |
 
-A recruitment total of 11 with two net Edges becomes 15. Against DC 13 the margin is 2, so the recruit joins at Loyalty 2. A total of 12 leaves the slot open.
+For recruitment, two net Edges add 4. A total of 11 becomes 15. Against DC 13 the margin is 2, so the recruit joins at Loyalty 2. A total of 12 leaves the slot open.
 
 ## Opposed intentions
 
@@ -99,7 +92,7 @@ Use one roll when two sides want incompatible things. Name the disputed thing an
 
 ![Working together](../art/spot/ch03_working_together_01.png)
 
-For one shared task, name a lead who can do it. One helper can supply **one Edge** by describing a useful contribution and committing the same time as the lead. Extra hands give no further help bonus. A skill at 0 is usable. An incapability bars only the work it names. Someone barred from Construction may keep watch while the builder works.
+Before assigning two colonists to the same job, decide what you need from the second pair of hands. For one shared task, name a lead who can do it. One helper can supply **one Edge** by describing a useful contribution and committing the same time as the lead. Extra hands give no further help bonus. A skill at 0 is usable. An incapability bars only the work it names. Someone barred from Construction may keep watch while the builder works.
 
 Roll the lead's skill once. Only the lead can spend Inspiration on their own reroll or Push this roll, and only the lead takes Push Stress. Use the final tier for **one** job's yield or consequence. Compare that option with assigning two people separate jobs, each with its own time, roll and output. If nobody can perform the lead task, choose a different approach. In combat use [Aid and its AP cost](chapter_04_combat_and_survival.md#action-points-ap). The [Greyhook Morning shelter](chapter_09_quickstart.md#the-first-choice-morning) uses the same lead and helper procedure.
 
@@ -107,10 +100,6 @@ Roll the lead's skill once. Only the lead can spend Inspiration on their own rer
 
 ## Skill Modifiers
 
-**When it applies**
-Whenever you add a skill to a check.
-
-**How it works**
 Your **Skill Points** (0–30 at creation) determine your **Skill Modifier**.
 
 | Skill Points | Modifier |
@@ -121,7 +110,9 @@ Your **Skill Points** (0–30 at creation) determine your **Skill Modifier**.
 | 30–39 | +3 |
 | 40 (Passion advancement) | +4 |
 
-![Skill point bands and their modifiers](../art/diagrams/ch03_skill_point_bands_01.png)
+A colonist can start at 30 with a +3 modifier. In campaign play, a Passion can carry that skill through the rest of the band. The modifier reaches +4 at 40.
+
+![Skill Points to Skill Modifier](../art/diagrams/ch03_skill_point_bands_02.png)
 
 **Edge cases**
 * The starting **Skill Cap** is **30** (see [Chapter 2: Character Creation](chapter_02_character_creation.md)).
@@ -135,14 +126,9 @@ Sana has **Animals 20**. Her Skill Modifier is **+2**.
 
 ### Edge and Bane
 
-**When it applies**
-When a circumstance gives a minor advantage or disadvantage.
-
-**How it works**
 * **Edge** adds **+2** to the roll.
 * **Bane** reduces the total by **2**.
 
-**Edge cases**
 * Cover, lighting, and positioning are common sources (see [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md)).
 
 **Example: Edge and Bane**
@@ -155,10 +141,6 @@ Purpose: Visualize Edge and Bane canceling out]
 
 ### Double Edge and Double Bane
 
-**When it applies**
-When at least two Edges are unopposed, or at least two Banes are unopposed.
-
-**How it works**
 * **Double Edge** shifts the final numeric tier up one step, to a maximum of Triumph.
 * **Double Bane** shifts it down one step, to a minimum of Struggle.
 * Use the ordinary total for these shifts. Mixed sources use the cancellation rule below.
@@ -168,10 +150,6 @@ Marla rolls **14** on a Shooting check (Tier 2). She has **two** Edges (high gro
 
 ### Cancel
 
-**When it applies**
-When you have both Edge and Bane.
-
-**How it works**
 * Cancel sources in pairs. Three Edges and one Bane leave Double Edge. A single surviving source changes the total by 2. Apply one Aid separately.
 
 **Example: Cancel**
@@ -179,14 +157,9 @@ Oren has **two** Banes (rain and smoke) and **one** Edge (stabilized rifle). One
 
 ### Augmented and Impaired
 
-**When it applies**
-When a circumstance grants a major advantage or disadvantage.
-
-**How it works**
 * **Augmented**: Roll **3d10 (keep highest 2)**.
 * **Impaired**: Roll **3d10 (keep lowest 2)**.
 
-**Edge cases**
 * Either mode replaces Edge and Bane, including double-source shifts. If both modes apply, roll ordinary 2d10 with no situational adjustment.
 * The final Story Die effect applies even when its face is discarded from the total.
 
@@ -196,27 +169,24 @@ Ivo performs surgery with a glitterworld kit. He rolls **3d10**: **Story Die 1**
 **Example: Impaired**
 Sana fires while suppressed (**Impaired**). She rolls **3d10**: **Story Die 10**, **Base Die 4**, extra die **7**. She keeps **4 + 7 = 11**, then adds **Dexterity +2** and **Shooting 30 (+3)** for a total of **16** (Tier 2). The **Story Die 10** triggers a Complication.
 
-![Edge, Bane, tier shifts and major modifiers](../art/diagrams/ch03_edge_bane_map_01.png)
+**At the table.** If both sides of a roll have sources, cross them off in pairs. Suppose you have three Edges and one Bane. Two Edges survive. On an ordinary check they raise the tier one step. On a [fixed-DC check](chapter_03_skills_and_checks.md#checks-with-a-fixed-dc) they add 4 to the total. If the roll is Augmented instead, put the sources aside, roll three dice and keep the highest two.
 
 [Art: spot/ch03_augmented_example_01.png
 Purpose: Show a major advantage check in action (Augmented example)]
 
 ![../art/spot/ch03_augmented_example_01.png](../art/spot/ch03_augmented_example_01.png)
 
+![How Edge, Bane and tier shifts combine](../art/diagrams/ch03_edge_bane_map_02.png)
+
 ---
 
 ## Pushing Your Luck
 
-**When it applies**
-When you voluntarily risk Stress to improve a roll.
-
-**How it works**
 1. Declare a **Push**.
 2. Add **+1 Stress**.
 3. Roll **1d6** and add it to your total.
 4. If the **d6** shows **1**, trigger a **Panic Check** (see [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md)).
 
-**Edge cases**
 * The Push happens after the initial roll but before Tiers are applied.
 
 **Example: Push**
@@ -231,7 +201,7 @@ Purpose: Capture the risk-reward moment of a Push]
 
 ## Skill List
 
-Pick the row that matches what the player wants to change. Read the **final tier** across that row. Each colony job below takes one work period. A low yield already prices the Struggle in lost time or output. The red die can still change what happens next. [Colony work periods and yields](chapter_06_colony.md#daily-action-resolution)
+Read across the row for the job at hand. A colonist shooting a raider reads weapon damage. The same colonist hunting supper reads the colony’s Hunting yield. Each colony job below takes one work period. Use the Success column for routine work. Roll under pressure or when the worker gambles for Triumph. A low yield already prices the Struggle in lost time or output. The red die can still change what happens next. [Colony work periods and yields](chapter_06_colony.md#daily-action-resolution)
 
 | Skill (Attribute) | What's at stake | Struggle | Success | Triumph |
 | --- | --- | --- | --- | --- |
@@ -276,7 +246,7 @@ Use Mining to dig, extract ore or smooth stone. Apply the yield in the table whe
 
 ![Cooking skill icon](../art/icons/ch03_skill_cooking_01.png)
 
-Cook, butcher or process food. For the meal conversion, deduct **2 Food once per batch**. Ivo rolls Base 7 + red 5 + Dexterity (−1) + Cooking 2 = **13**. Two Food become three Meals. Each extra diner served is one fewer person who needs another cook to spend a period at the fire. [Cooking yields](chapter_06_colony.md#daily-action-resolution) · [Daily meal needs](chapter_04_combat_and_survival.md#core-needs)
+Cook, butcher or process food. For the meal conversion, deduct **2 Food once per batch**. Ivo rolls Base 7 + red 5 + Dexterity (−1) + Cooking 2 = **13**. Two Food become three Meals. The third Meal can go to another diner or into stores for tomorrow. [Cooking yields](chapter_06_colony.md#daily-action-resolution) · [Daily meal needs](chapter_04_combat_and_survival.md#core-needs)
 
 ### Plants (Mind)
 
@@ -329,8 +299,8 @@ For a captive or guest, pick **one** purpose for the period. The Storyteller spe
 
 ![Intellectual skill icon](../art/icons/ch03_skill_intellectual_01.png)
 
-For research, assign a researcher to a bench in a Research Lab for one period. Add **20 / 50 / 100 RP** by tier to the chosen project. For instance, Tess rolls Base 8 + red 3 + Mind 2 + Intellectual 3 = **16** and logs **50 RP**. [Research process](chapter_06_colony.md#research-process) · [Technology costs](chapter_06_colony.md#tech-categories)
+Assign a researcher to a bench in a Research Lab for one period. Routine work earns the Success yield. Under pressure or on a gamble, add **20 / 50 / 100 RP** by tier. With a deadline before sundown, Tess rolls base 8 + red 3 + Mind 2 + Intellectual 3 = **16** and logs **50 RP**. [Research process](chapter_06_colony.md#research-process) · [Technology costs](chapter_06_colony.md#tech-categories)
 
-For a **local scan**, name a signal or site, a specific question, and a working scanner or accessible console that could answer it. Spend one period on the survey. On a Struggle give a truthful partial answer now (such as the sector containing the signal). The colony can commit one extra period, now or later, for the exact answer without another roll. On a Success give the answer and a usable approach in the first period. On a Triumph also reveal an obstacle and a way around it. Checking the same reading again gives the same answer. A new signal, site or question can justify another scan.
+For a **local scan**, name a signal or site, a specific question, and a working scanner or accessible console that could answer it. Spend one period on the survey. On a Struggle give a truthful partial answer now (such as the sector containing the signal). The colony can commit one extra period, now or later, for the exact answer without another roll. On a Success give the answer and a usable approach in the first period. On a Triumph also reveal an obstacle and a way around it. Checking the same reading again gives the same answer. If the crew picks up a second signal or asks a different question, decide what another scan could reveal.
 
 **The relay on the ridge.** The receiver hears the same six notes every minute. Tess asks where the beacon is. Base 5 + red 4 + Mind 2 + Intellectual 3 = **14**. After one period she marks the old pump house and a dry approach along the ditch. The group can go now or leave the signal for tomorrow. Resolving this survey earns information. Use the caravan's encounter procedure if scanning for an ambush on the road. [Caravan ambushes](chapter_04_combat_and_survival.md#ambushes)

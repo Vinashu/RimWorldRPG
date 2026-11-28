@@ -1,8 +1,8 @@
 # Chapter 5: Equipment & Economy
 
+![Mira holds out medicine while Tala counts silver beside a knitted tuque at the trading counter.](../art/chapter_art/ch05_equipment_economy_01.png)
 
-Survival on the Rim requires the right tools. A sharp knife, a warm parka, and a pocket full of silver can make the difference between life and death.
-
+Ivo puts his last medkit on the shelf where everyone can find it. Replacing it will take Silver, or cloth, neutroamine and a crafter’s time. When someone proposes a new piece of gear, look up what it does, then ask whether the colony can afford to buy it or spare the hands to make it.
 
 ---
 
@@ -10,24 +10,15 @@ Survival on the Rim requires the right tools. A sharp knife, a warm parka, and a
 
 ### Currency and Starting Wealth
 
-**When it applies**
-When the campaign begins or when trading.
+Use Silver for purchases and sales. At touchdown, copy the [arrival scenario’s shared gear](chapter_02_character_creation.md#step-6-arrival-scenario) onto the base sheet. The Crashlanded group can offer a trader goods from the hold before it earns its first Silver.
 
-**How it works**
-* The universal currency of the Rim is **Silver**.
-* Starting wealth and gear are determined by your Arrival Scenario in [Chapter 2: Character Creation](chapter_02_character_creation.md).
+**Arrival equipment.** A shiv or Plasteel Knife uses Knife stats. A Steel Pickaxe used in combat uses Club stats. A Fine Suit is formal clothing worth 50 Silver with Armor 0. For replacement parts, see [Bionics and Implants](chapter_05_equipment.md#bionics-and-implants).
 
-**Edge cases**
-* Some scenarios start with gear instead of Silver.
-
-**Example: Starting Wealth**
-A Crashlanded group starts with listed gear instead of a pile of Silver, then begins trading as soon as a caravan arrives.
-
----
+A box of Components, a pouch of Herbal Medicine or a Medkit grants one unit of the named item. A Medkit is Industrial Medicine. Use Short Bow for a Recurve Bow and Spear for a Pila. The shorter Ikwa uses 4 Damage, Melee and 2 AP. Starting Gold uses the listed 10 Silver per unit before faction rates. A turret blueprint supplies the plans, while the colony still owes the materials and CP.
 
 ### Market Value
 
-Use the printed Silver value for a listed item. For an unlisted craft, add its materials' Silver values and half its required CP, then apply quality. This is the reference price per finished piece. CP pays for labour on the project and is never a currency at the stall.
+A trader or quest can supply an item with no printed recipe. Use the printed Silver value for a listed item. For an unlisted craft, add its materials' Silver values and half its required CP, then apply quality. This is the reference price per finished piece. CP pays for labour on the project and is never a currency at the stall.
 
 | Stockpile unit | Source | What one unit buys in a recipe | Reference Silver |
 | --- | --- | --- | ---: |
@@ -39,7 +30,7 @@ Use the printed Silver value for a listed item. For an unlisted craft, add its m
 | Gold / Jade / Plasteel | Buy, quest reward or work a discovered special seam | One named unit | 10 / 5 / 5 |
 | Chemfuel / Neutroamine | Buy or accept a delivery quest reward | One named unit | 2 / 10 |
 
-Convert an entire unit once and keep the change as named material. A recipe listing Steel/Wood accepts any mixture of those two up to the printed quantity. Reserve all materials when work begins. Each work period adds its CP once. When the job reaches its cost, consume the reservation and receive one item. Pauses preserve both materials and work. [Work periods](chapter_06_colony.md#daily-action-resolution)
+Convert whole stockpile units and record any leftover material by name. For example, convert 1 Ore to 5 Steel. A recipe that uses 3 Steel leaves 2 Steel in stores. A recipe listing Steel/Wood accepts any mixture of those two up to the printed quantity. Reserve all materials when work begins. Each work period adds its CP once. When the job reaches its cost, consume the reservation and receive one item. Pauses preserve both materials and work. [Work periods](chapter_06_colony.md#daily-action-resolution)
 
 ### Trading Prices
 
@@ -50,11 +41,18 @@ A willing Neutral trader buys from the colony at 60% of value and sells at 140%.
 | Neutral | 105% | 90% |
 | Ally | 100% | 95% |
 
-At Social 10, a sculpture worth 500 sells for 400 at a neutral stall. At Social 20, a neutral trader sells a 100-value item for 105 and buys it back for 90. An ally quotes 100 and 95. Even buying from an ally and selling to another ally costs 5 Silver on that round trip. A time-limited delivery quest pays its own price once for its stated quantity.
+Use the colonist’s Social **points** for prices. At Social 10, a sculpture worth 500 sells for 400 at a neutral stall. At Social 20, a neutral trader sells a 100-value item for 105 and buys it back for 90. An ally quotes 100 and 95. Even buying from an ally and selling to another ally costs 5 Silver on that round trip. A time-limited delivery quest pays its own price once for its stated quantity.
 
-**A day's exchange.** Start with 2 Food, 4 Textile and 60 Silver at Neolithic 1. A Success cooking yields 3 Meals. Convert 4 Textile to 20 Cloth and reserve it for a Tuque. At its printed CP cost and a Normal finish, sell the hat to a neutral trader at Social 10. Then buy one Industrial Medicine. Use the ledger below.
+**A hat for medicine.** The colony starts at Neolithic 1 with 2 Food, 4 Textile and 60 Silver. A neutral caravan will buy its finished Tuque. The colonist doing the bargaining has Social 10.
 
-The Tuque costs 20 CP and 20 Cloth and lists at 30 Silver. With Social 10 its sale brings 24. The neutral medicine costs 60, leaving 24 Silver. Taking the same purse after the sale to an allied stall costs 55 instead, leaving 29. Both routes end with three Meals, one dose and an empty material reservation.
+| What the colony does | What changes on the sheet | Silver left |
+| --- | --- | ---: |
+| Cook a Simple batch at Success. | Spend 2 Food. Put 3 Meals in stores. | 60 |
+| Make the Tuque. | Convert 4 Textile into 20 Cloth. Reserve it, complete 20 Crafting CP over as many periods as needed, then roll quality. At Normal the hat lists for 30 Silver. | 60 |
+| Sell to the neutral caravan. | Cross off the hat. The colony receives 80% of 30, or 24 Silver. | 84 |
+| Buy one Industrial Medicine at the same stall. | The dose lists for 50. The colony pays 120% of 50, or 60 Silver. | 24 |
+
+If the colony takes its 84 Silver to an allied stall for the medicine, it pays 110% of 50, or 55. It brings home the same dose and keeps **29 Silver**. In either case the three Meals are still in stores.
 
 ### Common Item Values
 
@@ -73,10 +71,8 @@ The Tuque costs 20 CP and 20 Cloth and lists at 30 Silver. With Social 10 its sa
 
 ### Crafting Quality Roll
 
-**When it applies**
-When an item’s Construction Points requirement is completed.
+Once the reserved materials and required CP are paid, the item is finished. Make one more roll to find out how well it turned out.
 
-**How it works**
 1. Roll **Dexterity + Crafting**.
 2. Apply the Tier result below.
 
@@ -86,7 +82,6 @@ When an item’s Construction Points requirement is completed.
 | **Tier 2 (12–16)** | **Good** | **+1 Damage** (Weapons) or **+1 Armor** (Apparel). |
 | **Tier 3 (17+)** | **Masterwork** | **+2 to the same equipment rating**. Value ×1.5. |
 | **Triumph, total 22+** | **Legendary** | **+3 to the same equipment rating**. Value ×2. Gain Art/Name. |
-
 
 **Edge cases**
 * The Crafting check uses the Skill rules in [Chapter 3: Skills & Checks](chapter_03_skills_and_checks.md).
@@ -103,16 +98,11 @@ Oren finishes a flak vest and rolls **2d10 + Dexterity + Crafting**. He totals *
 
 ### Weapon Stats
 
-**When it applies**
-Whenever you use a weapon in combat.
-
-**How it works**
 * **Damage**: Base damage on a **Tier 2** hit.
 * **Band**: Optimal **Range Band** (see [Chapter 1: Core Mechanics](chapter_01_core.md)).
 * **AP**: Action Point cost to attack (see [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md)).
 * **Notes**: Special rules or traits.
 
-**Edge cases**
 * Range penalties apply outside a weapon’s optimal band (Chapter 1).
 * Attack resolution is in Chapter 4.
 
@@ -166,10 +156,6 @@ A **Revolver** has **Damage 4**, **Band Close**, and **AP 2**. On a Tier 2 hit i
 
 ### Grenades
 
-**When it applies**
-When a Colonist throws a grenade.
-
-**How it works**
 Spend the listed AP and expend one token. Choose a cluster at Close or Medium and roll once. On a Struggle the Storyteller shifts the blast to an adjacent occupied cluster, if one exists. Apply the final tier to up to three figures there. EMP Stuns affected mechs and turrets for one turn. A Molotov sets the cluster on fire. Frag deals 6 base damage.
 
 **Example.** An EMP at Medium catches two mech tokens on a Success. Each loses its next turn. Remove the spent token.
@@ -186,21 +172,13 @@ Spend the listed AP and expend one token. Choose a cluster at Close or Medium an
 
 ### Armor Basics
 
-**When it applies**
-When a character takes damage.
+Apply the tier multiplier and round down. Subtract effective armour and flat reductions such as Tough. A weak hit can drop to 0. If the multiplied damage was positive, a solid hit still deals at least 1 and a critical hit at least 2. A charged shield can absorb what remains before it reaches HP. [Damage and Armor](chapter_04_combat_and_survival.md#damage-and-armor) · [Speed and movement](chapter_04_combat_and_survival.md#body-part-banes-permanent)
 
-**How it works**
-Use the formula below.
-
-Subtract effective Armor from incoming damage after the tier multiplier and rounding. The minimum is **0 damage**, except that a solid hit (Success) costs at least **1** and a critical hit (Triumph) at least **2** when the multiplied damage is above 0. Apply any remaining reductions, shield absorption and HP loss in [Damage and Armor](chapter_04_combat_and_survival.md#damage-and-armor). Read the armour table's Speed column using [combat movement costs](chapter_04_combat_and_survival.md#body-part-banes-permanent).
-
-**Edge cases**
 * Armor values are listed below.
 * Damage rules are in [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md).
 
 **Example: Armor**
 A raider takes **10 Damage** and has **Armor 3**. Final damage is **7**.
-
 
 ---
 
@@ -225,11 +203,6 @@ A raider takes **10 Damage** and has **Armor 3**. Final damage is **7**.
 
 ### Battlefield Utilities
 
-**When it applies**
-When a Colonist uses a special tool in combat.
-
-**How it works**
-
 | Utility | AP | Silver | Range or destination |
 | --- | ---: | ---: | --- |
 | Psychic Shock Lance | 2 | 500 | Medium |
@@ -240,7 +213,6 @@ When a Colonist uses a special tool in combat.
 * **Orbital Targeter**: **Range Far**. Calls a beam of destruction (**Area, damage 14**, giving 7 / 14 / 21 by tier). One-use. **Value 1500**.
 * **Jump Pack**: **Action Jump**. Spend **1 AP** to move to **any Range Band**. **Value 400**. Refuel with Chemfuel.
 
-**Edge cases**
 * Save and combat rules are in [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md).
 
 **Example: Utility Item**
@@ -252,11 +224,7 @@ Viper uses a **Jump Pack** to move from **Far** to **Close** range in one action
 
 ### Medicine
 
-**When it applies**
-When treating wounds or performing surgery.
-
-**How it works**
-Use the listed healing amount.
+Spend one dose and add its healing roll to current HP, up to the patient’s maximum. If the patient is at 0 HP with a running deadline, give the dose during [Field Tend](chapter_04_combat_and_survival.md#death-and-downed).
 
 | Medicine | Tier | Silver | Effect of one dose |
 | --- | ---: | ---: | --- |
@@ -264,8 +232,7 @@ Use the listed healing amount.
 | Industrial Medicine | 2 | 50 | Restore 1d8 HP. |
 | Glitterworld Medicine | 3 | 200 | Restore 1d12 HP and reduce one disease Chain by two steps. |
 
-**Edge cases**
-* Medical checks and surgery risks are in [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md).
+For surgery, see [Bionics and Implants](#bionics-and-implants).
 
 **Example: Medicine**
 Ivo uses **Industrial Medicine** and heals **1d8 HP**, rolling a **6**.
@@ -274,13 +241,19 @@ Ivo uses **Industrial Medicine** and heals **1d8 HP**, rolling a **6**.
 
 ### Drugs
 
-**When it applies**
-When a Colonist consumes combat or mood-altering substances.
+Apply the dose’s effect first. Then roll a separate d10 for dependency and read the last column.
 
-**How it works**
-Use the token's price, duration and dependency die in [Using the equipment list](chapter_05_equipment.md#using-the-equipment-list). Roll for dependency after the effect. Record the named token next to Addicted.
+| Drug token (Silver per dose) | Effect and expiry | Dependency on a separate d10 after use |
+| --- | --- | --- |
+| Smokeleaf (15) | +4 Mood, Double Bane (two sources) on checks and ignore pain for the scene | 1 |
+| Wake-up (25) | Restore 4 AP once per encounter. On a second dose in the same day mark a heart injury instead. | 1–2 |
+| Go-Juice (50) | +1 Speed, ignore pain and one Edge on Melee for the scene | 1–3 |
+| Yayo (40) | +8 Mood and one Edge on checks for the scene | 1–4 |
+| Luciferium (500) | one Edge on Attribute-only checks for six days and remove one old scar on the first dose | Automatic; mark the six-day deadline |
 
-**Getting doses.** Every trade caravan and settlement sells the listed drugs at the printed price. An Addicted colonist arrives with three doses of their drug in the shared lot, except in Naked Brutality. Withdrawal is a Condition Bane: one Bane until a dose is taken.
+If the die shows a listed number, record Addicted and name the drug. Missing a daily dose gives Withdrawal, a Condition Bane, until the next dose. A helper can spend one Medical period each day for three consecutive days to clear an ordinary dependency. Luciferium follows its fatal six-day deadline. Taking another dose refreshes the duration of its effect.
+
+**Getting doses.** Every trade caravan and settlement sells the listed drugs at the printed price. An Addicted colonist arrives with three doses of their drug in the shared lot, except in Naked Brutality.
 
 ![The drug shelf](../art/spot/ch05_drug_shelf_01.png)
 
@@ -291,11 +264,7 @@ Sana takes **Go-Juice** before a fight. She gains **one Edge** on Melee attacks 
 
 ### Bionics and Implants
 
-**When it applies**
-When replacing or upgrading body parts.
-
-**How it works**
-Apply the listed effect.
+A replacement is permanent. Set aside a medic’s work period and one dose of medicine, then roll Mind + Medical. On a Struggle the part is installed and the patient loses their next work period. Success installs it cleanly. Triumph also tends a wound. Use the named part’s bonus when it applies to the task.
 
 | Implant | Silver | Effect |
 | --- | ---: | --- |
@@ -312,16 +281,10 @@ Apply the listed effect.
 | Prosthetic Eye | 200 | Remove the missing-part Bane for this part. |
 | Prosthetic Hand | 200 | Remove the missing-part Bane for this part. |
 
-**Edge cases**
 * Missing part penalties are in [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md).
 
 **Example: Bionics**
 Marla replaces a missing arm with a **Bionic Arm**. She removes the missing arm penalties and uses its once-per-scene Edge on a Crafting check.
-
-
-**Arrival equipment.** A shiv or Plasteel Knife uses Knife stats. A Steel Pickaxe used in combat uses Club stats. A Fine Suit is formal clothing worth 50 Silver with Armor 0. A prosthetic eye or hand costs 200 Silver and removes the corresponding missing-part Bane. A Peg Leg costs 20 Silver.
-
-A box of Components, a pouch of Herbal Medicine or a Medkit grants one unit of the named item. A Medkit is Industrial Medicine. Use Short Bow for a Recurve Bow and Spear for a Pila. The shorter Ikwa uses 4 Damage, Melee and 2 AP. Starting Gold uses the listed 10 Silver per unit before faction rates. A turret blueprint supplies the plans, while the colony still owes the materials and CP.
 
 ### Using the equipment list
 
@@ -331,18 +294,6 @@ Equipping ordinary clothing or installing a facility happens between scenes. In 
 
 ![Flak Vest vital cover](../art/diagrams/ch05_flak_vest_cover_01.png)
 
-Hats and coats grant their situational benefits once. Quality modifies only the piece in use.
+Hats and coats grant their situational benefits once. Quality modifies only the piece in use. A charge, special effect or quality bonus never stacks with itself.
 
 A Shock Lance or Orbital Targeter costs 2 AP, one use. The orbital device covers one marked area at Far and uses one Dexterity + Shooting roll for the cluster. The Jump Pack starts charged, spends its charge on one jump, and takes 1 Chemfuel and one Use Item action to refuel. A basic tool kit counts as appropriate tools. Packaged Meals and Pemmican each count as one Meal per unit. A Packaged Meal is Simple quality (0 Mood); Pemmican is Poor (−2). A Fine Meal finished on a cooking Triumph counts as a Luxury Meal for Chapter 4. A diner removes 2 Stress once that day.
-
-| Drug token (Silver per dose) | Effect and expiry | Dependency on a separate d10 after use |
-| --- | --- | --- |
-| Smokeleaf (15) | +4 Mood, Double Bane (two sources) on checks and ignore pain for the scene | 1 |
-| Wake-up (25) | Restore 4 AP once per encounter. On a second dose in the same day mark a heart injury instead. | 1–2 |
-| Go-Juice (50) | +1 Speed, ignore pain and one Edge on Melee for the scene | 1–3 |
-| Yayo (40) | +8 Mood and one Edge on checks for the scene | 1–4 |
-| Luciferium (500) | one Edge on Attribute-only checks for six days and remove one old scar on the first dose | Automatic; mark the six-day deadline |
-
-On dependency record Addicted and the named token. Missing the daily dose gives one Bane until supplied. After three consecutive days of supported withdrawal (one helper's Medical period each day) clear an ordinary dependency. Luciferium uses only its printed fatal six-day deadline. Doses refresh their own duration; repeated copies give one effect.
-
-Herbal, Industrial and Glitterworld doses list at 10, 50 and 200 Silver. Replacements are permanent. Spend a medic's work period and one medicine dose per installation. A Struggle installs the part and costs the patient their next work period, Success installs it cleanly, and Triumph also tends a wound. Peg Leg costs 20 Silver. Prosthetics cost 200, bionic limbs and eyes 1,000, and a Painstopper 800. Named bionic bonuses replace the generic replacement bonus for that task. Trade and quest stock can supply any listed item with no printed recipe. A charge, special effect or quality bonus never stacks with itself.

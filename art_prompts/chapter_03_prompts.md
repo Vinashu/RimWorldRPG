@@ -94,7 +94,6 @@ text, letters, numbers, captions, watermark, signature, logo
 - **Attach these character refs:** none (no recurring character appears)
 - **Rules source:** Chapter 3, Skill Modifiers.
 - **Replaces:** `art/diagrams/ch03_skill_point_bands_01.png` (art_wire swaps the link when the new file exists)
-- **Note:** The existing file was previously named `ch03_modifiers_map_01.png`, which did not describe the skill-point bands it shows. Rename it to `ch03_skill_point_bands_01.png` (see the on-disk rename list). It was made from an older prompt that stopped at 30 points and lacks the +3 and +4 bands, so replace it with this `_02` file.
 - **Labels (exact, every one must appear in the diagram and no other number or rule word may):**
   - `Skill Points · Modifier`
   - `0–9 · +0`
@@ -102,7 +101,9 @@ text, letters, numbers, captions, watermark, signature, logo
   - `20–29 · +2`
   - `30–39 · +3`
   - `40 (Passion advancement) · +4`
-- **Layout:** A compact ladder or five bars rising left to right, one per band, each with its points range under it and the modifier above it. The +3 and +4 bands use the orange tint.
+  - `Creation stops at 30.`
+  - `A Passion opens 31–40.`
+- **Layout:** Five horizontal bands pair each range with its modifier. The creation cap and the Passion advancement band have distinct tints. Square marks repeat the numeric modifier.
 - **Verify (strings that must stay in the cited chapter; `npm run art:check` enforces them):** `0–9 | +0` in `chapter_03_skills_and_checks.md`; `10–19 | +1` in `chapter_03_skills_and_checks.md`; `20–29 | +2` in `chapter_03_skills_and_checks.md`; `30–39 | +3` in `chapter_03_skills_and_checks.md`; `40 (Passion advancement) | +4` in `chapter_03_skills_and_checks.md`
 
 **Build.** Copy `art_prompts/templates/diagram_template.svg` to `art_prompts/diagrams_src/ch03_skill_point_bands_02.svg`, replace the labels with the exact strings above, keep text at 80 px or larger, then run `npm run art:render -- ch03_skill_point_bands_02`. No raster prompt is needed.
@@ -116,20 +117,21 @@ text, letters, numbers, captions, watermark, signature, logo
 - **Purpose:** Clarify how modifiers stack, cancel and shift tiers.
 - **Attach these character refs:** none (no recurring character appears)
 - **Rules source:** Chapter 3, Edge and Bane through Augmented and Impaired.
-- **Replaces:** `art/diagrams/ch03_edge_bane_map_01.png` (art_wire swaps the link when the new file exists)
-- **Note:** The existing file was previously named `ch03_skill_modifiers_01.png`, which did not describe the Edge/Bane map it shows. Rename it to `ch03_edge_bane_map_01.png` (see the on-disk rename list). It was made from an older prompt (it says one Edge removes one Bane and shows the wrong shift rule), so replace it with this `_02` file.
+- **Previous plate:** `art/diagrams/ch03_edge_bane_map_01.png` is retired from print. Insert the new plate at the section end when available. The text gives the current cancellation procedure.
 - **Labels (exact, every one must appear in the diagram and no other number or rule word may):**
   - `Edge: +2 to the roll`
   - `Bane: subtract 2 from the total`
   - `Cancel in pairs: one Edge cancels one Bane`
+  - `No sources left: use the unadjusted roll`
   - `One source left: change the total by 2`
-  - `Two or more left: shift the tier one step`
+  - `Ordinary roll, two or more left: shift the tier one step`
+  - `Fixed DC: add or subtract 2 per net source, to a maximum of +4 or −4`
   - `Double Edge: tier up one, at most Triumph`
   - `Double Bane: tier down one, at least Struggle`
   - `Augmented: 3d10, keep the highest 2`
   - `Impaired: 3d10, keep the lowest 2`
   - `Augmented or Impaired replaces Edge and Bane`
-- **Layout:** A grid of four boxes with simple arrows: (1) Edge and Bane, (2) Cancel in pairs with the one-source and two-or-more results, (3) Double Edge and Double Bane, (4) Augmented and Impaired.
+- **Layout:** Start with cancellation, then branch to ordinary rolls and fixed DCs. Put Double Edge and Double Bane under ordinary rolls. Give Augmented and Impaired their own box.
 - **Verify (strings that must stay in the cited chapter; `npm run art:check` enforces them):** `Edge adds +2 to the roll` in `chapter_03_skills_and_checks.md`; `Bane reduces the total by 2` in `chapter_03_skills_and_checks.md`; `Cancel sources in pairs` in `chapter_03_skills_and_checks.md`; `A single surviving source changes the total by 2` in `chapter_03_skills_and_checks.md`; `Double Edge shifts the final numeric tier up one step` in `chapter_03_skills_and_checks.md`; `Double Bane shifts it down one step` in `chapter_03_skills_and_checks.md`; `Roll 3d10 (keep highest 2)` in `chapter_03_skills_and_checks.md`; `Roll 3d10 (keep lowest 2)` in `chapter_03_skills_and_checks.md`; `Either mode replaces Edge and Bane` in `chapter_03_skills_and_checks.md`
 
 **Build.** Copy `art_prompts/templates/diagram_template.svg` to `art_prompts/diagrams_src/ch03_edge_bane_map_02.svg`, replace the labels with the exact strings above, keep text at 80 px or larger, then run `npm run art:render -- ch03_edge_bane_map_02`. No raster prompt is needed.

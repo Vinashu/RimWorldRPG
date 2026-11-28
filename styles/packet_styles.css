@@ -1,5 +1,5 @@
 /* Greyhook-specific additions to the shared rulebook reader. */
-#chapter_09_quickstart .chapter-header {
+#chapter_09_quickstart .chapter-header:not(.illustrated) {
     min-height: clamp(13.25rem, 26vw, 21rem);
     background: linear-gradient(0deg, rgba(19,26,21,.93), rgba(19,26,21,.66) 40%, rgba(19,26,21,.12)),
                 url("art/flavour/ch09_cheat_sheet_01.png") center 48% / cover;

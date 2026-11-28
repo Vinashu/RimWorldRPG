@@ -7,7 +7,7 @@ Purpose: Chapter opener establishing frontier survival tone and core cast]
 
 ## Welcome to the Rim
 
-You are stranded. You are lightyears from the glitterworlds, on a lawless frontier planet known as a **Rimworld**. There is no government here, no safety net, and no faster-than-light travel to take you home.
+The pod radio still works. The nearest glitterworld is light-years away, and a reply would take years. No ship travels faster than light. Across the clearing, someone is knocking on the inside of another pod. Here on the rim, these are your neighbours.
 
 [Art: flavour/ch01_welcome_rim_01.png
 Purpose: Set frontier tone before core mechanics]
@@ -15,10 +15,10 @@ Purpose: Set frontier tone before core mechanics]
 ![../art/flavour/ch01_welcome_rim_01.png](../art/flavour/ch01_welcome_rim_01.png)
 
 ### What Is This Game
-This is a Tabletop Roleplaying Game (TTRPG), a conversation between friends where you build a story together.
 
-* **The Storyteller (ST)**: The host of the game. They describe the world, play the enemies (Raiders, Mechanoids), and control the flow of the story. They are not your enemy; they are the director of the drama.
-* **The Players**: You. You each control a **Colonist** (your character). You make decisions, roll dice, and try to keep your colony alive.
+Together you play the people who build a home on this frontier. Each player speaks for one **colonist**. Tell the others what your colonist wants to do. You might try the release on that second pod, or ask someone to help you carry its occupant out of the rain.
+
+One person is the **Storyteller**. Describe what the colonists can see, speak for the people they meet and tell the players what their choices could cost. When the outcome is uncertain, call for a roll. When a door opens, tell them who is on the other side and let them decide what to do next.
 
 [Art: spot/ch01_what_is_this_game_01.png
 Purpose: Visualize the Storyteller + players conversation at the table]
@@ -37,12 +37,11 @@ Purpose: Visualize the Storyteller + players conversation at the table]
 | Oren and Tess | Greyhook’s optional trader and researcher. Use their printed stats when they appear. |
 
 ### The Rim Experience
-In this game, you will tell the story of your colony's struggle and triumph.
-* **Build**: You will construct a base from scratch—bedrooms, freezers, killboxes, and hospitals.
-* **Survive**: You will manage starvation, disease, and mental breaks.
-* **Defend**: You will fight off raids from savage Tribals, high-tech Pirates, swarming Insects, and cold Mechanoids.
-* **Explore**: You will form caravans to trade with neighbors, complete quests, and raid enemy outposts.
-* **Escape**: Build a ship and choose when to leave, or keep playing the colony you built. [Optional ship escape](chapter_08_storyteller.md#optional-ship-escape)
+An evening spent roofing the kitchen is an evening nobody spends hunting. Tomorrow the cook will have a dry fire, and someone will have to explain the small portions. Most sessions grow out of decisions like that. The players choose the jobs, share what comes back and decide what the colony can spare when a neighbour asks for help.
+
+Caravans let you trade, explore and carry your promises beyond the settlement. In time you can build a ship and leave. You can also keep the beds made, bring in another harvest and play the people who stay. [Optional ship escape](chapter_08_storyteller.md#optional-ship-escape)
+
+To play tonight with prepared colonists, go to [Greyhook Ridge](chapter_09_quickstart.md). To find out who climbed out of your own pod, read the roll below and turn to [Character Creation](chapter_02_character_creation.md).
 
 ---
 
@@ -57,11 +56,7 @@ When a Colonist attempts something uncertain, say what they want and what it mig
 
 ### Colonist Roll
 
-**When it applies**
-
 Use this procedure for an ordinary Skill Check. A subsystem can name an exception, such as Term Survival during character creation.
-
-**How it works**
 
 1. **Set the stakes.** The player names a goal. The Storyteller names the Attribute, skill and likely cost of a Struggle. For an attack or a colony job, use its printed tier outcomes.
 2. **Set the dice.** Count the circumstances in the Modifiers table below. Roll one Base Die and one red Story Die. For Augmented or Impaired, roll a third d10 and keep the indicated pair. Leave the red die visible.
@@ -85,18 +80,15 @@ Purpose: Visual anchor for the Colonist Roll example (Marla at the freezer door)
 
 ### Tiers of Success
 
-**When it applies**
-After any Colonist Roll.
+Use these tiers for an ordinary Colonist Roll. A procedure with a fixed DC gives its own outcomes.
 
-**How it works**
 | Result | Tier | Outcome |
 | :--- | :--- | :--- |
 | **11 or lower** | **Tier 1 (Struggle)** | Achieve your goal and pay one Major Cost. |
-| **12-16** | **Tier 2 (Success)** | **Standard Success**. You achieve your goal exactly as intended. |
-| **17 or higher** | **Tier 3 (Triumph)** | **Triumph**. You achieve your goal with style. Use the extra benefit printed for the action. |
+| **12-16** | **Tier 2 (Success)** | Achieve your goal on the agreed terms. |
+| **17 or higher** | **Tier 3 (Triumph)** | Achieve your goal and take the extra benefit printed for the action. |
 
-**Edge cases**
-The Storyteller chooses one **Major Cost** of the announced size. Use **Time** (one extra period or a clock tick), **Supplies** (one unit), **Harm** (1d4 HP or 1 Stress), **Exposure** (attention or a hazard advances), or **Reduced result** (the printed low yield or half damage). A printed cost already pays for the Struggle.
+On a Struggle, apply one **Major Cost** of the size the Storyteller announced. Use **Time** (one extra period or a clock tick), **Supplies** (one unit), **Harm** (1d4 HP or 1 Stress), **Exposure** (attention or a hazard advances), or **Reduced result** (the printed low yield or half damage). A printed cost already pays for the Struggle.
 
 * A tier shift stops at Tier 1 or Tier 3. The red die still resolves at either limit.
 * Use the attack outcomes in [Chapter 4, Attack Resolution](chapter_04_combat_and_survival.md#attack-resolution) and work yields in [Chapter 6, Daily Action Resolution](chapter_06_colony.md#daily-action-resolution).
@@ -111,10 +103,7 @@ Purpose: Flag Edge/Bane rules for quick reference]
 
 ![../art/icons/ch01_modifiers_01.png](../art/icons/ch01_modifiers_01.png)
 
-**When it applies**
 Choose a [difficulty](chapter_03_skills_and_checks.md#difficulty-without-dcs), then count the sources that help or hinder this action. A colonist spending Inspiration to give Edge or Bane declares it now.
-
-**How it works**
 
 | Net sources after cancelling one for one | Dice and adjustment |
 | --- | --- |
@@ -137,10 +126,7 @@ Ivo performs surgery with an Augmented kit. He rolls Base 9, red 1 and extra 7. 
 
 ### Pushing Your Luck
 
-**When it applies**
 After seeing your total and before committing to its tier, decide whether the extra chance is worth the Stress.
-
-**How it works**
 
 Mark **1 Stress**, then add **1d6** to the total. You keep the added Stress even if the tier stays the same. A **1** on this Stress Die also triggers a Panic Check after the action. The Push leaves the red Story Die as rolled. Use the [Panic Check table](chapter_04_combat_and_survival.md#panic-check-mental-break) for the consequence and check the [Mental Break Threshold](chapter_02_character_creation.md#mental-break-threshold) at scene end if Stress increased.
 
@@ -162,14 +148,10 @@ Purpose: Mark narrative twist section]
 
 ![../art/icons/ch01_story_die_effects_01.png](../art/icons/ch01_story_die_effects_01.png)
 
-The Story Die adds narrative twists beyond simple numbers.
+Once you know what the colonist achieved, look at the red die. It answers a different question. Did the colonist catch a break, or did the action leave someone with a new problem?
 
 ### Twist of Fate (Story Die 1)
 
-**When it applies**
-When the Story Die shows **1** on a Colonist Roll.
-
-**How it works**
 * The acting player chooses **1 Inspiration Point** to bank or **Edge** on their next roll. Keep the tier outcome, including its cost.
 * Use the final face of the designated red d10, even if another pair supplied the sum.
 
@@ -184,10 +166,6 @@ Purpose: Add narrative flavor for Twist/Complication moments]
 
 ### Complication (Story Die 10)
 
-**When it applies**
-When the Story Die shows **10** on a Colonist Roll.
-
-**How it works**
 * The Storyteller assigns **Bane** to the acting colonist's next roll or introduces one new problem. A complication on a Triumph changes what happens next. The colonist keeps everything the Triumph earned.
 
 **Example: Complication**
@@ -195,7 +173,6 @@ Sana fires with Dexterity +2 and Shooting 30 (+3). Base 8 + red 10 + 2 + 3 = **2
 
 ### Inspiration Points
 
-**When it applies**
 Spend a banked **Inspiration Point** at one of the moments below. Each point buys one listed effect. A point gained from this roll becomes available after its red effect resolves.
 
 | When | What the point buys |
@@ -217,14 +194,10 @@ Purpose: Highlight timekeeping and range bands section]
 
 ![../art/icons/ch01_time_scale_01.png](../art/icons/ch01_time_scale_01.png)
 
-Time on the Rim is tracked in specific units to manage survival.
+At home, follow the work from one period to the next. On the road, mark progress in hexes. When someone draws a weapon, switch to turns and range bands.
 
 ### The Day
 
-**When it applies**
-When planning colony activities and daily schedules.
-
-**How it works**
 * **Morning**: 5 hours.
 * **Afternoon**: 5 hours.
 * **Evening**: 5 hours.
@@ -244,17 +217,12 @@ On Day 3, Ivo plans **Morning: Cooking**, **Afternoon: Building**, **Evening: Re
 
 ### The Quadrum
 
-**When it applies**
-When tracking seasons and long-term survival.
-
-**How it works**
 * **Aprimay**: Spring.
 * **Jugust**: Summer.
 * **Septober**: Autumn.
 * **Decembary**: Winter.
 * Each Quadrum lasts **15 days**. These seasons describe northern temperate settlements. Reverse them south of the equator. Near the equator the seasonal change can be slight.
 
-**Edge cases**
 * Seasonal effects appear in [Chapter 7: The Rim](chapter_07_world.md).
 
 **Example: Quadrum Tracking**
@@ -262,10 +230,6 @@ If the colony lands on **Aprimay 1**, then **Jugust 1** begins on Day 16.
 
 ### Range Bands
 
-**When it applies**
-During combat scenes.
-
-**How it works**
 Place each token at a numbered position on a lane. The distance is the absolute difference between positions. At distance 0 use Melee, 1 Close, 2 Medium, and 3 or more Far. A Move shifts one position, a Rush two. Figures sharing a position form a cluster.
 
 * **Melee**: Hand-to-hand combat. You are engaged with the enemy.
@@ -284,7 +248,7 @@ Purpose: Diagram of Melee/Close/Medium/Far with weapon icons]
 * Entering **Melee** engages the target. Use [Chapter 4, Action Points](chapter_04_combat_and_survival.md#action-points-ap) to move, disengage or attack.
 
 **Example: Range Bands**
-Viper starts at **Medium** range. She uses **Move** to shift to **Close** so her shotgun is in its optimal band.
+Put Viper at position 0 and her target at 2. That puts them at **Medium** range. Viper spends 1 AP to Move to position 1. The target is now at **Close**, her shotgun’s optimal band.
 
 ### Tactical Actions
 
@@ -297,13 +261,10 @@ Choose how to spend your **4 Action Points (AP)** in [Chapter 4, Action Points](
 
 ### Weapon Range
 
-**When it applies**
-When using a weapon outside its optimal range band.
+Check range from the attacker’s position to the target’s position.
 
-**How it works**
 * Apply **Bane** if you attack outside a weapon's optimal band.
 
-**Edge cases**
 * Multiple Banes can trigger **Double Bane** and shift the Tier down.
 
 **Example: Weapon Range**
@@ -316,15 +277,10 @@ Purpose: Mark travel rules at a glance]
 
 ![../art/icons/ch01_caravan_icon_01.png](../art/icons/ch01_caravan_icon_01.png)
 
-**When it applies**
-When traveling between map tiles.
-
-**How it works**
 * **1 Hex** is roughly **1 day** of travel.
 * **Roads** increase speed.
 * **Mountains** and **Swamps** reduce speed.
 
-**Edge cases**
 * Detailed expedition rules are in [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md).
 
 **Example: Caravan Travel**

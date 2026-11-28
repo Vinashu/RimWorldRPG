@@ -102,7 +102,7 @@ Negative Story Die effect when the Story Die shows 10.
 
 <a id="concussion"></a>**Concussion**
 
-A head injury that imposes the Mind Bane described in Chapter 4.
+Mental actions are Impaired and omit the Skill Modifier. Clears after tending and a full rest.
 
 <a id="condition-bane"></a>**Condition Bane**
 
@@ -202,7 +202,7 @@ A backstory restriction barring work in the listed group.
 
 <a id="inspiration-point"></a>**Inspiration Point**
 
-Bank a Twist to reroll a die, add 1d6 or grant Edge or Bane at the timing in Chapter 1.
+Banked luck. Spend one point at the time listed in Chapter 1 to grant Edge or Bane, reroll a d10, add 1d6 or avert a Mental Break.
 
 <a id="ivo-thorne"></a>**Ivo Thorne**
 
@@ -278,7 +278,7 @@ A final total equal to or higher than the DC.
 
 <a id="passion"></a>**Passion**
 
-A marked skill. A day spent working it gives +1 Mood, it earns a practice bonus and it can grow past 30 points. Every colonist starts with two.
+A skill the colonist loves to practise. Working it for at least one period gives +1 Mood for the day. It earns a practice bonus and can grow past 30. Both starting marks may go to the same skill.
 
 <a id="poor-meal"></a>**Poor Meal**
 
@@ -290,7 +290,7 @@ An animal hunter, such as a Warg or Wolf, that keeps attacking a Downed target t
 
 <a id="push"></a>**Push**
 
-Spend 1 Stress for a d6 added to the current roll before the outcome resolves.
+After seeing your total, gain 1 Stress and add 1d6. On a 1, finish the action and its red effect before making a Panic Check.
 
 <a id="quadrum"></a>**Quadrum**
 
@@ -318,7 +318,7 @@ A non-player colonist added via colony events.
 
 <a id="relief"></a>**Relief**
 
-After a Major or Extreme event, cap the next scheduled check at Minor.
+After a Major or Extreme event, Cassandra and Randy cap the next scheduled check at Minor. Phoebe uses her Off windows.
 
 <a id="renn"></a>**Renn**
 

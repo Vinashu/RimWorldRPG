@@ -1169,7 +1169,9 @@
     "10–19 · +1",
     "20–29 · +2",
     "30–39 · +3",
-    "40 (Passion advancement) · +4"
+    "40 (Passion advancement) · +4",
+    "Creation stops at 30.",
+    "A Passion opens 31–40."
    ]
   },
   {
@@ -1187,7 +1189,6 @@
     "heading": "Augmented and Impaired",
     "where": "section-end"
    },
-   "replaces": "art/diagrams/ch03_edge_bane_map_01.png",
    "alt": "How Edge, Bane and tier shifts combine",
    "verify": [
     {
@@ -1231,8 +1232,10 @@
     "Edge: +2 to the roll",
     "Bane: subtract 2 from the total",
     "Cancel in pairs: one Edge cancels one Bane",
+    "No sources left: use the unadjusted roll",
     "One source left: change the total by 2",
-    "Two or more left: shift the tier one step",
+    "Ordinary roll, two or more left: shift the tier one step",
+    "Fixed DC: add or subtract 2 per net source, to a maximum of +4 or −4",
     "Double Edge: tier up one, at most Triumph",
     "Double Bane: tier down one, at least Struggle",
     "Augmented: 3d10, keep the highest 2",
@@ -2164,7 +2167,7 @@
     "heading": "Chapter 5: Equipment & Economy",
     "where": "after-heading"
    },
-   "alt": "Chapter 5 opener"
+   "alt": "Mira holds out medicine while Tala counts silver beside a knitted tuque at the trading counter."
   },
   {
    "id": "ch05_market_value_01",
@@ -2593,7 +2596,7 @@
     "heading": "Chapter 6: Colony Management",
     "where": "after-heading"
    },
-   "alt": "Chapter 6 opener"
+   "alt": "Mira studies plans, Rurik watches the roof go up and Tala repairs a generator beside the colony garden."
   },
   {
    "id": "ch06_day_loop_01",
@@ -2972,7 +2975,7 @@
     "heading": "Chapter 7: The Rim (World & Factions)",
     "where": "after-heading"
    },
-   "alt": "Chapter 7 opener"
+   "alt": "A caravan trader and her pack animal greet Rurik and Jax at the colony gate."
   },
   {
    "id": "ch07_goodwill_meter_01",
@@ -3437,7 +3440,7 @@
     "heading": "Chapter 8: The Storyteller (GM Section)",
     "where": "after-heading"
    },
-   "alt": "Chapter 8 opener"
+   "alt": "Jax places an event token on the map while Rurik and Mira weigh their next move."
   },
   {
    "id": "ch08_pacing_split_01",
@@ -3841,7 +3844,7 @@
     "heading": "Chapter 9: Greyhook Ridge",
     "where": "after-heading"
    },
-   "alt": "Chapter 9 opener"
+   "alt": "The Greyhook survivors salvage the wreck below an exposed rocky outcrop and a roofed shack beside the pines."
   },
   {
    "id": "ch09_premise_crash_01",

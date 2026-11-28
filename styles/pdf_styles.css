@@ -97,12 +97,14 @@ li::marker { color: var(--orange); }
 .chapter.appendix { break-before: page; }
 .opener { position: relative; margin: 0 0 7mm; background: var(--panel); color: var(--panel-ink); border-bottom: 4px solid var(--orange); overflow: hidden; }
 .opener .opener-art { display: block; width: 100%; height: 92mm; object-fit: cover; }
+#chapter_08_storyteller .opener-art { height: 104mm; }
 .opener .opener-art.missing { height: 92mm; display: flex; align-items: center; justify-content: center; font: 600 10pt var(--head); letter-spacing: .2em; text-transform: uppercase; color: rgba(233,228,216,.55);
   background: repeating-linear-gradient(135deg, rgba(255,255,255,.04) 0 6mm, rgba(255,255,255,0) 6mm 12mm), linear-gradient(160deg, #3a3f45, #2a2d31 60%, #4a3a2e); }
 .opener .opener-title { padding: 5mm 7mm 6mm; }
 .opener .num { display: block; font: 600 10pt var(--head); letter-spacing: .3em; text-transform: uppercase; color: var(--orange-soft); }
 .opener h1 { font: 700 30pt/1 var(--head); text-transform: uppercase; margin: 1.5mm 0 0; color: #fff; string-set: chapter content(text); }
 .opener.plain .opener-title { padding-top: 10mm; }
+.chapter-lead { max-width: 40em; margin: 0 0 5mm; font-size: 11pt; line-height: 1.4; }
 
 /* ---------- Body ---------- */
 .body { columns: 2; column-gap: 7mm; column-rule: 0.5px solid #e2d9c9; column-fill: auto; }
@@ -131,6 +133,8 @@ td { padding: 1mm 1.6mm; border-bottom: 0.5px solid var(--rule); vertical-align:
 tbody tr:nth-child(even) td { background: rgba(207,197,180,.28); }
 tr { break-inside: avoid; }
 table.wide { column-span: all; font-size: 8pt; }
+table.compact { break-inside: avoid; }
+td:first-child[style="text-align:right"] { white-space: nowrap; }
 td:first-child { font-weight: 600; }
 
 /* Art */

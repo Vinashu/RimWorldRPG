@@ -108,7 +108,11 @@ function chapterHtml(file, index) {
         if (count > 1) anchor += '-' + count;
         return `<h${level} id="${anchor}">${inner}</h${level}>`;
     });
-    // Links between chapters become internal links.
+    // Both local section links and links between chapters use the assembled book's IDs.
+    html = html.replace(/href="#([\w-]+)"/g, (link, section) => {
+        const anchor = id + '--' + section;
+        return html.includes('id="' + anchor + '"') ? `href="#${anchor}"` : link;
+    });
     html = html.replace(/href="(?:\.\/)?((?:chapter_\d+_\w+|ZZ_Glossary))\.md(?:#([^"]*))?"/g, (_, chapter, section) =>
         `href="#${section ? chapter + '--' + section : chapter}"`);
     html = html.replace(/href="(?:\.\.\/)?(playtest|sheets|data)\/([^"]+)"/g, (_, dir, rest) => `href="${pathToFileURL(path.join(root, dir, rest)).href}"`);
@@ -121,15 +125,21 @@ function chapterHtml(file, index) {
         `<div class="example"><p><strong>${head}</strong>${body.replace(/^\s*<br>\s*/, '')}</p></div>`);
     html = html.replace(/<span class="label">Example<\/span><p>([\s\S]*?)<\/p>/g, (_, body) =>
         `<div class="example"><p><strong>Example</strong>${body}</p></div>`);
-    // An example heading on its own line takes the paragraphs that follow it (up to three) into its box.
-    html = html.replace(/<div class="example"><p><strong>([^<]*)<\/strong>\s*<\/p><\/div>\s*((?:<p>[\s\S]*?<\/p>\s*|<ul>[\s\S]*?<\/ul>\s*|<ol>[\s\S]*?<\/ol>\s*){1,3}?)(?=<h\d|<hr|<figure|<span class="label"|<div|<table|<p><strong>|$)/g,
-        (_, head, body) => `<div class="example"><p><strong>${head}</strong></p>${body}</div>`);
-    // Wide tables span both columns.
-    html = html.replace(/<table>([\s\S]*?)<\/table>/g, (whole, inner) => {
+    // Keep a freestanding example label with its next paragraph or spoken exchange.
+    // Stop at that block's end so later procedures stay outside the example box.
+    html = html.replace(/<div class="example"><p><strong>([^<]*)<\/strong>\s*<\/p><\/div>\s*<p>(?!<strong>Example)([\s\S]*?)<\/p>/g,
+        (_, head, body) => `<div class="example"><p><strong>${head}</strong></p><p>${body}</p></div>`);
+    html = html.replace(/<div class="example"><p><strong>([^<]*)<\/strong>\s*<\/p><\/div>\s*<blockquote>/g,
+        (_, head) => `<blockquote><p><strong>${head}</strong></p>`);
+    // Keep short reference tables intact. On narrow columns a split can lose the last row.
+    html = html.replace(/<table>([\s\S]*?)<\/table>/g, (_, inner) => {
         const cols = ((inner.match(/<tr>([\s\S]*?)<\/tr>/) || ['', ''])[1].match(/<t[hd]/g) || []).length;
-        const perRow = inner.length / Math.max(1, (inner.match(/<tr>/g) || []).length);
-        const long = perRow > 330 || (cols >= 4 && perRow > 200);
-        return cols >= 5 || long ? `<table class="wide">${inner}</table>` : whole;
+        const rows = (inner.match(/<tr>/g) || []).length;
+        const perRow = inner.length / Math.max(1, rows);
+        const wide = cols >= 5 || perRow > 330 || (cols >= 3 && perRow > 200);
+        const short = rows <= 8 && inner.replace(/<[^>]+>/g, '').length < 1500;
+        const classes = [wide && 'wide', short && 'compact'].filter(Boolean).join(' ');
+        return `<table${classes ? ' class="' + classes + '"' : ''}>${inner}</table>`;
     });
     // Pregen stat blocks (Greyhook).
     html = html.replace(/(<h3 id="[^"]+">[^<]+<\/h3>\s*(?:<figure class="art art-portrait[\s\S]*?<\/figure>\s*)?<p><strong>Attributes<\/strong>[\s\S]*?<\/p>)/g,
@@ -142,12 +152,16 @@ function chapterHtml(file, index) {
     const openerArt = openerSrc ? resolveArt(openerSrc) : null;
     const art = openerArt ? `<img class="opener-art" src="${openerArt}" alt="">`
         : openerSrc && flag('--placeholders') ? `<div class="opener-art missing">Chapter art · ${escapeHtml(openerSrc.replace(/^(\.\.\/)+/, ''))}</div>` : '';
+    // A chapter's opening paragraph can stand on the title page when the first table moves.
+    const opening = art && html.match(/^\s*<p>((?:(?!<\/p>)[\s\S])*)<\/p>\s*<hr>\s*/);
+    const lead = opening ? `<p class="chapter-lead">${opening[1]}</p>` : '';
+    if (opening) html = html.slice(opening[0].length);
     return {
         id, title, kicker,
         sections: [...html.matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)].map(m => ({id: m[1], title: m[2].replace(/<[^>]+>/g, '')})),
         html: `<section class="chapter${appendix ? ' appendix glossary' : ''}" id="${id}">
   <header class="opener${art ? '' : ' plain'}">${art}<div class="opener-title">${kicker ? `<span class="num">${kicker}</span>` : ''}<h1>${escapeHtml(title)}</h1></div></header>
-  <div class="body">${html}</div>
+  ${lead}<div class="body">${html}</div>
 </section>`
     };
 }
@@ -179,7 +193,7 @@ function buildHtml() {
     const credits = `<section class="front credits">${fs.existsSync(logoFile) ? `<img class="logo" src="${pathToFileURL(logoFile).href}" alt="RimWorld RPG">` : ''}
       <h2>RimWorld RPG</h2>
       <p>Version ${pkg.version}. Printed ${date}.</p>
-      <p>A fan-made tabletop adaptation inspired by <em>RimWorld</em> by Ludeon Studios. Not affiliated with or endorsed by Ludeon Studios. Rules facts adapted from the community <em>RimWorld Wiki</em> are cited in the chapters and in playtest/BALANCE_RESULTS.md.</p>
+      <p>A fan-made tabletop adaptation inspired by <em>RimWorld</em> by Ludeon Studios. Not affiliated with or endorsed by Ludeon Studios. For your first session, the Greyhook Ridge quickstart includes five ready-to-play colonists.</p>
       <p>Set in Barlow Condensed, Barlow and Source Serif 4, all under the SIL Open Font License 1.1.</p></section>`;
     const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>RimWorld RPG ${pkg.version}</title>
 <style>${fontFaces()}\n${css}</style>
