@@ -15,7 +15,7 @@ Purpose: Reinforce “no blank slate” lifepath theme]
 ![../art/spot/ch02_lifepath_theme_01.png](../art/spot/ch02_lifepath_theme_01.png)
 
 **Example: The Table**
-John is the Storyteller. Mary is a player. They create a Colonist together using the steps below.
+John is the Storyteller. Mary plays **Renn**. Follow Renn from her first roll through the end of her first session.
 
 ---
 
@@ -52,7 +52,7 @@ At the start of character creation.
 
 **How it works**
 1. Assign the array **+2, +1, +0, -1** to your four Attributes.
-2. Record the modifiers on your character sheet.
+2. Record the modifiers. Start all twelve skills at **0 points** and XP at **0**.
 
 **Attributes**
 * **Vigor**: Physical power and endurance.
@@ -81,7 +81,7 @@ After Attributes.
 **How it works**
 1. Choose a Childhood or roll **1d10** on the table.
 2. Apply the listed Skill Points and Trait.
-3. If a Childhood grants **+1 Attribute**, add it to your assigned value.
+3. If a Childhood grants **+1 Attribute**, add it to your assigned value. Using your final Vigor, record current and maximum **HP = 15 + (2 × Vigor)**.
 
 **Edge cases**
 * **Skill Modifier** = `Floor(Skill Points / 10)`. See [Chapter 3: Skills & Checks](chapter_03_skills_and_checks.md).
@@ -93,7 +93,7 @@ After Attributes.
 | 3 | **Noble Scion** | +1 Spirit (Attr), +10 Social | **Greedy**: Stress penalty if owning fewer/worse items than allies. |
 | 4 | **Midworld Student** | +1 Mind (Attr), +10 Intellectual | **Fast Learner**: +1 XP gain per session. |
 | 5 | **Feral Child** | +10 Animals, +10 Plants | **Wild**: Cannot do Intellectual tasks. |
-| 6 | **War Refugee** | +10 Shooting, +10 Medical | **Pessimist**: -5 Mood permanently. |
+| 6 | **War Refugee** | +10 Shooting, +10 Medical | **Pessimist**: -4 Mood permanently. |
 | 7 | **Caveworld Tender** | +10 Mining, +10 Plants | **Undergrounder**: Immune to "Cabin Fever". Recover Stress indoors. -1 Mood/Day if outdoors > 8h. |
 | 8 | **Industrial Orphan** | +10 Crafting, +10 Construction | **Industrious**: +1 Edge to all Construction rolls. |
 | 9 | **Sheriff** | +10 Shooting, +10 Melee | **Trigger-Happy**: +1 Bane on Attack actions, but +1 Action Point per turn. |
@@ -116,7 +116,7 @@ After Childhood.
 
 **How it works**
 1. Take **1–4 Terms**, each lasting **4 years**.
-2. **Age** starts at **14 + (4 × Terms)**.
+2. Start at age **14**. Add **4 years** for each completed term. One term brings you to 18 and four terms bring you to 30.
 3. For each Term, follow the sequence below.
 
 ### Term Sequence
@@ -125,28 +125,29 @@ After Childhood.
 For each Term you take.
 
 **How it works**
-1. **Choose a Career**.
-2. **Roll Survival**: `2d10 + Attribute` vs **DC 12**.
-3. **Apply Survival Outcome**:
-   * **Success**: You gain the Career title.
-   * **Failure**: You gain a **Scar** or **Addiction** (see below), but still complete the Term.
-   * **Critical Failure (Natural 1)**: You gain a **Random Negative Trait** (roll Table B).
-4. **Gain Skills**: Choose **2 Skills** from the Career and add **+5 Skill Points** to each.
-5. **Roll an Event (1d10)** and apply the listed outcome.
-6. **Critical Success (Natural 10)**: Gain a **Random Positive Trait** (roll Table A) in addition to the Event.
+1. **Choose a career.** You may stay in your last career or change. Keep a separate count of promotions and events for each career on your own sheet.
+2. **Roll Survival once.** Roll the Base Die and red Story Die. Add both faces and the career's listed Attribute. Use just these dice and the Attribute.
+3. **Read both results below.** The total decides your promotion or hardship. The red face can also give you a trait. These are the only Story Die effects during Term Survival.
 
-[Art: diagrams/ch02_term_sequence_01.png
-Purpose: Diagram of the Term Sequence with success/failure branches]
+| Read | Result | Write on the sheet |
+| --- | --- | --- |
+| Total of 12 or more | Promotion | Take the next title in this career, starting with its first. |
+| Total of 11 or less | Hard years | Keep any title already earned. Choose a Painful Scar or an Addiction. If Addiction would duplicate or conflict with an existing trait, take the scar. |
+| Red Story Die shows 1 | Critical Failure | Also roll one negative trait on Table B, even if you earned a promotion. |
+| Red Story Die shows 10 | Critical Success | Also roll one positive trait on Table A, even if you took a scar or addiction. |
+| Red Story Die shows 2–9 | Ordinary term | The total settles Survival. |
 
-![../art/diagrams/ch02_term_sequence_01.png](../art/diagrams/ch02_term_sequence_01.png)
+4. **Gain skills.** Choose two different skills on the career list. Add **5 points to each**. You earn both gains even when you miss DC 12. If fewer than two are available, allocate the remaining points using the skill limits below.
+5. **Roll a separate event d10.** Find its row in this career's table. Mark one visit to that row and apply only the numbered effect for this visit. A 2 and a 3 visit the same 2–3 row. Leaving and returning to a career preserves your tally. The event die can grant the trait named in a row. Only the red Survival die triggers a critical.
+6. **Add four years.** Decide whether to arrive now or take another term. Arrive after your fourth.
 
 **Edge cases**
-* **Skill Cap**: You cannot start with more than **30 Skill Points** in any one skill. If a gain would exceed 30, reallocate the excess points to another skill listed in the same Career.
-* **Event Repeats**: If you roll the same Event entry again in a later Term, take the **second** outcome, then the **third**, then the **fourth**.
-* **Natural 1 / Natural 10**: On `2d10`, a Natural 1 or 10 refers to the **Story Die** result (1 = Critical Failure, 10 = Critical Success).
+* **Skill limits.** Each skill holds **0–30 points**. An incapability bars the tasks it names. If it bars an entire skill, that skill cannot receive points or a Passion. First place each gain in its named skill up to 30. The player distributes blocked or excess points among other usable skills in the same career. Once those are full, put the rest in any usable skill with room. If every usable skill is full, any remaining points expire. Use this order for both training and event awards.
+* A Wild colonist can still become a Starship Engineer. On a first **Sensor Arrays** event, Intellectual is barred. Put its 5 points into Construction, Crafting or Shooting. If all three are at 30, the engineer can put those 5 into Plants and describe tending the ship's grow beds.
+* The two Survival results can pull in opposite directions. Base 10 + red 1 + Dexterity 1 = **12** earns a title and a negative trait. Base 1 + red 10 + Dexterity 0 = **11** gives a scar or addiction and a positive trait. Both colonists still train and roll an event.
 
 **Example: First Term**
-Mary chooses the **Drifter** career. She rolls **2d10 + Dexterity 0** and gets **6 + 8 = 14**, which beats **DC 12**. She survives, picks **Social** and **Plants** for **+5 Skill Points** each, then rolls **1d10** for an Event and gets a **10**. She applies the Event result and gains a **Random Positive Trait** from Table A.
+Mary chooses **Drifter**. Base **6** + red **8** + Dexterity **0** = **14**. Renn earns the first title, **Vagabond**. Mary puts 5 points each into Social and Plants. Her separate event die shows **10**, the first visit to *Fortune*. Renn gains **Beautiful**. That is her whole event. At **18**, she leaves the freight yards for good.
 
 [Art: spot/ch02_first_term_example_01.png
 Purpose: Show the feel of a career term and survival roll]
@@ -179,7 +180,8 @@ When an Event grants a Passion in a skill.
 * Passions affect **Session Advancement** (see below).
 
 **Edge cases**
-* A colonist can have multiple Passions.
+* A colonist can have several different Passions. Mark each once. A repeat leaves the existing Passion in place. Apply any accompanying skill points normally.
+* A Passion can stay marked at 30. If an event names a skill barred by an incapability, choose an unmarked, usable skill in that career for the Passion. If none remains, keep just the other effects of the event.
 
 **Example: Passion**
 During a Term, Viper gains a **Medical Passion**. At session end, she assigns XP to Medical and gains the Passion bonus described in Session Advancement.
@@ -199,7 +201,7 @@ During a Term, Viper gains a **Medical Passion**. At session end, she assigns XP
 | 4-5 | **Boarding Action** | (1) **+5** Melee. (2) Gain a **Melee Passion**. (3) **+10** Melee. (4) **+10** Melee and a Melee Passion. |
 | 6-7 | **Field Medic** | (1) **+5** Medical. (2) Gain a **Medical Passion**. (3) **+10** Medical. (4) **+10** Medical and a Medical Passion. |
 | 8-9 | **Combat Engineer** | (1) **+5** Construction. (2) Gain a **Construction Passion**. (3) **+10** Construction. (4) **+10** Construction and a Construction Passion. |
-| 10 | **Legend of the Rim** | (1) Gain **Iron Will** (Trait). (2) Lose your left hand. (3) Gain a prosthetic hand. (4) Gain a bionic hand and **+5** to each Space Marine skill. |
+| 10 | **Legend of the Rim** | (1) Gain **Iron-Willed** (Table A). (2) Lose your left hand. (3) Gain a prosthetic hand. (4) Gain a bionic hand and **+5** to each Space Marine skill. |
 
 #### Planetary Miner
 - **Titles**: Digger (1) -> Blaster (2) -> Foreman (3) -> Deep Driller (4).
@@ -304,7 +306,7 @@ During a Term, Viper gains a **Medical Passion**. At session end, she assigns XP
 | 4-5 | **Beast Taming** | (1) **+5** Animals. (2) Gain an **Animals Passion**. (3) **+10** Animals. (4) **+10** Animals and an Animals Passion. |
 | 6-7 | **Sacred Groves** | (1) **+5** Plants. (2) Gain a **Plants Passion**. (3) **+10** Plants. (4) **+10** Plants and a Plants Passion. |
 | 8-9 | **Council Meetings** | (1) **+5** Social. (2) Gain a **Social Passion**. (3) **+10** Social. (4) **+10** Social and a Social Passion. |
-| 10 | **Spirit Vision** | (1) Gain **Psychic Sensitivity** (Trait). (2) Lose your right leg to a spirit beast. (3) Gain a **Peg Leg**. (4) Gain a **Bionic Leg** (Archeotech gift) and **+5** to each Elder skill. |
+| 10 | **Spirit Vision** | (1) Gain **Psychic Sensitive** (Neutral/Mixed trait). (2) Lose your right leg to a spirit beast. (3) Gain a **Peg Leg**. (4) Gain a **Bionic Leg** (Archeotech gift) and **+5** to each Elder skill. |
 
 ---
 
@@ -319,8 +321,21 @@ After completing all Terms.
 3. Gain both traits.
 
 **Edge cases**
-* If you roll a trait you already have, reroll it.
+* **Random traits.** Apply these rules to Personality and both term criticals. Read percentile 00 as 100. Reroll a duplicate or conflicting result on the same table. On Player's Choice, pick a legal entry. If none remains, skip that draw.
+* **Named traits.** Childhoods and events grant the named trait once. If it duplicates or conflicts with an earlier trait, keep the earlier trait and apply the rest of the event. A job, scar or event still happened, even if its trait is already on the sheet.
+* **Conflicts.** Use the groups below. Other differently named traits may coexist, even when their effects pull in different directions. A Kind colonist can have an Annoying Voice.
 * Some traits reference Stress and Mental Breaks. See [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md).
+
+| Trait group | Keep on the sheet |
+| --- | --- |
+| Appearance | One of Beautiful, Pretty, Ugly or Staggeringly Ugly. |
+| Outlook | One of Sanguine, Optimist, Pessimist or Depressive. |
+| Learning | Fast Learner and Slow Learner conflict. Too Smart has its own benefit and cost. |
+| Other degrees | One of Neurotic/Very Neurotic, one of Steadfast/Iron-Willed and one of Fast Walker/Jogger/Slowpoke. |
+| Dependencies | Choose a drug whenever you gain Addicted. Chemical Interest and Chemical Fascination conflict with each other. Teetotaler conflicts with either and with Addicted. |
+| Artificial parts and psychic traits | Body Purist conflicts with Prostophile (also called Transhumanist). Keep one of Psychic Sensitive, Psychically Dull or Psychically Deaf. |
+
+If a War Refugee's positive 58 gives Optimist, reroll it because they already have Pessimist. If a Pop Idol's first *Fortune* grants Beautiful again, keep one Beautiful and mark the first visit. A future 10 in that career advances to the second visit.
 
 **Example: Final Touches**
 Mary rolls **1d100** and gets **15** for a Positive Trait (**Fast Learner**) and **26** for a Negative Trait (**Gourmand**). She adds both to her sheet.
@@ -416,12 +431,15 @@ Viper gains **+1 Stress** from witnessing a death, bringing her to **6 Stress**.
 ## Trait Notes
 
 **When it applies**
-When a trait references Social Fights, Bonded, or Take Aim.
+When a career event or trait uses one of these terms.
 
 **How it works**
 * **Social Fight**: A brief verbal clash. Both participants gain **+1 Stress**. If it happens in a group scene, the Storyteller may apply **-1 Mood** to the room for the scene.
 * **Bonded**: A Storyteller-assigned relationship tag (often with an animal). It only matters when another rule calls it out (see [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md)).
-* **Take Aim**: Use the **Aim** action from [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md). If you have **Careful Shooter**, Aim grants **+2 Edge** instead of its normal benefit.
+* **Take Aim.** Spend 1 AP on [Aim](chapter_04_combat_and_survival.md#action-points-ap). A Careful Shooter chooses either the usual Augmented roll or two sources of Edge on their next shot. Choose before rolling and use one benefit. In a clear shot with no other modifiers, the two Edges raise a total of 11 from Struggle to Success.
+* **Claustrophobia.** After a mine collapse, gain 1 Stress at the end of a work period spent underground. Surface mining remains an option.
+* **Exiled.** Name the settlement that expelled you. Take one Bane on Social checks with its officials when they recognise you.
+* **Transhumanist.** Use the Prostophile effects in Table A. Count these names as the same trait when checking for duplicates.
 
 **Edge cases**
 * If your table is not tracking Mood, ignore the Mood penalty on Social Fights.
@@ -429,33 +447,13 @@ When a trait references Social Fights, Bonded, or Take Aim.
 **Example: Social Fight**
 Oren (Abrasive) fails a Social check and starts a Social Fight with Marla. Both gain **+1 Stress**, and the room takes **-1 Mood** for the scene.
 
-## Session Advancement
-
-**When it applies**
-At the end of each play session.
-
-**How it works**
-1. Each Colonist gains **1 XP**.
-2. **1 XP = 1 Skill Point**. Assign XP to a skill you used or trained that session.
-3. Apply trait modifiers (Fast Learner, Too Smart, Slow Learner).
-4. If the skill has a **Passion**, add **+1 XP** to that skill (once per session).
-
-**Edge cases**
-* Minimum XP gained in a session is **0**.
-* The **Skill Cap** of **30 Skill Points** still applies.
-
-**Example: Session Advancement**
-Viper earns **1 XP** from the session and has **Fast Learner (+1 XP)**. She assigns **2 XP** to **Medical**. Because Medical is also a **Passion**, she adds **+1 XP** for a total of **+3 Skill Points** to Medical, unless it would exceed the **30-point cap**.
-
----
-
 ## Step 5: Other Traits (Neutral/Mixed)
 
 **When it applies**
 After rolling Personality traits.
 
 **How it works**
-* With Storyteller approval, swap **one** random trait for one trait from this list.
+* With Storyteller approval, replace **one** randomly rolled trait (from Personality or a term critical) with a trait from this list. Check the replacement against the traits you keep.
 
 **Edge cases**
 * Trait effects that mention Stress or Mental Breaks use [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md).
@@ -465,7 +463,7 @@ After rolling Personality traits.
 * **Asexual**: No attraction to others.
 * **Bisexual**: Attracted to men and women.
 * **Bloodlust**: Recover **1 Stress** when you kill an enemy. **2x chance** of starting Social Fights.
-* **Careful Shooter**: Action: **Take Aim** (1 AP). Grants **+2 Edge** on next shot (normally +1).
+* **Careful Shooter**: When you Aim for 1 AP, you may choose two sources of Edge on your next shot. See **Take Aim** in Trait Notes.
 * **Gay**: Attracted to same sex.
 * **Night Owl**: Cannot be surprised by night events.
 * **Nudist**: **+3 Mood** when naked. **-3 Mood** when wearing clothes.
@@ -485,7 +483,7 @@ Mary rolls **Gourmand** but swaps it for **Night Owl** with Storyteller approval
 After all Colonists are created. The group chooses one scenario.
 
 **How it works**
-Choose one Arrival Scenario and apply its starting Tech Level and gear.
+Choose one Arrival Scenario. Write its Tech Level and **one shared lot** of starting equipment on the colony sheet, then divide that gear among the survivors. Personal items earned in events come with their owner. In Naked Brutality, leave loose gear behind. Scars and installed replacements come with you in every scenario.
 
 | Scenario | Tech Level | Starting Equipment |
 | :--- | :--- | :--- |
@@ -500,5 +498,43 @@ Purpose: Make the scenario choice feel tangible]
 **Edge cases**
 * Scenario play guidance appears in [Chapter 8: The Storyteller](chapter_08_storyteller.md).
 
-**Example: Arrival**
-The group chooses **Crashlanded**. They note **Industrial 2** tech and take the listed starting gear.
+### The first period
+
+Offer the players a job they can start as soon as they arrive. Each of these openings takes one work period. Use the [daily action table](chapter_06_colony.md#daily-action-resolution) for the final tier and yield.
+
+| Arrival | What the colonists find | First action |
+| --- | --- | --- |
+| Crashlanded | The pilot of another pod is conscious. A torn harness left two open wounds. | Take a Medkit from the shared gear and spend the period tending the pilot (Mind + Medical). Tend one wound on a Struggle, both on a Success or Triumph. |
+| Rich Explorer | A herd is grazing near the landing site. The manifest lists a Charge Rifle and plenty of gold. The food locker is empty. | Take the rifle and hunt (Dexterity + Shooting). Bring back 1 Food on a Struggle, 2 Food and 1 Textile on a Success, or 4 Food and 2 Textile on a Triumph. |
+| Lost Tribe | The pemmican will keep. A seam of loose ore shows through the bank where the tribe sets down its packs. | Send one colonist to gather surface ore (Vigor + Mining). Add 1 Ore on a Struggle, 2 Ore on a Success, or 3 Ore and 1 Component on a Triumph. The others can each choose their own job. |
+| Naked Brutality | You wake beside a patch of ripe berries. By sundown you'll need two meals. | Gather by hand (Mind + Plants). Use the Farming yields for that period. With 2 Food, you can cook in camp (Dexterity + Cooking) next period. With only 1 Food, gather again before cooking. |
+
+**Renn at touchdown.** Age **18**, Drifter **Vagabond**, **13/13 HP**, **0 XP**. Shooting 10, Medical 10, Social 5, Plants 5. All other skills are 0. Her traits are Pessimist, Beautiful, Fast Learner and Night Owl. She has no scar or Passion. From the Crashlanded lot she takes one Medkit. The other two Medkits, three weapons, vest and 30 Packaged Meals are available to her crewmates. Renn spends the morning with the pilot. Base 6 + red 5 + Mind 2 + Medical 1 = **14**. She tends both wounds.
+
+### Four terms and an empty landing site
+
+Brin rolls childhood **8**, Industrial Orphan. They assign Vigor +2, Dexterity +1, Mind 0 and Spirit −1. They start with Construction 10, Crafting 10 and Industrious. Brin stays a Drifter for all four terms. Read down the table to follow the same *Scavenged Tools* row from its first visit to its fourth.
+
+| Age after term | Survival (Base + red + Dex) | Two training gains | Separate event die and result |
+| --- | --- | --- | --- |
+| 18 | 2 + **10** + 1 = 13. Vagabond. Positive 42 gives Kind. | +5 Construction, +5 Social | **2**, first visit. +5 Construction brings it to 20. |
+| 22 | 9 + **1** + 1 = 11. Brin chooses a Painful Scar. Negative 07 gives Annoying Voice. | +5 Construction, +5 Social | **3**, second visit. Mark Construction Passion. |
+| 26 | 7 + **6** + 1 = 14. Wanderer. | +5 Construction (now 30), +5 Social | **2**, third visit. Brin puts the 10 excess Construction points in Plants. |
+| 30 | 5 + **7** + 1 = 13. Traveler. | +5 Plants, +5 Social | **3**, fourth visit. Put the 10 excess points in Melee. Construction Passion is already marked. |
+
+Personality **33** gives Iron-Willed and **28** gives Jealous. Brin keeps both. At arrival they are **30**, a Drifter **Traveler** with **19/19 HP**, **0 XP**, no gear and **0 Food**. Their sheet reads Construction 30 (Passion), Social 20, Plants 15, Crafting 10, Melee 10, all others 0. Their five traits are Industrious, Kind, Annoying Voice, Iron-Willed and Jealous. One Painful Scar costs 1 Mood.
+
+On a temperate Naked Brutality start, Brin picks berries in the morning. Base 6 + red 5 + Mind 0 + Plants 1 = **12**, yielding **2 Food and 1 Textile**. In the afternoon Brin cooks both Food. Base 4 + red 4 + Dexterity 1 + Cooking 0 = **9**, yielding **2 Meals**. That covers today's food need and leaves **1 Textile** and an evening period to spend before sleep. Even two Struggles gathering would leave enough Food to cook in the evening.
+
+## Session Advancement
+
+At the end of a play session, name a skill you used or practised and say when. A check or a scene of deliberate training counts, including an attempt that went badly.
+
+1. **Count the award.** Start at **1 XP**. Add Fast Learner (+1), Too Smart (+2) or Slow Learner (−1) if present. The minimum award is 0.
+2. **Choose where it goes.** Spend the award on one usable skill you used or trained this session. Each XP buys **1 Skill Point**. Stop at 30. You may spend overflow on another eligible skill with room. If none has room, any unspent XP expires at session end.
+3. **Apply Passion once.** If your chosen skill is a Passion you used or trained, give it **1 extra point**, up to 30. This bonus can help a Slow Learner whose award was 0. It belongs to that skill alone. A Passion already at 30 earns no extra point. You can put the ordinary award into a different skill you used or trained.
+4. Update the skill modifier each time a skill reaches **10 (+1), 20 (+2) or 30 (+3)**.
+
+**Renn's first session.** Treating the pilot qualifies Medical. Mary spends 1 XP for the session plus 1 for Fast Learner. Medical rises **10 → 12**, still +1, with **0 XP left**. The next morning the pilot can thank her in person.
+
+**A specialist's choice.** In an ordinary campaign session, Greyhook's Sana Voss hunts with Shooting 30, handles a frightened pack animal with Animals 20, and practises Melee 10. At session end she can raise Animals to 21 or Melee to 11. She chooses Animals. Nine more 1-point awards there bring it to 30 and improve her handling rolls from +2 to +3. Brin faces the same choice when Construction is capped. After that first day they put 1 XP into Plants **15 → 16**. Their Construction Passion stays at 30.
