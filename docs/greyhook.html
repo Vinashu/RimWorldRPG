@@ -1,183 +1,284 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Greyhook Ridge · Playtest packet</title><style>/* Base Styles (Screen - Dark Mode) */
-body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    line-height: 1.6;
-    color: #e0e0e0;
-    background-color: #1a1a1a;
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 2rem;
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Greyhook Ridge · Playtest packet</title><style>/* Screen reader for the generated rulebook. Both HTML editions embed this file. */
+:root {
+    color-scheme: light dark;
+    --paper: #f7f3e9;
+    --ink: #292c29;
+    --muted: #686458;
+    --line: #cec7b8;
+    --tint: #eae5d8;
+    --quote: #e6eadf;
+    --accent: #934b28;
+    --link: #395e67;
+    --nav: #232b29;
+    --nav-text: #f3f0e4;
+    --copper: #efab75;
+    --ui: "Segoe UI", Arial, sans-serif;
+    --book: Georgia, "Times New Roman", serif;
+    --bar-height: 3.5rem;
 }
-
-h1, h2, h3, h4, h5, h6 {
-    color: #ff9800; /* RimWorld Orange */
-    margin-top: 2rem;
-    margin-bottom: 1rem;
-}
-
-h1 {
-    border-bottom: 2px solid #ff9800;
-    padding-bottom: 0.5rem;
-    font-size: 2.5rem;
-}
-
-h2 {
-    border-bottom: 1px solid #555;
-    padding-bottom: 0.3rem;
-}
-
-a {
-    color: #64b5f6;
-    text-decoration: none;
-}
-
-a:hover {
-    text-decoration: underline;
-}
-
-code {
-    background-color: #333;
-    padding: 0.2rem 0.4rem;
-    border-radius: 4px;
-    font-family: 'Consolas', 'Monaco', monospace;
-}
-
-pre {
-    background-color: #333;
-    padding: 1rem;
-    border-radius: 8px;
-    overflow-x: auto;
-}
-
-blockquote {
-    border-left: 4px solid #ff9800;
-    margin: 1rem 0;
-    padding-left: 1rem;
-    color: #bbb;
-    font-style: italic;
-    background-color: #252525;
-    padding: 1rem;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 1rem 0;
-}
-
-th, td {
-    border: 1px solid #444;
-    padding: 0.8rem;
-    text-align: left;
-}
-
-th {
-    background-color: #333;
-    color: #ff9800;
-}
-
-tr:nth-child(even) {
-    background-color: #222;
-}
-
-/* Print Styles (PDF) */
-@media print {
-    body {
-        background-color: white;
-        color: black;
-        max-width: 100%;
-        padding: 0;
-    }
-
-    h1, h2, h3, h4, h5, h6 {
-        color: #000;
-        page-break-after: avoid;
-    }
-
-    h1 {
-        border-bottom: 2px solid #000;
-    }
-
-    a {
-        color: #000;
-        text-decoration: underline;
-    }
-
-    code, pre {
-        background-color: #f5f5f5;
-        border: 1px solid #ccc;
-        color: #000;
-    }
-
-    blockquote {
-        border-left: 4px solid #000;
-        color: #333;
-        background-color: transparent;
-    }
-
-    th {
-        background-color: #eee;
-        color: #000;
-        border: 1px solid #000;
-    }
-
-    td {
-        border: 1px solid #000;
-    }
-
-    tr:nth-child(even) {
-        background-color: transparent;
-    }
-
-    /* Page Breaks */
-    h1 {
-        page-break-before: always;
-    }
-    
-    /* Avoid breaking inside tables/blocks */
-    table, pre, blockquote {
-        page-break-inside: avoid;
+@media (prefers-color-scheme: dark) {
+    :root {
+        --paper: #202522;
+        --ink: #eeeadd;
+        --muted: #b7b4a7;
+        --line: #474e46;
+        --tint: #2c332e;
+        --quote: #2b352e;
+        --accent: #eaa878;
+        --link: #9bc4cd;
+        --nav: #1a211f;
     }
 }
-
-img { display: block; max-width: 100%; height: auto; margin: .8rem auto; }
-.table-scroll { max-width: 100%; overflow-x: auto; }
-nav ol { columns: 2; padding-inline-start: 1.5rem; }
-nav li { break-inside: avoid; }
-@media (max-width: 600px) {
-    body { padding: .85rem; overflow-wrap: anywhere; }
-    nav ol { columns: 1; }
-    th, td { padding: .35rem; }
-    h1 { font-size: 1.85rem; }
-    .table-scroll table { min-width: min(30rem, 140vw); }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1.125rem/1.65 var(--book); }
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: .16em; }
+a:hover { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+[hidden] { display: none !important; }
+.sr-only, .skip-link:not(:focus) {
+    position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden;
+    clip-path: inset(50%); white-space: nowrap;
+}
+.skip-link:focus { position: fixed; z-index: 10; top: .6rem; left: .6rem; padding: .6rem 1rem; color: var(--ink); background: var(--paper); }
+.reader { display: grid; grid-template-columns: minmax(15.5rem, 18rem) minmax(0, 58rem); justify-content: center; }
+.book-nav {
+    position: sticky; top: 0; align-self: start; height: 100vh; height: 100dvh;
+    display: flex; flex-direction: column; padding: 0 1.45rem;
+    background: var(--nav); color: var(--nav-text); font-family: var(--ui);
+}
+.nav-head { display: flex; align-items: center; justify-content: space-between; min-height: 5.8rem; border-bottom: 1px solid #47504a; }
+.wordmark { color: var(--nav-text); text-decoration: none; font: 700 1.8rem/1 var(--book); letter-spacing: -.055em; white-space: nowrap; }
+.wordmark b { margin-left: .15em; color: var(--copper); font: 700 .66em/1 var(--ui); letter-spacing: .04em; }
+.book-nav a:hover, .contents-toggle:hover { color: var(--copper); }
+.book-nav :focus-visible { outline-color: var(--copper); outline-offset: -2px; }
+.nav-body { min-height: 0; overflow: auto; padding: 1.65rem 0 1.5rem; scrollbar-width: thin; }
+.nav-body h2, .chapter-number {
+    margin: 0 0 .7rem; color: var(--copper); font: 700 .72rem/1.3 var(--ui);
+    letter-spacing: .14em; text-transform: uppercase;
+}
+.nav-body ol, .nav-body ul { margin: 0; padding: 0; list-style: none; }
+.nav-body .chapter-list { margin-bottom: 1.3rem; padding-bottom: 1.3rem; border-bottom: 1px solid #47504a; }
+.chapter-list a, .tools-list a {
+    display: flex; gap: .7rem; padding: .49rem .6rem; border-inline-start: 2px solid transparent;
+    color: #e2e3d9; font: 500 .92rem/1.38 var(--ui); text-decoration: none;
+}
+.chapter-list a:hover, .tools-list a:hover { background: #303a35; }
+.chapter-list a[aria-current] { border-color: var(--copper); background: #364039; color: #fff7e8; }
+.nav-number { min-width: 1.25rem; padding-top: .09em; color: #b0b8ac; font: 600 .76rem/1.5 var(--ui); font-variant-numeric: tabular-nums; }
+.chapter-list a[aria-current] .nav-number { color: var(--copper); }
+.tools-list a { color: #c7cfc3; }
+.contents-toggle { border: 1px solid #606b61; border-radius: .2rem; background: none; color: var(--nav-text); padding: .45rem .65rem; font: 600 .9rem/1.2 var(--ui); }
+.contents-toggle span { display: inline-block; margin-left: .3rem; }
+.contents-toggle[aria-expanded="true"] span { transform: rotate(180deg); }
+main { min-width: 0; padding: 2.25rem clamp(1.2rem, 3.3vw, 3.3rem) 5rem; }
+article + article { margin-top: 5rem; }
+article:focus, main:focus { outline: 0; }
+[id] { scroll-margin-block-start: 1.25rem; }
+.chapter-header {
+    position: relative; isolation: isolate; display: grid; align-items: end; overflow: hidden;
+    margin: 0 0 2rem; border-bottom: .3rem solid #b77346; background: #28312c; color: #fff9eb;
+}
+.chapter-heading { position: relative; padding: clamp(1.45rem, 3.3vw, 3.1rem); }
+.chapter-header.illustrated { min-height: clamp(17rem, 26vw, 21rem); }
+.illustrated .art-opener { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 43%; z-index: -2; }
+.illustrated::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(14,22,19,.95), rgba(14,22,19,.72) 32%, transparent 80%); }
+.chapter-number { display: block; margin-bottom: .55rem; color: #ffc28e; }
+h1 { max-width: 19ch; margin: 0; font: 700 clamp(2.2rem, 4vw, 3.65rem)/1.04 var(--book); letter-spacing: -.04em; text-wrap: balance; }
+.chapter-body { display: flow-root; max-width: 72ch; margin-inline: auto; overflow-wrap: break-word; }
+.chapter-body :is(h2,h3,h4,h5,h6) { clear: both; color: var(--ink); line-height: 1.17; text-wrap: pretty; }
+.chapter-body h2 { margin: 2.4rem 0 .85rem; padding-bottom: .5rem; border-bottom: 1px solid var(--line); font-size: clamp(1.65rem, 2.3vw, 2.05rem); letter-spacing: -.026em; }
+.chapter-body h3 { margin: 1.7rem 0 .5rem; font: 700 1.25rem/1.24 var(--ui); }
+.chapter-body :is(h4,h5,h6) { margin: 1.5rem 0 .35rem; font: 700 1.05rem/1.3 var(--ui); }
+.chapter-body > :first-child { margin-top: 0; }
+.chapter-body :is(h2,h3,h4) a { color: inherit; text-decoration-color: var(--line); }
+.chapter-body p { margin: .65em 0 .95em; }
+.chapter-body :is(ol,ul) { padding-inline-start: 1.55em; }
+.chapter-body li { padding-inline-start: .15em; margin-block: .23em; }
+.chapter-body li::marker { color: var(--accent); }
+.chapter-body hr { clear: both; border: 0; border-top: 1px solid var(--line); margin: 2.2rem 0; }
+.chapter-body hr:has(+ h2) { display: none; }
+blockquote { margin: 1.25rem 0; padding: .65rem 1.2rem; background: var(--quote); border-inline-start: 3px solid var(--accent); }
+blockquote p:first-child { margin-top: .25rem; }
+blockquote p:last-child { margin-bottom: .25rem; }
+pre, code { background: var(--tint); font: .88em/1.5 Consolas, monospace; }
+code { padding: .12em .25em; }
+pre { overflow: auto; padding: 1rem; }
+pre code { padding: 0; }
+.table-scroll { clear: both; max-width: 100%; overflow-x: auto; margin: 1.1rem 0 1.65rem; border: 1px solid var(--line); }
+table { width: 100%; border-collapse: collapse; font: .94rem/1.42 var(--ui); overflow-wrap: normal; }
+th, td { text-align: left; padding: .55rem .75rem; vertical-align: top; }
+th { font-weight: 650; color: #f6f3e8; background: #364139; }
+th a, th a:hover { color: inherit; }
+td { border-top: 1px solid var(--line); }
+tbody tr:nth-child(even) { background: var(--tint); }
+img { max-width: 100%; height: auto; }
+.illustration { margin: 1.45rem auto; }
+.illustration img, .diagram-link img { display: block; margin-inline: auto; }
+.art-spot { width: min(100%, 36rem); }
+.art-flavour { max-height: 16rem; width: auto; }
+.art-portrait { width: 9.5rem; }
+.art-icon { width: 3.6rem; }
+.illustration.icon, .illustration.portrait, p > .art-portrait:first-child { float: right; margin: .1em 0 .75em 1.25em; }
+p > .art-portrait:first-child + br, p > .diagram-link:first-child + br { display: none; }
+.illustration.spot, .illustration.flavour { clear: both; }
+.diagram-link { clear: both; display: block; margin: 1.4rem 0; cursor: zoom-in; }
+.art-diagram { width: 100%; }
+#glossary .chapter-body p:has(> a[id]:first-child) { margin: 1.4rem 0 .2rem; border-top: 1px solid var(--line); padding-top: .8rem; }
+#glossary .chapter-body p:has(> a[id]:first-child) + p { margin-top: 0; }
+@media (max-width: 52rem) {
+    .reader { display: block; }
+    .book-nav { position: static; height: auto; padding: 0 1rem; }
+    .reader-ready .book-nav { position: sticky; z-index: 5; }
+    .nav-head { min-height: var(--bar-height); }
+    .wordmark { font-size: 1.45rem; }
+    .nav-body { max-height: calc(100vh - var(--bar-height)); max-height: calc(100dvh - var(--bar-height)); padding: .8rem 0 1rem; }
+    .reader-ready .nav-body { position: absolute; inset: 100% 0 auto; padding-inline: 1rem; background: var(--nav); box-shadow: 0 .5rem 1rem #10181033; }
+    .nav-body h2:first-child { display: none; }
+    .chapter-list a, .tools-list a { min-height: 2.5rem; align-items: center; }
+    .nav-body .chapter-list { margin-bottom: .8rem; padding-bottom: .8rem; }
+    main { padding: 1rem clamp(.9rem, 3.5vw, 2rem) 3rem; }
+    .reader-ready [id] { scroll-margin-block-start: calc(var(--bar-height) + .7rem); }
+    .chapter-header { margin-bottom: 1.5rem; }
+    .chapter-header.illustrated { min-height: clamp(13.25rem, 46vw, 19rem); }
+}
+@media (max-width: 35rem) {
+    body { font-size: 1.03rem; line-height: 1.57; }
+    .chapter-heading { padding: 1.15rem; }
+    h1 { font-size: clamp(1.9rem, 7.5vw, 2.55rem); }
+    .chapter-body h2 { margin-top: 1.8rem; }
+    .art-portrait { width: 6.5rem; }
+    .art-icon { width: 3rem; }
+    .illustration.icon, .illustration.portrait, p > .art-portrait:first-child { margin-left: .8em; }
+    th, td { padding: .45rem .55rem; }
+    .table-scroll { font-size: .9rem; }
+    table { font-size: inherit; }
+    th, td { min-width: min(5.8em, 22vw); }
 }
 @page { size: auto; margin: 15mm; }
 @media print {
-    nav { display: none; }
-    article:first-child h1:first-of-type, main > h1:first-of-type { break-before: auto; page-break-before: auto; }
-    #field-record { break-before: page !important; }
-    body { font-size: 10pt; line-height: 1.28; }
-    img { max-height: 68mm; width: auto; object-fit: contain; }
-    img[alt="The Crash Site"] { max-height: 115mm; }
-    .table-scroll { overflow: visible; }
-    table { break-inside: auto; page-break-inside: auto; }
-    tr, img { break-inside: avoid; }
-    th, td { padding: .25rem; }
-    h2, h3, h4 { margin: .8rem 0 .3rem; break-after: avoid; }
+    :root { color-scheme: light; --paper: white; --ink: black; --line: #aaa; --tint: #f2f2ee; --quote: #f3f3ef; --accent: #663e29; --link: black; }
+    body { font: 10pt/1.35 var(--book); }
+    .book-nav, .skip-link { display: none; }
+    .reader, main { display: block; padding: 0; }
+    article + article { break-before: page; margin: 0; }
+    .chapter-header, .chapter-header.illustrated { display: block; min-height: 0; color: black; background: transparent; border-bottom: 1.5pt solid #777; margin-bottom: 5mm; break-inside: avoid; }
+    .chapter-heading { padding: 3mm 0; }
+    .chapter-header::before { display: none; }
+    .illustrated .art-opener { display: block; position: static; width: 100%; height: 45mm; object-fit: cover; object-position: center 32%; }
+    .chapter-number { color: #60412c; }
+    h1 { max-width: none; font-size: 24pt; }
+    .chapter-body { display: block; max-width: none; }
+    .chapter-body :is(h2,h3,h4,h5,h6) { break-after: avoid; margin: 4mm 0 2mm; }
+    .chapter-body h2 { font-size: 15pt; }
+    .table-scroll { overflow: visible; border: 0; margin-block: 3mm; }
+    table { font-size: 8pt; table-layout: auto; overflow-wrap: anywhere; }
+    th, td { min-width: 0; padding: 1.1mm; }
+    th { color: black; background: transparent; border-bottom: 1pt solid; }
+    tr, img, figure { break-inside: avoid; }
+    .illustration img, .diagram-link img { width: auto; max-height: 70mm; }
+    .art-icon { max-width: 12mm; }
+    .art-portrait { max-width: 23mm; }
+    a { color: inherit; text-decoration: none; }
+    pre { white-space: pre-wrap; overflow: visible; }
 }
 
-.pregen-card { border: 1px solid #888; padding: .75rem 1rem; margin: .8rem 0; }
-@media print {
-    .pregen-card { break-inside: avoid; }
-    .pregen-card img { float: right; max-width: 32%; max-height: 37mm; margin: 0 0 .25rem .5rem; }
-    .pregen-card::after { content: ""; clear: both; display: block; }
+/* Greyhook-specific additions to the shared rulebook reader. */
+#chapter_09_quickstart .chapter-header {
+    min-height: clamp(13.25rem, 26vw, 21rem);
+    background: linear-gradient(0deg, rgba(19,26,21,.93), rgba(19,26,21,.66) 40%, rgba(19,26,21,.12)),
+                url("art/flavour/ch09_cheat_sheet_01.png") center 48% / cover;
 }
-</style></head><body><nav aria-label="Contents"><p><a href="index.html">Rulebook</a> · <a href="#field-record">Observation sheets</a> · <button onclick="window.print()">Print packet</button></p></nav><main><div id="chapter_09_quickstart"></div>
-<h1>Chapter 9: Greyhook Ridge</h1>
-<hr>
-<div id="chapter_09_quickstart--quickstart-overview"></div>
-<h2>Quickstart Overview</h2>
+.print-packet {
+    display: block; width: 100%; margin: 0 0 .4rem; padding: .65rem .7rem;
+    border: 1px solid #b38362; border-radius: .2rem; background: transparent;
+    color: var(--copper); text-align: left; cursor: pointer; font: 650 .92rem/1.35 var(--ui);
+}
+.print-packet:hover { background: #364039; }
+.pregen-card {
+    display: flow-root; margin: 1rem 0; padding: 1rem clamp(.8rem, 2vw, 1.4rem);
+    border: 1px solid var(--line); border-top: 3px solid var(--accent);
+}
+.chapter-body .pregen-card h3 { margin: 0 0 .7rem; }
+.card-trackers {
+    clear: both; display: flex; flex-wrap: wrap; column-gap: 1.1rem; row-gap: .4rem;
+    padding-top: .65rem; border-top: 1px solid var(--line); font: 600 .9rem/1.7 var(--ui);
+}
+.card-trackers > span { white-space: nowrap; }
+.writing-line {
+    display: inline-block; max-width: 100%; height: 1.2em;
+    vertical-align: baseline; border-bottom: 1px solid currentColor; color: var(--muted);
+}
+.writing-line.short { width: 4ch; }
+.writing-line.medium { width: 12ch; }
+.writing-line.long { width: min(100%, 34ch); }
+#field-record td > .writing-line:only-child { display: block; width: 100%; min-width: 3ch; }
+#field-record .chapter-body p:has(.writing-line) { line-height: 2.1; }
+@media (max-width: 35rem) {
+    .pregen-card .art-portrait { width: 5rem; }
+}
+@media print {
+    @page {
+        margin: 14mm 15mm 16mm;
+        @bottom-center { content: counter(page); font: 9pt Georgia, serif; color: #555; }
+    }
+    #chapter_09_quickstart .chapter-header { min-height: 0; background: none; }
+    .chapter-body { orphans: 2; widows: 2; }
+    .chapter-body p { margin: .35em 0 .5em; }
+    .chapter-body :is(ul, ol) { margin-block: .5em; }
+    .chapter-body li { margin-block: .16em; }
+    .chapter-body hr { margin-block: 2.5mm; }
+    .chapter-body h3 { font-size: 12pt; }
+    .chapter-body .illustration, .chapter-body .diagram-link { margin-block: 2mm; }
+    .chapter-body .illustration img { max-height: 37mm; }
+    .chapter-body .art-flavour { max-height: 26mm; }
+    .chapter-body .diagram-link img { max-height: 59mm; }
+    .chapter-body p:has(> strong:only-child):has(+ .table-scroll) { break-after: avoid; }
+    .table-scroll { overflow: visible; break-inside: auto; }
+    thead { display: table-header-group; }
+    .chapter-body th, .chapter-body td {
+        padding: 1.3mm 1.6mm; border: .2mm solid #aaa; color: #191919; background: none;
+    }
+    .chapter-body th { border-bottom: .35mm solid #666; }
+    .pregen-card { break-inside: avoid; margin: 4mm 0; padding: 4mm; border: .3mm solid #888; }
+    .pregen-card .art-portrait { width: 26mm; max-width: 26mm; }
+    .card-trackers { gap: 2mm 5mm; padding-top: 2mm; font-size: 9pt; }
+    .card-trackers .writing-line { height: 5mm; }
+    h2:has(+ p + .pregen-card), [id$="--the-crash-site"], [id$="--starting-supplies"] { break-before: page; }
+    .chapter-body .diagram-link img[src$="ch09_pregen_cards_01.png"] { max-height: 43mm; }
+    .chapter-body .diagram-link img[alt="The Crash Site"] { width: 100%; max-height: 169mm; object-fit: contain; }
+    #field-record .chapter-body p:has(.writing-line) { line-height: 2.1; }
+    #field-record .table-scroll:has(.writing-line) { break-inside: avoid; }
+    #field-record td:has(.writing-line) { height: 8.5mm; vertical-align: bottom; }
+    #field-record td > .writing-line:only-child { border: 0; min-width: 0; }
+    #injury-reference .illustration.spot { display: none; }
+    #injury-reference .table-scroll, #chapter_09_quickstart .table-scroll { break-inside: avoid; }
+    #injury-reference th:first-child { min-width: 9mm; white-space: nowrap; }
+    #record-opening-inventory-and-assignments, #record-observation-log,
+    #record-play-the-following-morning, #record-observation-and-comparison { break-before: page; }
+    #record-opening-inventory-and-assignments + p + .table-scroll td,
+    #record-opening-inventory-and-assignments + p + .table-scroll + .table-scroll td { height: 13mm; }
+    #record-observation-log + p + .table-scroll td { height: 15mm; }
+    #record-observation-and-comparison + .table-scroll th { width: 50%; }
+}
+</style></head><body><a class="skip-link" href="#rulebook">Skip to rulebook</a><div class="reader"><nav class="book-nav" aria-label="Greyhook packet contents">
+        <div class="nav-head"><a class="wordmark" href="index.html">RimWorld <b>RPG</b></a>
+        <button class="contents-toggle" type="button" aria-controls="contents" aria-expanded="true" hidden>Contents <span aria-hidden="true">⌄</span></button></div>
+        <div class="nav-body" id="contents"><h2>Contents</h2><ol class="chapter-list"><li><a href="#chapter_09_quickstart--quickstart-overview"><span>Quickstart Overview</span></a></li>
+<li><a href="#chapter_09_quickstart--rules-at-the-crash-site"><span>Rules at the crash site</span></a></li>
+<li><a href="#chapter_09_quickstart--pregenerated-colonists-35"><span>Pregenerated Colonists (3–5)</span></a></li>
+<li><a href="#chapter_09_quickstart--day-loop-4-periods"><span>Day Loop (4 Periods)</span></a></li>
+<li><a href="#chapter_09_quickstart--the-crash-site"><span>The Crash Site</span></a></li>
+<li><a href="#chapter_09_quickstart--scripted-events-use-2-of-3"><span>Scripted Events (Use 2 of 3)</span></a></li>
+<li><a href="#chapter_09_quickstart--the-night-threat-finale"><span>The Night Threat (Finale)</span></a></li>
+<li><a href="#chapter_09_quickstart--victory-fallout-and-debrief"><span>Victory, Fallout, and Debrief</span></a></li>
+<li><a href="#chapter_09_quickstart--storyteller-cheat-sheet"><span>Storyteller Cheat Sheet</span></a></li>
+<li><a href="#injury-reference">Injury reference</a></li>
+<li><a href="#field-record">Observation sheets</a></li></ol>
+        <h2>At the table</h2><ul class="tools-list">
+        <li><button class="print-packet" type="button" onclick="window.print()">Print packet</button></li><li><a href="index.html">Full rulebook</a></li></ul></div></nav><main id="rulebook" tabindex="-1"><article id="chapter_09_quickstart" aria-labelledby="chapter_09_quickstart-title" tabindex="-1">
+        <header class="chapter-header"><div class="chapter-heading"><span class="chapter-number">Chapter 9</span><h1 id="chapter_09_quickstart-title">Greyhook Ridge</h1></div></header>
+        <div class="chapter-body"><h2 id="chapter_09_quickstart--quickstart-overview" tabindex="-1">Quickstart Overview</h2>
 <p><strong>Premise</strong><br>
 Your shuttle breaks apart over a frozen-forest <a href="index.html#rimworld">Rimworld</a>. You crash near <strong>Greyhook Ridge</strong> with almost nothing. By dawn you <a href="index.html#need">need</a> two living colonists, a shelter you still hold, and either food or a basic defense.</p>
 <p><strong>One-Sentence Goal</strong><br>
@@ -188,8 +289,7 @@ Survive the first night and secure a defensible foothold.</p>
 <li><strong>Players</strong>: 3–5 plus Storyteller</li>
 <li><strong>Tone</strong>: Survival drama, sudden violence, messy heroics</li>
 </ul>
-<div id="chapter_09_quickstart--rules-at-the-crash-site"></div>
-<h2>Rules at the crash site</h2>
+<h2 id="chapter_09_quickstart--rules-at-the-crash-site" tabindex="-1">Rules at the crash site</h2>
 <ol>
 <li><strong>Roll when the stakes call for it.</strong> Use Base + red <a href="index.html#story-die">Story Die</a> + <a href="index.html#attribute">Attribute</a> + <a href="index.html#skill-modifier">Skill Modifier</a>. Through 11 is a <a href="index.html#struggle">Struggle</a> at its stated cost, 12–16 a <a href="index.html#success">Success</a> and 17+ a <a href="index.html#triumph">Triumph</a>. Cancel <a href="index.html#edge">Edge</a> and <a href="index.html#bane">Bane</a> in pairs. One <a href="index.html#source">source</a> left adjusts the total by 2. Two or more shift the tier one step. <a href="index.html#chapter_01_core--colonist-roll">Core roll</a></li>
 <li><strong><a href="index.html#push">Push</a> after seeing the total.</strong> Mark 1 <a href="index.html#stress">Stress</a> and add 1d6. On a 1, finish the roll and make a <a href="index.html#panic-check">Panic Check</a>. Read the final red face once using Chapter 1. <a href="index.html#chapter_03_skills_and_checks--pushing-your-luck">Push</a></li>
@@ -198,8 +298,7 @@ Survive the first night and secure a defensible foothold.</p>
 <li><strong>Rescue someone.</strong> At 0 HP, set a deadline of max(1, Vigor) hours, halved by heart damage. Spend 2 AP at the patient to <a href="index.html#field-tend">Field Tend</a>. Every tier stabilises them. <a href="index.html#struggle">Struggle</a> costs the rescuer 1 <a href="index.html#stress">Stress</a> and <a href="index.html#triumph">Triumph</a> restores 1 HP. An Industrial dose with the tend adds 1d8 HP. Carry costs 2 AP for one position, plus 1 AP to disengage safely if engaged. Dogs and raiders ignore a <a href="index.html#downed">Downed</a> <a href="index.html#colonist">colonist</a>. If no <a href="index.html#colonist">colonist</a> is left standing, raiders carry a casualty off as a <a href="index.html#captive">Captive</a>. <a href="index.html#chapter_04_combat_and_survival--death-and-downed">Death and Downed</a></li>
 </ol>
 <p><strong>Example.</strong> Sana rolls Base 5 + red 5 + Dexterity 2 + Shooting 3 = 15. Her rifle deals 6 damage to an unarmoured raider. She spends one round and has 2 AP left.</p>
-<div id="chapter_09_quickstart--hp"></div>
-<h3>HP</h3>
+<h3 id="chapter_09_quickstart--hp">HP</h3>
 <p><strong>When it applies</strong><br>
 When tracking damage.</p>
 <p><strong>How it works</strong></p>
@@ -210,63 +309,56 @@ When tracking damage.</p>
 <p><strong>Example: HP</strong><br>
 A <a href="index.html#colonist">colonist</a> with <strong>Vigor +1</strong> has <strong>17 HP</strong>.</p>
 <hr>
-<div id="chapter_09_quickstart--pregenerated-colonists-35"></div>
-<h2>Pregenerated Colonists (3–5)</h2>
+<h2 id="chapter_09_quickstart--pregenerated-colonists-35" tabindex="-1">Pregenerated Colonists (3–5)</h2>
 <p>Use short stat blocks to keep play fast.</p>
-<div id="chapter_09_quickstart--marla-kade---tough-builder"></div>
-<section class="pregen-card"><h3><a href="index.html#marla-kade">Marla Kade</a> - Tough Builder</h3>
-<p><img loading="lazy" src="art/portraits/marla_kade.png" alt="Marla Kade pregen portrait"><br>
+<section class="pregen-card"><h3 id="chapter_09_quickstart--marla-kade---tough-builder"><a href="index.html#marla-kade">Marla Kade</a> - Tough Builder</h3>
+<p><img class="art-portrait" width="1254" height="1254" loading="lazy" src="art/portraits/marla_kade.png" alt="Marla Kade pregen portrait"><br>
 <strong>Attributes</strong>: Vigor +2, Mind +1, Dexterity 0, Spirit -1<br>
 <strong>HP</strong>: 19<br>
 <strong>Skills</strong>: Construction 30 (+3), Shooting 20 (+2), Medical 10 (+1)<br>
 <strong><a href="index.html#trait">Trait</a></strong>: Tough (reduce incoming HP damage by 1, minimum 0)<br>
 <strong>Passions</strong>: Construction, Shooting<br>
 <strong><a href="index.html#incapable">Incapable</a></strong>: Intellectual<br>
-<strong>Gear</strong>: Knife, simple toolkit, 1 medkit</p><p>Current HP ______ &nbsp; Mood ______ &nbsp; Stress ______</p><p>Afternoon job ____________________ &nbsp; Evening job ____________________</p></section>
-<div id="chapter_09_quickstart--ivo-thorne---calm-medic"></div>
-<section class="pregen-card"><h3><a href="index.html#ivo-thorne">Ivo Thorne</a> - Calm Medic</h3>
-<p><img loading="lazy" src="art/portraits/ivo_thorne.png" alt="Ivo Thorne pregen portrait"><br>
+<strong>Gear</strong>: Knife, simple toolkit, 1 medkit</p><div class="card-trackers"><span>Current HP <span class="writing-line short" aria-hidden="true"></span></span><span>Mood <span class="writing-line short" aria-hidden="true"></span></span><span>Stress <span class="writing-line short" aria-hidden="true"></span></span><span>Afternoon job <span class="writing-line medium" aria-hidden="true"></span></span><span>Evening job <span class="writing-line medium" aria-hidden="true"></span></span></div></section>
+<section class="pregen-card"><h3 id="chapter_09_quickstart--ivo-thorne---calm-medic"><a href="index.html#ivo-thorne">Ivo Thorne</a> - Calm Medic</h3>
+<p><img class="art-portrait" width="1254" height="1254" loading="lazy" src="art/portraits/ivo_thorne.png" alt="Ivo Thorne pregen portrait"><br>
 <strong>Attributes</strong>: Mind +2, Spirit +1, Vigor 0, Dexterity -1<br>
 <strong>HP</strong>: 15<br>
 <strong>Skills</strong>: Medical 30 (+3), Cooking 20 (+2), Social 10 (+1)<br>
 <strong><a href="index.html#trait">Trait</a></strong>: Iron-Willed (threshold 8 at neutral <a href="index.html#mood">Mood</a>)<br>
 <strong>Passions</strong>: Medical, Cooking<br>
 <strong><a href="index.html#incapable">Incapable</a></strong>: Violent<br>
-<strong>Gear</strong>: 2 medkits, personal share of the common Meals</p><p>Current HP ______ &nbsp; Mood ______ &nbsp; Stress ______</p><p>Afternoon job ____________________ &nbsp; Evening job ____________________</p></section>
-<div id="chapter_09_quickstart--sana-voss---bloodlust-hunter"></div>
-<section class="pregen-card"><h3><a href="index.html#sana-voss">Sana Voss</a> - Bloodlust Hunter</h3>
-<p><img loading="lazy" src="art/portraits/sana_voss.png" alt="Sana Voss pregen portrait"><br>
+<strong>Gear</strong>: 2 medkits, personal share of the common Meals</p><div class="card-trackers"><span>Current HP <span class="writing-line short" aria-hidden="true"></span></span><span>Mood <span class="writing-line short" aria-hidden="true"></span></span><span>Stress <span class="writing-line short" aria-hidden="true"></span></span><span>Afternoon job <span class="writing-line medium" aria-hidden="true"></span></span><span>Evening job <span class="writing-line medium" aria-hidden="true"></span></span></div></section>
+<section class="pregen-card"><h3 id="chapter_09_quickstart--sana-voss---bloodlust-hunter"><a href="index.html#sana-voss">Sana Voss</a> - Bloodlust Hunter</h3>
+<p><img class="art-portrait" width="1254" height="1254" loading="lazy" src="art/portraits/sana_voss.png" alt="Sana Voss pregen portrait"><br>
 <strong>Attributes</strong>: Dexterity +2, Vigor +1, Mind 0, Spirit -1<br>
 <strong>HP</strong>: 17<br>
 <strong>Skills</strong>: Shooting 30 (+3), Animals 20 (+2), Melee 10 (+1)<br>
 <strong><a href="index.html#trait">Trait</a></strong>: Bloodlust (remove 1 <a href="index.html#stress">Stress</a> after killing an enemy)<br>
 <strong>Passions</strong>: Shooting, Animals<br>
 <strong><a href="index.html#incapable">Incapable</a></strong>: Artistic<br>
-<strong>Gear</strong>: Bolt-action rifle, 10 ammo, hunting knife</p><p>Current HP ______ &nbsp; Mood ______ &nbsp; Stress ______</p><p>Afternoon job ____________________ &nbsp; Evening job ____________________</p></section>
-<div id="chapter_09_quickstart--oren-pell---smooth-talker-optional-4th"></div>
-<section class="pregen-card"><h3><a href="index.html#oren-pell">Oren Pell</a> - Smooth Talker (Optional 4th)</h3>
-<p><img loading="lazy" src="art/portraits/oren_pell.png" alt="Oren Pell pregen portrait"><br>
+<strong>Gear</strong>: Bolt-action rifle, 10 ammo, hunting knife</p><div class="card-trackers"><span>Current HP <span class="writing-line short" aria-hidden="true"></span></span><span>Mood <span class="writing-line short" aria-hidden="true"></span></span><span>Stress <span class="writing-line short" aria-hidden="true"></span></span><span>Afternoon job <span class="writing-line medium" aria-hidden="true"></span></span><span>Evening job <span class="writing-line medium" aria-hidden="true"></span></span></div></section>
+<section class="pregen-card"><h3 id="chapter_09_quickstart--oren-pell---smooth-talker-optional-4th"><a href="index.html#oren-pell">Oren Pell</a> - Smooth Talker (Optional 4th)</h3>
+<p><img class="art-portrait" width="1254" height="1254" loading="lazy" src="art/portraits/oren_pell.png" alt="Oren Pell pregen portrait"><br>
 <strong>Attributes</strong>: Spirit +2, Mind +1, Dexterity 0, Vigor -1<br>
 <strong>HP</strong>: 13<br>
 <strong>Skills</strong>: Social 30 (+3), Crafting 20 (+2), Cooking 10 (+1)<br>
 <strong><a href="index.html#trait">Trait</a></strong>: Kind (once a day use Social to remove 1 <a href="index.html#stress">Stress</a> from an ally)<br>
 <strong>Passions</strong>: Social, Crafting<br>
 <strong><a href="index.html#incapable">Incapable</a></strong>: Dumb Labor<br>
-<strong>Gear</strong>: Trade goods worth 20 Silver, knife</p><p>Current HP ______ &nbsp; Mood ______ &nbsp; Stress ______</p><p>Afternoon job ____________________ &nbsp; Evening job ____________________</p></section>
-<div id="chapter_09_quickstart--tess-rook---scrappy-researcher-optional-5th"></div>
-<section class="pregen-card"><h3><a href="index.html#tess-rook">Tess Rook</a> - Scrappy Researcher (Optional 5th)</h3>
-<p><img loading="lazy" src="art/portraits/tess_rook.png" alt="Tess Rook pregen portrait"><br>
+<strong>Gear</strong>: Trade goods worth 20 Silver, knife</p><div class="card-trackers"><span>Current HP <span class="writing-line short" aria-hidden="true"></span></span><span>Mood <span class="writing-line short" aria-hidden="true"></span></span><span>Stress <span class="writing-line short" aria-hidden="true"></span></span><span>Afternoon job <span class="writing-line medium" aria-hidden="true"></span></span><span>Evening job <span class="writing-line medium" aria-hidden="true"></span></span></div></section>
+<section class="pregen-card"><h3 id="chapter_09_quickstart--tess-rook---scrappy-researcher-optional-5th"><a href="index.html#tess-rook">Tess Rook</a> - Scrappy Researcher (Optional 5th)</h3>
+<p><img class="art-portrait" width="1254" height="1254" loading="lazy" src="art/portraits/tess_rook.png" alt="Tess Rook pregen portrait"><br>
 <strong>Attributes</strong>: Mind +2, Dexterity +1, Spirit 0, Vigor -1<br>
 <strong>HP</strong>: 13<br>
 <strong>Skills</strong>: Intellectual 30 (+3), Crafting 20 (+2), Shooting 10 (+1)<br>
 <strong><a href="index.html#trait">Trait</a></strong>: Nervous (threshold 5 at neutral <a href="index.html#mood">Mood</a>)<br>
 <strong>Passions</strong>: Intellectual, Crafting<br>
 <strong><a href="index.html#incapable">Incapable</a></strong>: Cooking<br>
-<strong>Gear</strong>: Datapad, improvised tools</p><p>Current HP ______ &nbsp; Mood ______ &nbsp; Stress ______</p><p>Afternoon job ____________________ &nbsp; Evening job ____________________</p></section>
+<strong>Gear</strong>: Datapad, improvised tools</p><div class="card-trackers"><span>Current HP <span class="writing-line short" aria-hidden="true"></span></span><span>Mood <span class="writing-line short" aria-hidden="true"></span></span><span>Stress <span class="writing-line short" aria-hidden="true"></span></span><span>Afternoon job <span class="writing-line medium" aria-hidden="true"></span></span><span>Evening job <span class="writing-line medium" aria-hidden="true"></span></span></div></section>
 <hr>
 <p>All unlisted skills begin at 0 (+0). Each pregen has two Passions. A day with a work period in a <a href="index.html#passion">Passion</a> skill gives that <a href="index.html#colonist">colonist</a> +1 <a href="index.html#mood">Mood</a>. Oren's Dumb Labor means he never hauls or cleans. Marla carries the shared toolkit, Sana carries the only starting gun, Ivo carries his two doses, and Marla carries one more. Personal gear is counted once. A basic Medkit used at this table is one Industrial dose.</p>
-<div id="chapter_09_quickstart--quick-skill-rule-pregens"></div>
-<h3>Quick Skill Rule (Pregens)</h3>
+<h3 id="chapter_09_quickstart--quick-skill-rule-pregens">Quick Skill Rule (Pregens)</h3>
 <p><strong>When it applies</strong><br>
 When using pregen skill totals.</p>
 <p><strong>How it works</strong></p>
@@ -277,12 +369,10 @@ When using pregen skill totals.</p>
 </ul>
 <p><strong>Example: Quick Skill Rule</strong><br>
 Sana has <strong>Shooting 30</strong>, so she adds <strong>+3</strong> to Shooting rolls.</p>
-<p><img loading="lazy" src="art/diagrams/ch09_pregen_cards_01.png" alt="Pregen cards (blank frames)"></p>
+<p><a class="diagram-link" href="art/diagrams/ch09_pregen_cards_01.png" aria-label="Full-size diagram: Pregen cards (blank frames)"><img class="art-diagram" width="2816" height="1536" loading="lazy" src="art/diagrams/ch09_pregen_cards_01.png" alt="Pregen cards (blank frames)"></a></p>
 <hr>
-<div id="chapter_09_quickstart--day-loop-4-periods"></div>
-<h2>Day Loop (4 Periods)</h2>
-<div id="chapter_09_quickstart--periods-and-actions"></div>
-<h3>Periods and Actions</h3>
+<h2 id="chapter_09_quickstart--day-loop-4-periods" tabindex="-1">Day Loop (4 Periods)</h2>
+<h3 id="chapter_09_quickstart--periods-and-actions">Periods and Actions</h3>
 <p><strong>When it applies</strong><br>
 Each in-game day.</p>
 <p><strong>How it works</strong></p>
@@ -308,23 +398,18 @@ Each in-game day.</p>
 <p><strong>Example: Day Loop</strong><br>
 In the morning, all three choose a site. In the afternoon Marla prepares the frame, Sana hunts, and Ivo treats wounds. At Night, everyone sleeps.</p>
 <hr>
-<div id="chapter_09_quickstart--needs-mood-and-stress"></div>
-<h3>Needs, <a href="index.html#mood">Mood</a> and <a href="index.html#stress">Stress</a></h3>
+<h3 id="chapter_09_quickstart--needs-mood-and-stress">Needs, <a href="index.html#mood">Mood</a> and <a href="index.html#stress">Stress</a></h3>
 <p>At Night account for the day’s Meals, rest, <a href="index.html#recreation">recreation</a>, room and wounds once. Keep each pregen's <a href="index.html#mood">Mood</a> and <a href="index.html#stress">Stress</a>. Whenever <a href="index.html#stress">Stress</a> increased in a scene and still meets the personal threshold, check at scene end. A <a href="index.html#push">Push</a> die of 1 calls for its own check. Roll 1d10 + <a href="index.html#stress">Stress</a> − Threshold. At 3 or less use <a href="index.html#anxious">Anxious</a>. Otherwise roll the Minor, Major or Extreme break in <a href="index.html#chapter_04_combat_and_survival--panic-check-mental-break">Chapter 4</a>.</p>
 <p>If a <a href="index.html#panic-check">Panic Check</a> calls for a break, roll 1d6 on the table for its grade in the <a href="#chapter_09_quickstart--storyteller-cheat-sheet">Storyteller Cheat Sheet</a>. Examples include Insulting Spree (Minor), Daze (Major) and Berserk (Extreme).</p>
-<div id="chapter_09_quickstart--the-crash-site"></div>
-<h2>The Crash Site</h2>
-<div id="chapter_09_quickstart--the-map"></div>
-<h3>The Map</h3>
-<p><img loading="lazy" src="images/TheCrashSite.png" alt="The Crash Site"><br>
+<h2 id="chapter_09_quickstart--the-crash-site" tabindex="-1">The Crash Site</h2>
+<h3 id="chapter_09_quickstart--the-map">The Map</h3>
+<p><a class="diagram-link" href="images/TheCrashSite.png" aria-label="Full-size diagram: The Crash Site"><img class="art-diagram" width="1024" height="1024" loading="lazy" src="images/TheCrashSite.png" alt="The Crash Site"></a><br>
 A shallow valley beside <strong>Greyhook Ridge</strong> with a treeline to the west, a rock outcrop to the north, and a ruined shack to the east.</p>
 <hr>
-<div id="chapter_09_quickstart--starting-supplies"></div>
-<h3>Starting Supplies</h3>
-<p><img loading="lazy" src="art/icons/ch05_packaged_meal_01.png" alt="Packaged Meal icon"></p>
+<h3 id="chapter_09_quickstart--starting-supplies">Starting Supplies</h3>
+<figure class="illustration icon"><img class="art-icon" width="1254" height="1254" loading="lazy" src="art/icons/ch05_packaged_meal_01.png" alt="Packaged Meal icon"></figure>
 <p>Record <strong>two Packaged Meals and one bedroll per PC</strong>. A <a href="index.html#packaged-meal">Packaged Meal</a> is Simple quality: one <a href="index.html#meal">Meal</a>, 0 <a href="index.html#mood">Mood</a>. Also record 30 Silver, one unit of scrap and the gear already on the pregen cards. Start at <a href="index.html#mood">Mood</a> 0, <a href="index.html#stress">Stress</a> 0 and full listed HP. Keep the scrap at the ruin or spend it on the lean-to frame. Mark any later use in trade or a barricade. With five PCs add four Meals and two bedrolls over the core three, Oren's 20 Silver of trade goods and Tess's datapad. Sana still carries the only starting gun. One fresh barricade supplies 1 DP to lower one enemy attack by a tier, then is spent.</p>
-<div id="chapter_09_quickstart--the-first-choice-morning"></div>
-<h3>The First Choice (Morning)</h3>
+<h3 id="chapter_09_quickstart--the-first-choice-morning">The First Choice (Morning)</h3>
 <p>Read aloud: <em>The shack has three walls and a roof. The woods start at its <a href="index.html#door">door</a>. Up on the rocks you can see both trails; you can also feel the wind through your shirt. The sled has one piece of hull left.</em></p>
 <p>Tell the players both site effects. Choose one capable lead for Construction, Plants or Animals and describe their job. One helper who can contribute gives one <a href="index.html#edge">Edge</a>. Roll once under the approaching storm. Other colonists can scout the trail. On a <a href="index.html#struggle">Struggle</a> mark weak shelter, on <a href="index.html#success">Success</a> sound shelter, on <a href="index.html#triumph">Triumph</a> sound shelter and one free barricade.</p>
 <div class="table-scroll" tabindex="0"><table>
@@ -348,43 +433,32 @@ A shallow valley beside <strong>Greyhook Ridge</strong> with a treeline to the w
 </tr>
 </tbody>
 </table></div>
-<div id="chapter_09_quickstart--scripted-events-use-2-of-3"></div>
-<h2>Scripted Events (Use 2 of 3)</h2>
+<h2 id="chapter_09_quickstart--scripted-events-use-2-of-3" tabindex="-1">Scripted Events (Use 2 of 3)</h2>
 <p>In the afternoon and evening, each <a href="index.html#colonist">colonist</a> gets one job per period. An event occupies only the participants' jobs. Other workers can cook, hunt, repair a weak shelter (one assignment, automatic), build a barricade with the scrap, or rest. Routine hunting yields 2 Food and 1 Textile. Routine cooking spends 2 Food for 3 Meals. Roll under pressure or to gamble, using the Chapter 6 yields. Outputs are available next period. Announce which two events are in play before the second period. The third stays offstage.</p>
-<div id="chapter_09_quickstart--event-a---the-injured-wanderer-afternoon"></div>
-<h3>Event A - The Injured Wanderer (Afternoon)</h3>
+<h3 id="chapter_09_quickstart--event-a---the-injured-wanderer-afternoon">Event A - The Injured Wanderer (Afternoon)</h3>
 <p><em>A stranger sets a pistol on the ground and asks whether the shaking will stop before dark.</em> They have 0 HP, a one-hour clock, one industrial dose and a pistol (Damage 4, Close, 2 AP). One <a href="index.html#colonist">colonist</a> can <a href="index.html#field-tend">Field Tend</a> using Chapter 4 and give the stranger's dose. A saved guest shares a route around the pack or vouches for the colony at the standoff (one <a href="index.html#edge">Edge</a>). At dawn they offer a recruitment meeting. If refused, record their departure and lose that lead. If robbed, add the pistol and dose and mark −20 Goodwill with their home faction. Resolve the red die using the core rule.</p>
-<div id="chapter_09_quickstart--event-b---the-trader-with-bad-timing-evening"></div>
-<h3>Event B - The Trader with Bad Timing (Evening)</h3>
+<h3 id="chapter_09_quickstart--event-b---the-trader-with-bad-timing-evening">Event B - The Trader with Bad Timing (Evening)</h3>
 <p>The caravan leaves after one worker's trade assignment. Fixed quickstart prices: 2 Meals for 10 Silver, 5 rifle rounds for 5, a heater for 20, one Industrial Medicine for 50. Sell unused scrap for 20 or Oren's goods for 20. A heater protects the occupied shelter through dawn. The caravan also sells one turret blueprint for 10 Silver. Ordinary posted purchases <a href="index.html#need">need</a> no roll.</p>
-<div id="chapter_09_quickstart--event-c---the-weather-knife-any-time"></div>
-<h3>Event C - The Weather Knife (Any Time)</h3>
+<h3 id="chapter_09_quickstart--event-c---the-weather-knife-any-time">Event C - The Weather Knife (Any Time)</h3>
 <p>Announce a storm before the next job. In weak unheated open shelter everyone marks +1 <a href="index.html#stress">Stress</a> and takes <a href="index.html#bane">Bane</a> on the next cooking or rest check. A working heater or the ruin's roof cancels this exposure. Someone may spend their job completing an emergency windbreak to protect one bedroll per PC. Record which job was lost.</p>
-<div id="chapter_09_quickstart--the-night-threat-finale"></div>
-<h2>The Night <a href="index.html#threat">Threat</a> (Finale)</h2>
+<h2 id="chapter_09_quickstart--the-night-threat-finale" tabindex="-1">The Night <a href="index.html#threat">Threat</a> (Finale)</h2>
 <p>At night pay two Meals per PC, assign one bedroll each, and run one finale. State a safe exit one band away before rolling. A character can carry a casualty through it with the Chapter 4 action. End when the opposition's demand is met, it withdraws or the last survivor leaves. A nonviolent PC can treat, carry, negotiate, open the pen or spend the barricade.</p>
-<p><img loading="lazy" src="art/diagrams/ch09_finale_lane_01.png" alt="Night finale lane"></p>
-<div id="chapter_09_quickstart--option-1---manhunter-pack"></div>
-<h3>Option 1 - Manhunter Pack</h3>
-<p><img loading="lazy" src="art/spot/ch09_bell_gate_01.png" alt="The bell and the gate"></p>
+<p><a class="diagram-link" href="art/diagrams/ch09_finale_lane_01.png" aria-label="Full-size diagram: Night finale lane"><img class="art-diagram" width="2816" height="1536" loading="lazy" src="art/diagrams/ch09_finale_lane_01.png" alt="Night finale lane"></a></p>
+<h3 id="chapter_09_quickstart--option-1---manhunter-pack">Option 1 - Manhunter Pack</h3>
+<figure class="illustration spot"><img class="art-spot" width="1536" height="1024" loading="lazy" src="art/spot/ch09_bell_gate_01.png" alt="The bell and the gate"></figure>
 <p><strong>Set the lane.</strong> Six feral dogs appear with three PCs, ten with five (two per PC). Only <strong>one pair</strong> reaches the camp at a time. Each dog has 17 HP, <a href="index.html#armor">Armor</a> 1, Vigor +1, Atk +2, attack 3 / Melee / 2 AP. Start the first pair at Close. The rest mill at the pen rather than gaining combat turns. The pair pursues the nearest wounded quarry.</p>
 <p><strong>Give the players their exits.</strong> A single <a href="index.html#colonist">colonist</a> with 4 AP can do both jobs. Each round choose to face the pair, divert the whole pack with two Meals, or spend two separate 2-AP actions opening the stock gate and ringing the far bell. Once both jobs are done the dogs follow the noise and leave, including reserves.</p>
 <p><strong>Bring in reserves.</strong> If both active dogs flee or fall, the next pair enters next round. The pack breaks when half the original number leave or fall. A saved wanderer can perform one bell or gate job. A barricade can hold back a pair for one round instead of cancelling a hit.</p>
-<div id="chapter_09_quickstart--option-2---desperate-raiders"></div>
-<h3>Option 2 - Desperate Raiders</h3>
+<h3 id="chapter_09_quickstart--option-2---desperate-raiders">Option 2 - Desperate Raiders</h3>
 <p>Two raiders arrive with three PCs, three with four, four with five. Use Tribal Warrior for the lookout (19 HP, <a href="index.html#armor">Armor</a> 0, Vigor +2, Atk +3, 4 / Melee / 2 AP). The others use Pirate Gunner (19 HP, <a href="index.html#armor">Armor</a> 2, Dexterity +2, Atk +3, 4 / Close / 2 AP). The lookout pursues a wounded target. A lone gunner supports the lookout. With multiple gunners, each flanks the nearest standing <a href="index.html#colonist">colonist</a>.</p>
 <p><strong>Name the price.</strong> They want four Meals, one unused scrap or 20 Silver. Pay and they leave. A Social check can settle on better terms: on <a href="index.html#struggle">Struggle</a> pay one listed demand but get tomorrow's route; on <a href="index.html#success">Success</a> offer two Meals or 10 Silver; on <a href="index.html#triumph">Triumph</a> they withdraw in exchange for a future trade meeting.</p>
 <p><strong>End the standoff.</strong> Their leader going <a href="index.html#downed">Downed</a> ends the exchange. If the colony retreats, the raiders take the uncarried stock and occupy the site. The people who escape can return to negotiate next day.</p>
-<div id="chapter_09_quickstart--victory-fallout-and-debrief"></div>
-<h2>Victory, Fallout, and Debrief</h2>
-<div id="chapter_09_quickstart--win-conditions"></div>
-<h3>Win Conditions</h3>
+<h2 id="chapter_09_quickstart--victory-fallout-and-debrief" tabindex="-1">Victory, Fallout, and Debrief</h2>
+<h3 id="chapter_09_quickstart--win-conditions">Win Conditions</h3>
 <p>At dawn count living PCs, usable shelter, Meals and unspent barricades. The printed victory requires two living colonists and shelter plus either food or a basic defense. A held sound or weak shelter counts; an abandoned shelter belongs to whoever holds it. Record the outcome on any ending. A refugee camp with empty stores still gets another morning.</p>
-<div id="chapter_09_quickstart--rewards-and-continuation"></div>
-<h3>Rewards and continuation</h3>
+<h3 id="chapter_09_quickstart--rewards-and-continuation">Rewards and continuation</h3>
 <p>Award normal session XP to survivors on every ending. On a win, earmark <strong>50 RP</strong> for a project when the colony gains lab access. Sana can spend 3 XP on Animals after handling the pack, advancing from 20 to 23. Keep current HP, wounds, <a href="index.html#stress">Stress</a>, <a href="index.html#mood">Mood</a>, inventory and promises. Choose tomorrow's first job and a Storyteller persona.</p>
-<div id="chapter_09_quickstart--greyhook-scenario-details"></div>
-<h3>Greyhook scenario details</h3>
+<h3 id="chapter_09_quickstart--greyhook-scenario-details">Greyhook scenario details</h3>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
 <tr>
@@ -407,9 +481,8 @@ A shallow valley beside <strong>Greyhook Ridge</strong> with a treeline to the w
 </tr>
 </tbody>
 </table></div>
-<div id="chapter_09_quickstart--storyteller-cheat-sheet"></div>
-<h2>Storyteller Cheat Sheet</h2>
-<p><img loading="lazy" src="art/flavour/ch09_cheat_sheet_01.png" alt="Cheat sheet header strip"></p>
+<h2 id="chapter_09_quickstart--storyteller-cheat-sheet" tabindex="-1">Storyteller Cheat Sheet</h2>
+<figure class="illustration flavour"><img class="art-flavour" width="1536" height="1024" loading="lazy" src="art/flavour/ch09_cheat_sheet_01.png" alt="Cheat sheet header strip"></figure>
 <p><strong>Pacing Outline</strong></p>
 <ol>
 <li>Morning: crash, shelter decision</li>
@@ -519,11 +592,11 @@ A shallow valley beside <strong>Greyhook Ridge</strong> with a treeline to the w
 </tbody>
 </table></div>
 <p>Talk someone down with 2 AP and Spirit + Social against DC 15. The full rules and fallbacks are in <a href="index.html#chapter_04_combat_and_survival--panic-check-mental-break">Chapter 4</a>.</p>
-<div id="chapter_09_quickstart--what-to-take-into-tomorrow"></div>
-<h3>What to take into tomorrow</h3>
+<h3 id="chapter_09_quickstart--what-to-take-into-tomorrow">What to take into tomorrow</h3>
 <p>Ask each player what they protected and what job they left undone. Write down one debt, one person they want to see again and the first morning's assignments. A follow-up can start with a guest waiting for an answer while the cook counts the last Meals.</p>
-<h2>Injury reference</h2>
-<div class="table-scroll" tabindex="0"><table>
+</div></article><article id="injury-reference" aria-labelledby="injury-reference-title" tabindex="-1">
+        <header class="chapter-header"><div class="chapter-heading"><h1 id="injury-reference-title">Injury reference</h1></div></header>
+        <div class="chapter-body"><div class="table-scroll" tabindex="0"><table>
 <thead>
 <tr>
 <th style="text-align:left">d10</th>
@@ -584,7 +657,7 @@ After an action in which a Stress Die showed 1, at a scene-end Mental Break Thre
 <li>On completing a break gain <strong>Catharsis</strong> and reset Stress to 0. A prevented break gives no Catharsis. Resolve only one break at a time.</li>
 <li>At scene end, check each colonist whose Stress increased and still meets their threshold. An earlier immediate check can leave this trigger available. Resolve at most one scene-end check per colonist.</li>
 </ol>
-<p><img src="../art/spot/ch04_break_minor_01.png" alt="Minor break: a Food Binge"></p>
+<figure class="illustration spot"><img class="art-spot" width="1536" height="1024" loading="lazy" src="art/spot/ch04_break_minor_01.png" alt="Minor break: a Food Binge"></figure>
 <p><strong>Minor Break</strong></p>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
@@ -627,7 +700,7 @@ After an action in which a Stress Die showed 1, at a scene-end Mental Break Thre
 </tr>
 </tbody>
 </table></div>
-<p><img src="../art/spot/ch04_break_major_01.png" alt="Major break: a Tantrum"></p>
+<figure class="illustration spot"><img class="art-spot" width="1536" height="1024" loading="lazy" src="art/spot/ch04_break_major_01.png" alt="Major break: a Tantrum"></figure>
 <p><strong>Major Break</strong></p>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
@@ -671,7 +744,7 @@ After an action in which a Stress Die showed 1, at a scene-end Mental Break Thre
 </tbody>
 </table></div>
 <p>Corpse Obsession: dig up a buried body and leave it in the dining area. Each colonist who sees it gains 1 Stress until it is reburied.</p>
-<p><img src="../art/spot/ch04_break_extreme_01.png" alt="Extreme break: Berserk"></p>
+<figure class="illustration spot"><img class="art-spot" width="1536" height="1024" loading="lazy" src="art/spot/ch04_break_extreme_01.png" alt="Extreme break: Berserk"></figure>
 <p><strong>Extreme Break</strong></p>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
@@ -711,9 +784,10 @@ After an action in which a Stress Die showed 1, at a scene-end Mental Break Thre
 </table></div>
 <p><strong>Small colonies.</strong> Murderous Rage and Run Wild are rare in small groups. With six or fewer colonists, roll 1d10 when you draw either one. If the roll is higher than (colonists − 2) × 2, resolve Berserk instead. A Pyromaniac resolves Fire Starting Spree, igniting the nearest flammable cluster, in place of any Extreme result.</p>
 <p>To talk someone down, spend 2 AP or one uninterrupted exchange and roll Spirit + Social against DC 15. A Pass ends the break. Below 15 it continues. A colonist incapable of violence may flee or take cover instead of attacking. When an outcome requires a missing target or object and gives no fallback, lose your next action searching, then complete the break.</p>
-<h1 id="field-record">Greyhook Ridge field record</h1>
-<p><strong>For the Storyteller and observer.</strong> Print the quickstart, map, pregen pages and a fresh copy of this record for each table. Bring two differently coloured d10s per roller, a d6, pencils, and counters for Meals, scrap and the barricade. Give players the sheets for their own colonists and the map. Keep event and finale pages behind the screen. One person can keep time and record decisions while another runs the game.</p>
-<h2>Which game to run</h2>
+</div></article><article id="field-record" aria-labelledby="field-record-title" tabindex="-1">
+        <header class="chapter-header"><div class="chapter-heading"><h1 id="field-record-title">Greyhook Ridge field record</h1></div></header>
+        <div class="chapter-body"><p><strong>For the Storyteller and observer.</strong> Print the quickstart, map, pregen pages and a fresh copy of this record for each table. Bring two differently coloured d10s per roller, a d6, pencils, and counters for Meals, scrap and the barricade. Give players the sheets for their own colonists and the map. Keep event and finale pages behind the screen. One person can keep time and record decisions while another runs the game.</p>
+<h2 id="record-which-game-to-run">Which game to run</h2>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
 <tr>
@@ -746,9 +820,9 @@ After an action in which a Stress Die showed 1, at a scene-end Mental Break Thre
 </tbody>
 </table></div>
 <p><strong>Timing goal:</strong> 150–240 minutes of play. As a planning allowance, allow 20 minutes for setup, 30 for the site, 55 for two events, 50 for the finale and 15 for dawn. Record elapsed minutes separately from breaks. Stop to resolve a question if table safety or enjoyment requires it. A party that gives up the camp has an ending worth recording.</p>
-<h2>Opening inventory and assignments</h2>
-<p>Revision or commit __________  Date __________  Observer __________  Storyteller __________<br>
-Designer / independent __________  Players _____  Prep minutes _____  Start _____  End _____  Break minutes _____</p>
+<h2 id="record-opening-inventory-and-assignments">Opening inventory and assignments</h2>
+<p>Revision or commit <span class="writing-line medium" aria-hidden="true"></span>  Date <span class="writing-line medium" aria-hidden="true"></span>  Observer <span class="writing-line medium" aria-hidden="true"></span>  Storyteller <span class="writing-line medium" aria-hidden="true"></span><br>
+Designer / independent <span class="writing-line medium" aria-hidden="true"></span>  Players <span class="writing-line short" aria-hidden="true"></span>  Prep minutes <span class="writing-line short" aria-hidden="true"></span>  Start <span class="writing-line short" aria-hidden="true"></span>  End <span class="writing-line short" aria-hidden="true"></span>  Break minutes <span class="writing-line short" aria-hidden="true"></span></p>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
 <tr>
@@ -764,36 +838,36 @@ Designer / independent __________  Players _____  Prep minutes _____  Start ____
 <td>Ready Meals / bedrolls</td>
 <td style="text-align:right">6 / 3</td>
 <td style="text-align:right">10 / 5</td>
-<td>______</td>
-<td>______</td>
+<td><span class="writing-line short" aria-hidden="true"></span></td>
+<td><span class="writing-line short" aria-hidden="true"></span></td>
 </tr>
 <tr>
 <td>Raw Food / scrap</td>
 <td style="text-align:right">0 / 1</td>
 <td style="text-align:right">0 / 1</td>
-<td>______</td>
-<td>______</td>
+<td><span class="writing-line short" aria-hidden="true"></span></td>
+<td><span class="writing-line short" aria-hidden="true"></span></td>
 </tr>
 <tr>
 <td>Silver / sellable goods</td>
 <td style="text-align:right">30 / 0</td>
 <td style="text-align:right">30 / 20</td>
-<td>______</td>
-<td>______</td>
+<td><span class="writing-line short" aria-hidden="true"></span></td>
+<td><span class="writing-line short" aria-hidden="true"></span></td>
 </tr>
 <tr>
 <td>Industrial doses / rifle rounds</td>
 <td style="text-align:right">3 / 10</td>
 <td style="text-align:right">3 / 10</td>
-<td>______</td>
-<td>______</td>
+<td><span class="writing-line short" aria-hidden="true"></span></td>
+<td><span class="writing-line short" aria-hidden="true"></span></td>
 </tr>
 <tr>
 <td>Usable shelter / barricades</td>
 <td style="text-align:right">0 / 0</td>
 <td style="text-align:right">0 / 0</td>
-<td>______</td>
-<td>______</td>
+<td><span class="writing-line short" aria-hidden="true"></span></td>
+<td><span class="writing-line short" aria-hidden="true"></span></td>
 </tr>
 </tbody>
 </table></div>
@@ -811,41 +885,41 @@ Designer / independent __________  Players _____  Prep minutes _____  Start ____
 <tr>
 <td>Marla</td>
 <td style="text-align:right">19</td>
-<td>______</td>
-<td>______</td>
-<td>____________________</td>
+<td><span class="writing-line short" aria-hidden="true"></span></td>
+<td><span class="writing-line short" aria-hidden="true"></span></td>
+<td><span class="writing-line medium" aria-hidden="true"></span></td>
 </tr>
 <tr>
 <td>Ivo</td>
 <td style="text-align:right">15</td>
-<td>______</td>
-<td>______</td>
-<td>____________________</td>
+<td><span class="writing-line short" aria-hidden="true"></span></td>
+<td><span class="writing-line short" aria-hidden="true"></span></td>
+<td><span class="writing-line medium" aria-hidden="true"></span></td>
 </tr>
 <tr>
 <td>Sana</td>
 <td style="text-align:right">17</td>
-<td>______</td>
-<td>______</td>
-<td>____________________</td>
+<td><span class="writing-line short" aria-hidden="true"></span></td>
+<td><span class="writing-line short" aria-hidden="true"></span></td>
+<td><span class="writing-line medium" aria-hidden="true"></span></td>
 </tr>
 <tr>
 <td>Oren (optional)</td>
 <td style="text-align:right">13</td>
-<td>______</td>
-<td>______</td>
-<td>____________________</td>
+<td><span class="writing-line short" aria-hidden="true"></span></td>
+<td><span class="writing-line short" aria-hidden="true"></span></td>
+<td><span class="writing-line medium" aria-hidden="true"></span></td>
 </tr>
 <tr>
 <td>Tess (optional)</td>
 <td style="text-align:right">13</td>
-<td>______</td>
-<td>______</td>
-<td>____________________</td>
+<td><span class="writing-line short" aria-hidden="true"></span></td>
+<td><span class="writing-line short" aria-hidden="true"></span></td>
+<td><span class="writing-line medium" aria-hidden="true"></span></td>
 </tr>
 </tbody>
 </table></div>
-<h2>Observation log</h2>
+<h2 id="record-observation-log">Observation log</h2>
 <p>Use one line per decision or lookup. Write the player's own reason when possible. Mark an unanswered question even if play continued. Add lines on the reverse.</p>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
@@ -859,44 +933,44 @@ Designer / independent __________  Players _____  Prep minutes _____  Start ____
 <tbody>
 <tr>
 <td>Crash and site</td>
-<td>_____</td>
-<td>____________________</td>
-<td>____________________</td>
+<td><span class="writing-line short" aria-hidden="true"></span></td>
+<td><span class="writing-line medium" aria-hidden="true"></span></td>
+<td><span class="writing-line medium" aria-hidden="true"></span></td>
 </tr>
 <tr>
 <td>First event</td>
-<td>_____</td>
-<td>____________________</td>
-<td>____________________</td>
+<td><span class="writing-line short" aria-hidden="true"></span></td>
+<td><span class="writing-line medium" aria-hidden="true"></span></td>
+<td><span class="writing-line medium" aria-hidden="true"></span></td>
 </tr>
 <tr>
 <td>Second event</td>
-<td>_____</td>
-<td>____________________</td>
-<td>____________________</td>
+<td><span class="writing-line short" aria-hidden="true"></span></td>
+<td><span class="writing-line medium" aria-hidden="true"></span></td>
+<td><span class="writing-line medium" aria-hidden="true"></span></td>
 </tr>
 <tr>
 <td>Finale</td>
-<td>_____</td>
-<td>____________________</td>
-<td>____________________</td>
+<td><span class="writing-line short" aria-hidden="true"></span></td>
+<td><span class="writing-line medium" aria-hidden="true"></span></td>
+<td><span class="writing-line medium" aria-hidden="true"></span></td>
 </tr>
 <tr>
 <td>Morning</td>
-<td>_____</td>
-<td>____________________</td>
-<td>____________________</td>
+<td><span class="writing-line short" aria-hidden="true"></span></td>
+<td><span class="writing-line medium" aria-hidden="true"></span></td>
+<td><span class="writing-line medium" aria-hidden="true"></span></td>
 </tr>
 </tbody>
 </table></div>
-<p>Site and shelter tier __________  Events __________  Finale __________  Retreat route __________<br>
-Rounds _____  PC / enemy turns _____ / _____  Downed _____  Rescued _____  DP spent _____<br>
-Did a player have to watch without a meaningful option? Who, when and for how long? ____________________<br>
-Record a known total of 11 if it occurs: Stress before _____ Push or accept _____ die _____ consequence __________<br>
-Morning: living _____ usable shelter _____ food _____ unspent defense _____ printed victory yes / no _____<br>
-Guest / goodwill / outstanding promise ____________________  Which goods or projects were lost? ____________________</p>
+<p>Site and shelter tier <span class="writing-line medium" aria-hidden="true"></span>  Events <span class="writing-line medium" aria-hidden="true"></span>  Finale <span class="writing-line medium" aria-hidden="true"></span>  Retreat route <span class="writing-line medium" aria-hidden="true"></span><br>
+Rounds <span class="writing-line short" aria-hidden="true"></span>  PC / enemy turns <span class="writing-line short" aria-hidden="true"></span> / <span class="writing-line short" aria-hidden="true"></span>  Downed <span class="writing-line short" aria-hidden="true"></span>  Rescued <span class="writing-line short" aria-hidden="true"></span>  DP spent <span class="writing-line short" aria-hidden="true"></span><br>
+Did a player have to watch without a meaningful option? Who, when and for how long? <span class="writing-line medium" aria-hidden="true"></span><br>
+Record a known total of 11 if it occurs: Stress before <span class="writing-line short" aria-hidden="true"></span> Push or accept <span class="writing-line short" aria-hidden="true"></span> die <span class="writing-line short" aria-hidden="true"></span> consequence <span class="writing-line medium" aria-hidden="true"></span><br>
+Morning: living <span class="writing-line short" aria-hidden="true"></span> usable shelter <span class="writing-line short" aria-hidden="true"></span> food <span class="writing-line short" aria-hidden="true"></span> unspent defense <span class="writing-line short" aria-hidden="true"></span> printed victory yes / no <span class="writing-line short" aria-hidden="true"></span><br>
+Guest / goodwill / outstanding promise <span class="writing-line medium" aria-hidden="true"></span>  Which goods or projects were lost? <span class="writing-line medium" aria-hidden="true"></span></p>
 <p><strong>Reconcile before closing.</strong> For each stock line add purchases and production, subtract conversions, meals eaten, deals and losses. Apply the ordinary 3 XP at session end. On a win record 50 earmarked RP once. Record each survivor's used skill and new total, any redirected points, earmarked RP and one next-morning job. For a missed victory, use ordinary XP and keep the earned fiction and actual inventory. Ask someone other than the Storyteller to explain how the next day starts.</p>
-<h2>Questions after the decision</h2>
+<h2 id="record-questions-after-the-decision">Questions after the decision</h2>
 <ol>
 <li>What did you expect the other site to give you?</li>
 <li>Which job did you leave undone to help the wanderer? Did you feel that cost at night?</li>
@@ -904,26 +978,26 @@ Guest / goodwill / outstanding promise ____________________  Which goods or proj
 <li>Whose decision changed the finale? When did you want to act and have nothing useful to do?</li>
 <li>What do you want to do tomorrow? What will you give up to make room for it?</li>
 </ol>
-<p>Player and exact words __________________________________________________________________</p>
-<p>Rule that stalled play or made one approach automatic __________________________________________</p>
-<h2>Play the following morning</h2>
+<p>Player and exact words <span class="writing-line long" aria-hidden="true"></span></p>
+<p>Rule that stalled play or made one approach automatic <span class="writing-line long" aria-hidden="true"></span></p>
+<h2 id="record-play-the-following-morning">Play the following morning</h2>
 <p>Copy the actual dawn record. Keep HP, injuries, Mood, Stress, gear, spent defenses, goodwill and outstanding promises. Process the dawn refresh, then assign three daytime jobs per capable colonist. A living stable PC with positive HP after the encounter can take a job their injuries permit. A full night restores 1 HP on bare ground, 2 in an ordinary bed or 3 in a Good bed or Hospital, up to maximum. Where the camp was lost, mark the new location and give the survivors the opportunity to seek shelter or reopen talks.</p>
 <ul>
 <li><strong>Offer a place.</strong> If the wanderer lived, ask what would convince them to stay. Otherwise introduce a willing visitor at an appropriate opportunity. Recompute Wealth and check the recruit limit. Spend one work period. Highest available Social rolls Spirit + Social against neutral DC 13. An exact 13 starts Loyalty at 2. A 16 starts it at 2. A 17 starts it at 3. A failed offer needs changed circumstances. Enter the actual roll, Loyalty and resulting Wealth.</li>
 <li><strong>Spend or save.</strong> Count raw Food separately. Spend 2 Food and one cooking period for 3 Meals (2/3/4 on a pressured roll), or keep it and assign the cook to a paying job. For a trade use the ordinary faction price table. Record tomorrow's ration consequence.</li>
 <li><strong>Advance someone.</strong> At an ordinary session end, bank the 3 XP or spend them on a used, permitted skill with room. Record the starting points, award, Passion or trait adjustment and ending points. Ask the player which job the improvement makes attractive.</li>
 </ul>
-<p>Roll / recruitment outcome ____________________  Before / after stock ____________________<br>
-Recovery / next assignment ____________________  XP and next threshold ____________________</p>
-<h2>Separate advanced-colony snapshots</h2>
+<p>Roll / recruitment outcome <span class="writing-line medium" aria-hidden="true"></span>  Before / after stock <span class="writing-line medium" aria-hidden="true"></span><br>
+Recovery / next assignment <span class="writing-line medium" aria-hidden="true"></span>  XP and next threshold <span class="writing-line medium" aria-hidden="true"></span></p>
+<h2 id="record-separate-advanced-colony-snapshots">Separate advanced-colony snapshots</h2>
 <p>Use three living colonists, an operating lab, Industrial 2, route coordinates, three berths, completed hull and a drive at 30/30 CP. The materials and 100 chart RP are already paid. Give the crew six ready Meals. The builder has Construction 30 and another used skill below cap.</p>
 <ol>
 <li><strong>Earned departure.</strong> Ask who boards and who stays. On commitment spend six Meals. Try the same state with a Mind + Intellectual total of 11 and of 17. At 11 return to the pad at 25/30 drive CP, retain installed parts and repair 5 CP. At 17 reach the destination with a working relay. Record which remaining characters continue at home.</li>
 <li><strong>Stay for another quadrum.</strong> Reset to the identical ready state. Leave the Meals in stock and the ship available. Give the builder a choice between work on a recruit's room and another funded project. Assign the crew's next period, calculate the end-of-day food cost, and record when they want to reconsider departure.</li>
 </ol>
-<p>Which choice felt earned? ____________________  What did a setback cost? ____________________<br>
-Next project if the crew stays ____________________  Who owns that decision? ____________________</p>
-<h2>Observation and comparison</h2>
+<p>Which choice felt earned? <span class="writing-line medium" aria-hidden="true"></span>  What did a setback cost? <span class="writing-line medium" aria-hidden="true"></span><br>
+Next project if the crew stays <span class="writing-line medium" aria-hidden="true"></span>  Who owns that decision? <span class="writing-line medium" aria-hidden="true"></span></p>
+<h2 id="record-observation-and-comparison">Observation and comparison</h2>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
 <tr>
@@ -934,39 +1008,39 @@ Next project if the crew stays ____________________  Who owns that decision? ___
 <tbody>
 <tr>
 <td>Session number, revision, date and group</td>
-<td>____________________</td>
+<td><span class="writing-line medium" aria-hidden="true"></span></td>
 </tr>
 <tr>
 <td>Elapsed play / colony minutes / percentage</td>
-<td>____________________</td>
+<td><span class="writing-line medium" aria-hidden="true"></span></td>
 </tr>
 <tr>
 <td>Ruleset questions by player and exact wording</td>
-<td>____________________</td>
+<td><span class="writing-line medium" aria-hidden="true"></span></td>
 </tr>
 <tr>
 <td>Pushes / Panic Checks / colony rolls / single-attack deaths</td>
-<td>____________________</td>
+<td><span class="writing-line medium" aria-hidden="true"></span></td>
 </tr>
 <tr>
 <td>Raids / raids with a PC Downed by round three / deaths / Captives carried off</td>
-<td>____________________</td>
+<td><span class="writing-line medium" aria-hidden="true"></span></td>
 </tr>
 <tr>
 <td>Fixed-DC procedure, margin and resulting state</td>
-<td>____________________</td>
+<td><span class="writing-line medium" aria-hidden="true"></span></td>
 </tr>
 <tr>
 <td>Chain, steps before and after treatment</td>
-<td>____________________</td>
+<td><span class="writing-line medium" aria-hidden="true"></span></td>
 </tr>
 <tr>
 <td>XP earned, spent and banked / sessions to next skill step</td>
-<td>____________________</td>
+<td><span class="writing-line medium" aria-hidden="true"></span></td>
 </tr>
 <tr>
 <td>Did they reach an ending? Top three lookups and possible contradiction</td>
-<td>____________________</td>
+<td><span class="writing-line medium" aria-hidden="true"></span></td>
 </tr>
 </tbody>
 </table></div>
@@ -982,15 +1056,81 @@ Next project if the crew stays ____________________  Who owns that decision? ___
 </thead>
 <tbody>
 <tr>
-<td>____________________</td>
-<td>____________________</td>
-<td>____________________</td>
+<td><span class="writing-line medium" aria-hidden="true"></span></td>
+<td><span class="writing-line medium" aria-hidden="true"></span></td>
+<td><span class="writing-line medium" aria-hidden="true"></span></td>
 </tr>
 <tr>
-<td>____________________</td>
-<td>____________________</td>
-<td>____________________</td>
+<td><span class="writing-line medium" aria-hidden="true"></span></td>
+<td><span class="writing-line medium" aria-hidden="true"></span></td>
+<td><span class="writing-line medium" aria-hidden="true"></span></td>
 </tr>
 </tbody>
 </table></div>
-</main></body></html>
+</div></article></main></div><script>// Embedded by the build. Chapter links and the expanded contents also work without JavaScript.
+(() => {
+    const nav = document.querySelector('.book-nav');
+    const toggle = nav.querySelector('.contents-toggle');
+    const contents = document.getElementById('contents');
+    const links = Array.from(nav.querySelectorAll('.chapter-list a'));
+    const chapters = links.map(link => document.getElementById(link.hash.slice(1)));
+    const compact = window.matchMedia('(max-width: 52rem)');
+
+    function setExpanded(expanded) {
+        contents.hidden = !expanded;
+        toggle.setAttribute('aria-expanded', String(expanded));
+    }
+
+    function syncLayout() {
+        toggle.hidden = !compact.matches;
+        setExpanded(!compact.matches);
+        updateChapter();
+    }
+
+    let active = -1;
+    function updateChapter() {
+        const start = (compact.matches ? nav.getBoundingClientRect().height : 0) + 32;
+        let index = 0;
+        for (let i = 1; i < chapters.length; i++) {
+            if (chapters[i].getBoundingClientRect().top > start) break;
+            index = i;
+        }
+        if (index === active) return;
+        if (active >= 0) links[active].removeAttribute('aria-current');
+        links[index].setAttribute('aria-current','location');
+        active = index;
+    }
+
+    toggle.addEventListener('click', () => setExpanded(contents.hidden));
+    nav.addEventListener('click', event => {
+        const link = event.target.closest('a');
+        if (!compact.matches || !link) return;
+        setExpanded(false);
+        if (link.hash) document.getElementById(link.hash.slice(1))?.focus({preventScroll:true});
+    });
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && compact.matches && !contents.hidden) {
+            setExpanded(false);
+            toggle.focus();
+        }
+    });
+    document.addEventListener('focusin', event => {
+        if (compact.matches && !nav.contains(event.target)) setExpanded(false);
+    });
+    document.addEventListener('click', event => {
+        if (compact.matches && !nav.contains(event.target)) setExpanded(false);
+    });
+    let scheduled = false;
+    function scheduleUpdate() {
+        if (scheduled) return;
+        scheduled = true;
+        requestAnimationFrame(() => { scheduled = false; updateChapter(); });
+    }
+    window.addEventListener('scroll', scheduleUpdate, {passive:true});
+    window.addEventListener('resize', scheduleUpdate);
+    window.addEventListener('pageshow', scheduleUpdate);
+    compact.addEventListener('change', syncLayout);
+    document.documentElement.classList.add('reader-ready');
+    syncLayout();
+})();
+</script></body></html>

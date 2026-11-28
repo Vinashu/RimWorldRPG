@@ -281,16 +281,11 @@ function copyAsset(file) {
     copiedAssets.add(file);
     return true;
 }
-function publishImages(html, prefix) {
-    return html.replace(/src="\.\.\/((?:images|art)\/[^"]+)"/g,(_, file)=>{
-        return copyAsset(file) ? 'loading="lazy" src="'+prefix+file+'"' : 'hidden aria-hidden="true"';
-    });
-}
 function head(title,css) {
     return '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+title+'</title><style>'+css+'</style></head>';
 }
-function packetLayout(title,nav,content) {
-    return head(title,packetCss)+'<body><nav aria-label="Contents">'+nav+'</nav><main>'+content+'</main></body></html>\n';
+function readerLayout(title,nav,content,extraCss='') {
+    return head(title,readerCss+extraCss)+`<body><a class="skip-link" href="#rulebook">Skip to rulebook</a><div class="reader">${nav}<main id="rulebook" tabindex="-1">${content}</main></div><script>${readerScript}</script></body></html>\n`;
 }
 function tables(html) {
     return html.replace(/<table>/g,'<div class="table-scroll" tabindex="0"><table>').replace(/<\/table>/g,'</table></div>');
@@ -323,14 +318,19 @@ function readerNav(prefix,packet) {
         const label = number ? `<span class="nav-number"><span class="sr-only">Chapter </span>${number.padStart(2,'0')}</span>` : '';
         return `<li><a href="#${id}">${label}<span>${escapeHtml(name)}</span></a></li>`;
     }).join('\n');
-    return `<nav class="book-nav" aria-label="Rulebook contents">
-        <div class="nav-head"><a class="wordmark" href="#${sections[0].id}">RimWorld <b>RPG</b></a>
+    const tools = `<li><a href="${packet}">Greyhook print packet</a></li>
+        <li><a href="${prefix}sheets/character_sheet.html">Character sheet</a></li>
+        <li><a href="${prefix}sheets/base_sheet.html">Colony sheet</a></li>`;
+    return navigation('Rulebook contents','#'+sections[0].id,chapterLinks,tools);
+}
+
+function navigation(label,home,chapterLinks,tools) {
+    return `<nav class="book-nav" aria-label="${label}">
+        <div class="nav-head"><a class="wordmark" href="${home}">RimWorld <b>RPG</b></a>
         <button class="contents-toggle" type="button" aria-controls="contents" aria-expanded="true" hidden>Contents <span aria-hidden="true">⌄</span></button></div>
         <div class="nav-body" id="contents"><h2>Contents</h2><ol class="chapter-list">${chapterLinks}</ol>
         <h2>At the table</h2><ul class="tools-list">
-        <li><a href="${packet}">Greyhook print packet</a></li>
-        <li><a href="${prefix}sheets/character_sheet.html">Character sheet</a></li>
-        <li><a href="${prefix}sheets/base_sheet.html">Colony sheet</a></li></ul></div></nav>`;
+        ${tools}</ul></div></nav>`;
 }
 
 const artTypes = {chapter_art:'opener',icons:'icon',portraits:'portrait',storytellers:'portrait',diagrams:'diagram',flavour:'flavour'};
@@ -361,7 +361,7 @@ function readerChapter(section,prefix) {
 for(const [dest,prefix,packet] of [[path.join(docs,'index.html'),'','greyhook.html'],[path.join(__dirname,outputFileName),'../','../docs/greyhook.html']]) {
     const content=sections.map(section=>readerChapter(section,prefix)).join('\n');
     fs.mkdirSync(path.dirname(dest),{recursive:true});
-    fs.writeFileSync(dest,head('RimWorld RPG',readerCss)+`<body><a class="skip-link" href="#rulebook">Skip to rulebook</a><div class="reader">${readerNav(prefix,packet)}<main id="rulebook" tabindex="-1">${content}</main></div><script>${readerScript}</script></body></html>\n`);
+    fs.writeFileSync(dest,readerLayout('RimWorld RPG',readerNav(prefix,packet),content));
 }
 
 // Keep optional table references on paper when the full book is unavailable.
@@ -369,13 +369,18 @@ const combat=source(chapters[3]);
 const injuries=combat.match(/### Major Injuries[\s\S]*?(\| d10 \| Injury \| Effect \|[\s\S]*?)\n\n/)[1];
 const packet=sections[8];
 const record=fs.readFileSync(path.join(root,'playtest/GREYHOOK_FIELD_PACKET.md'),'utf8');
-let handout=publishImages(packet.html,'').replace(/href="#(?!chapter_09_quickstart)([^"]+)"/g,'href="index.html#$1"');
-handout=handout.replace(/(<h3>(?:<a [^>]*>)?(?:Marla Kade|Ivo Thorne|Sana Voss|Oren Pell|Tess Rook)(?:<\/a>)?[^<]*<\/h3>\s*<p>[\s\S]*?<\/p>)/g,
-    '<section class="pregen-card">$1<p>Current HP ______ &nbsp; Mood ______ &nbsp; Stress ______</p><p>Afternoon job ____________________ &nbsp; Evening job ____________________</p></section>');
 const panic=combat.slice(combat.indexOf('### Panic Check'),combat.indexOf('**Renn at the freezer door.**'));
-const appendix=render.render('## Injury reference\n\n'+injuries+'\n\n'+panic+'\n\n'+record);
-const packetNav='<p><a href="index.html">Rulebook</a> · <a href="#field-record">Observation sheets</a> · <button onclick="window.print()">Print packet</button></p>';
-fs.writeFileSync(path.join(docs,'greyhook.html'),packetLayout('Greyhook Ridge · Playtest packet',packetNav,tables(handout+appendix.replace('<h1>Greyhook Ridge field record','<h1 id="field-record">Greyhook Ridge field record'))));
+const reference = {id:'injury-reference',title:'Injury reference',html:render.render(injuries+'\n\n'+panic)};
+const fieldRecord = {id:'field-record',title:record.match(/^# (.+)$/m)[1].trim(),html:render.render(record)};
+const {scenarioHandout, observationSheets} = require('./lib/greyhook_packet');
+const scenario = scenarioHandout(readerChapter(packet,''), packet.id);
+const packetLinks = [...scenario.matchAll(/<h2 id="([^"]+)" tabindex="-1">([\s\S]*?)<\/h2>/g)]
+    .map(([,id,title])=>`<li><a href="#${id}"><span>${title.replace(/<[^>]*>/g,'')}</span></a></li>`);
+packetLinks.push('<li><a href="#injury-reference">Injury reference</a></li>','<li><a href="#field-record">Observation sheets</a></li>');
+const packetTools = '<li><button class="print-packet" type="button" onclick="window.print()">Print packet</button></li><li><a href="index.html">Full rulebook</a></li>';
+const packetNav = navigation('Greyhook packet contents','index.html',packetLinks.join('\n'),packetTools);
+const packetContent = scenario + readerChapter(reference,'') + observationSheets(readerChapter(fieldRecord,''));
+fs.writeFileSync(path.join(docs,'greyhook.html'),readerLayout('Greyhook Ridge · Playtest packet',packetNav,packetContent,'\n'+packetCss));
 console.log('Built both rulebooks, the print packet, local art, data and sheets.');
 
 if (missingArt.size) {

@@ -1,174 +1,78 @@
-/* Base Styles (Screen - Dark Mode) */
-body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    line-height: 1.6;
-    color: #e0e0e0;
-    background-color: #1a1a1a;
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 2rem;
+/* Greyhook-specific additions to the shared rulebook reader. */
+#chapter_09_quickstart .chapter-header {
+    min-height: clamp(13.25rem, 26vw, 21rem);
+    background: linear-gradient(0deg, rgba(19,26,21,.93), rgba(19,26,21,.66) 40%, rgba(19,26,21,.12)),
+                url("art/flavour/ch09_cheat_sheet_01.png") center 48% / cover;
 }
-
-h1, h2, h3, h4, h5, h6 {
-    color: #ff9800; /* RimWorld Orange */
-    margin-top: 2rem;
-    margin-bottom: 1rem;
+.print-packet {
+    display: block; width: 100%; margin: 0 0 .4rem; padding: .65rem .7rem;
+    border: 1px solid #b38362; border-radius: .2rem; background: transparent;
+    color: var(--copper); text-align: left; cursor: pointer; font: 650 .92rem/1.35 var(--ui);
 }
-
-h1 {
-    border-bottom: 2px solid #ff9800;
-    padding-bottom: 0.5rem;
-    font-size: 2.5rem;
+.print-packet:hover { background: #364039; }
+.pregen-card {
+    display: flow-root; margin: 1rem 0; padding: 1rem clamp(.8rem, 2vw, 1.4rem);
+    border: 1px solid var(--line); border-top: 3px solid var(--accent);
 }
-
-h2 {
-    border-bottom: 1px solid #555;
-    padding-bottom: 0.3rem;
+.chapter-body .pregen-card h3 { margin: 0 0 .7rem; }
+.card-trackers {
+    clear: both; display: flex; flex-wrap: wrap; column-gap: 1.1rem; row-gap: .4rem;
+    padding-top: .65rem; border-top: 1px solid var(--line); font: 600 .9rem/1.7 var(--ui);
 }
-
-a {
-    color: #64b5f6;
-    text-decoration: none;
+.card-trackers > span { white-space: nowrap; }
+.writing-line {
+    display: inline-block; max-width: 100%; height: 1.2em;
+    vertical-align: baseline; border-bottom: 1px solid currentColor; color: var(--muted);
 }
-
-a:hover {
-    text-decoration: underline;
+.writing-line.short { width: 4ch; }
+.writing-line.medium { width: 12ch; }
+.writing-line.long { width: min(100%, 34ch); }
+#field-record td > .writing-line:only-child { display: block; width: 100%; min-width: 3ch; }
+#field-record .chapter-body p:has(.writing-line) { line-height: 2.1; }
+@media (max-width: 35rem) {
+    .pregen-card .art-portrait { width: 5rem; }
 }
-
-code {
-    background-color: #333;
-    padding: 0.2rem 0.4rem;
-    border-radius: 4px;
-    font-family: 'Consolas', 'Monaco', monospace;
-}
-
-pre {
-    background-color: #333;
-    padding: 1rem;
-    border-radius: 8px;
-    overflow-x: auto;
-}
-
-blockquote {
-    border-left: 4px solid #ff9800;
-    margin: 1rem 0;
-    padding-left: 1rem;
-    color: #bbb;
-    font-style: italic;
-    background-color: #252525;
-    padding: 1rem;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 1rem 0;
-}
-
-th, td {
-    border: 1px solid #444;
-    padding: 0.8rem;
-    text-align: left;
-}
-
-th {
-    background-color: #333;
-    color: #ff9800;
-}
-
-tr:nth-child(even) {
-    background-color: #222;
-}
-
-/* Print Styles (PDF) */
 @media print {
-    body {
-        background-color: white;
-        color: black;
-        max-width: 100%;
-        padding: 0;
+    @page {
+        margin: 14mm 15mm 16mm;
+        @bottom-center { content: counter(page); font: 9pt Georgia, serif; color: #555; }
     }
-
-    h1, h2, h3, h4, h5, h6 {
-        color: #000;
-        page-break-after: avoid;
+    #chapter_09_quickstart .chapter-header { min-height: 0; background: none; }
+    .chapter-body { orphans: 2; widows: 2; }
+    .chapter-body p { margin: .35em 0 .5em; }
+    .chapter-body :is(ul, ol) { margin-block: .5em; }
+    .chapter-body li { margin-block: .16em; }
+    .chapter-body hr { margin-block: 2.5mm; }
+    .chapter-body h3 { font-size: 12pt; }
+    .chapter-body .illustration, .chapter-body .diagram-link { margin-block: 2mm; }
+    .chapter-body .illustration img { max-height: 37mm; }
+    .chapter-body .art-flavour { max-height: 26mm; }
+    .chapter-body .diagram-link img { max-height: 59mm; }
+    .chapter-body p:has(> strong:only-child):has(+ .table-scroll) { break-after: avoid; }
+    .table-scroll { overflow: visible; break-inside: auto; }
+    thead { display: table-header-group; }
+    .chapter-body th, .chapter-body td {
+        padding: 1.3mm 1.6mm; border: .2mm solid #aaa; color: #191919; background: none;
     }
-
-    h1 {
-        border-bottom: 2px solid #000;
-    }
-
-    a {
-        color: #000;
-        text-decoration: underline;
-    }
-
-    code, pre {
-        background-color: #f5f5f5;
-        border: 1px solid #ccc;
-        color: #000;
-    }
-
-    blockquote {
-        border-left: 4px solid #000;
-        color: #333;
-        background-color: transparent;
-    }
-
-    th {
-        background-color: #eee;
-        color: #000;
-        border: 1px solid #000;
-    }
-
-    td {
-        border: 1px solid #000;
-    }
-
-    tr:nth-child(even) {
-        background-color: transparent;
-    }
-
-    /* Page Breaks */
-    h1 {
-        page-break-before: always;
-    }
-    
-    /* Avoid breaking inside tables/blocks */
-    table, pre, blockquote {
-        page-break-inside: avoid;
-    }
-}
-
-img { display: block; max-width: 100%; height: auto; margin: .8rem auto; }
-.table-scroll { max-width: 100%; overflow-x: auto; }
-nav ol { columns: 2; padding-inline-start: 1.5rem; }
-nav li { break-inside: avoid; }
-@media (max-width: 600px) {
-    body { padding: .85rem; overflow-wrap: anywhere; }
-    nav ol { columns: 1; }
-    th, td { padding: .35rem; }
-    h1 { font-size: 1.85rem; }
-    .table-scroll table { min-width: min(30rem, 140vw); }
-}
-@page { size: auto; margin: 15mm; }
-@media print {
-    nav { display: none; }
-    article:first-child h1:first-of-type, main > h1:first-of-type { break-before: auto; page-break-before: auto; }
-    #field-record { break-before: page !important; }
-    body { font-size: 10pt; line-height: 1.28; }
-    img { max-height: 68mm; width: auto; object-fit: contain; }
-    img[alt="The Crash Site"] { max-height: 115mm; }
-    .table-scroll { overflow: visible; }
-    table { break-inside: auto; page-break-inside: auto; }
-    tr, img { break-inside: avoid; }
-    th, td { padding: .25rem; }
-    h2, h3, h4 { margin: .8rem 0 .3rem; break-after: avoid; }
-}
-
-.pregen-card { border: 1px solid #888; padding: .75rem 1rem; margin: .8rem 0; }
-@media print {
-    .pregen-card { break-inside: avoid; }
-    .pregen-card img { float: right; max-width: 32%; max-height: 37mm; margin: 0 0 .25rem .5rem; }
-    .pregen-card::after { content: ""; clear: both; display: block; }
+    .chapter-body th { border-bottom: .35mm solid #666; }
+    .pregen-card { break-inside: avoid; margin: 4mm 0; padding: 4mm; border: .3mm solid #888; }
+    .pregen-card .art-portrait { width: 26mm; max-width: 26mm; }
+    .card-trackers { gap: 2mm 5mm; padding-top: 2mm; font-size: 9pt; }
+    .card-trackers .writing-line { height: 5mm; }
+    h2:has(+ p + .pregen-card), [id$="--the-crash-site"], [id$="--starting-supplies"] { break-before: page; }
+    .chapter-body .diagram-link img[src$="ch09_pregen_cards_01.png"] { max-height: 43mm; }
+    .chapter-body .diagram-link img[alt="The Crash Site"] { width: 100%; max-height: 169mm; object-fit: contain; }
+    #field-record .chapter-body p:has(.writing-line) { line-height: 2.1; }
+    #field-record .table-scroll:has(.writing-line) { break-inside: avoid; }
+    #field-record td:has(.writing-line) { height: 8.5mm; vertical-align: bottom; }
+    #field-record td > .writing-line:only-child { border: 0; min-width: 0; }
+    #injury-reference .illustration.spot { display: none; }
+    #injury-reference .table-scroll, #chapter_09_quickstart .table-scroll { break-inside: avoid; }
+    #injury-reference th:first-child { min-width: 9mm; white-space: nowrap; }
+    #record-opening-inventory-and-assignments, #record-observation-log,
+    #record-play-the-following-morning, #record-observation-and-comparison { break-before: page; }
+    #record-opening-inventory-and-assignments + p + .table-scroll td,
+    #record-opening-inventory-and-assignments + p + .table-scroll + .table-scroll td { height: 13mm; }
+    #record-observation-log + p + .table-scroll td { height: 15mm; }
+    #record-observation-and-comparison + .table-scroll th { width: 50%; }
 }
