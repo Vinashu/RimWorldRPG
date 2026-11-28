@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2816" height="1536" viewBox="0 0 2816 1536" role="img">
+<title>Night finale lane</title>
+<defs><symbol id="warg" viewBox="0 0 100 100"><g fill="currentColor"><path d="M10 53L29 47L47 45L60 38L67 21L73 34L84 28L87 43L98 49L88 61L75 62L62 70L58 86H50L49 67L33 68L25 85H17L20 63L8 72L2 68Z"/></g></symbol>
+<symbol id="bell" viewBox="0 0 100 100"><g fill="currentColor"><path d="M48 18Q52 8 57 18L57 23Q73 26 74 52L82 66H23L30 53Q30 27 47 23Z"/><circle cx="52" cy="74" r="7"/></g></symbol>
+<symbol id="fire" viewBox="0 0 100 100"><g fill="currentColor"><path d="M50 9Q65 32 58 44Q72 39 76 29Q94 61 74 78Q57 94 35 82Q7 68 24 42Q26 60 38 59Q50 42 50 9Z"/></g></symbol>
+<symbol id="door" viewBox="0 0 100 100"><g fill="currentColor"><path d="M12 13H65V32H54V23H22V78H54V68H65V89H12ZM43 44H71V32L95 50L71 69V57H43Z"/></g></symbol></defs>
+<rect x="0" y="0" width="2816" height="1536" rx="0" fill="#f5f0e6" stroke="none" stroke-width="0"/>
+<rect x="40" y="40" width="2736" height="1456" rx="40" fill="#fbf8f2" stroke="#cfc5b4" stroke-width="6"/>
+<rect x="107" y="357" width="2602" height="640" rx="32" fill="#394752" stroke="none" stroke-width="0"/>
+<rect x="151" y="422" width="488" height="507" rx="19" fill="#41575c" stroke="#a4b0b0" stroke-width="6"/>
+<rect x="654" y="422" width="488" height="507" rx="19" fill="#53544d" stroke="#a4b0b0" stroke-width="6"/>
+<rect x="1157" y="422" width="488" height="507" rx="19" fill="#465460" stroke="#a4b0b0" stroke-width="6"/>
+<rect x="1660" y="422" width="488" height="507" rx="19" fill="#465460" stroke="#a4b0b0" stroke-width="6"/>
+<rect x="2163" y="422" width="488" height="507" rx="19" fill="#465460" stroke="#a4b0b0" stroke-width="6"/>
+<use href="#door" x="278" y="556" width="218" height="218" style="color:#d7e7c9"/>
+<path d="M575 796 L430 796" fill="none" stroke="#c7d6ac" stroke-width="11" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M410 796 l45 22.999999999999993 l-5.633375276077825e-15 -46 Z" fill="#c7d6ac" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="942" cy="710" r="130" fill="#6e5e48" stroke="none" stroke-width="0"/>
+<use href="#fire" x="868" y="643" width="144" height="144" style="color:#e9a663"/>
+<rect x="726" y="494" width="62" height="160" rx="18" fill="#a9b7a3" stroke="#2f3236" stroke-width="5"/>
+<path d="M731 530 L783 530" fill="none" stroke="#2f3236" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="803" y="494" width="62" height="160" rx="18" fill="#a9b7a3" stroke="#2f3236" stroke-width="5"/>
+<path d="M808 530 L860 530" fill="none" stroke="#2f3236" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<use href="#warg" x="1226" y="611" width="137" height="137" style="color:#eab289"/>
+<use href="#warg" x="1362" y="691" width="137" height="137" style="color:#eab289"/>
+<rect x="1728" y="507" width="383" height="290" rx="13" fill="none" stroke="#d6b58f" stroke-width="14"/>
+<rect x="1811" y="783" width="148" height="30" rx="0" fill="#465460" stroke="none" stroke-width="0"/>
+<path d="M1823 790L1884 745M1948 791L1909 744" fill="none" stroke="#d6b58f" stroke-width="12" stroke-linejoin="round" stroke-linecap="round" />
+<use href="#warg" x="1752" y="533" width="86" height="86" style="color:#c6cfce"/>
+<use href="#warg" x="1883" y="533" width="86" height="86" style="color:#c6cfce"/>
+<use href="#warg" x="1752" y="623" width="86" height="86" style="color:#c6cfce"/>
+<use href="#warg" x="1883" y="623" width="86" height="86" style="color:#c6cfce"/>
+<path d="M1998 777 L1998 810" fill="none" stroke="#d6b58f" stroke-width="12" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M2323 798V518H2511" fill="none" stroke="#d6b58f" stroke-width="20" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M2455 522 L2455 562" fill="none" stroke="#d6b58f" stroke-width="11" stroke-linejoin="round" stroke-linecap="round" />
+<use href="#bell" x="2377" y="541" width="164" height="164" style="color:#e5ba75"/>
+<text aria-label="Safe exit one band away" x="356" y="1152" text-anchor="middle" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="590">
+<tspan x="356" dy="0">Safe exit one</tspan>
+<tspan x="356" dy="87">band away</tspan>
+</text>
+<text aria-label="Camp · bedrolls and fire" x="875" y="177" text-anchor="middle" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="590">
+<tspan x="875" dy="0">Camp · bedrolls</tspan>
+<tspan x="875" dy="87">and fire</tspan>
+</text>
+<text aria-label="First pair of dogs at Close" x="1414" y="1152" text-anchor="middle" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="590">
+<tspan x="1414" dy="0">First pair of</tspan>
+<tspan x="1414" dy="87">dogs at Close</tspan>
+</text>
+<text aria-label="Stock pen and gate" x="1910" y="223" text-anchor="middle" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="800">
+<tspan x="1910" dy="0">Stock pen and gate</tspan>
+</text>
+<text aria-label="The rest mill at the pen" x="1994" y="1305" text-anchor="middle" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="800">
+<tspan x="1994" dy="0">The rest mill at the pen</tspan>
+</text>
+<text aria-label="Far bell" x="2422" y="224" text-anchor="middle" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="800">
+<tspan x="2422" dy="0">Far bell</tspan>
+</text>
+<path d="M875 292 L875 408" fill="none" stroke="#c26a2e" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M1910 262 L1910 408" fill="none" stroke="#c26a2e" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M2422 261 L2422 408" fill="none" stroke="#c26a2e" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M356 983 L356 1054" fill="none" stroke="#6f8462" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M1414 983 L1414 1054" fill="none" stroke="#c26a2e" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M1994 983 L1994 1208" fill="none" stroke="#6d655b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="394" cy="887" r="10" fill="#9daaa9" stroke="#9daaa9" stroke-width="4"/>
+<circle cx="898" cy="887" r="10" fill="none" stroke="#9daaa9" stroke-width="4"/>
+<circle cx="1401" cy="887" r="10" fill="#9daaa9" stroke="#9daaa9" stroke-width="4"/>
+<circle cx="1886" cy="887" r="10" fill="#9daaa9" stroke="#9daaa9" stroke-width="4"/>
+<circle cx="1922" cy="887" r="10" fill="#9daaa9" stroke="#9daaa9" stroke-width="4"/>
+<circle cx="2371" cy="887" r="10" fill="#9daaa9" stroke="#9daaa9" stroke-width="4"/>
+<circle cx="2407" cy="887" r="10" fill="#9daaa9" stroke="#9daaa9" stroke-width="4"/>
+<circle cx="2443" cy="887" r="10" fill="#9daaa9" stroke="#9daaa9" stroke-width="4"/>
+</svg>

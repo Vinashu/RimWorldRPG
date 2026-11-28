@@ -97,6 +97,8 @@ Use one roll when two sides want incompatible things. Name the disputed thing an
 
 ## Working together
 
+![Working together](../art/spot/ch03_working_together_01.png)
+
 For one shared task, name a lead who can do it. One helper can supply **one Edge** by describing a useful contribution and committing the same time as the lead. Extra hands give no further help bonus. A skill at 0 is usable. An incapability bars only the work it names. Someone barred from Construction may keep watch while the builder works.
 
 Roll the lead's skill once. Only the lead can spend Inspiration on their own reroll or Push this roll, and only the lead takes Push Stress. Use the final tier for **one** job's yield or consequence. Compare that option with assigning two people separate jobs, each with its own time, roll and output. If nobody can perform the lead task, choose a different approach. In combat use [Aid and its AP cost](chapter_04_combat_and_survival.md#action-points-ap). The [Greyhook Morning shelter](chapter_09_quickstart.md#the-first-choice-morning) uses the same lead and helper procedure.
@@ -119,7 +121,7 @@ Your **Skill Points** (0–30 at creation) determine your **Skill Modifier**.
 | 30–39 | +3 |
 | 40 (Passion advancement) | +4 |
 
-![Skill point bands and their modifiers](../art/diagrams/ch03_modifiers_map_01.png)
+![Skill point bands and their modifiers](../art/diagrams/ch03_skill_point_bands_01.png)
 
 **Edge cases**
 * The starting **Skill Cap** is **30** (see [Chapter 2: Character Creation](chapter_02_character_creation.md)).
@@ -194,7 +196,7 @@ Ivo performs surgery with a glitterworld kit. He rolls **3d10**: **Story Die 1**
 **Example: Impaired**
 Sana fires while suppressed (**Impaired**). She rolls **3d10**: **Story Die 10**, **Base Die 4**, extra die **7**. She keeps **4 + 7 = 11**, then adds **Dexterity +2** and **Shooting 30 (+3)** for a total of **16** (Tier 2). The **Story Die 10** triggers a Complication.
 
-![Edge, Bane, tier shifts and major modifiers](../art/diagrams/ch03_skill_modifiers_01.png)
+![Edge, Bane, tier shifts and major modifiers](../art/diagrams/ch03_edge_bane_map_01.png)
 
 [Art: spot/ch03_augmented_example_01.png
 Purpose: Show a major advantage check in action (Augmented example)]
@@ -248,45 +250,67 @@ Pick the row that matches what the player wants to change. Read the **final tier
 
 ### Shooting (Dexterity)
 
+![Shooting skill icon](../art/icons/ch03_skill_shooting_01.png)
+
 Use Shooting for ranged attacks, including turrets and mortars. Pay the weapon's AP cost. Viper rolls Base 7 + red 4 + Dexterity 1 + Shooting 2 = **14**, a solid hit for full damage before armour. A colony hunt uses its own food and textile yields. [Attack resolution](chapter_04_combat_and_survival.md#attack-resolution) · [Weapon stats](chapter_05_equipment.md#weapon-stats) · [Hunting yields](chapter_06_colony.md#daily-action-resolution)
 
 ### Melee (Vigor)
+
+![Melee skill icon](../art/icons/ch03_skill_melee_01.png)
 
 Use Melee for hand-to-hand attacks. Position and AP decide whether the attack is available. Marla, with Vigor +2 and an untrained Melee modifier of 0, rolls Base 5 + red 6 = **13** after adding Vigor. She deals full weapon damage before armour. [Action costs and engagement](chapter_04_combat_and_survival.md#action-points-ap) · [Attack resolution](chapter_04_combat_and_survival.md#attack-resolution)
 
 ### Construction (Vigor)
 
+![Construction skill icon](../art/icons/ch03_skill_construction_01.png)
+
 Build, repair or dismantle a structure. Put building CP toward the named project and check its materials and tech requirements. In the shared wall example, the difference between 2 CP and 5 CP is whether the colony sleeps behind a closed wall tonight. [Construction points](chapter_06_colony.md#construction-points-cp) · [Defensive structures](chapter_06_colony.md#defensive-structures)
 
 ### Mining (Vigor)
+
+![Mining skill icon](../art/icons/ch03_skill_mining_01.png)
 
 Use Mining to dig, extract ore or smooth stone. Apply the yield in the table when extracting a seam. With Vigor −1 and Mining 0, Tess rolls Base 6 + red 5 − 1 = **10** and brings home 1 Ore. [Mining yields](chapter_06_colony.md#daily-action-resolution) · [Biome modifiers](chapter_06_colony.md#biome-modifiers)
 
 ### Cooking (Dexterity)
 
+![Cooking skill icon](../art/icons/ch03_skill_cooking_01.png)
+
 Cook, butcher or process food. For the meal conversion, deduct **2 Food once per batch**. Ivo rolls Base 7 + red 5 + Dexterity (−1) + Cooking 2 = **13**. Two Food become three Meals. Each extra diner served is one fewer person who needs another cook to spend a period at the fire. [Cooking yields](chapter_06_colony.md#daily-action-resolution) · [Daily meal needs](chapter_04_combat_and_survival.md#core-needs)
 
 ### Plants (Mind)
+
+![Plants skill icon](../art/icons/ch03_skill_plants_01.png)
 
 Use Plants for sowing, harvesting, gathering wild plants and cutting trees. At the colony, a harvest of **12** fills the stores with 2 Food and 1 Textile. On the road, a hungry caravan rolls against DC 12 once for the party's meal shortfall. Use the procedure that matches the day's activity. [Colony yields](chapter_06_colony.md#daily-action-resolution) · [Caravan foraging](chapter_04_combat_and_survival.md#foraging-and-rations)
 
 ### Animals (Spirit)
 
+![Animals skill icon](../art/icons/ch03_skill_animals_01.png)
+
 Tame, train or handle an animal by asking for one observable behaviour. Crossing the threshold is a short handling scene. The handler's lost period is the price of a Struggle. Sana rolls Base 5 + red 2 + Spirit (−1) + Animals 2 = **8**. The muffalo and its medicine reach the dry room. Sana spends the afternoon keeping it calm and someone else must unpack the caravan. [Caravan scouting](chapter_04_combat_and_survival.md#ambushes)
 
 ### Crafting (Dexterity)
+
+![Crafting skill icon](../art/icons/ch03_skill_crafting_01.png)
 
 Smithing, tailoring and assembly earn CP toward a recipe. Once its material and CP requirements are met, the crafter makes the separate **quality** roll. That roll settles a new question about the finished item. On a Struggle it is Normal, on a Success Good, on a Triumph Masterwork. A final Triumph at 22+ makes the item Legendary. A finished vest with Base 8 + red 8 + Dexterity 0 + Crafting 2 = **18** is Masterwork. [CP per period](chapter_06_colony.md#daily-action-resolution) · [Crafting quality](chapter_05_equipment.md#crafting-quality-roll)
 
 ### Artistic (Spirit)
 
+![Artistic skill icon](../art/icons/ch03_skill_artistic_01.png)
+
 Before the period starts, choose between working on a physical piece and performing for people who can stop to listen. A physical project earns **1 / 3 / 5 CP** by tier. A performance uses the Mood outcomes in the skill table. Listeners spend the period there and the +1 recreation Mood lasts until the next morning. Overlapping performances give each listener only the highest current bonus. This period counts as Recreation. Marla rolls Base 6 + red 7 + Spirit (−1) + Artistic 0 = **12**. Both listeners at her evening fiddle set mark +1 Mood until morning. [Colony art projects](chapter_06_colony.md#daily-action-resolution) · [Beauty and Recreation](chapter_04_combat_and_survival.md#core-needs)
 
 ### Medical (Mind)
 
+![Medical skill icon](../art/icons/ch03_skill_medical_01.png)
+
 Choose the patient and mark each wound tended. With three wounds, Ivo's Base 6 + red 6 + Mind 2 + Medical 3 = **17** tends all three this period. When using a dose of medicine, Chapter 5 gives its HP effect. At 0 HP the bleed-out clock is already running. Field Tend costs 2 AP in combat and can stabilise a patient before the next work period. [Work-period tending](chapter_06_colony.md#daily-action-resolution) · [Medicine](chapter_05_equipment.md#medicine) · [Death and Downed](chapter_04_combat_and_survival.md#death-and-downed)
 
 ### Social (Spirit)
+
+![Social skill icon](../art/icons/ch03_skill_social_01.png)
 
 Say what you are asking someone to do. An ordinary purchase or sale uses the posted price calculation. If a trader resists a separate request, such as reserving the last bunk, roll once for those terms. On a Market Value 500 sale, Social 10 raises the base sell rate from 60% to 80%, for **400 Silver**. Settling the bunk dispute does not change that price. [Trading prices](chapter_05_equipment.md#trading-prices) · [Faction relations and peace talks](chapter_07_world.md#social-interactions)
 
@@ -302,6 +326,8 @@ For a captive or guest, pick **one** purpose for the period. The Storyteller spe
 **At the memorial.** Vale asks why the colony rings a bell for strangers who die here. She agrees to try its custom of remembering every traveler by name. A Social total of **12** means she adopts the practice. On a Triumph, she also offers to carve the missing names on the memorial herself.
 
 ### Intellectual (Mind)
+
+![Intellectual skill icon](../art/icons/ch03_skill_intellectual_01.png)
 
 For research, assign a researcher to a bench in a Research Lab for one period. Add **20 / 50 / 100 RP** by tier to the chosen project. For instance, Tess rolls Base 8 + red 3 + Mind 2 + Intellectual 3 = **16** and logs **50 RP**. [Research process](chapter_06_colony.md#research-process) · [Technology costs](chapter_06_colony.md#tech-categories)
 

@@ -59,12 +59,12 @@ function artKind(src) {
     if (/diagrams\//.test(src)) return 'diagram';
     if (/icons\//.test(src)) return 'icon';
     if (/flavou?r\//.test(src)) return 'flavour';
-    if (/images\/old\//.test(src)) return 'portrait';
+    if (/images\/old\/|art\/portraits\/|art\/storytellers\//.test(src)) return 'portrait';
     return 'spot';
 }
 function resolveArt(src) {
     const clean = decodeURIComponent(src.split('#')[0]);
-    if (/^(https?:|data:)/.test(clean)) return clean;
+    if (/^(https?:|data:|file:)/.test(clean)) return clean;
     const file = path.resolve(root, 'chapters', clean);
     if (fs.existsSync(file)) return pathToFileURL(file).href;
     missingArt.add(path.relative(root, file).replace(/\\/g, '/'));
@@ -95,7 +95,7 @@ function chapterHtml(file, index) {
 
     // Images: classify, resolve, degrade gracefully.
     html = html.replace(/<p>\s*<img src="([^"]+)" alt="([^"]*)"\s*\/?>\s*<\/p>/g, (_, src, alt) => figure(src, alt));
-    html = html.replace(/<img src="([^"]+)" alt="([^"]*)"\s*\/?>(\s*<br\s*\/?>)?/g, (_, src, alt) => figure(src, alt));
+    html = html.replace(/(?<!<figure class="art [^>]*>)<img src="([^"]+)" alt="([^"]*)"\s*\/?>(\s*<br\s*\/?>)?/g, (_, src, alt) => figure(src, alt));
 
     // A figure cannot sit inside a paragraph: lift it out in front.
     html = html.replace(/<p>\s*(<figure[\s\S]*?<\/figure>)\s*/g, '$1<p>').replace(/<p>\s*<\/p>/g, '');
@@ -153,30 +153,17 @@ function chapterHtml(file, index) {
 }
 
 // ---------- Fonts (SIL OFL via @fontsource) ----------
-function fontFaces() {
-    const faces = [['Barlow Condensed', 'barlow-condensed', [400, 600, 700], false], ['Barlow', 'barlow', [400, 500, 600, 700], true],
-        ['Source Serif 4', 'source-serif-4', [400, 600, 700], true]];
-    let css = '';
-    for (const [family, pkgName, weights, italic] of faces) {
-        const dir = path.dirname(need('@fontsource/' + pkgName + '/package.json'));
-        for (const weight of weights) for (const style of italic ? ['normal', 'italic'] : ['normal']) {
-            for (const subset of ['latin', 'latin-ext']) {
-                const file = path.join(dir, 'files', `${pkgName}-${subset}-${weight}-${style}.woff2`);
-                if (!fs.existsSync(file)) continue;
-                const range = subset === 'latin'
-                    ? 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD'
-                    : 'U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF';
-                css += `@font-face{font-family:"${family}";font-style:${style};font-weight:${weight};font-display:block;src:url("${pathToFileURL(file).href}") format("woff2");unicode-range:${range};}\n`;
-            }
-        }
-    }
-    return css;
-}
+const {fontFaces: embedFonts} = require('./lib/fonts');
+const fontFaces = () => embedFonts(need);
 
 // ---------- Document ----------
 function buildHtml() {
     const chapters = chapterFiles().map(chapterHtml);
     const coverFile = ['images/_RimWorld TTRPG Cover with Logo.png', 'images/_RimWorld TTRPG Cover.png'].map(f => path.join(root, f)).find(f => fs.existsSync(f));
+    const backFile = path.join(root, 'images/_RimWorld TTRPG Back Cover.png');
+    const back = fs.existsSync(backFile) ? `<section class="cover has-art back"><img class="cover-art" src="${pathToFileURL(backFile).href}" alt=""></section>` : '';
+    const tocArtFile = path.join(root, 'art/flavour/front_contents_01.png');
+    const tocArt = fs.existsSync(tocArtFile) ? `<figure class="toc-art"><img src="${pathToFileURL(tocArtFile).href}" alt=""></figure>` : '';
     const logoFile = path.join(root, 'images/logo/RimWorldRPG.png');
     const css = fs.readFileSync(path.join(root, 'styles/pdf_styles.css'), 'utf8').replace('size: var(--page-size, letter);', `size: ${pageSize};`);
     const toc = chapters.map(c => `<li class="toc-chapter"><a href="#${c.id}"><span class="toc-label">${c.kicker ? c.kicker + ' · ' : ''}${escapeHtml(c.title)}</span><span class="toc-dots"></span></a>
@@ -201,8 +188,9 @@ function buildHtml() {
 </head><body>
 ${cover}
 ${credits}
-<nav class="front toc"><h2>Contents</h2><ol>${toc}</ol></nav>
+<nav class="front toc"><h2>Contents</h2><ol>${toc}</ol>${tocArt}</nav>
 ${chapters.map(c => c.html).join('\n')}
+${back}
 </body></html>`;
     return {html, chapters: chapters.length};
 }

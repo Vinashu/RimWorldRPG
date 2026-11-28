@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2816" height="1536" viewBox="0 0 2816 1536" role="img">
+<title>Weapons by tech level</title>
+<defs></defs>
+<rect x="0" y="0" width="2816" height="1536" rx="0" fill="#f5f0e6" stroke="none" stroke-width="0"/>
+<rect x="40" y="40" width="2736" height="1456" rx="40" fill="#fbf8f2" stroke="#cfc5b4" stroke-width="6"/>
+<rect x="104" y="135" width="1022" height="182" rx="15" fill="#e9c9a8" stroke="#cfc5b4" stroke-width="4"/>
+<text aria-label="Neolithic" x="615" y="255" text-anchor="middle" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="88" data-available="1006">
+<tspan x="615" dy="0">Neolithic</tspan>
+</text>
+<rect x="1134" y="135" width="294" height="182" rx="15" fill="#e1e8d8" stroke="#cfc5b4" stroke-width="4"/>
+<text aria-label="Medieval" x="1281" y="255" text-anchor="middle" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="88" data-available="278">
+<tspan x="1281" dy="0">Medieval</tspan>
+</text>
+<rect x="1436" y="135" width="991" height="182" rx="15" fill="#dbe4ec" stroke="#cfc5b4" stroke-width="4"/>
+<text aria-label="Industrial" x="1931.5" y="255" text-anchor="middle" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="88" data-available="975">
+<tspan x="1931.5" dy="0">Industrial</tspan>
+</text>
+<rect x="2435" y="135" width="269" height="182" rx="15" fill="#d1e5ea" stroke="#cfc5b4" stroke-width="4"/>
+<text aria-label="Spacer" x="2569.5" y="255" text-anchor="middle" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="88" data-available="253">
+<tspan x="2569.5" dy="0">Spacer</tspan>
+</text>
+<svg x="108" y="350" width="2600" height="810" viewBox="22 165 1650 590" preserveAspectRatio="none">
+<image href="../plates/ch05_weapon_lineup_01_plate.png" x="0" y="0" width="1698" height="926"/>
+</svg>
+<path d="M223 1165 L223 1204" fill="none" stroke="#6d655b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+<text aria-label="Club" x="223" y="1293" text-anchor="middle" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="268">
+<tspan x="223" dy="0">Club</tspan>
+</text>
+<path d="M460 1165 L460 1204" fill="none" stroke="#6d655b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+<text aria-label="Knife" x="460" y="1293" text-anchor="middle" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="268">
+<tspan x="460" dy="0">Knife</tspan>
+</text>
+<path d="M710 1165 L710 1204" fill="none" stroke="#6d655b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+<text aria-label="Short Bow" x="710" y="1293" text-anchor="middle" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="268">
+<tspan x="710" dy="0">Short</tspan>
+<tspan x="710" dy="86">Bow</tspan>
+</text>
+<path d="M994 1165 L994 1204" fill="none" stroke="#6d655b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+<text aria-label="Great Bow" x="994" y="1293" text-anchor="middle" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="268">
+<tspan x="994" dy="0">Great</tspan>
+<tspan x="994" dy="86">Bow</tspan>
+</text>
+<path d="M1297 1165 L1297 1204" fill="none" stroke="#6d655b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+<text aria-label="Longsword" x="1297" y="1293" text-anchor="middle" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="339">
+<tspan x="1297" dy="0">Longsword</tspan>
+</text>
+<path d="M1598 1165 L1598 1296" fill="none" stroke="#6d655b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+<text aria-label="Revolver" x="1598" y="1401" text-anchor="middle" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="268">
+<tspan x="1598" dy="0">Revolver</tspan>
+</text>
+<path d="M1884 1165 L1884 1204" fill="none" stroke="#6d655b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+<text aria-label="Bolt-Action Rifle" x="1884" y="1293" text-anchor="middle" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="339">
+<tspan x="1884" dy="0">Bolt-Action</tspan>
+<tspan x="1884" dy="86">Rifle</tspan>
+</text>
+<path d="M2223 1165 L2223 1204" fill="none" stroke="#6d655b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+<text aria-label="Assault Rifle" x="2223" y="1293" text-anchor="middle" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="268">
+<tspan x="2223" dy="0">Assault</tspan>
+<tspan x="2223" dy="86">Rifle</tspan>
+</text>
+<path d="M2552 1165 L2552 1204" fill="none" stroke="#6d655b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+<text aria-label="Charge Rifle" x="2552" y="1293" text-anchor="middle" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="268">
+<tspan x="2552" dy="0">Charge</tspan>
+<tspan x="2552" dy="86">Rifle</tspan>
+</text>
+</svg>

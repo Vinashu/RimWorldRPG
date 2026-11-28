@@ -15,6 +15,9 @@ Purpose: Reinforce “no blank slate” lifepath theme]
 ![../art/spot/ch02_lifepath_theme_01.png](../art/spot/ch02_lifepath_theme_01.png)
 
 **Example: The Table**
+
+![Renn portrait](../art/portraits/renn.png)
+
 John is the Storyteller. Mary plays **Renn**. Follow Renn from her first roll through the end of her first session.
 
 ---
@@ -171,6 +174,8 @@ When a Term Survival check fails or an Event grants a Scar or Addiction.
 * **Addiction**: Take the **Addicted** trait and roll 1d6 for the drug: **1–3 Smokeleaf, 4 Wake-up, 5 Go-Juice, 6 Yayo** ([Chapter 5: Drugs](chapter_05_equipment.md#drugs)). Write it next to Addicted. The same roll names the drug when Table B gives Addicted.
 * **Your supply**: arrive with **3 doses** of your drug in the shared lot (none in Naked Brutality). Buy more from any trader or settlement at the Chapter 5 price. Three days of supported withdrawal clear the dependency.
 
+![The doses in a pack](../art/spot/ch02_addiction_doses_01.png)
+
 **Edge cases**
 * Multiple Scars stack.
 * If an Event grants a prosthetic or bionic, apply its effects from Chapter 5.
@@ -179,6 +184,10 @@ When a Term Survival check fails or an Event grants a Scar or Addiction.
 On a failed Survival roll, Viper gains a **Scar**. The group records a Painful Scar and applies the **-1 Mood** effect from Chapter 6.
 
 ### Passions
+
+![Burning Passion icon](../art/icons/ch02_burning_passion_01.png)
+
+![Passion flame icon](../art/icons/ch02_passion_flame_01.png)
 
 **When it applies**
 At creation, and when an Event grants a Passion in a skill.
@@ -195,6 +204,9 @@ At creation, and when an Event grants a Passion in a skill.
 * A Passion can stay marked at 30. If an event names a skill barred by an incapability, choose an unmarked, usable skill in that career for the Passion. If none remains, keep just the other effects of the event.
 
 **Example: Passion**
+
+![Viper portrait](../art/portraits/viper.png)
+
 Viper's War Refugee childhood gave Shooting and Medical, so she marks **Medical**. Her first term trains Social and Plants, and she marks **Plants**. Later a Field Medic event names Medical again, so Medical becomes a **Burning Passion**. A day in the infirmary now gives her +2 Mood.
 
 ### Career List
@@ -337,6 +349,8 @@ Roll 1d6 when you take your childhood, then once when you enter your first caree
 | Skilled Labor | Mining, Construction, Plants, Crafting, Cooking |
 | Dumb Labor | Carrying stock, cleaning and refuelling as a job. Bars no skill. Carrying a casualty or materials for your own task is still legal. |
 
+![Incapable work groups](../art/diagrams/ch02_incapable_groups_01.png)
+
 | Childhood | Tag on a 6 | First career | Tag on a 6 |
 | --- | --- | --- | --- |
 | Urchin | Intellectual | Space Marine | Artistic |
@@ -353,6 +367,8 @@ Roll 1d6 when you take your childhood, then once when you enter your first caree
 Barred skills stay at 0. A character can still contribute with a different legal action. A Violent incapability bars attacking, while carrying a wounded friend to cover is legal. As a group variant, replace both rolls with the option to choose one tag and gain 1 Inspiration. Renn and Brin each rolled 2 and 3 and received no tag.
 
 ## Step 4: Personality
+
+![Trait card strip](../art/flavour/ch02_trait_cards_01.png)
 
 **When it applies**
 After completing all Terms.
@@ -487,6 +503,9 @@ When a career event or trait uses one of these terms.
 * If your table is not tracking Mood, ignore the Mood penalty on Social Fights.
 
 **Example: Social Fight**
+
+![Vale portrait](../art/portraits/vale.png)
+
 Vale has Abrasive. Her Social total of 11 secures a bunk in return for unloading the caravan. She lets the argument run. Vale and the courier each gain 1 Stress from their Social Fight.
 
 ## Step 5: Other Traits (Neutral/Mixed)
@@ -554,6 +573,8 @@ Offer the players a job they can start as soon as they arrive. Each of these ope
 **Renn at touchdown.** Age **18**, Drifter **Vagabond**, **13/13 HP**, **0 XP**. Shooting 10, Medical 10, Social 5, Plants 5. All other skills are 0. Her traits are Pessimist, Beautiful, Fast Learner and Night Owl. Her Passions are Medical (childhood) and Plants (first term). She has no scar. From the Crashlanded lot she takes one Medkit. The other two Medkits, three weapons, vest and 30 Packaged Meals are available to her crewmates. Renn spends the morning with the pilot. Base 6 + red 5 + Mind 2 + Medical 1 = **14**. She tends both wounds.
 
 ### Four terms and an empty landing site
+
+![Brin portrait](../art/portraits/brin.png)
 
 Brin rolls childhood **8**, Industrial Orphan. They assign Vigor +2, Dexterity +1, Mind 0 and Spirit −1. They start with Construction 10, Crafting 10 and Industrious. Brin stays a Drifter for all four terms. Read down the table to follow the same *Scavenged Tools* row from its first visit to its fourth.
 

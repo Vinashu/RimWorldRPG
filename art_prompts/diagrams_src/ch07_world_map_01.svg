@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2816" height="1536" viewBox="0 0 2816 1536" role="img">
+<title>World map sketch</title>
+<defs><symbol id="trees" viewBox="0 0 100 100"><g fill="currentColor"><path d="M27 12L5 50H16L1 72H23V90H31V72H53L39 50H49ZM72 28L53 58H60L50 75H68V90H76V75H93L84 58H91Z"/></g></symbol>
+<symbol id="peak" viewBox="0 0 100 100"><g fill="currentColor"><path d="M2 79L34 31L45 47L62 16L98 79ZM49 50L59 46L64 53L70 48L61 32Z"/></g></symbol>
+<symbol id="leaf" viewBox="0 0 100 100"><g fill="currentColor"><path d="M18 81Q3 43 34 26Q52 16 87 12Q87 45 68 66Q50 84 23 78L12 92L8 87L52 41Z"/></g></symbol>
+<symbol id="sun" viewBox="0 0 100 100"><g fill="currentColor"><circle cx="50" cy="50" r="23"/><path d="M50 7V18M50 82V93M7 50H18M82 50H93M20 20L27 27M73 73L80 80M20 80L27 73M73 27L80 20" stroke="currentColor" stroke-width="8"/></g></symbol>
+<symbol id="snow" viewBox="0 0 100 100"><g fill="currentColor"><path d="M50 8V92M14 29L86 71M14 71L86 29M38 17L50 27L62 17M38 83L50 73L62 83" fill="none" stroke="currentColor" stroke-width="8"/></g></symbol></defs>
+<rect x="0" y="0" width="2816" height="1536" rx="0" fill="#f5f0e6" stroke="none" stroke-width="0"/>
+<rect x="40" y="40" width="2736" height="1456" rx="40" fill="#fbf8f2" stroke="#cfc5b4" stroke-width="6"/>
+<path d="M249 116L352.92304845413264 176L352.92304845413264 296L249 356L145.07695154586736 296L145.07695154586736 176Z" fill="#c4d0d9" stroke="#fbf8f2" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<use href="#snow" x="217" y="203" width="64" height="64" style="color:#748172"/>
+<path d="M461 116L564.9230484541326 176L564.9230484541326 296L461 356L357.07695154586736 296L357.07695154586736 176Z" fill="#c4d0d9" stroke="#fbf8f2" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<use href="#snow" x="429" y="203" width="64" height="64" style="color:#748172"/>
+<path d="M673 116L776.9230484541326 176L776.9230484541326 296L673 356L569.0769515458674 296L569.0769515458674 176Z" fill="#c4d0d9" stroke="#fbf8f2" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<use href="#snow" x="641" y="203" width="64" height="64" style="color:#748172"/>
+<path d="M885 116L988.9230484541326 176L988.9230484541326 296L885 356L781.0769515458674 296L781.0769515458674 176Z" fill="#c3b8ae" stroke="#fbf8f2" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<use href="#peak" x="853" y="203" width="64" height="64" style="color:#748172"/>
+<path d="M1097 116L1200.9230484541326 176L1200.9230484541326 296L1097 356L993.0769515458674 296L993.0769515458674 176Z" fill="#c3b8ae" stroke="#fbf8f2" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<use href="#peak" x="1065" y="203" width="64" height="64" style="color:#748172"/>
+<path d="M1309 116L1412.9230484541326 176L1412.9230484541326 296L1309 356L1205.0769515458674 296L1205.0769515458674 176Z" fill="#e8cda4" stroke="#fbf8f2" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<use href="#sun" x="1277" y="203" width="64" height="64" style="color:#748172"/>
+<path d="M1521 116L1624.9230484541326 176L1624.9230484541326 296L1521 356L1417.0769515458674 296L1417.0769515458674 176Z" fill="#e8cda4" stroke="#fbf8f2" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<use href="#sun" x="1489" y="203" width="64" height="64" style="color:#748172"/>
+<path d="M355 306L458.92304845413264 366L458.92304845413264 486L355 546L251.07695154586736 486L251.07695154586736 366Z" fill="#c4d0d9" stroke="#fbf8f2" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<use href="#snow" x="323" y="393" width="64" height="64" style="color:#748172"/>
+<path d="M567 306L670.9230484541326 366L670.9230484541326 486L567 546L463.07695154586736 486L463.07695154586736 366Z" fill="#c4d5b3" stroke="#fbf8f2" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<use href="#trees" x="535" y="393" width="64" height="64" style="color:#748172"/>
+<path d="M779 306L882.9230484541326 366L882.9230484541326 486L779 546L675.0769515458674 486L675.0769515458674 366Z" fill="#c4d5b3" stroke="#fbf8f2" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<use href="#trees" x="747" y="393" width="64" height="64" style="color:#748172"/>
+<path d="M991 306L1094.9230484541326 366L1094.9230484541326 486L991 546L887.0769515458674 486L887.0769515458674 366Z" fill="#c3b8ae" stroke="#fbf8f2" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<use href="#peak" x="959" y="393" width="64" height="64" style="color:#748172"/>
+<path d="M1203 306L1306.9230484541326 366L1306.9230484541326 486L1203 546L1099.0769515458674 486L1099.0769515458674 366Z" fill="#e8cda4" stroke="#fbf8f2" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<use href="#sun" x="1171" y="393" width="64" height="64" style="color:#748172"/>
+<path d="M1415 306L1518.9230484541326 366L1518.9230484541326 486L1415 546L1311.0769515458674 486L1311.0769515458674 366Z" fill="#e8cda4" stroke="#fbf8f2" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<use href="#sun" x="1383" y="393" width="64" height="64" style="color:#748172"/>
+<path d="M1627 306L1730.9230484541326 366L1730.9230484541326 486L1627 546L1523.0769515458674 486L1523.0769515458674 366Z" fill="#e8cda4" stroke="#fbf8f2" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<use href="#sun" x="1595" y="393" width="64" height="64" style="color:#748172"/>
+<path d="M249 496L352.92304845413264 556L352.92304845413264 676L249 736L145.07695154586736 676L145.07695154586736 556Z" fill="#c4d5b3" stroke="#fbf8f2" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<use href="#trees" x="217" y="583" width="64" height="64" style="color:#748172"/>
+<path d="M461 496L564.9230484541326 556L564.9230484541326 676L461 736L357.07695154586736 676L357.07695154586736 556Z" fill="#c4d5b3" stroke="#fbf8f2" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<use href="#trees" x="429" y="583" width="64" height="64" style="color:#748172"/>
+<path d="M673 496L776.9230484541326 556L776.9230484541326 676L673 736L569.0769515458674 676L569.0769515458674 556Z" fill="#c3b8ae" stroke="#fbf8f2" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<use href="#peak" x="641" y="583" width="64" height="64" style="color:#748172"/>
+<path d="M885 496L988.9230484541326 556L988.9230484541326 676L885 736L781.0769515458674 676L781.0769515458674 556Z" fill="#c4d5b3" stroke="#fbf8f2" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<use href="#trees" x="853" y="583" width="64" height="64" style="color:#748172"/>
+<path d="M1097 496L1200.9230484541326 556L1200.9230484541326 676L1097 736L993.0769515458674 676L993.0769515458674 556Z" fill="#e8cda4" stroke="#fbf8f2" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<use href="#sun" x="1065" y="583" width="64" height="64" style="color:#748172"/>
+<path d="M1309 496L1412.9230484541326 556L1412.9230484541326 676L1309 736L1205.0769515458674 676L1205.0769515458674 556Z" fill="#9abd9e" stroke="#fbf8f2" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<use href="#leaf" x="1277" y="583" width="64" height="64" style="color:#748172"/>
+<path d="M1521 496L1624.9230484541326 556L1624.9230484541326 676L1521 736L1417.0769515458674 676L1417.0769515458674 556Z" fill="#e8cda4" stroke="#fbf8f2" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<use href="#sun" x="1489" y="583" width="64" height="64" style="color:#748172"/>
+<path d="M355 686L458.92304845413264 746L458.92304845413264 866L355 926L251.07695154586736 866L251.07695154586736 746Z" fill="#c4d5b3" stroke="#fbf8f2" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<use href="#trees" x="323" y="773" width="64" height="64" style="color:#748172"/>
+<path d="M567 686L670.9230484541326 746L670.9230484541326 866L567 926L463.07695154586736 866L463.07695154586736 746Z" fill="#c4d5b3" stroke="#fbf8f2" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<use href="#trees" x="535" y="773" width="64" height="64" style="color:#748172"/>
+<path d="M779 686L882.9230484541326 746L882.9230484541326 866L779 926L675.0769515458674 866L675.0769515458674 746Z" fill="#c4d5b3" stroke="#fbf8f2" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<use href="#trees" x="747" y="773" width="64" height="64" style="color:#748172"/>
+<path d="M991 686L1094.9230484541326 746L1094.9230484541326 866L991 926L887.0769515458674 866L887.0769515458674 746Z" fill="#c4d5b3" stroke="#fbf8f2" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<use href="#trees" x="959" y="773" width="64" height="64" style="color:#748172"/>
+<path d="M1203 686L1306.9230484541326 746L1306.9230484541326 866L1203 926L1099.0769515458674 866L1099.0769515458674 746Z" fill="#9abd9e" stroke="#fbf8f2" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<use href="#leaf" x="1171" y="773" width="64" height="64" style="color:#748172"/>
+<path d="M1415 686L1518.9230484541326 746L1518.9230484541326 866L1415 926L1311.0769515458674 866L1311.0769515458674 746Z" fill="#9abd9e" stroke="#fbf8f2" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<use href="#leaf" x="1383" y="773" width="64" height="64" style="color:#748172"/>
+<path d="M1627 686L1730.9230484541326 746L1730.9230484541326 866L1627 926L1523.0769515458674 866L1523.0769515458674 746Z" fill="#9abd9e" stroke="#fbf8f2" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<use href="#leaf" x="1595" y="773" width="64" height="64" style="color:#748172"/>
+<path d="M249 876L352.92304845413264 936L352.92304845413264 1056L249 1116L145.07695154586736 1056L145.07695154586736 936Z" fill="#c4d5b3" stroke="#fbf8f2" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<use href="#trees" x="217" y="963" width="64" height="64" style="color:#748172"/>
+<path d="M461 876L564.9230484541326 936L564.9230484541326 1056L461 1116L357.07695154586736 1056L357.07695154586736 936Z" fill="#c4d0d9" stroke="#fbf8f2" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<use href="#snow" x="429" y="963" width="64" height="64" style="color:#748172"/>
+<path d="M673 876L776.9230484541326 936L776.9230484541326 1056L673 1116L569.0769515458674 1056L569.0769515458674 936Z" fill="#c4d0d9" stroke="#fbf8f2" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<use href="#snow" x="641" y="963" width="64" height="64" style="color:#748172"/>
+<path d="M885 876L988.9230484541326 936L988.9230484541326 1056L885 1116L781.0769515458674 1056L781.0769515458674 936Z" fill="#c4d5b3" stroke="#fbf8f2" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<use href="#trees" x="853" y="963" width="64" height="64" style="color:#748172"/>
+<path d="M1097 876L1200.9230484541326 936L1200.9230484541326 1056L1097 1116L993.0769515458674 1056L993.0769515458674 936Z" fill="#9abd9e" stroke="#fbf8f2" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<use href="#leaf" x="1065" y="963" width="64" height="64" style="color:#748172"/>
+<path d="M1309 876L1412.9230484541326 936L1412.9230484541326 1056L1309 1116L1205.0769515458674 1056L1205.0769515458674 936Z" fill="#9abd9e" stroke="#fbf8f2" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<use href="#leaf" x="1277" y="963" width="64" height="64" style="color:#748172"/>
+<path d="M1521 876L1624.9230484541326 936L1624.9230484541326 1056L1521 1116L1417.0769515458674 1056L1417.0769515458674 936Z" fill="#c3b8ae" stroke="#fbf8f2" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<use href="#peak" x="1489" y="963" width="64" height="64" style="color:#748172"/>
+<path d="M355 426L567 426L673 616L885 616L991 806L1203 806L1415 806" fill="none" stroke="#2a2622" stroke-width="13" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 26"/>
+<path d="M355 373L408 426L355 479L302 426Z" fill="#2f3236" stroke="#fbf8f2" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M1256 183L1362 183L1362 289L1256 289Z" fill="#2f3236" stroke="#fbf8f2" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M461 943L514 1049L408 1049Z" fill="#2f3236" stroke="#fbf8f2" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M1372.6 758.3L1457.4 758.3L1468 806L1415 859L1362 806Z" fill="#2f3236" stroke="#fbf8f2" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="885" cy="616" r="53" fill="#2f3236" stroke="#fbf8f2" stroke-width="7"/>
+<rect x="1800" y="128" width="81" height="78" rx="13" fill="#c4d5b3" stroke="#cfc5b4" stroke-width="4"/>
+<use href="#trees" x="1814" y="141" width="52" height="52" style="color:#6d655b"/>
+<text aria-label="Temperate Forest" x="1910" y="192" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="768">
+<tspan x="1910" dy="0">Temperate Forest</tspan>
+</text>
+<rect x="1800" y="239" width="81" height="78" rx="13" fill="#e8cda4" stroke="#cfc5b4" stroke-width="4"/>
+<use href="#sun" x="1814" y="252" width="52" height="52" style="color:#6d655b"/>
+<text aria-label="Arid Shrubland / Desert" x="1910" y="303" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="768">
+<tspan x="1910" dy="0">Arid Shrubland / Desert</tspan>
+</text>
+<rect x="1800" y="350" width="81" height="78" rx="13" fill="#c4d0d9" stroke="#cfc5b4" stroke-width="4"/>
+<use href="#snow" x="1814" y="363" width="52" height="52" style="color:#6d655b"/>
+<text aria-label="Boreal Forest / Tundra" x="1910" y="414" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="768">
+<tspan x="1910" dy="0">Boreal Forest / Tundra</tspan>
+</text>
+<rect x="1800" y="461" width="81" height="78" rx="13" fill="#9abd9e" stroke="#cfc5b4" stroke-width="4"/>
+<use href="#leaf" x="1814" y="474" width="52" height="52" style="color:#6d655b"/>
+<text aria-label="Tropical Rainforest" x="1910" y="525" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="768">
+<tspan x="1910" dy="0">Tropical Rainforest</tspan>
+</text>
+<rect x="1800" y="572" width="81" height="78" rx="13" fill="#c3b8ae" stroke="#cfc5b4" stroke-width="4"/>
+<use href="#peak" x="1814" y="585" width="52" height="52" style="color:#6d655b"/>
+<text aria-label="Mountain" x="1910" y="636" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="768">
+<tspan x="1910" dy="0">Mountain</tspan>
+</text>
+<path d="M1800 710 L2660 710" fill="none" stroke="#cfc5b4" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M1839 754L1873 788L1839 822L1805 788Z" fill="#2f3236" stroke="#fbf8f2" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<text aria-label="Civil Outlander Union" x="1910" y="816" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="768">
+<tspan x="1910" dy="0">Civil Outlander Union</tspan>
+</text>
+<path d="M1805 864L1873 864L1873 932L1805 932Z" fill="#2f3236" stroke="#fbf8f2" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<text aria-label="Rough Pig Union" x="1910" y="926" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="768">
+<tspan x="1910" dy="0">Rough Pig Union</tspan>
+</text>
+<path d="M1839 974L1873 1042L1805 1042Z" fill="#2f3236" stroke="#fbf8f2" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<text aria-label="Savage Tribe" x="1910" y="1036" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="768">
+<tspan x="1910" dy="0">Savage Tribe</tspan>
+</text>
+<path d="M1811.8 1087.4L1866.2 1087.4L1873 1118L1839 1152L1805 1118Z" fill="#2f3236" stroke="#fbf8f2" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<text aria-label="The Shattered Empire" x="1910" y="1146" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="768">
+<tspan x="1910" dy="0">The Shattered Empire</tspan>
+</text>
+<circle cx="1839" cy="1228" r="34" fill="#2f3236" stroke="#fbf8f2" stroke-width="7"/>
+<text aria-label="Pirate Gangs" x="1910" y="1256" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="768">
+<tspan x="1910" dy="0">Pirate Gangs</tspan>
+</text>
+<rect x="124" y="1302" width="2560" height="114" rx="20" fill="#dbe4ec" stroke="none" stroke-width="0"/>
+<text aria-label="1 hex is roughly 1 day of travel" x="1408" y="1387" text-anchor="middle" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="82" data-available="2460">
+<tspan x="1408" dy="0">1 hex is roughly 1 day of travel</tspan>
+</text>
+</svg>

@@ -49,6 +49,8 @@ You run two colony days, then drop a raid, then return to building and social sc
 
 ### Cassandra Classic
 
+![Cassandra Classic portrait](../art/storytellers/ch08_cassandra_01.png)
+
 **When it applies**
 When using steady escalation.
 
@@ -67,6 +69,8 @@ On Day 14 with a stable colony, roll a **Minor** or **Major** event.
 ---
 
 ### Randy Random
+
+![Randy Random portrait](../art/storytellers/ch08_randy_01.png)
 
 **When it applies**
 When using chaotic pacing.
@@ -90,6 +94,8 @@ On Day 3 you roll a **20**. At Wealth 38 it becomes Major. A pirate raid has a b
 ---
 
 ### Phoebe Chillax
+
+![Phoebe Chillax portrait](../art/storytellers/ch08_phoebe_01.png)
 
 **When it applies**
 When using relaxed pacing.
@@ -130,7 +136,7 @@ The players build a barracks and plant rice by Day 2.
 
 ---
 
-### Naked Brutality (Hard)
+### Naked Brutality (Hardcore)
 
 **When it applies**
 When running a high-risk solo start.
@@ -147,7 +153,7 @@ The player builds a lean-to and scavenges berries to survive the night.
 
 ---
 
-### Rich Explorer (Solo)
+### Rich Explorer (Solo Skilled)
 
 **When it applies**
 When running a well-equipped solo start.
@@ -164,7 +170,7 @@ The explorer uses a **Charge Rifle** to hunt and trades for workers.
 
 ---
 
-### Tribal Start (Low-Tech)
+### Lost Tribe (Group Survival)
 
 **When it applies**
 When running a group low-tech start.
@@ -177,7 +183,7 @@ When running a group low-tech start.
 * **Starting Wealth Score**: 54 before construction (only the printed arrival category starts unlocked).
 * **Research starts at Neolithic**.
 
-**Example: Tribal Start**
+**Example: Lost Tribe**
 The tribe focuses on hunting and bows while researching Smithing.
 
 ---
@@ -313,6 +319,8 @@ Choose a quest type and run the listed challenge and reward.
 * **Challenge**: Travel, fight captors, escort survivor back.
 * **Reward**: +15 Goodwill, possible recruit.
 
+![Rescue quest](../art/spot/ch08_rescue_quest_01.png)
+
 **2. Trade Request**
 * **Setup**: A faction needs specific items.
 * **Challenge**: Deliver goods via caravan.
@@ -381,6 +389,8 @@ During days 1–30, budget three quarters of Wealth rounded down, with a minimum
 
  Cap simultaneous enemies at the number of active PCs. Hold the rest off-map; the next wave can arrive in the following round after a space opens. The players may retreat or yield the announced goods. **Losing the field.** If the colonists retreat or every colonist is Downed, the raid wins. The raiders wreck one facility or defense of the Storyteller's choice. Its Wealth Points leave Wealth until it is repaired for half its Building CP. Each colonist killed or carried off also takes their Colonist Points out of Wealth. A **Captive** is held alive at the raiders' camp; offer a Rescue quest at the next quest date. Surviving colonists, paid research and completed projects carry forward.
 
+![What makes a raid legal](../art/diagrams/ch08_raid_legality_01.png)
+
 | Wealth | Days 1–30 budget | Example force | Spent / left |
 | ---: | ---: | --- | ---: |
 | 15 | 15 | One Lancer | 15 / 0 |
@@ -392,6 +402,8 @@ During days 1–30, budget three quarters of Wealth rounded down, with a minimum
 For a normal faction raid use one faction's tokens. A base with three PCs, Industrial 2, one Barracks and two wooden walls has Wealth 30 + 8 + 2 + 1 = **41**, Security 2 and up to 2 DP. During the first month three Pirate Gunners cost all 30 Raid Points. One approaches at Close with a revolver while two rifle carriers cover the approach from Far.
 
 Three can act initially. If one PC is Downed start with two. At an enemy Success the players can spend 1 DP to reduce it to a Struggle. Wealth stays 41 when that point is spent. A red 10 may advance an existing reserve or end a warning early; any extra opponent must fit the same total budget.
+
+![Losing the field](../art/spot/ch08_losing_field_01.png)
 
 ### Balancing Tips
 

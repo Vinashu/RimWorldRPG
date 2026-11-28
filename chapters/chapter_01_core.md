@@ -9,7 +9,7 @@ Purpose: Chapter opener establishing frontier survival tone and core cast]
 
 You are stranded. You are lightyears from the glitterworlds, on a lawless frontier planet known as a **Rimworld**. There is no government here, no safety net, and no faster-than-light travel to take you home.
 
-[Art: flavor/ch01_welcome_rim_01.png
+[Art: flavour/ch01_welcome_rim_01.png
 Purpose: Set frontier tone before core mechanics]
 
 ![../art/flavour/ch01_welcome_rim_01.png](../art/flavour/ch01_welcome_rim_01.png)
@@ -79,7 +79,7 @@ Use this procedure for an ordinary Skill Check. A subsystem can name an exceptio
 Marla opens the door at Tier 1. The red 4 adds no effect. She marks no Stress. The group can move the food or put someone to work on the seal.
 
 [Art: spot/ch01_colonist_roll_example_01.png
-Purpose: Visual anchor for the Colonist Roll example (Sana aiming from cover)]
+Purpose: Visual anchor for the Colonist Roll example (Marla at the freezer door)]
 
 ![../art/spot/ch01_colonist_roll_example_01.png](../art/spot/ch01_colonist_roll_example_01.png)
 
@@ -149,7 +149,7 @@ Mark **1 Stress**, then add **1d6** to the total. You keep the added Stress even
 Suppose Marla Pushes on the freezer door instead. Starting at 0 Stress, she marks 1. Her d6 shows **1**, lifting 11 to **12**. The door opens cleanly. Red 4 adds nothing. Only then does she roll for Panic. On a Panic die of 3, 3 + 1 − 6 = **−2**, Anxious. If her Push die had shown **6**, the 11 would become **17**, a Triumph, with the same 1 Stress and no Push-triggered Panic Check.
 
 [Art: spot/ch01_push_example_01.png
-Purpose: Show the risk-reward moment of a Push (Marla building a barricade)]
+Purpose: Show the risk-reward moment of a Push (Marla at the freezer door)]
 
 ![../art/spot/ch01_push_example_01.png](../art/spot/ch01_push_example_01.png)
 
@@ -278,6 +278,8 @@ Purpose: Diagram of Melee/Close/Medium/Far with weapon icons]
 
 ![../art/diagrams/ch01_range_bands_01.png](../art/diagrams/ch01_range_bands_01.png)
 
+![Lane board (play mat)](../art/diagrams/ch04_lane_board_01.png)
+
 **Edge cases**
 * Entering **Melee** engages the target. Use [Chapter 4, Action Points](chapter_04_combat_and_survival.md#action-points-ap) to move, disengage or attack.
 
@@ -309,10 +311,10 @@ Sana fires a sniper rifle (optimal **Far**) from **Close** range. She suffers **
 
 ### Caravan Movement (World Map)
 
-[Art: icons/ch01_caravan_movement_01.png
+[Art: icons/ch01_caravan_icon_01.png
 Purpose: Mark travel rules at a glance]
 
-![../art/icons/ch01_caravan_movement_01.png](../art/icons/ch01_caravan_movement_01.png)
+![../art/icons/ch01_caravan_icon_01.png](../art/icons/ch01_caravan_icon_01.png)
 
 **When it applies**
 When traveling between map tiles.

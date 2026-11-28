@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2816" height="1536" viewBox="0 0 2816 1536" role="img">
+<title>Lane board (play mat)</title>
+<defs><symbol id="bag" viewBox="0 0 100 100"><g fill="currentColor"><rect x="10" y="54" width="40" height="18" rx="8"/><rect x="52" y="54" width="40" height="18" rx="8"/><rect x="30" y="33" width="42" height="18" rx="8"/></g></symbol>
+<symbol id="wall" viewBox="0 0 100 100"><g fill="currentColor"><path d="M12 29H88V73H12Z"/><path d="M12 51H88M42 29V50M62 52V73" fill="none" stroke="#fbf8f2" stroke-width="5"/></g></symbol></defs>
+<rect x="0" y="0" width="2816" height="1536" rx="0" fill="#f5f0e6" stroke="none" stroke-width="0"/>
+<rect x="40" y="40" width="2736" height="1456" rx="40" fill="#fbf8f2" stroke="#cfc5b4" stroke-width="6"/>
+<rect x="140" y="176" width="360" height="420" rx="12" fill="#dbe4ec" stroke="#6d655b" stroke-width="5"/>
+<text aria-label="0" x="175" y="282" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="104" data-available="138">
+<tspan x="175" dy="0">0</tspan>
+</text>
+<circle cx="320" cy="422" r="103" fill="none" stroke="#6d655b" stroke-width="8"/>
+<rect x="505" y="176" width="360" height="420" rx="12" fill="#fbf8f2" stroke="#6d655b" stroke-width="5"/>
+<text aria-label="1" x="540" y="282" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="104" data-available="138">
+<tspan x="540" dy="0">1</tspan>
+</text>
+<circle cx="685" cy="422" r="103" fill="none" stroke="#6d655b" stroke-width="8"/>
+<rect x="870" y="176" width="360" height="420" rx="12" fill="#dbe4ec" stroke="#6d655b" stroke-width="5"/>
+<text aria-label="2" x="905" y="282" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="104" data-available="138">
+<tspan x="905" dy="0">2</tspan>
+</text>
+<circle cx="1050" cy="422" r="103" fill="none" stroke="#6d655b" stroke-width="8"/>
+<use href="#bag" x="1096" y="185" width="113" height="113" style="color:#c26a2e"/>
+<rect x="1235" y="176" width="360" height="420" rx="12" fill="#fbf8f2" stroke="#6d655b" stroke-width="5"/>
+<text aria-label="3" x="1270" y="282" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="104" data-available="138">
+<tspan x="1270" dy="0">3</tspan>
+</text>
+<circle cx="1415" cy="422" r="103" fill="none" stroke="#6d655b" stroke-width="8"/>
+<rect x="1600" y="176" width="360" height="420" rx="12" fill="#dbe4ec" stroke="#6d655b" stroke-width="5"/>
+<text aria-label="4" x="1635" y="282" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="104" data-available="138">
+<tspan x="1635" dy="0">4</tspan>
+</text>
+<circle cx="1780" cy="422" r="103" fill="none" stroke="#6d655b" stroke-width="8"/>
+<use href="#wall" x="1826" y="185" width="113" height="113" style="color:#c26a2e"/>
+<rect x="1965" y="176" width="360" height="420" rx="12" fill="#fbf8f2" stroke="#6d655b" stroke-width="5"/>
+<text aria-label="5" x="2000" y="282" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="104" data-available="138">
+<tspan x="2000" dy="0">5</tspan>
+</text>
+<circle cx="2145" cy="422" r="103" fill="none" stroke="#6d655b" stroke-width="8"/>
+<rect x="2330" y="176" width="360" height="420" rx="12" fill="#dbe4ec" stroke="#6d655b" stroke-width="5"/>
+<text aria-label="6" x="2365" y="282" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="104" data-available="138">
+<tspan x="2365" dy="0">6</tspan>
+</text>
+<circle cx="2510" cy="422" r="103" fill="none" stroke="#6d655b" stroke-width="8"/>
+<use href="#bag" x="145" y="657" width="128" height="128" style="color:#c26a2e"/>
+<use href="#wall" x="263" y="657" width="128" height="128" style="color:#c26a2e"/>
+<text aria-label="Cover" x="425" y="751" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="92" data-available="720">
+<tspan x="425" dy="0">Cover</tspan>
+</text>
+<path d="M140 827 L2676 827" fill="none" stroke="#cfc5b4" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="140" y="908" width="1224" height="156" rx="20" fill="#e9c9a8" stroke="#cfc5b4" stroke-width="5"/>
+<text aria-label="Distance 0 · Melee" x="189" y="1019" text-anchor="start" fill="#2a2622" font-family="Barlow" font-weight="600" font-size="85" data-available="1120">
+<tspan x="189" dy="0">Distance 0 · Melee</tspan>
+</text>
+<rect x="1443" y="908" width="1224" height="156" rx="20" fill="#dbe4ec" stroke="#cfc5b4" stroke-width="5"/>
+<text aria-label="Distance 1 · Close" x="1492" y="1019" text-anchor="start" fill="#2a2622" font-family="Barlow" font-weight="600" font-size="85" data-available="1120">
+<tspan x="1492" dy="0">Distance 1 · Close</tspan>
+</text>
+<rect x="140" y="1109" width="1224" height="156" rx="20" fill="#e1e8d8" stroke="#cfc5b4" stroke-width="5"/>
+<text aria-label="Distance 2 · Medium" x="189" y="1220" text-anchor="start" fill="#2a2622" font-family="Barlow" font-weight="600" font-size="85" data-available="1120">
+<tspan x="189" dy="0">Distance 2 · Medium</tspan>
+</text>
+<rect x="1443" y="1109" width="1224" height="156" rx="20" fill="#fbf8f2" stroke="#cfc5b4" stroke-width="5"/>
+<text aria-label="Distance 3 or more · Far" x="1492" y="1220" text-anchor="start" fill="#2a2622" font-family="Barlow" font-weight="600" font-size="85" data-available="1120">
+<tspan x="1492" dy="0">Distance 3 or more · Far</tspan>
+</text>
+</svg>

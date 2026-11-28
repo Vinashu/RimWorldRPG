@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2816" height="1536" viewBox="0 0 2816 1536" role="img">
+<title>Minimum damage against armour</title>
+<defs><symbol id="shield" viewBox="0 0 100 100"><g fill="currentColor"><path d="M50 7L88 19V46Q87 72 50 94Q13 72 12 46V19Z"/></g></symbol>
+<symbol id="knife" viewBox="0 0 100 100"><g fill="currentColor"><path d="M14 76L62 28L91 12L76 43L41 73L46 79L37 87L29 79L18 90L9 82Z"/></g></symbol></defs>
+<rect x="0" y="0" width="2816" height="1536" rx="0" fill="#f5f0e6" stroke="none" stroke-width="0"/>
+<rect x="40" y="40" width="2736" height="1456" rx="40" fill="#fbf8f2" stroke="#cfc5b4" stroke-width="6"/>
+<rect x="116" y="123" width="1210" height="234" rx="30" fill="#dbe4ec" stroke="none" stroke-width="0"/>
+<rect x="1456" y="123" width="1210" height="234" rx="30" fill="#e1e8d8" stroke="none" stroke-width="0"/>
+<use href="#knife" x="170" y="159" width="152" height="152" style="color:#4f6f8f"/>
+<text aria-label="Knife: Damage 3" x="348" y="272" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="107" data-available="924">
+<tspan x="348" dy="0">Knife: Damage 3</tspan>
+</text>
+<use href="#shield" x="1492" y="158" width="157" height="157" style="color:#6f8462"/>
+<text aria-label="Scyther Armor 3" x="1691" y="272" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="107" data-available="900">
+<tspan x="1691" dy="0">Scyther Armor 3</tspan>
+</text>
+<rect x="116" y="467" width="2550" height="235" rx="26" fill="#fbf8f2" stroke="#cfc5b4" stroke-width="5"/>
+<use href="#knife" x="180" y="516" width="124" height="124" style="color:#6d655b"/>
+<path d="M348 530 L348 636" fill="none" stroke="#cfc5b4" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+<text aria-label="Weak hit: 1 − 3 = 0" x="401" y="617" text-anchor="start" fill="#2a2622" font-family="Barlow" font-weight="600" font-size="101" data-available="2170">
+<tspan x="401" dy="0">Weak hit: 1 − 3 = 0</tspan>
+</text>
+<rect x="116" y="756" width="2550" height="235" rx="26" fill="#f6e7d7" stroke="#cfc5b4" stroke-width="5"/>
+<use href="#knife" x="180" y="805" width="134" height="134" style="color:#c26a2e"/>
+<path d="M348 819 L348 925" fill="none" stroke="#cfc5b4" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+<text aria-label="Solid hit: 3 − 3 = 0, raised to 1" x="401" y="906" text-anchor="start" fill="#80441c" font-family="Barlow" font-weight="600" font-size="101" data-available="2170">
+<tspan x="401" dy="0">Solid hit: 3 − 3 = 0, raised to 1</tspan>
+</text>
+<rect x="116" y="1045" width="2550" height="235" rx="26" fill="#f6e7d7" stroke="#cfc5b4" stroke-width="5"/>
+<use href="#knife" x="180" y="1094" width="144" height="144" style="color:#c26a2e"/>
+<path d="M348 1108 L348 1214" fill="none" stroke="#cfc5b4" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+<text aria-label="Critical hit: 4 − 3 = 1, raised to 2" x="401" y="1195" text-anchor="start" fill="#80441c" font-family="Barlow" font-weight="600" font-size="101" data-available="2170">
+<tspan x="401" dy="0">Critical hit: 4 − 3 = 1, raised to 2</tspan>
+</text>
+</svg>

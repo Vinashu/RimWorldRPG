@@ -52,6 +52,8 @@ Start a new colonist at **0 Mood** (neutral) and **0 Stress**, then apply their 
 |---|---:|---:|---:|---:|---:|
 |Threshold shift|−2|−1|0|+1|+2|
 
+![Mood bands and threshold shift](../art/diagrams/ch04_mood_bands_01.png)
+
 At day end, record the following sources once each until next dawn. Use the last meal eaten and the room slept in. Keep traits, scars and explicitly timed item effects for their stated duration.
 
 | Source | Mood |
@@ -123,6 +125,8 @@ After an action in which a Stress Die showed 1, at a scene-end Mental Break Thre
 3. On completing a break gain **Catharsis** and reset Stress to 0. A prevented break gives no Catharsis. Resolve only one break at a time.
 4. At scene end, check each colonist whose Stress increased and still meets their threshold. An earlier immediate check can leave this trigger available. Resolve at most one scene-end check per colonist.
 
+![Minor break: a Food Binge](../art/spot/ch04_break_minor_01.png)
+
 **Minor Break**
 
 | 1d6 | Break | Effect |
@@ -133,6 +137,8 @@ After an action in which a Stress Die showed 1, at a scene-end Mental Break Thre
 | 4 | Insulting Spree | Each other colonist present gains 1 Stress. With fewer than two others present, resolve Targeted Insulting Spree. |
 | 5 | Targeted Insulting Spree | The colonist who last caused you Stress gains 2 Stress. Without one, the Storyteller picks a colonist. |
 | 6 | Insults Turn to Blows | Resolve Insulting Spree. Then you and one insulted colonist have a Social Fight, which ends the break. |
+
+![Major break: a Tantrum](../art/spot/ch04_break_major_01.png)
 
 **Major Break**
 
@@ -146,6 +152,8 @@ After an action in which a Stress Die showed 1, at a scene-end Mental Break Thre
 | 6 | Social Drug Binge | Take one dose of Smokeleaf and make its dependency check. With none, resolve Corpse Obsession if the colony has a filled grave, otherwise Daze. |
 
 Corpse Obsession: dig up a buried body and leave it in the dining area. Each colonist who sees it gains 1 Stress until it is reburied.
+
+![Extreme break: Berserk](../art/spot/ch04_break_extreme_01.png)
 
 **Extreme Break**
 
@@ -179,6 +187,8 @@ Reduce Stress using the options below.
 | **Recreation** | Spend a work period on Recreation or relaxing socially. It is routine work: no roll, remove **1 Stress**, once per day. |
 | **Catharsis** | Completing a Mental Break resets Stress to **0**. |
 | **Sleep (Excellent+ Bed)** | A full night’s sleep removes **all Stress**. |
+
+![Horseshoes outside the barracks](../art/spot/ch04_recreation_01.png)
 
 **Edge cases**
 * Meal types and bed quality are in [Chapter 5: Equipment & Economy](chapter_05_equipment.md) and [Chapter 6: Colony Management](chapter_06_colony.md).
@@ -270,6 +280,8 @@ Set the target and pay the listed AP. Roll the [ordinary Colonist Roll](chapter_
 
 **Five damage against heavy armour.** A Great Bow costs **3 AP** and has Damage 5. A weak hit deals floor(5 ÷ 2) = **2** before armour. Against Marine Armor 4 it deals **0 HP**. A solid hit deals **1 HP**. A critical hit deals **3 HP** and causes one Major Injury. The hit always lands. Armour can make the difference between a scar and a dent.
 
+![Minimum damage against armour](../art/diagrams/ch04_minimum_damage_01.png)
+
 **A knife against a Scyther.** A Knife has Damage 3 and the Scyther Armor 3. A weak hit deals floor(3 ÷ 2) − 3, so **0**. A solid hit deals 3 − 3 = 0, raised to the minimum **1**. A critical hit deals 4 − 3 = 1, raised to **2**, with a Major Injury. At modifier +2 the tiers come up 36 / 43 / 21%. The knife now averages **0.85 HP** per attack instead of 0.21. [Great Bow](chapter_05_equipment.md#ranged-weapons) · [Marine Armor](chapter_05_equipment.md#armor-table)
 
 ### Critical Effects and Conditions
@@ -313,6 +325,8 @@ Marla rolls a **7** on the Major Injury table. She suffers **Organ Damage (Lung)
 
 **Pain.** At half maximum HP or less take one Bane on rolls. A Painstopper or a drug that suppresses Pain removes that source for its duration.
 
+![Condition Banes cap at one](../art/diagrams/ch04_condition_bane_cap_01.png)
+
 **Condition Banes cap at one.** Pain, Fatigued, drug withdrawal and Chain steps are Condition Banes. Together they give at most **one Bane** on a roll, however many apply. Cover, missing parts, Organ Damage, traits and other sources still count normally. A hurt, tired and sick colonist with no other penalty rolls with one Bane, not a Double Bane.
 
 ### Body Part Banes (Permanent)
@@ -343,7 +357,11 @@ Maximum **HP = 15 + (2 × Vigor)**. When HP first reaches **0**, mark **Downed**
 
 **Who attacks the Downed.** Enemies ignore Downed colonists and choose a standing target. Two exceptions keep attacking a casualty: a **Predator** (marked in the [Encounter roster](chapter_07_world.md#encounter-roster)) and a colonist in Murderous Rage. A patient already at 0 HP dies if a damaging Triumph reaches them or a colonist spends 2 AP to Execute them. Area attacks such as grenades and mortar shells still hit every figure in the band. Other hits leave the deadline in place. Psychic shock at positive HP lasts until scene end.
 
+![Who attacks the Downed](../art/diagrams/ch04_downed_targets_01.png)
+
 **Carry Off.** Human raiders kidnap. Once no colonist is standing on the field, a raider at Melee with a casualty may pick them up instead of attacking. Carrying costs 2 AP per band toward the far edge. Leaving past Far takes the casualty as a **Captive**. Captors stabilise their captive. A carrier who is Downed drops the casualty. Mechanoids, insects and animals never carry anyone off. A Captive is a rescue hook: they wait, alive, at the raiders' camp ([Chapter 8](chapter_08_storyteller.md#threat-points-system)).
+
+![Carried off](../art/spot/ch04_carry_off_01.png)
 
 **Field Tend under pressure.** At the patient's position, spend **2 AP** and roll **Mind + Medical** when someone is actively Bleeding or at 0 HP with a running clock. Anyone capable of Medical can try at 0 skill. A kit is optional. Outside combat a rescuer who is present can take the same action in about one round. Keep actual elapsed time for reaching the casualty.
 

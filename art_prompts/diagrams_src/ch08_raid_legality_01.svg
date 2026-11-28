@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2816" height="1536" viewBox="0 0 2816 1536" role="img">
+<title>What makes a raid legal</title>
+<defs></defs>
+<rect x="0" y="0" width="2816" height="1536" rx="0" fill="#f5f0e6" stroke="none" stroke-width="0"/>
+<rect x="40" y="40" width="2736" height="1456" rx="40" fill="#fbf8f2" stroke="#cfc5b4" stroke-width="6"/>
+<rect x="135" y="92" width="2545" height="1353" rx="44" fill="#fbf8f2" stroke="#6d655b" stroke-width="8"/>
+<rect x="987" y="67" width="836" height="104" rx="29" fill="#2f3236" stroke="none" stroke-width="0"/>
+<text aria-label="A legal raid" x="219" y="295" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="120" data-available="2380">
+<tspan x="219" dy="0">A legal raid</tspan>
+</text>
+<path d="M211 337 L2600 337" fill="none" stroke="#cfc5b4" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="221" y="394" width="76" height="76" rx="14" fill="none" stroke="#6f8462" stroke-width="7"/>
+<path d="M237 435 l16 17 l27 -39" fill="none" stroke="#6f8462" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" />
+<text aria-label="Use one roster group" x="345" y="460" text-anchor="start" fill="#2a2622" font-family="Barlow" font-weight="600" font-size="82" data-available="2220">
+<tspan x="345" dy="0">Use one roster group</tspan>
+</text>
+<path d="M219 500 L2598 500" fill="none" stroke="#cfc5b4" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="221" y="542" width="76" height="76" rx="14" fill="none" stroke="#6f8462" stroke-width="7"/>
+<path d="M237 583 l16 17 l27 -39" fill="none" stroke="#6f8462" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" />
+<text aria-label="Insects only from an Infestation, never a raid" x="345" y="608" text-anchor="start" fill="#2a2622" font-family="Barlow" font-weight="600" font-size="82" data-available="2220">
+<tspan x="345" dy="0">Insects only from an Infestation, never a raid</tspan>
+</text>
+<path d="M219 648 L2598 648" fill="none" stroke="#cfc5b4" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="221" y="690" width="76" height="76" rx="14" fill="none" stroke="#6f8462" stroke-width="7"/>
+<path d="M237 731 l16 17 l27 -39" fill="none" stroke="#6f8462" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" />
+<text aria-label="Days 1–30: at most one Lancer and one Predator" x="345" y="756" text-anchor="start" fill="#2a2622" font-family="Barlow" font-weight="600" font-size="82" data-available="2220">
+<tspan x="345" dy="0">Days 1–30: at most one Lancer and one Predator</tspan>
+</text>
+<path d="M219 796 L2598 796" fill="none" stroke="#cfc5b4" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="221" y="838" width="76" height="76" rx="14" fill="none" stroke="#6f8462" stroke-width="7"/>
+<path d="M237 879 l16 17 l27 -39" fill="none" stroke="#6f8462" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" />
+<text aria-label="Below Wealth 75: at most one Veteran, no Elite or Boss" x="345" y="904" text-anchor="start" fill="#2a2622" font-family="Barlow" font-weight="600" font-size="82" data-available="2220">
+<tspan x="345" dy="0">Below Wealth 75: at most one Veteran, no Elite or Boss</tspan>
+</text>
+<path d="M219 944 L2598 944" fill="none" stroke="#cfc5b4" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="221" y="986" width="76" height="76" rx="14" fill="none" stroke="#6f8462" stroke-width="7"/>
+<path d="M237 1027 l16 17 l27 -39" fill="none" stroke="#6f8462" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" />
+<text aria-label="Wealth 75 or more: up to two Veteran or higher" x="345" y="1052" text-anchor="start" fill="#2a2622" font-family="Barlow" font-weight="600" font-size="82" data-available="2220">
+<tspan x="345" dy="0">Wealth 75 or more: up to two Veteran or higher</tspan>
+</text>
+<path d="M219 1092 L2598 1092" fill="none" stroke="#cfc5b4" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="221" y="1134" width="76" height="76" rx="14" fill="none" stroke="#6f8462" stroke-width="7"/>
+<path d="M237 1175 l16 17 l27 -39" fill="none" stroke="#6f8462" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" />
+<text aria-label="Mechanoid raids land with the signal console at position 3" x="345" y="1200" text-anchor="start" fill="#2a2622" font-family="Barlow" font-weight="600" font-size="82" data-available="2220">
+<tspan x="345" dy="0">Mechanoid raids land with the signal console at position 3</tspan>
+</text>
+<path d="M219 1240 L2598 1240" fill="none" stroke="#cfc5b4" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="221" y="1282" width="76" height="76" rx="14" fill="none" stroke="#6f8462" stroke-width="7"/>
+<path d="M237 1323 l16 17 l27 -39" fill="none" stroke="#6f8462" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" />
+<text aria-label="Enemies on the field: no more than the active PCs" x="345" y="1348" text-anchor="start" fill="#2a2622" font-family="Barlow" font-weight="600" font-size="82" data-available="2220">
+<tspan x="345" dy="0">Enemies on the field: no more than the active PCs</tspan>
+</text>
+<path d="M219 1388 L2598 1388" fill="none" stroke="#cfc5b4" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+</svg>

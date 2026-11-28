@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2816" height="1536" viewBox="0 0 2816 1536" role="img">
+<title>Condition Banes cap at one</title>
+<defs></defs>
+<rect x="0" y="0" width="2816" height="1536" rx="0" fill="#f5f0e6" stroke="none" stroke-width="0"/>
+<rect x="40" y="40" width="2736" height="1456" rx="40" fill="#fbf8f2" stroke="#cfc5b4" stroke-width="6"/>
+<rect x="140" y="132" width="962" height="188" rx="26" fill="#dbe4ec" stroke="#cfc5b4" stroke-width="5"/>
+<text aria-label="Pain" x="200" y="257" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="100" data-available="844">
+<tspan x="200" dy="0">Pain</tspan>
+</text>
+<path d="M1105 226 H1225 L1480 598" fill="none" stroke="#6d655b" stroke-width="12" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="140" y="378" width="962" height="188" rx="26" fill="#e1e8d8" stroke="#cfc5b4" stroke-width="5"/>
+<text aria-label="Fatigued" x="200" y="503" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="100" data-available="844">
+<tspan x="200" dy="0">Fatigued</tspan>
+</text>
+<path d="M1105 472 H1225 L1480 598" fill="none" stroke="#6d655b" stroke-width="12" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="140" y="624" width="962" height="188" rx="26" fill="#e9c9a8" stroke="#cfc5b4" stroke-width="5"/>
+<text aria-label="Drug withdrawal" x="200" y="749" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="100" data-available="844">
+<tspan x="200" dy="0">Drug withdrawal</tspan>
+</text>
+<path d="M1105 718 H1225 L1480 598" fill="none" stroke="#6d655b" stroke-width="12" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="140" y="870" width="962" height="188" rx="26" fill="#dbe4ec" stroke="#cfc5b4" stroke-width="5"/>
+<text aria-label="Chain step" x="200" y="995" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="100" data-available="844">
+<tspan x="200" dy="0">Chain step</tspan>
+</text>
+<path d="M1105 964 H1225 L1480 598" fill="none" stroke="#6d655b" stroke-width="12" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M1475 598 L1649 598" fill="none" stroke="#c26a2e" stroke-width="20" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M1669 598 l-45 -23 l0 46 Z" fill="#c26a2e" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="2110" cy="604" r="418" fill="#2f3236" stroke="none" stroke-width="0"/>
+<circle cx="2110" cy="604" r="384" fill="none" stroke="#6d655b" stroke-width="6"/>
+<text aria-label="At most one Bane on a roll" x="2110" y="550" text-anchor="middle" fill="#fbf8f2" font-family="Barlow Condensed" font-weight="700" font-size="103" data-available="734">
+<tspan x="2110" dy="0">At most one</tspan>
+<tspan x="2110" dy="129">Bane on a roll</tspan>
+</text>
+<path d="M140 1184 L2670 1184" fill="none" stroke="#cfc5b4" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+<text aria-label="Cover, missing parts, Organ Damage and traits still count normally" x="140" y="1300" text-anchor="start" fill="#2a2622" font-family="Barlow" font-weight="600" font-size="80" data-available="2530">
+<tspan x="140" dy="0">Cover, missing parts, Organ Damage and traits</tspan>
+<tspan x="140" dy="95">still count normally</tspan>
+</text>
+</svg>

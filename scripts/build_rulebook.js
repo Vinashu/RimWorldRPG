@@ -246,8 +246,14 @@ function linkifyMarkdown(markdown, matcher, chapter) {
 const render = require('./vendor/markdown-it/markdown-it.min.js')({ html: true, breaks: true });
 const root = path.resolve(__dirname, '..');
 const docs = path.join(root,'docs');
-const css = fs.readFileSync(path.join(__dirname,cssFileName),'utf8');
-const matcher = buildTermMatcher(loadGlossaryTerms());
+const readerCss = fs.readFileSync(path.join(__dirname,cssFileName),'utf8');
+const packetCss = fs.readFileSync(path.join(root,'styles/packet_styles.css'),'utf8');
+const readerScript = fs.readFileSync(path.join(__dirname,'lib/rulebook_reader.js'),'utf8');
+const artPlan = JSON.parse(fs.readFileSync(path.join(root,'art_prompts/art_manifest.json'),'utf8'));
+const artLabels = new Map(artPlan.entries.map(entry => [entry.file,entry.alt]));
+const glossaryTerms = loadGlossaryTerms();
+const glossaryAnchors = new Set(glossaryTerms.map(term => term.anchor));
+const matcher = buildTermMatcher(glossaryTerms);
 const inlineBrief = /\[Art:[\s\S]*?\]\s*/gi;
 const source = file => fs.readFileSync(path.join(__dirname,file),'utf8').replace(/\r\n/g,'\n').replace(inlineBrief,'');
 const sections = chapters.map(file => {
@@ -255,15 +261,24 @@ const sections = chapters.map(file => {
     const markdown = source(file);
     const title = markdown.match(/^# (.+)$/m)[1];
     const content = id === 'ZZ_Glossary' ? '<div id="glossary"></div>\n\n'+markdown : linkifyMarkdown(markdown,matcher,id);
-    return {id:id==='ZZ_Glossary'?'glossary':id,title,html:render.render(content)};
+    const rendered = render.render(content);
+    const html = rendered.replace(/href="#([\w-]+)"/g,(href,fragment) => {
+        if (glossaryAnchors.has(fragment)) return href;
+        const local = id+'--'+fragment;
+        return rendered.includes('id="'+local+'"') ? 'href="#'+local+'"' : href;
+    });
+    return {id:id==='ZZ_Glossary'?'glossary':id,title,html};
 });
 
 const missingArt = new Set();
+const copiedAssets = new Set();
 function copyAsset(file) {
+    if (copiedAssets.has(file)) return true;
     if (!fs.existsSync(path.join(root,file))) { missingArt.add(file); return false; }
     const dest=path.join(docs,file);
     fs.mkdirSync(path.dirname(dest),{recursive:true});
     fs.copyFileSync(path.join(root,file),dest);
+    copiedAssets.add(file);
     return true;
 }
 function publishImages(html, prefix) {
@@ -271,22 +286,82 @@ function publishImages(html, prefix) {
         return copyAsset(file) ? 'loading="lazy" src="'+prefix+file+'"' : 'hidden aria-hidden="true"';
     });
 }
-function layout(title,nav,content) {
-    return '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+title+'</title><style>'+css+'</style></head><body><nav aria-label="Contents">'+nav+'</nav><main>'+content+'</main></body></html>\n';
+function head(title,css) {
+    return '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+title+'</title><style>'+css+'</style></head>';
 }
-function toolsNav(prefix,packet) {
-    return '<p><a href="'+packet+'">Print Greyhook and the observation sheets</a> · <a href="'+prefix+'sheets/character_sheet.html">Character sheet</a> · <a href="'+prefix+'sheets/base_sheet.html">Colony sheet</a></p>';
+function packetLayout(title,nav,content) {
+    return head(title,packetCss)+'<body><nav aria-label="Contents">'+nav+'</nav><main>'+content+'</main></body></html>\n';
 }
 function tables(html) {
     return html.replace(/<table>/g,'<div class="table-scroll" tabindex="0"><table>').replace(/<\/table>/g,'</table></div>');
 }
 fs.mkdirSync(docs,{recursive:true});
 for(const directory of ['sheets','data']) fs.cpSync(path.join(root,directory),path.join(docs,directory),{recursive:true});
-const chapterNav='<h2>RimWorld RPG</h2><ol>'+sections.map(s=>'<li><a href="#'+s.id+'">'+s.title+'</a></li>').join('')+'</ol>';
+// Reserve each image's real aspect ratio before lazy loading, including on a deep link.
+const imageDimensions = new Map();
+function dimensions(file) {
+    if (!file.endsWith('.png')) return '';
+    if (!imageDimensions.has(file)) {
+        const fd = fs.openSync(path.join(root,file),'r');
+        const header = Buffer.alloc(24);
+        try { fs.readSync(fd,header,0,header.length,0); }
+        finally { fs.closeSync(fd); }
+        imageDimensions.set(file,`width="${header.readUInt32BE(16)}" height="${header.readUInt32BE(20)}"`);
+    }
+    return imageDimensions.get(file);
+}
+
+function chapterLabel(title) {
+    const chapter = /^Chapter (\d+):\s*(.+)$/.exec(title);
+    return chapter ? {number:chapter[1], name:chapter[2]} : {number:'', name:title};
+}
+
+const escapeHtml = render.utils.escapeHtml;
+function readerNav(prefix,packet) {
+    const chapterLinks = sections.map(({id,title}) => {
+        const {number,name} = chapterLabel(title);
+        const label = number ? `<span class="nav-number"><span class="sr-only">Chapter </span>${number.padStart(2,'0')}</span>` : '';
+        return `<li><a href="#${id}">${label}<span>${escapeHtml(name)}</span></a></li>`;
+    }).join('\n');
+    return `<nav class="book-nav" aria-label="Rulebook contents">
+        <div class="nav-head"><a class="wordmark" href="#${sections[0].id}">RimWorld <b>RPG</b></a>
+        <button class="contents-toggle" type="button" aria-controls="contents" aria-expanded="true" hidden>Contents <span aria-hidden="true">⌄</span></button></div>
+        <div class="nav-body" id="contents"><h2>Contents</h2><ol class="chapter-list">${chapterLinks}</ol>
+        <h2>At the table</h2><ul class="tools-list">
+        <li><a href="${packet}">Greyhook print packet</a></li>
+        <li><a href="${prefix}sheets/character_sheet.html">Character sheet</a></li>
+        <li><a href="${prefix}sheets/base_sheet.html">Colony sheet</a></li></ul></div></nav>`;
+}
+
+const artTypes = {chapter_art:'opener',icons:'icon',portraits:'portrait',storytellers:'portrait',diagrams:'diagram',flavour:'flavour'};
+function readerChapter(section,prefix) {
+    const {id,title} = section;
+    const {number,name} = chapterLabel(title);
+    let opener = '';
+    // Put the existing fragment IDs on visible headings, preserving old bookmarks.
+    let body = section.html.replace(/<div id="([^"]+)"><\/div>\s*<h([1-6])>/g,'<h$2 id="$1">')
+        .replace(/<h1\b[^>]*>[\s\S]*?<\/h1>\s*(?:<hr>\s*)?/,'');
+    body = body.replace(/<img src="\.\.\/((?:images|art)\/[^"]+)" alt="([^"]*)"\s*\/?>/g, (_,file,alt) => {
+        if (!copyAsset(file)) return '';
+        const kind = file==='images/TheCrashSite.png' ? 'diagram' : artTypes[file.split('/')[1]] || 'spot';
+        const url = prefix+file;
+        const label = alt.startsWith('../') ? escapeHtml(artLabels.get(file) || '') : alt;
+        const eager = kind==='opener' && id===sections[0].id;
+        const img = `<img class="art-${kind}" ${dimensions(file)} ${eager?'fetchpriority="high"':'loading="lazy"'} src="${url}" alt="${label}">`;
+        if (kind==='opener' && !opener) { opener=img; return ''; }
+        return kind==='diagram' ? `<a class="diagram-link" href="${url}" aria-label="Full-size diagram: ${label}">${img}</a>` : img;
+    }).replace(/<p>\s*<\/p>\s*/g,'');
+    body = body.replace(/<p>(<img class="art-(\w+)"[^>]*>)<\/p>/g,'<figure class="illustration $2">$1</figure>');
+    const kicker = number ? `<span class="chapter-number">Chapter ${number}</span>` : '';
+    return `<article id="${id}" aria-labelledby="${id}-title" tabindex="-1">
+        <header class="chapter-header${opener?' illustrated':''}">${opener}<div class="chapter-heading">${kicker}<h1 id="${id}-title">${escapeHtml(name)}</h1></div></header>
+        <div class="chapter-body">${tables(body)}</div></article>`;
+}
+
 for(const [dest,prefix,packet] of [[path.join(docs,'index.html'),'','greyhook.html'],[path.join(__dirname,outputFileName),'../','../docs/greyhook.html']]) {
-    const content=sections.map(s=>'<article>'+publishImages(s.html,prefix)+'</article>').join('\n');
+    const content=sections.map(section=>readerChapter(section,prefix)).join('\n');
     fs.mkdirSync(path.dirname(dest),{recursive:true});
-    fs.writeFileSync(dest,layout('RimWorld RPG',chapterNav+toolsNav(prefix,packet),tables(content)));
+    fs.writeFileSync(dest,head('RimWorld RPG',readerCss)+`<body><a class="skip-link" href="#rulebook">Skip to rulebook</a><div class="reader">${readerNav(prefix,packet)}<main id="rulebook" tabindex="-1">${content}</main></div><script>${readerScript}</script></body></html>\n`);
 }
 
 // Keep optional table references on paper when the full book is unavailable.
@@ -300,7 +375,7 @@ handout=handout.replace(/(<h3>(?:<a [^>]*>)?(?:Marla Kade|Ivo Thorne|Sana Voss|O
 const panic=combat.slice(combat.indexOf('### Panic Check'),combat.indexOf('**Renn at the freezer door.**'));
 const appendix=render.render('## Injury reference\n\n'+injuries+'\n\n'+panic+'\n\n'+record);
 const packetNav='<p><a href="index.html">Rulebook</a> · <a href="#field-record">Observation sheets</a> · <button onclick="window.print()">Print packet</button></p>';
-fs.writeFileSync(path.join(docs,'greyhook.html'),layout('Greyhook Ridge · Playtest packet',packetNav,tables(handout+appendix.replace('<h1>Greyhook Ridge field record','<h1 id="field-record">Greyhook Ridge field record'))));
+fs.writeFileSync(path.join(docs,'greyhook.html'),packetLayout('Greyhook Ridge · Playtest packet',packetNav,tables(handout+appendix.replace('<h1>Greyhook Ridge field record','<h1 id="field-record">Greyhook Ridge field record'))));
 console.log('Built both rulebooks, the print packet, local art, data and sheets.');
 
 if (missingArt.size) {

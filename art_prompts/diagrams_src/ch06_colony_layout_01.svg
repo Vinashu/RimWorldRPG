@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2816" height="1536" viewBox="0 0 2816 1536" role="img">
+<title>Starter colony layout</title>
+<defs><symbol id="bag" viewBox="0 0 100 100"><g fill="currentColor"><rect x="10" y="54" width="40" height="18" rx="8"/><rect x="52" y="54" width="40" height="18" rx="8"/><rect x="30" y="33" width="42" height="18" rx="8"/></g></symbol>
+<symbol id="tool" viewBox="0 0 100 100"><g fill="currentColor"><path d="M16 75L59 31Q56 16 69 10L74 24L88 23L85 12Q98 22 89 36Q82 45 72 42L29 87Z"/></g></symbol>
+<symbol id="cross" viewBox="0 0 100 100"><g fill="currentColor"><path d="M39 12H61V38H88V61H61V88H39V61H12V38H39Z"/></g></symbol>
+<symbol id="bed" viewBox="0 0 100 100"><g fill="currentColor"><path d="M9 27H18V52H90V75H83V65H17V75H9Z"/><rect x="21" y="39" width="15" height="11" rx="3"/><path d="M39 36H76Q87 36 90 49H39Z"/></g></symbol>
+<symbol id="pot" viewBox="0 0 100 100"><g fill="currentColor"><path d="M16 43H84L79 69Q76 81 61 81H39Q24 81 21 69Z"/><rect x="7" y="43" width="86" height="8" rx="4"/><rect x="23" y="32" width="54" height="6" rx="3"/><rect x="42" y="23" width="16" height="8" rx="4"/></g></symbol>
+<symbol id="lab" viewBox="0 0 100 100"><g fill="currentColor"><path d="M36 11H62V20H58V43L83 78Q86 86 74 87H25Q15 86 18 78L41 43V20H36ZM35 63H67L53 45V21H47V45Z"/></g></symbol>
+<symbol id="rec" viewBox="0 0 100 100"><g fill="currentColor"><path d="M24 22L40 35Q17 63 40 73Q50 78 60 73Q83 63 60 35L76 22Q111 65 75 88Q50 102 25 88Q-11 65 24 22Z"/></g></symbol>
+<symbol id="turret" viewBox="0 0 100 100"><g fill="currentColor"><circle cx="49" cy="61" r="25"/><path d="M43 63V12H55V63Z"/><path d="M15 90L30 67L39 77L32 90ZM85 90L68 67L61 77L70 90Z"/></g></symbol>
+<symbol id="leaf" viewBox="0 0 100 100"><g fill="currentColor"><path d="M18 81Q3 43 34 26Q52 16 87 12Q87 45 68 66Q50 84 23 78L12 92L8 87L52 41Z"/></g></symbol></defs>
+<rect x="0" y="0" width="2816" height="1536" rx="0" fill="#f5f0e6" stroke="none" stroke-width="0"/>
+<rect x="40" y="40" width="2736" height="1456" rx="40" fill="#fbf8f2" stroke="#cfc5b4" stroke-width="6"/>
+<path d="M123 110 L123 1224" fill="none" stroke="#e6dfd0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M378.5 110 L378.5 1224" fill="none" stroke="#e6dfd0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M634 110 L634 1224" fill="none" stroke="#e6dfd0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M889.5 110 L889.5 1224" fill="none" stroke="#e6dfd0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M1145 110 L1145 1224" fill="none" stroke="#e6dfd0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M1400.5 110 L1400.5 1224" fill="none" stroke="#e6dfd0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M1656 110 L1656 1224" fill="none" stroke="#e6dfd0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M1911.5 110 L1911.5 1224" fill="none" stroke="#e6dfd0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M2167 110 L2167 1224" fill="none" stroke="#e6dfd0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M2422.5 110 L2422.5 1224" fill="none" stroke="#e6dfd0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M2678 110 L2678 1224" fill="none" stroke="#e6dfd0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M123 110 L2678 110" fill="none" stroke="#e6dfd0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M123 249.25 L2678 249.25" fill="none" stroke="#e6dfd0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M123 388.5 L2678 388.5" fill="none" stroke="#e6dfd0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M123 527.75 L2678 527.75" fill="none" stroke="#e6dfd0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M123 667 L2678 667" fill="none" stroke="#e6dfd0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M123 806.25 L2678 806.25" fill="none" stroke="#e6dfd0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M123 945.5 L2678 945.5" fill="none" stroke="#e6dfd0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M123 1084.75 L2678 1084.75" fill="none" stroke="#e6dfd0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M123 1224 L2678 1224" fill="none" stroke="#e6dfd0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M180 1022V158H2255V1022H1390M955 1022H180" fill="none" stroke="#2f3236" stroke-width="21" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="217" y="207" width="652" height="327" rx="22" fill="#dbe4ec" stroke="#6d655b" stroke-width="6"/>
+<use href="#bed" x="467" y="226" width="145" height="145" style="color:#4f6f8f"/>
+<text aria-label="Barracks · 2" x="543" y="460" text-anchor="middle" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="84" data-available="609">
+<tspan x="543" dy="0">Barracks · 2</tspan>
+</text>
+<rect x="495" y="522" width="88" height="18" rx="0" fill="#fbf8f2" stroke="none" stroke-width="0"/>
+<rect x="895" y="207" width="652" height="327" rx="22" fill="#e9c9a8" stroke="#6d655b" stroke-width="6"/>
+<use href="#pot" x="1145" y="226" width="145" height="145" style="color:#c26a2e"/>
+<text aria-label="Kitchen · 4" x="1221" y="460" text-anchor="middle" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="84" data-available="609">
+<tspan x="1221" dy="0">Kitchen · 4</tspan>
+</text>
+<rect x="1173" y="522" width="88" height="18" rx="0" fill="#fbf8f2" stroke="none" stroke-width="0"/>
+<rect x="1573" y="207" width="652" height="327" rx="22" fill="#e1e8d8" stroke="#6d655b" stroke-width="6"/>
+<use href="#tool" x="1823" y="226" width="145" height="145" style="color:#6f8462"/>
+<text aria-label="Workshop · 6" x="1899" y="460" text-anchor="middle" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="84" data-available="609">
+<tspan x="1899" dy="0">Workshop · 6</tspan>
+</text>
+<rect x="1851" y="522" width="88" height="18" rx="0" fill="#fbf8f2" stroke="none" stroke-width="0"/>
+<rect x="217" y="572" width="652" height="327" rx="22" fill="#e1e8d8" stroke="#6d655b" stroke-width="6"/>
+<use href="#lab" x="467" y="591" width="145" height="145" style="color:#6f8462"/>
+<text aria-label="Research Lab · 8" x="543" y="825" text-anchor="middle" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="84" data-available="609">
+<tspan x="543" dy="0">Research Lab · 8</tspan>
+</text>
+<rect x="495" y="887" width="88" height="18" rx="0" fill="#fbf8f2" stroke="none" stroke-width="0"/>
+<rect x="895" y="572" width="652" height="327" rx="22" fill="#dbe4ec" stroke="#6d655b" stroke-width="6"/>
+<use href="#cross" x="1145" y="591" width="145" height="145" style="color:#4f6f8f"/>
+<text aria-label="Hospital · 8" x="1221" y="825" text-anchor="middle" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="84" data-available="609">
+<tspan x="1221" dy="0">Hospital · 8</tspan>
+</text>
+<rect x="1173" y="887" width="88" height="18" rx="0" fill="#fbf8f2" stroke="none" stroke-width="0"/>
+<rect x="1573" y="572" width="652" height="327" rx="22" fill="#e9c9a8" stroke="#6d655b" stroke-width="6"/>
+<use href="#rec" x="1823" y="591" width="145" height="145" style="color:#c26a2e"/>
+<text aria-label="Rec Room · 5" x="1899" y="825" text-anchor="middle" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="84" data-available="609">
+<tspan x="1899" dy="0">Rec Room · 5</tspan>
+</text>
+<rect x="1851" y="887" width="88" height="18" rx="0" fill="#fbf8f2" stroke="none" stroke-width="0"/>
+<rect x="2324" y="206" width="47" height="550" rx="12" fill="#eee4c6" stroke="none" stroke-width="0"/>
+<use href="#leaf" x="2327" y="228" width="42" height="42" style="color:#6f8462"/>
+<use href="#leaf" x="2327" y="298" width="42" height="42" style="color:#6f8462"/>
+<use href="#leaf" x="2327" y="368" width="42" height="42" style="color:#6f8462"/>
+<use href="#leaf" x="2327" y="438" width="42" height="42" style="color:#6f8462"/>
+<use href="#leaf" x="2327" y="508" width="42" height="42" style="color:#6f8462"/>
+<use href="#leaf" x="2327" y="578" width="42" height="42" style="color:#6f8462"/>
+<use href="#leaf" x="2327" y="648" width="42" height="42" style="color:#6f8462"/>
+<rect x="2396" y="206" width="47" height="550" rx="12" fill="#eee4c6" stroke="none" stroke-width="0"/>
+<use href="#leaf" x="2399" y="228" width="42" height="42" style="color:#6f8462"/>
+<use href="#leaf" x="2399" y="298" width="42" height="42" style="color:#6f8462"/>
+<use href="#leaf" x="2399" y="368" width="42" height="42" style="color:#6f8462"/>
+<use href="#leaf" x="2399" y="438" width="42" height="42" style="color:#6f8462"/>
+<use href="#leaf" x="2399" y="508" width="42" height="42" style="color:#6f8462"/>
+<use href="#leaf" x="2399" y="578" width="42" height="42" style="color:#6f8462"/>
+<use href="#leaf" x="2399" y="648" width="42" height="42" style="color:#6f8462"/>
+<rect x="2468" y="206" width="47" height="550" rx="12" fill="#eee4c6" stroke="none" stroke-width="0"/>
+<use href="#leaf" x="2471" y="228" width="42" height="42" style="color:#6f8462"/>
+<use href="#leaf" x="2471" y="298" width="42" height="42" style="color:#6f8462"/>
+<use href="#leaf" x="2471" y="368" width="42" height="42" style="color:#6f8462"/>
+<use href="#leaf" x="2471" y="438" width="42" height="42" style="color:#6f8462"/>
+<use href="#leaf" x="2471" y="508" width="42" height="42" style="color:#6f8462"/>
+<use href="#leaf" x="2471" y="578" width="42" height="42" style="color:#6f8462"/>
+<use href="#leaf" x="2471" y="648" width="42" height="42" style="color:#6f8462"/>
+<rect x="2540" y="206" width="47" height="550" rx="12" fill="#eee4c6" stroke="none" stroke-width="0"/>
+<use href="#leaf" x="2543" y="228" width="42" height="42" style="color:#6f8462"/>
+<use href="#leaf" x="2543" y="298" width="42" height="42" style="color:#6f8462"/>
+<use href="#leaf" x="2543" y="368" width="42" height="42" style="color:#6f8462"/>
+<use href="#leaf" x="2543" y="438" width="42" height="42" style="color:#6f8462"/>
+<use href="#leaf" x="2543" y="508" width="42" height="42" style="color:#6f8462"/>
+<use href="#leaf" x="2543" y="578" width="42" height="42" style="color:#6f8462"/>
+<use href="#leaf" x="2543" y="648" width="42" height="42" style="color:#6f8462"/>
+<use href="#bag" x="616" y="907" width="184" height="184" style="color:#c26a2e"/>
+<path d="M709 1052 L612 1118" fill="none" stroke="#c26a2e" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<text aria-label="Sandbags · 0.5" x="200" y="1198" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="86" data-available="830">
+<tspan x="200" dy="0">Sandbags · 0.5</tspan>
+</text>
+<use href="#turret" x="1385" y="920" width="154" height="154" style="color:#4f6f8f"/>
+<path d="M1462 1062 L1556 1115" fill="none" stroke="#4f6f8f" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<text aria-label="Mini Turret · 5" x="1518" y="1198" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="86" data-available="880">
+<tspan x="1518" dy="0">Mini Turret · 5</tspan>
+</text>
+<rect x="120" y="1265" width="2560" height="143" rx="22" fill="#2f3236" stroke="none" stroke-width="0"/>
+<text aria-label="Points count toward Wealth Score" x="1408" y="1364" text-anchor="middle" fill="#fbf8f2" font-family="Barlow Condensed" font-weight="700" font-size="89" data-available="2400">
+<tspan x="1408" dy="0">Points count toward Wealth Score</tspan>
+</text>
+</svg>

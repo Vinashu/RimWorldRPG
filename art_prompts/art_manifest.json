@@ -1,0 +1,4379 @@
+{
+ "version": 1,
+ "note": "Machine-readable art plan. Edit the prompt files and this file together; run npm run art:check.",
+ "canon": {
+  "illustration": "Stylized sci-fi frontier illustration in a RimWorld-like universe,\nsemi-cartoon style, clean line art, soft cel shading,\npleasant muted color palette, slightly desaturated,\ngraphic-novel / game concept art style.",
+  "icon": "Minimalist sci-fi icon,\nflat design, clean lines,\n2-color palette,\nreadable at small sizes,\nconsistent stroke width,\nrulebook UI style.",
+  "plate": "Rulebook diagram background plate, clean infographic style,\nsimple shapes, limited colors, clean line art,\nslightly desaturated muted palette, RimWorldRPG rulebook aesthetic.",
+  "negative": "Negative Prompt:\nphotorealistic, hyper-realistic, ultra-detailed skin,\ngrimdark, horror, gore,\ncyberpunk neon, anime sparkle eyes,\noverly dramatic lighting,\nblurry, messy composition,\ndark muddy colors,\ntext, letters, numbers, captions, watermark, signature, logo"
+ },
+ "classes": {
+  "opener": {
+   "dirs": [
+    "art/chapter_art/"
+   ],
+   "aspects": [
+    [
+     3,
+     2
+    ],
+    [
+     16,
+     9
+    ]
+   ],
+   "tolerance": 0.04,
+   "minW": 1536,
+   "minH": 864,
+   "alpha": "none"
+  },
+  "diagram": {
+   "dirs": [
+    "art/diagrams/"
+   ],
+   "aspects": [
+    [
+     11,
+     6
+    ]
+   ],
+   "tolerance": 0.03,
+   "minW": 1408,
+   "minH": 768,
+   "alpha": "none"
+  },
+  "icon": {
+   "dirs": [
+    "art/icons/"
+   ],
+   "aspects": [
+    [
+     1,
+     1
+    ]
+   ],
+   "tolerance": 0.02,
+   "minW": 512,
+   "minH": 512,
+   "alpha": "ok"
+  },
+  "spot": {
+   "dirs": [
+    "art/spot/"
+   ],
+   "aspects": [
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     3
+    ]
+   ],
+   "tolerance": 0.04,
+   "minW": 1280,
+   "minH": 853,
+   "alpha": "none"
+  },
+  "flavour": {
+   "dirs": [
+    "art/flavour/"
+   ],
+   "aspects": [
+    [
+     3,
+     2
+    ],
+    [
+     16,
+     10
+    ],
+    [
+     16,
+     9
+    ]
+   ],
+   "tolerance": 0.04,
+   "minW": 1536,
+   "minH": 864,
+   "alpha": "none"
+  },
+  "portrait": {
+   "dirs": [
+    "art/portraits/",
+    "art/storytellers/"
+   ],
+   "aspects": [
+    [
+     1,
+     1
+    ]
+   ],
+   "tolerance": 0.02,
+   "minW": 768,
+   "minH": 768,
+   "alpha": "none"
+  },
+  "cover": {
+   "dirs": [
+    "images/"
+   ],
+   "aspects": [
+    [
+     2,
+     3
+    ]
+   ],
+   "tolerance": 0.03,
+   "minW": 1024,
+   "minH": 1536,
+   "alpha": "none",
+   "freeName": true
+  }
+ },
+ "characters": {
+  "rurik": {
+   "sheet": "prompts/Characters/Rurik — The Rugged Colonist.md",
+   "ref": "images/official_references/Rurik official references.png"
+  },
+  "mira": {
+   "sheet": "prompts/Characters/Mira — The Medic.md",
+   "ref": "images/official_references/Mira official references.png"
+  },
+  "jax": {
+   "sheet": "prompts/Characters/Jax — The Hunter.md",
+   "ref": "images/official_references/Jax official references.png"
+  },
+  "tala": {
+   "sheet": "prompts/Characters/Tala — The Engineer.md",
+   "ref": "images/official_references/Tala official references.png"
+  },
+  "marla": {
+   "sheet": "prompts/Characters/Marla Kade — The Builder.md",
+   "ref": "images/official_references/Marla Kade official references.png"
+  },
+  "ivo": {
+   "sheet": "prompts/Characters/Ivo Thorne — The Medic.md",
+   "ref": "images/official_references/Ivo Thorne official references.png"
+  },
+  "sana": {
+   "sheet": "prompts/Characters/Sana Voss — The Hunter.md",
+   "ref": "images/official_references/Sana Voss official references.png"
+  },
+  "oren": {
+   "sheet": "prompts/Characters/Oren Pell — The Trader.md",
+   "ref": "images/official_references/Oren Pell official references.png"
+  },
+  "tess": {
+   "sheet": "prompts/Characters/Tess Rook — The Researcher.md",
+   "ref": "images/official_references/Tess Rook official references.png"
+  },
+  "viper": {
+   "sheet": "prompts/Characters/Viper — The Scout.md",
+   "ref": "images/official_references/Viper official references.png"
+  },
+  "renn": {
+   "sheet": "prompts/Characters/Renn — The Drifter.md",
+   "ref": "images/official_references/Renn official references.png"
+  },
+  "brin": {
+   "sheet": "prompts/Characters/Brin — The Builder-Orphan.md",
+   "ref": "images/official_references/Brin official references.png"
+  },
+  "vale": {
+   "sheet": "prompts/Characters/Vale — The Negotiator.md",
+   "ref": "images/official_references/Vale official references.png"
+  }
+ },
+ "entries": [
+  {
+   "id": "ch01_intro_core_01",
+   "file": "art/chapter_art/ch01_intro_core_01.png",
+   "class": "opener",
+   "status": "existing",
+   "priority": "P0",
+   "md": "art_prompts/chapter_01_prompts.md",
+   "title": "Chapter 1 opener",
+   "method": "raster",
+   "refs": [
+    "rurik",
+    "mira",
+    "jax"
+   ],
+   "wire": {
+    "chapter": "chapter_01_core.md",
+    "heading": "Chapter 1: Introduction & Core Mechanics",
+    "where": "after-heading"
+   },
+   "alt": "Chapter 1 opener"
+  },
+  {
+   "id": "ch01_colonist_roll_flow_01",
+   "file": "art/diagrams/ch01_colonist_roll_flow_01.png",
+   "class": "diagram",
+   "status": "existing",
+   "priority": "P0",
+   "md": "art_prompts/chapter_01_prompts.md",
+   "title": "Colonist Roll flow",
+   "method": "svg",
+   "refs": [],
+   "alt": "Colonist Roll flow",
+   "verify": [
+    {
+     "chapter": "chapter_01_core.md",
+     "text": "Roll one Base Die and one red Story Die"
+    },
+    {
+     "chapter": "chapter_01_core.md",
+     "text": "Tier 1 (Struggle)"
+    },
+    {
+     "chapter": "chapter_01_core.md",
+     "text": "12-16"
+    },
+    {
+     "chapter": "chapter_01_core.md",
+     "text": "17 or higher"
+    },
+    {
+     "chapter": "chapter_01_core.md",
+     "text": "roll 1d6 and add it"
+    }
+   ],
+   "labels": [
+    "Roll 2d10: Base Die + red Story Die",
+    "+ Attribute",
+    "+ Skill Modifier",
+    "Total",
+    "Struggle: 11 or lower",
+    "Success: 12-16",
+    "Triumph: 17 or higher",
+    "Red die 1: Twist of Fate",
+    "Red die 10: Complication",
+    "Push: +1 Stress, add 1d6",
+    "A 1 on the Push die: Panic Check"
+   ]
+  },
+  {
+   "id": "ch01_day_quadrum_01",
+   "file": "art/diagrams/ch01_day_quadrum_01.png",
+   "class": "diagram",
+   "status": "existing",
+   "priority": "P0",
+   "md": "art_prompts/chapter_01_prompts.md",
+   "title": "The Day and the Quadrum",
+   "method": "svg",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_01_core.md",
+    "heading": "The Day",
+    "where": "before-line",
+    "anchor": "**Edge cases**"
+   },
+   "alt": "The Day and the Quadrum",
+   "verify": [
+    {
+     "chapter": "chapter_01_core.md",
+     "text": "Morning: 5 hours"
+    },
+    {
+     "chapter": "chapter_01_core.md",
+     "text": "Night: 8 hours (Sleep/Rest)"
+    },
+    {
+     "chapter": "chapter_01_core.md",
+     "text": "Aprimay: Spring"
+    },
+    {
+     "chapter": "chapter_01_core.md",
+     "text": "Decembary: Winter"
+    },
+    {
+     "chapter": "chapter_01_core.md",
+     "text": "Each Quadrum lasts 15 days"
+    }
+   ],
+   "labels": [
+    "Morning · 5 hours",
+    "Afternoon · 5 hours",
+    "Evening · 5 hours",
+    "Night · 8 hours (Sleep/Rest)",
+    "Aprimay · Spring",
+    "Jugust · Summer",
+    "Septober · Autumn",
+    "Decembary · Winter",
+    "Each Quadrum lasts 15 days"
+   ]
+  },
+  {
+   "id": "ch01_range_bands_01",
+   "file": "art/diagrams/ch01_range_bands_01.png",
+   "class": "diagram",
+   "status": "existing",
+   "priority": "P0",
+   "md": "art_prompts/chapter_01_prompts.md",
+   "title": "Range bands",
+   "method": "svg",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_01_core.md",
+    "heading": "Range Bands",
+    "where": "before-line",
+    "anchor": "**Edge cases**"
+   },
+   "alt": "Range bands",
+   "verify": [
+    {
+     "chapter": "chapter_01_core.md",
+     "text": "At distance 0 use Melee, 1 Close, 2 Medium, and 3 or more Far"
+    },
+    {
+     "chapter": "chapter_01_core.md",
+     "text": "Shotguns, pistols, and grenades are strong here"
+    },
+    {
+     "chapter": "chapter_01_core.md",
+     "text": "Assault rifles and miniguns are optimal"
+    },
+    {
+     "chapter": "chapter_01_core.md",
+     "text": "Sniper rifles and artillery dominate"
+    }
+   ],
+   "labels": [
+    "Melee · distance 0",
+    "Close · distance 1",
+    "Medium · distance 2",
+    "Far · distance 3 or more",
+    "Shotgun, pistol, grenade",
+    "Assault rifle, minigun",
+    "Sniper rifle, artillery"
+   ]
+  },
+  {
+   "id": "ch01_what_is_this_game_01",
+   "file": "art/spot/ch01_what_is_this_game_01.png",
+   "class": "spot",
+   "status": "existing",
+   "priority": "P0",
+   "md": "art_prompts/chapter_01_prompts.md",
+   "title": "The Storyteller and the players at the table",
+   "method": "raster",
+   "refs": [
+    "rurik",
+    "mira",
+    "jax"
+   ],
+   "wire": {
+    "chapter": "chapter_01_core.md",
+    "heading": "What Is This Game",
+    "where": "section-end"
+   },
+   "alt": "The Storyteller and the players at the table"
+  },
+  {
+   "id": "ch01_colonist_roll_example_01",
+   "file": "art/spot/ch01_colonist_roll_example_01.png",
+   "class": "spot",
+   "status": "existing",
+   "priority": "P0",
+   "md": "art_prompts/chapter_01_prompts.md",
+   "title": "Marla at the freezer door",
+   "method": "raster",
+   "refs": [
+    "marla"
+   ],
+   "wire": {
+    "chapter": "chapter_01_core.md",
+    "heading": "Colonist Roll",
+    "where": "section-end"
+   },
+   "alt": "Marla at the freezer door"
+  },
+  {
+   "id": "ch01_push_example_01",
+   "file": "art/spot/ch01_push_example_01.png",
+   "class": "spot",
+   "status": "existing",
+   "priority": "P0",
+   "md": "art_prompts/chapter_01_prompts.md",
+   "title": "Marla pushes her luck",
+   "method": "raster",
+   "refs": [
+    "marla"
+   ],
+   "wire": {
+    "chapter": "chapter_01_core.md",
+    "heading": "Pushing Your Luck",
+    "where": "section-end"
+   },
+   "alt": "Marla pushes her luck"
+  },
+  {
+   "id": "ch01_caravan_movement_01",
+   "file": "art/spot/ch01_caravan_movement_01.png",
+   "class": "spot",
+   "status": "existing",
+   "priority": "P0",
+   "md": "art_prompts/chapter_01_prompts.md",
+   "title": "Caravan on the hex map",
+   "method": "raster",
+   "refs": [
+    "rurik"
+   ],
+   "wire": {
+    "chapter": "chapter_01_core.md",
+    "heading": "Caravan Movement (World Map)",
+    "where": "section-end"
+   },
+   "alt": "Caravan on the hex map"
+  },
+  {
+   "id": "ch01_story_die_system_01",
+   "file": "art/icons/ch01_story_die_system_01.png",
+   "class": "icon",
+   "status": "existing",
+   "priority": "P0",
+   "md": "art_prompts/chapter_01_icons_flavor.md",
+   "title": "Story Die System icon",
+   "method": "raster",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_01_core.md",
+    "heading": "The Core Mechanic: The Story Die System",
+    "where": "after-heading"
+   },
+   "alt": "Story Die System icon"
+  },
+  {
+   "id": "ch01_modifiers_01",
+   "file": "art/icons/ch01_modifiers_01.png",
+   "class": "icon",
+   "status": "existing",
+   "priority": "P0",
+   "md": "art_prompts/chapter_01_icons_flavor.md",
+   "title": "Modifiers icon",
+   "method": "raster",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_01_core.md",
+    "heading": "Modifiers",
+    "where": "after-heading"
+   },
+   "alt": "Modifiers icon"
+  },
+  {
+   "id": "ch01_story_die_effects_01",
+   "file": "art/icons/ch01_story_die_effects_01.png",
+   "class": "icon",
+   "status": "existing",
+   "priority": "P0",
+   "md": "art_prompts/chapter_01_icons_flavor.md",
+   "title": "Story Die Effects icon",
+   "method": "raster",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_01_core.md",
+    "heading": "The Story Die Effects",
+    "where": "after-heading"
+   },
+   "alt": "Story Die Effects icon"
+  },
+  {
+   "id": "ch01_time_scale_01",
+   "file": "art/icons/ch01_time_scale_01.png",
+   "class": "icon",
+   "status": "existing",
+   "priority": "P0",
+   "md": "art_prompts/chapter_01_icons_flavor.md",
+   "title": "Time and Scale icon",
+   "method": "raster",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_01_core.md",
+    "heading": "Time and Scale",
+    "where": "after-heading"
+   },
+   "alt": "Time and Scale icon"
+  },
+  {
+   "id": "ch01_tactical_actions_01",
+   "file": "art/icons/ch01_tactical_actions_01.png",
+   "class": "icon",
+   "status": "existing",
+   "priority": "P0",
+   "md": "art_prompts/chapter_01_icons_flavor.md",
+   "title": "Tactical Actions icon",
+   "method": "raster",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_01_core.md",
+    "heading": "Tactical Actions",
+    "where": "after-heading"
+   },
+   "alt": "Tactical Actions icon"
+  },
+  {
+   "id": "ch01_caravan_icon_01",
+   "file": "art/icons/ch01_caravan_icon_01.png",
+   "class": "icon",
+   "status": "existing",
+   "priority": "P0",
+   "md": "art_prompts/chapter_01_icons_flavor.md",
+   "title": "Caravan Movement icon",
+   "method": "raster",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_01_core.md",
+    "heading": "Caravan Movement (World Map)",
+    "where": "after-heading"
+   },
+   "alt": "Caravan Movement icon"
+  },
+  {
+   "id": "ch01_welcome_rim_01",
+   "file": "art/flavour/ch01_welcome_rim_01.png",
+   "class": "flavour",
+   "status": "existing",
+   "priority": "P0",
+   "md": "art_prompts/chapter_01_icons_flavor.md",
+   "title": "Welcome to the Rim",
+   "method": "raster",
+   "refs": [
+    "rurik"
+   ],
+   "wire": {
+    "chapter": "chapter_01_core.md",
+    "heading": "Welcome to the Rim",
+    "where": "after-heading"
+   },
+   "alt": "Welcome to the Rim"
+  },
+  {
+   "id": "ch01_story_die_twist_01",
+   "file": "art/flavour/ch01_story_die_twist_01.png",
+   "class": "flavour",
+   "status": "existing",
+   "priority": "P0",
+   "md": "art_prompts/chapter_01_icons_flavor.md",
+   "title": "A twist of fate",
+   "method": "raster",
+   "refs": [
+    "tess"
+   ],
+   "wire": {
+    "chapter": "chapter_01_core.md",
+    "heading": "Twist of Fate (Story Die 1)",
+    "where": "section-end"
+   },
+   "alt": "A twist of fate"
+  },
+  {
+   "id": "ch02_character_creation_01",
+   "file": "art/chapter_art/ch02_character_creation_01.png",
+   "class": "opener",
+   "status": "existing",
+   "priority": "P0",
+   "md": "art_prompts/chapter_02_prompts.md",
+   "title": "Chapter 2 opener",
+   "method": "raster",
+   "refs": [
+    "rurik",
+    "mira",
+    "tala"
+   ],
+   "wire": {
+    "chapter": "chapter_02_character_creation.md",
+    "heading": "Chapter 2: Character Creation",
+    "where": "after-heading"
+   },
+   "alt": "Chapter 2 opener"
+  },
+  {
+   "id": "ch02_lifepath_overview_01",
+   "file": "art/diagrams/ch02_lifepath_overview_01.png",
+   "class": "diagram",
+   "status": "existing",
+   "priority": "P0",
+   "md": "art_prompts/chapter_02_prompts.md",
+   "title": "Lifepath overview",
+   "method": "svg",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_02_character_creation.md",
+    "heading": "Lifepath Overview",
+    "where": "before-line",
+    "anchor": "**Edge cases**"
+   },
+   "alt": "Lifepath overview",
+   "verify": [
+    {
+     "chapter": "chapter_02_character_creation.md",
+     "text": "Assign Attributes."
+    },
+    {
+     "chapter": "chapter_02_character_creation.md",
+     "text": "Choose or roll a Childhood."
+    },
+    {
+     "chapter": "chapter_02_character_creation.md",
+     "text": "Take 1–4 Terms of Adulthood."
+    },
+    {
+     "chapter": "chapter_02_character_creation.md",
+     "text": "Roll Personality traits."
+    },
+    {
+     "chapter": "chapter_02_character_creation.md",
+     "text": "Optionally swap one trait for a Neutral/Mixed trait."
+    },
+    {
+     "chapter": "chapter_02_character_creation.md",
+     "text": "Choose an Arrival Scenario as a group."
+    }
+   ],
+   "labels": [
+    "1 · Assign Attributes",
+    "2 · Choose or roll a Childhood",
+    "3 · Take 1–4 Terms of Adulthood",
+    "4 · Roll Personality traits",
+    "5 · Optional: swap one trait for a Neutral/Mixed trait",
+    "6 · Choose an Arrival Scenario as a group"
+   ]
+  },
+  {
+   "id": "ch02_term_sequence_02",
+   "file": "art/diagrams/ch02_term_sequence_02.png",
+   "class": "diagram",
+   "status": "regenerate",
+   "priority": "P0",
+   "md": "art_prompts/chapter_02_prompts.md",
+   "title": "Term sequence",
+   "method": "svg",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_02_character_creation.md",
+    "heading": "Term Sequence",
+    "where": "before-line",
+    "anchor": "**Edge cases**"
+   },
+   "alt": "Term sequence",
+   "verify": [
+    {
+     "chapter": "chapter_02_character_creation.md",
+     "text": "Choose a career."
+    },
+    {
+     "chapter": "chapter_02_character_creation.md",
+     "text": "Total of 12 or more"
+    },
+    {
+     "chapter": "chapter_02_character_creation.md",
+     "text": "Total of 11 or less"
+    },
+    {
+     "chapter": "chapter_02_character_creation.md",
+     "text": "Roll one positive trait on Table A"
+    },
+    {
+     "chapter": "chapter_02_character_creation.md",
+     "text": "Roll one negative trait on Table B"
+    },
+    {
+     "chapter": "chapter_02_character_creation.md",
+     "text": "Add 5 points to each"
+    },
+    {
+     "chapter": "chapter_02_character_creation.md",
+     "text": "Roll a separate event d10"
+    },
+    {
+     "chapter": "chapter_02_character_creation.md",
+     "text": "remove 5 points from skills of your choice"
+    },
+    {
+     "chapter": "chapter_02_character_creation.md",
+     "text": "0–30 points"
+    }
+   ],
+   "labels": [
+    "1 · Choose a career",
+    "2 · Roll Survival: Base Die + red Story Die + career Attribute",
+    "12 or more: Promotion, take the next title",
+    "11 or less: Hard years, roll 1d6 on the Mishap table",
+    "Red die 1: Twist, also roll a positive trait (Table A)",
+    "Red die 10: Complication, also roll a negative trait (Table B)",
+    "4 · Gain skills: +5 to each of two skills",
+    "5 · Roll a separate event d10",
+    "6 · Age: after terms three and four, remove 5 skill points",
+    "Each skill holds 0–30 points"
+   ]
+  },
+  {
+   "id": "ch02_mental_break_threshold_01",
+   "file": "art/diagrams/ch02_mental_break_threshold_01.png",
+   "class": "diagram",
+   "status": "existing",
+   "priority": "P0",
+   "md": "art_prompts/chapter_02_prompts.md",
+   "title": "Mental Break Threshold gauge",
+   "method": "svg",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_02_character_creation.md",
+    "heading": "Mental Break Threshold",
+    "where": "before-line",
+    "anchor": "**Edge cases**"
+   },
+   "alt": "Mental Break Threshold gauge",
+   "verify": [
+    {
+     "chapter": "chapter_02_character_creation.md",
+     "text": "Default Threshold: 6 Stress before the"
+    },
+    {
+     "chapter": "chapter_02_character_creation.md",
+     "text": "Traits in Tables A and B can increase or decrease the threshold"
+    },
+    {
+     "chapter": "chapter_04_combat_and_survival.md",
+     "text": "Threshold = 6 + Mood shift"
+    }
+   ],
+   "labels": [
+    "Stress 0 to 10",
+    "Default threshold: 6 Stress",
+    "Scene end, Stress rose and at or above the threshold: Panic Check",
+    "Traits can raise or lower the threshold",
+    "Mood shifts it: threshold = 6 + Mood shift"
+   ]
+  },
+  {
+   "id": "ch02_lifepath_theme_01",
+   "file": "art/spot/ch02_lifepath_theme_01.png",
+   "class": "spot",
+   "status": "existing",
+   "priority": "P0",
+   "md": "art_prompts/chapter_02_prompts.md",
+   "title": "No blank slate",
+   "method": "raster",
+   "refs": [
+    "rurik"
+   ],
+   "wire": {
+    "chapter": "chapter_02_character_creation.md",
+    "heading": "Chapter 2: Character Creation",
+    "where": "after-heading"
+   },
+   "alt": "No blank slate"
+  },
+  {
+   "id": "ch02_attributes_assignment_01",
+   "file": "art/spot/ch02_attributes_assignment_01.png",
+   "class": "spot",
+   "status": "existing",
+   "priority": "P0",
+   "md": "art_prompts/chapter_02_prompts.md",
+   "title": "Choosing Attributes",
+   "method": "raster",
+   "refs": [
+    "renn"
+   ],
+   "wire": {
+    "chapter": "chapter_02_character_creation.md",
+    "heading": "Step 1: Attributes",
+    "where": "section-end"
+   },
+   "alt": "Choosing Attributes"
+  },
+  {
+   "id": "ch02_childhood_roll_01",
+   "file": "art/spot/ch02_childhood_roll_01.png",
+   "class": "spot",
+   "status": "existing",
+   "priority": "P0",
+   "md": "art_prompts/chapter_02_prompts.md",
+   "title": "Rolling a Childhood",
+   "method": "raster",
+   "refs": [
+    "tala"
+   ],
+   "wire": {
+    "chapter": "chapter_02_character_creation.md",
+    "heading": "Step 2: Childhood",
+    "where": "section-end"
+   },
+   "alt": "Rolling a Childhood"
+  },
+  {
+   "id": "ch02_first_term_example_01",
+   "file": "art/spot/ch02_first_term_example_01.png",
+   "class": "spot",
+   "status": "existing",
+   "priority": "P0",
+   "md": "art_prompts/chapter_02_prompts.md",
+   "title": "Renn’s first term",
+   "method": "raster",
+   "refs": [
+    "renn"
+   ],
+   "wire": {
+    "chapter": "chapter_02_character_creation.md",
+    "heading": "Step 3: Adulthood (Terms)",
+    "where": "before-line",
+    "anchor": "### Scars and Addictions"
+   },
+   "alt": "Renn’s first term"
+  },
+  {
+   "id": "ch02_arrival_scenarios_01",
+   "file": "art/spot/ch02_arrival_scenarios_01.png",
+   "class": "spot",
+   "status": "existing",
+   "priority": "P0",
+   "md": "art_prompts/chapter_02_prompts.md",
+   "title": "Choosing an Arrival Scenario",
+   "method": "raster",
+   "refs": [
+    "rurik",
+    "mira",
+    "tala"
+   ],
+   "wire": {
+    "chapter": "chapter_02_character_creation.md",
+    "heading": "Step 6: Arrival Scenario",
+    "where": "before-line",
+    "anchor": "**Edge cases**"
+   },
+   "alt": "Choosing an Arrival Scenario"
+  },
+  {
+   "id": "ch02_passion_flame_01",
+   "file": "art/icons/ch02_passion_flame_01.png",
+   "class": "icon",
+   "status": "new",
+   "priority": "P1",
+   "md": "art_prompts/IMAGE_WISHLIST.md",
+   "title": "Passion flame icon",
+   "method": "raster",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_02_character_creation.md",
+    "heading": "Passions",
+    "where": "after-heading"
+   },
+   "alt": "Passion flame icon",
+   "verify": [
+    {
+     "chapter": "chapter_02_character_creation.md",
+     "text": "Burning Passion"
+    }
+   ]
+  },
+  {
+   "id": "ch02_burning_passion_01",
+   "file": "art/icons/ch02_burning_passion_01.png",
+   "class": "icon",
+   "status": "new",
+   "priority": "P1",
+   "md": "art_prompts/IMAGE_WISHLIST.md",
+   "title": "Burning Passion icon",
+   "method": "raster",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_02_character_creation.md",
+    "heading": "Passions",
+    "where": "after-heading"
+   },
+   "alt": "Burning Passion icon",
+   "verify": [
+    {
+     "chapter": "chapter_02_character_creation.md",
+     "text": "+2 Mood for a Burning Passion"
+    }
+   ]
+  },
+  {
+   "id": "ch02_incapable_groups_01",
+   "file": "art/diagrams/ch02_incapable_groups_01.png",
+   "class": "diagram",
+   "status": "new",
+   "priority": "P1",
+   "md": "art_prompts/IMAGE_WISHLIST.md",
+   "title": "Incapable work groups",
+   "method": "svg",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_02_character_creation.md",
+    "heading": "Incapable work",
+    "where": "before-line",
+    "anchor": "| Childhood |"
+   },
+   "alt": "Incapable work groups",
+   "verify": [
+    {
+     "chapter": "chapter_02_character_creation.md",
+     "text": "Melee, Shooting, hunting and intimidation"
+    },
+    {
+     "chapter": "chapter_02_character_creation.md",
+     "text": "Mining, Construction, Plants, Crafting, Cooking"
+    },
+    {
+     "chapter": "chapter_02_character_creation.md",
+     "text": "Bars no skill"
+    }
+   ],
+   "labels": [
+    "Incapable work groups",
+    "Violent: Melee, Shooting, hunting, intimidation",
+    "Caring: Medical",
+    "Animals: Animals",
+    "Social: Social",
+    "Intellectual: Intellectual",
+    "Artistic: Artistic",
+    "Cooking: Cooking",
+    "Skilled Labor: Mining, Construction, Plants, Crafting, Cooking",
+    "Dumb Labor: bars no skill"
+   ]
+  },
+  {
+   "id": "viper",
+   "file": "art/portraits/viper.png",
+   "class": "portrait",
+   "status": "new",
+   "priority": "P2",
+   "md": "art_prompts/IMAGE_WISHLIST.md",
+   "title": "Viper portrait",
+   "method": "raster",
+   "refs": [
+    "viper"
+   ],
+   "wire": {
+    "chapter": "chapter_02_character_creation.md",
+    "heading": "Passions",
+    "where": "before-line",
+    "anchor": "Viper's War Refugee"
+   },
+   "alt": "Viper portrait"
+  },
+  {
+   "id": "renn",
+   "file": "art/portraits/renn.png",
+   "class": "portrait",
+   "status": "new",
+   "priority": "P2",
+   "md": "art_prompts/IMAGE_WISHLIST.md",
+   "title": "Renn portrait",
+   "method": "raster",
+   "refs": [
+    "renn"
+   ],
+   "wire": {
+    "chapter": "chapter_02_character_creation.md",
+    "heading": "Chapter 2: Character Creation",
+    "where": "before-line",
+    "anchor": "John is the Storyteller"
+   },
+   "alt": "Renn portrait"
+  },
+  {
+   "id": "brin",
+   "file": "art/portraits/brin.png",
+   "class": "portrait",
+   "status": "new",
+   "priority": "P2",
+   "md": "art_prompts/IMAGE_WISHLIST.md",
+   "title": "Brin portrait",
+   "method": "raster",
+   "refs": [
+    "brin"
+   ],
+   "wire": {
+    "chapter": "chapter_02_character_creation.md",
+    "heading": "Four terms and an empty landing site",
+    "where": "before-line",
+    "anchor": "Brin rolls childhood"
+   },
+   "alt": "Brin portrait"
+  },
+  {
+   "id": "vale",
+   "file": "art/portraits/vale.png",
+   "class": "portrait",
+   "status": "new",
+   "priority": "P2",
+   "md": "art_prompts/IMAGE_WISHLIST.md",
+   "title": "Vale portrait",
+   "method": "raster",
+   "refs": [
+    "vale"
+   ],
+   "wire": {
+    "chapter": "chapter_02_character_creation.md",
+    "heading": "Trait Notes",
+    "where": "before-line",
+    "anchor": "Vale has Abrasive"
+   },
+   "alt": "Vale portrait"
+  },
+  {
+   "id": "ch02_addiction_doses_01",
+   "file": "art/spot/ch02_addiction_doses_01.png",
+   "class": "spot",
+   "status": "new",
+   "priority": "P3",
+   "md": "art_prompts/IMAGE_WISHLIST.md",
+   "title": "The doses in a pack",
+   "method": "raster",
+   "refs": [
+    "viper"
+   ],
+   "wire": {
+    "chapter": "chapter_02_character_creation.md",
+    "heading": "Scars and Addictions",
+    "where": "before-line",
+    "anchor": "**Edge cases**"
+   },
+   "alt": "The doses in a pack",
+   "verify": [
+    {
+     "chapter": "chapter_02_character_creation.md",
+     "text": "arrive with 3 doses"
+    }
+   ]
+  },
+  {
+   "id": "ch02_trait_cards_01",
+   "file": "art/flavour/ch02_trait_cards_01.png",
+   "class": "flavour",
+   "status": "new",
+   "priority": "P3",
+   "md": "art_prompts/IMAGE_WISHLIST.md",
+   "title": "Trait card strip",
+   "method": "raster",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_02_character_creation.md",
+    "heading": "Step 4: Personality",
+    "where": "after-heading"
+   },
+   "alt": "Trait card strip"
+  },
+  {
+   "id": "ch03_skills_checks_01",
+   "file": "art/chapter_art/ch03_skills_checks_01.png",
+   "class": "opener",
+   "status": "existing",
+   "priority": "P0",
+   "md": "art_prompts/chapter_03_prompts.md",
+   "title": "Chapter 3 opener",
+   "method": "raster",
+   "refs": [
+    "jax",
+    "rurik",
+    "mira"
+   ],
+   "wire": {
+    "chapter": "chapter_03_skills_and_checks.md",
+    "heading": "Chapter 3: Skills & Checks",
+    "where": "after-heading"
+   },
+   "alt": "Chapter 3 opener"
+  },
+  {
+   "id": "ch03_skill_check_flow_01",
+   "file": "art/diagrams/ch03_skill_check_flow_01.png",
+   "class": "diagram",
+   "status": "existing",
+   "priority": "P0",
+   "md": "art_prompts/chapter_03_prompts.md",
+   "title": "Skill Check flow",
+   "method": "svg",
+   "refs": [],
+   "alt": "Skill Check flow",
+   "verify": [
+    {
+     "chapter": "chapter_03_skills_and_checks.md",
+     "text": "11 or lower"
+    },
+    {
+     "chapter": "chapter_03_skills_and_checks.md",
+     "text": "12-16"
+    },
+    {
+     "chapter": "chapter_03_skills_and_checks.md",
+     "text": "17 or higher"
+    },
+    {
+     "chapter": "chapter_03_skills_and_checks.md",
+     "text": "Story Die can trigger a Twist of Fate or Complication"
+    }
+   ],
+   "labels": [
+    "Roll 2d10: Base Die + red Story Die",
+    "+ Attribute",
+    "+ Skill Modifier",
+    "Total",
+    "Struggle: 11 or lower",
+    "Success: 12-16",
+    "Triumph: 17 or higher",
+    "Red die 1: Twist of Fate",
+    "Red die 10: Complication"
+   ]
+  },
+  {
+   "id": "ch03_skill_point_bands_02",
+   "file": "art/diagrams/ch03_skill_point_bands_02.png",
+   "class": "diagram",
+   "status": "regenerate",
+   "priority": "P0",
+   "md": "art_prompts/chapter_03_prompts.md",
+   "title": "Skill Points to Skill Modifier",
+   "method": "svg",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_03_skills_and_checks.md",
+    "heading": "Skill Modifiers",
+    "where": "before-line",
+    "anchor": "**Edge cases**"
+   },
+   "replaces": "art/diagrams/ch03_skill_point_bands_01.png",
+   "alt": "Skill Points to Skill Modifier",
+   "verify": [
+    {
+     "chapter": "chapter_03_skills_and_checks.md",
+     "text": "0–9 | +0"
+    },
+    {
+     "chapter": "chapter_03_skills_and_checks.md",
+     "text": "10–19 | +1"
+    },
+    {
+     "chapter": "chapter_03_skills_and_checks.md",
+     "text": "20–29 | +2"
+    },
+    {
+     "chapter": "chapter_03_skills_and_checks.md",
+     "text": "30–39 | +3"
+    },
+    {
+     "chapter": "chapter_03_skills_and_checks.md",
+     "text": "40 (Passion advancement) | +4"
+    }
+   ],
+   "labels": [
+    "Skill Points · Modifier",
+    "0–9 · +0",
+    "10–19 · +1",
+    "20–29 · +2",
+    "30–39 · +3",
+    "40 (Passion advancement) · +4"
+   ]
+  },
+  {
+   "id": "ch03_edge_bane_map_02",
+   "file": "art/diagrams/ch03_edge_bane_map_02.png",
+   "class": "diagram",
+   "status": "regenerate",
+   "priority": "P0",
+   "md": "art_prompts/chapter_03_prompts.md",
+   "title": "How Edge, Bane and tier shifts combine",
+   "method": "svg",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_03_skills_and_checks.md",
+    "heading": "Augmented and Impaired",
+    "where": "section-end"
+   },
+   "replaces": "art/diagrams/ch03_edge_bane_map_01.png",
+   "alt": "How Edge, Bane and tier shifts combine",
+   "verify": [
+    {
+     "chapter": "chapter_03_skills_and_checks.md",
+     "text": "Edge adds +2 to the roll"
+    },
+    {
+     "chapter": "chapter_03_skills_and_checks.md",
+     "text": "Bane reduces the total by 2"
+    },
+    {
+     "chapter": "chapter_03_skills_and_checks.md",
+     "text": "Cancel sources in pairs"
+    },
+    {
+     "chapter": "chapter_03_skills_and_checks.md",
+     "text": "A single surviving source changes the total by 2"
+    },
+    {
+     "chapter": "chapter_03_skills_and_checks.md",
+     "text": "Double Edge shifts the final numeric tier up one step"
+    },
+    {
+     "chapter": "chapter_03_skills_and_checks.md",
+     "text": "Double Bane shifts it down one step"
+    },
+    {
+     "chapter": "chapter_03_skills_and_checks.md",
+     "text": "Roll 3d10 (keep highest 2)"
+    },
+    {
+     "chapter": "chapter_03_skills_and_checks.md",
+     "text": "Roll 3d10 (keep lowest 2)"
+    },
+    {
+     "chapter": "chapter_03_skills_and_checks.md",
+     "text": "Either mode replaces Edge and Bane"
+    }
+   ],
+   "labels": [
+    "Edge: +2 to the roll",
+    "Bane: subtract 2 from the total",
+    "Cancel in pairs: one Edge cancels one Bane",
+    "One source left: change the total by 2",
+    "Two or more left: shift the tier one step",
+    "Double Edge: tier up one, at most Triumph",
+    "Double Bane: tier down one, at least Struggle",
+    "Augmented: 3d10, keep the highest 2",
+    "Impaired: 3d10, keep the lowest 2",
+    "Augmented or Impaired replaces Edge and Bane"
+   ]
+  },
+  {
+   "id": "ch03_intro_skill_check_01",
+   "file": "art/spot/ch03_intro_skill_check_01.png",
+   "class": "spot",
+   "status": "existing",
+   "priority": "P0",
+   "md": "art_prompts/chapter_03_prompts.md",
+   "title": "Roll a check",
+   "method": "raster",
+   "refs": [
+    "mira"
+   ],
+   "wire": {
+    "chapter": "chapter_03_skills_and_checks.md",
+    "heading": "Chapter 3: Skills & Checks",
+    "where": "after-heading"
+   },
+   "alt": "Roll a check"
+  },
+  {
+   "id": "ch03_edge_bane_example_01",
+   "file": "art/spot/ch03_edge_bane_example_01.png",
+   "class": "spot",
+   "status": "existing",
+   "priority": "P0",
+   "md": "art_prompts/chapter_03_prompts.md",
+   "title": "Edge and Bane cancel out",
+   "method": "raster",
+   "refs": [
+    "viper"
+   ],
+   "wire": {
+    "chapter": "chapter_03_skills_and_checks.md",
+    "heading": "Edge and Bane",
+    "where": "section-end"
+   },
+   "alt": "Edge and Bane cancel out"
+  },
+  {
+   "id": "ch03_augmented_example_01",
+   "file": "art/spot/ch03_augmented_example_01.png",
+   "class": "spot",
+   "status": "existing",
+   "priority": "P0",
+   "md": "art_prompts/chapter_03_prompts.md",
+   "title": "Augmented surgery",
+   "method": "raster",
+   "refs": [
+    "ivo"
+   ],
+   "wire": {
+    "chapter": "chapter_03_skills_and_checks.md",
+    "heading": "Augmented and Impaired",
+    "where": "section-end"
+   },
+   "alt": "Augmented surgery"
+  },
+  {
+   "id": "ch03_push_example_01",
+   "file": "art/spot/ch03_push_example_01.png",
+   "class": "spot",
+   "status": "existing",
+   "priority": "P0",
+   "md": "art_prompts/chapter_03_prompts.md",
+   "title": "Tess pushes",
+   "method": "raster",
+   "refs": [
+    "tess"
+   ],
+   "wire": {
+    "chapter": "chapter_03_skills_and_checks.md",
+    "heading": "Pushing Your Luck",
+    "where": "section-end"
+   },
+   "alt": "Tess pushes"
+  },
+  {
+   "id": "ch03_skill_shooting_01",
+   "file": "art/icons/ch03_skill_shooting_01.png",
+   "class": "icon",
+   "status": "new",
+   "priority": "P2",
+   "md": "art_prompts/IMAGE_WISHLIST.md",
+   "title": "Shooting skill icon",
+   "method": "raster",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_03_skills_and_checks.md",
+    "heading": "Shooting (Dexterity)",
+    "where": "after-heading"
+   },
+   "alt": "Shooting skill icon"
+  },
+  {
+   "id": "ch03_skill_melee_01",
+   "file": "art/icons/ch03_skill_melee_01.png",
+   "class": "icon",
+   "status": "new",
+   "priority": "P2",
+   "md": "art_prompts/IMAGE_WISHLIST.md",
+   "title": "Melee skill icon",
+   "method": "raster",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_03_skills_and_checks.md",
+    "heading": "Melee (Vigor)",
+    "where": "after-heading"
+   },
+   "alt": "Melee skill icon"
+  },
+  {
+   "id": "ch03_skill_construction_01",
+   "file": "art/icons/ch03_skill_construction_01.png",
+   "class": "icon",
+   "status": "new",
+   "priority": "P2",
+   "md": "art_prompts/IMAGE_WISHLIST.md",
+   "title": "Construction skill icon",
+   "method": "raster",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_03_skills_and_checks.md",
+    "heading": "Construction (Vigor)",
+    "where": "after-heading"
+   },
+   "alt": "Construction skill icon"
+  },
+  {
+   "id": "ch03_skill_mining_01",
+   "file": "art/icons/ch03_skill_mining_01.png",
+   "class": "icon",
+   "status": "new",
+   "priority": "P2",
+   "md": "art_prompts/IMAGE_WISHLIST.md",
+   "title": "Mining skill icon",
+   "method": "raster",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_03_skills_and_checks.md",
+    "heading": "Mining (Vigor)",
+    "where": "after-heading"
+   },
+   "alt": "Mining skill icon"
+  },
+  {
+   "id": "ch03_skill_cooking_01",
+   "file": "art/icons/ch03_skill_cooking_01.png",
+   "class": "icon",
+   "status": "new",
+   "priority": "P2",
+   "md": "art_prompts/IMAGE_WISHLIST.md",
+   "title": "Cooking skill icon",
+   "method": "raster",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_03_skills_and_checks.md",
+    "heading": "Cooking (Dexterity)",
+    "where": "after-heading"
+   },
+   "alt": "Cooking skill icon"
+  },
+  {
+   "id": "ch03_skill_plants_01",
+   "file": "art/icons/ch03_skill_plants_01.png",
+   "class": "icon",
+   "status": "new",
+   "priority": "P2",
+   "md": "art_prompts/IMAGE_WISHLIST.md",
+   "title": "Plants skill icon",
+   "method": "raster",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_03_skills_and_checks.md",
+    "heading": "Plants (Mind)",
+    "where": "after-heading"
+   },
+   "alt": "Plants skill icon"
+  },
+  {
+   "id": "ch03_skill_animals_01",
+   "file": "art/icons/ch03_skill_animals_01.png",
+   "class": "icon",
+   "status": "new",
+   "priority": "P2",
+   "md": "art_prompts/IMAGE_WISHLIST.md",
+   "title": "Animals skill icon",
+   "method": "raster",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_03_skills_and_checks.md",
+    "heading": "Animals (Spirit)",
+    "where": "after-heading"
+   },
+   "alt": "Animals skill icon"
+  },
+  {
+   "id": "ch03_skill_crafting_01",
+   "file": "art/icons/ch03_skill_crafting_01.png",
+   "class": "icon",
+   "status": "new",
+   "priority": "P2",
+   "md": "art_prompts/IMAGE_WISHLIST.md",
+   "title": "Crafting skill icon",
+   "method": "raster",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_03_skills_and_checks.md",
+    "heading": "Crafting (Dexterity)",
+    "where": "after-heading"
+   },
+   "alt": "Crafting skill icon"
+  },
+  {
+   "id": "ch03_skill_artistic_01",
+   "file": "art/icons/ch03_skill_artistic_01.png",
+   "class": "icon",
+   "status": "new",
+   "priority": "P2",
+   "md": "art_prompts/IMAGE_WISHLIST.md",
+   "title": "Artistic skill icon",
+   "method": "raster",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_03_skills_and_checks.md",
+    "heading": "Artistic (Spirit)",
+    "where": "after-heading"
+   },
+   "alt": "Artistic skill icon"
+  },
+  {
+   "id": "ch03_skill_medical_01",
+   "file": "art/icons/ch03_skill_medical_01.png",
+   "class": "icon",
+   "status": "new",
+   "priority": "P2",
+   "md": "art_prompts/IMAGE_WISHLIST.md",
+   "title": "Medical skill icon",
+   "method": "raster",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_03_skills_and_checks.md",
+    "heading": "Medical (Mind)",
+    "where": "after-heading"
+   },
+   "alt": "Medical skill icon"
+  },
+  {
+   "id": "ch03_skill_social_01",
+   "file": "art/icons/ch03_skill_social_01.png",
+   "class": "icon",
+   "status": "new",
+   "priority": "P2",
+   "md": "art_prompts/IMAGE_WISHLIST.md",
+   "title": "Social skill icon",
+   "method": "raster",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_03_skills_and_checks.md",
+    "heading": "Social (Spirit)",
+    "where": "after-heading"
+   },
+   "alt": "Social skill icon"
+  },
+  {
+   "id": "ch03_skill_intellectual_01",
+   "file": "art/icons/ch03_skill_intellectual_01.png",
+   "class": "icon",
+   "status": "new",
+   "priority": "P2",
+   "md": "art_prompts/IMAGE_WISHLIST.md",
+   "title": "Intellectual skill icon",
+   "method": "raster",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_03_skills_and_checks.md",
+    "heading": "Intellectual (Mind)",
+    "where": "after-heading"
+   },
+   "alt": "Intellectual skill icon"
+  },
+  {
+   "id": "ch03_working_together_01",
+   "file": "art/spot/ch03_working_together_01.png",
+   "class": "spot",
+   "status": "new",
+   "priority": "P3",
+   "md": "art_prompts/IMAGE_WISHLIST.md",
+   "title": "Working together",
+   "method": "raster",
+   "refs": [
+    "marla",
+    "ivo"
+   ],
+   "wire": {
+    "chapter": "chapter_03_skills_and_checks.md",
+    "heading": "Working together",
+    "where": "after-heading"
+   },
+   "alt": "Working together",
+   "verify": [
+    {
+     "chapter": "chapter_03_skills_and_checks.md",
+     "text": "Ivo spends the period holding the level while Marla works against the storm"
+    }
+   ]
+  },
+  {
+   "id": "ch04_survival_combat_01",
+   "file": "art/chapter_art/ch04_survival_combat_01.png",
+   "class": "opener",
+   "status": "existing",
+   "priority": "P0",
+   "md": "art_prompts/chapter_04_prompts.md",
+   "title": "Chapter 4 opener",
+   "method": "raster",
+   "refs": [
+    "jax",
+    "rurik",
+    "mira"
+   ],
+   "wire": {
+    "chapter": "chapter_04_combat_and_survival.md",
+    "heading": "Chapter 4: Survival & Combat",
+    "where": "after-heading"
+   },
+   "alt": "Chapter 4 opener"
+  },
+  {
+   "id": "ch04_panic_check_flow_02",
+   "file": "art/diagrams/ch04_panic_check_flow_02.png",
+   "class": "diagram",
+   "status": "regenerate",
+   "priority": "P0",
+   "md": "art_prompts/chapter_04_prompts.md",
+   "title": "Panic Check flow",
+   "method": "svg",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_04_combat_and_survival.md",
+    "heading": "Panic Check (Mental Break)",
+    "where": "before-line",
+    "anchor": "**Minor Break**"
+   },
+   "alt": "Panic Check flow",
+   "verify": [
+    {
+     "chapter": "chapter_04_combat_and_survival.md",
+     "text": "Roll 1d10 + (Stress − Threshold)"
+    },
+    {
+     "chapter": "chapter_04_combat_and_survival.md",
+     "text": "At 3 or less, mark Anxious"
+    },
+    {
+     "chapter": "chapter_04_combat_and_survival.md",
+     "text": "4–7 roll a Minor Break, 8–10 Major, 11+ Extreme"
+    },
+    {
+     "chapter": "chapter_04_combat_and_survival.md",
+     "text": "Roll 1d6 on the named table"
+    },
+    {
+     "chapter": "chapter_04_combat_and_survival.md",
+     "text": "gain Catharsis and reset Stress to 0"
+    },
+    {
+     "chapter": "chapter_04_combat_and_survival.md",
+     "text": "Threshold = 6 + Mood shift"
+    },
+    {
+     "chapter": "chapter_04_combat_and_survival.md",
+     "text": "a Stress Die showed 1"
+    }
+   ],
+   "labels": [
+    "Trigger: a Stress Die shows 1 after an action",
+    "Trigger: scene end, Stress rose and still meets the Threshold",
+    "Threshold = 6 + Mood shift",
+    "Roll 1d10 + (Stress − Threshold)",
+    "3 or less: Anxious, keep your Stress",
+    "4–7: Minor Break",
+    "8–10: Major Break",
+    "11+: Extreme Break",
+    "Then roll 1d6 on that break table",
+    "Finish a break: gain Catharsis, Stress resets to 0"
+   ]
+  },
+  {
+   "id": "ch04_combat_loop_ap_02",
+   "file": "art/diagrams/ch04_combat_loop_ap_02.png",
+   "class": "diagram",
+   "status": "regenerate",
+   "priority": "P0",
+   "md": "art_prompts/chapter_04_prompts.md",
+   "title": "Combat turn flow and Action Points",
+   "method": "svg",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_04_combat_and_survival.md",
+    "heading": "Turns and Rounds",
+    "where": "section-end"
+   },
+   "alt": "Combat turn flow and Action Points",
+   "verify": [
+    {
+     "chapter": "chapter_04_combat_and_survival.md",
+     "text": "one ordinary d10 for the whole encounter"
+    },
+    {
+     "chapter": "chapter_04_combat_and_survival.md",
+     "text": "On 6–10 the players choose the first colonist to act"
+    },
+    {
+     "chapter": "chapter_04_combat_and_survival.md",
+     "text": "On 1–5 the Storyteller chooses the first enemy"
+    },
+    {
+     "chapter": "chapter_04_combat_and_survival.md",
+     "text": "The opening side chooses one ready participant"
+    },
+    {
+     "chapter": "chapter_04_combat_and_survival.md",
+     "text": "starts their turn with 4 AP"
+    },
+    {
+     "chapter": "chapter_04_combat_and_survival.md",
+     "text": "Take one Attack action per turn"
+    },
+    {
+     "chapter": "chapter_04_combat_and_survival.md",
+     "text": "The default is 2 AP"
+    }
+   ],
+   "labels": [
+    "Initiative: roll one d10 for the whole encounter",
+    "6–10: the players choose the first colonist",
+    "1–5: the Storyteller chooses the first enemy",
+    "The opening side picks one ready character",
+    "That character takes a whole turn",
+    "Then play passes to the other side",
+    "Every turn starts with 4 AP",
+    "One Attack action per turn",
+    "Move: 1 AP",
+    "Aim: 1 AP",
+    "Take Cover: 1 AP",
+    "Attack: the weapon’s AP (default 2)"
+   ]
+  },
+  {
+   "id": "ch04_critical_effects_01",
+   "file": "art/diagrams/ch04_critical_effects_01.png",
+   "class": "diagram",
+   "status": "existing",
+   "priority": "P0",
+   "md": "art_prompts/chapter_04_prompts.md",
+   "title": "Critical hits and conditions",
+   "method": "svg",
+   "refs": [],
+   "alt": "Critical hits and conditions",
+   "verify": [
+    {
+     "chapter": "chapter_04_combat_and_survival.md",
+     "text": "Heavy → Light → None"
+    },
+    {
+     "chapter": "chapter_04_combat_and_survival.md",
+     "text": "Mark the next turn spent, with 0 AP"
+    },
+    {
+     "chapter": "chapter_04_combat_and_survival.md",
+     "text": "Each movement action costs 1 extra AP"
+    },
+    {
+     "chapter": "chapter_04_combat_and_survival.md",
+     "text": "No actions or movement"
+    }
+   ],
+   "labels": [
+    "Triumph: reduce cover one step",
+    "Heavy → Light → None",
+    "Stunned: next turn, 0 AP",
+    "Slowed: each move costs 1 extra AP",
+    "Paralyzed: no actions or movement"
+   ]
+  },
+  {
+   "id": "ch04_core_needs_01",
+   "file": "art/spot/ch04_core_needs_01.png",
+   "class": "spot",
+   "status": "existing",
+   "priority": "P0",
+   "md": "art_prompts/chapter_04_prompts.md",
+   "title": "Daily survival needs",
+   "method": "raster",
+   "refs": [
+    "rurik"
+   ],
+   "wire": {
+    "chapter": "chapter_04_combat_and_survival.md",
+    "heading": "Core Needs",
+    "where": "section-end"
+   },
+   "alt": "Daily survival needs"
+  },
+  {
+   "id": "ch04_stress_die_01",
+   "file": "art/spot/ch04_stress_die_01.png",
+   "class": "spot",
+   "status": "existing",
+   "priority": "P0",
+   "md": "art_prompts/chapter_04_prompts.md",
+   "title": "The Stress Die shows a 1",
+   "method": "raster",
+   "refs": [
+    "oren"
+   ],
+   "wire": {
+    "chapter": "chapter_04_combat_and_survival.md",
+    "heading": "Stress Die",
+    "where": "section-end"
+   },
+   "alt": "The Stress Die shows a 1"
+  },
+  {
+   "id": "ch04_spending_ap_01",
+   "file": "art/spot/ch04_spending_ap_01.png",
+   "class": "spot",
+   "status": "existing",
+   "priority": "P0",
+   "md": "art_prompts/chapter_04_prompts.md",
+   "title": "One turn of four AP",
+   "method": "raster",
+   "refs": [
+    "marla"
+   ],
+   "wire": {
+    "chapter": "chapter_04_combat_and_survival.md",
+    "heading": "Action Points (AP)",
+    "where": "section-end"
+   },
+   "alt": "One turn of four AP"
+  },
+  {
+   "id": "ch04_ambushes_01",
+   "file": "art/spot/ch04_ambushes_01.png",
+   "class": "spot",
+   "status": "existing",
+   "priority": "P0",
+   "md": "art_prompts/chapter_04_prompts.md",
+   "title": "Scouting ahead for an ambush",
+   "method": "raster",
+   "refs": [
+    "sana",
+    "rurik"
+   ],
+   "wire": {
+    "chapter": "chapter_04_combat_and_survival.md",
+    "heading": "Ambushes",
+    "where": "section-end"
+   },
+   "alt": "Scouting ahead for an ambush"
+  },
+  {
+   "id": "ch04_mood_bands_01",
+   "file": "art/diagrams/ch04_mood_bands_01.png",
+   "class": "diagram",
+   "status": "new",
+   "priority": "P1",
+   "md": "art_prompts/IMAGE_WISHLIST.md",
+   "title": "Mood bands and threshold shift",
+   "method": "svg",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_04_combat_and_survival.md",
+    "heading": "Mood and Stress",
+    "where": "before-line",
+    "anchor": "At day end, record the following sources"
+   },
+   "alt": "Mood bands and threshold shift",
+   "verify": [
+    {
+     "chapter": "chapter_04_combat_and_survival.md",
+     "text": "−6 or lower|−5 to −2|−1 to +1|+2 to +5|+6 or higher"
+    },
+    {
+     "chapter": "chapter_04_combat_and_survival.md",
+     "text": "Threshold shift|−2|−1|0|+1|+2"
+    },
+    {
+     "chapter": "chapter_04_combat_and_survival.md",
+     "text": "Threshold = 6 + Mood shift"
+    },
+    {
+     "chapter": "chapter_04_combat_and_survival.md",
+     "text": "bring her to −1"
+    },
+    {
+     "chapter": "chapter_04_combat_and_survival.md",
+     "text": "Her threshold rises from 5 to 6"
+    }
+   ],
+   "labels": [
+    "Threshold = 6 + Mood shift",
+    "Mood −6 or lower · shift −2",
+    "Mood −5 to −2 · shift −1",
+    "Mood −1 to +1 · shift 0",
+    "Mood +2 to +5 · shift +1",
+    "Mood +6 or higher · shift +2",
+    "Renn at −1: threshold 6"
+   ]
+  },
+  {
+   "id": "ch04_downed_targets_01",
+   "file": "art/diagrams/ch04_downed_targets_01.png",
+   "class": "diagram",
+   "status": "new",
+   "priority": "P1",
+   "md": "art_prompts/IMAGE_WISHLIST.md",
+   "title": "Who attacks the Downed",
+   "method": "svg",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_04_combat_and_survival.md",
+    "heading": "Death and Downed",
+    "where": "before-line",
+    "anchor": "**Carry Off.**"
+   },
+   "alt": "Who attacks the Downed",
+   "verify": [
+    {
+     "chapter": "chapter_04_combat_and_survival.md",
+     "text": "Enemies ignore Downed colonists and choose a standing target"
+    },
+    {
+     "chapter": "chapter_04_combat_and_survival.md",
+     "text": "a Predator"
+    },
+    {
+     "chapter": "chapter_04_combat_and_survival.md",
+     "text": "a colonist in Murderous Rage"
+    },
+    {
+     "chapter": "chapter_04_combat_and_survival.md",
+     "text": "Human raiders kidnap"
+    },
+    {
+     "chapter": "chapter_04_combat_and_survival.md",
+     "text": "as a Captive"
+    }
+   ],
+   "labels": [
+    "Raiders ignore a Downed colonist",
+    "Predators keep attacking the Downed",
+    "A colonist in Murderous Rage keeps attacking too",
+    "Human raiders Carry Off when no colonist is standing",
+    "Carried off: Captive, then a rescue quest"
+   ]
+  },
+  {
+   "id": "ch04_carry_off_01",
+   "file": "art/spot/ch04_carry_off_01.png",
+   "class": "spot",
+   "status": "new",
+   "priority": "P2",
+   "md": "art_prompts/IMAGE_WISHLIST.md",
+   "title": "Carried off",
+   "method": "raster",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_04_combat_and_survival.md",
+    "heading": "Death and Downed",
+    "where": "before-line",
+    "anchor": "**Field Tend under pressure.**"
+   },
+   "alt": "Carried off",
+   "verify": [
+    {
+     "chapter": "chapter_04_combat_and_survival.md",
+     "text": "Human raiders kidnap"
+    }
+   ]
+  },
+  {
+   "id": "ch04_condition_bane_cap_01",
+   "file": "art/diagrams/ch04_condition_bane_cap_01.png",
+   "class": "diagram",
+   "status": "new",
+   "priority": "P2",
+   "md": "art_prompts/IMAGE_WISHLIST.md",
+   "title": "Condition Banes cap at one",
+   "method": "svg",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_04_combat_and_survival.md",
+    "heading": "Major Injuries",
+    "where": "before-line",
+    "anchor": "**Condition Banes cap at one.**"
+   },
+   "alt": "Condition Banes cap at one",
+   "verify": [
+    {
+     "chapter": "chapter_04_combat_and_survival.md",
+     "text": "Condition Banes cap at one."
+    },
+    {
+     "chapter": "chapter_04_combat_and_survival.md",
+     "text": "Pain, Fatigued, drug withdrawal and Chain steps are Condition Banes"
+    },
+    {
+     "chapter": "chapter_04_combat_and_survival.md",
+     "text": "at most one Bane on a roll"
+    },
+    {
+     "chapter": "chapter_04_combat_and_survival.md",
+     "text": "Cover, missing parts, Organ Damage, traits and other sources still count normally"
+    }
+   ],
+   "labels": [
+    "Pain",
+    "Fatigued",
+    "Drug withdrawal",
+    "Chain step",
+    "At most one Bane on a roll",
+    "Cover, missing parts, Organ Damage and traits still count normally"
+   ]
+  },
+  {
+   "id": "ch04_break_minor_01",
+   "file": "art/spot/ch04_break_minor_01.png",
+   "class": "spot",
+   "status": "new",
+   "priority": "P2",
+   "md": "art_prompts/IMAGE_WISHLIST.md",
+   "title": "Minor break: a Food Binge",
+   "method": "raster",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_04_combat_and_survival.md",
+    "heading": "Panic Check (Mental Break)",
+    "where": "before-line",
+    "anchor": "**Minor Break**"
+   },
+   "alt": "Minor break: a Food Binge",
+   "verify": [
+    {
+     "chapter": "chapter_04_combat_and_survival.md",
+     "text": "Food Binge"
+    }
+   ]
+  },
+  {
+   "id": "ch04_break_major_01",
+   "file": "art/spot/ch04_break_major_01.png",
+   "class": "spot",
+   "status": "new",
+   "priority": "P2",
+   "md": "art_prompts/IMAGE_WISHLIST.md",
+   "title": "Major break: a Tantrum",
+   "method": "raster",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_04_combat_and_survival.md",
+    "heading": "Panic Check (Mental Break)",
+    "where": "before-line",
+    "anchor": "**Major Break**"
+   },
+   "alt": "Major break: a Tantrum",
+   "verify": [
+    {
+     "chapter": "chapter_04_combat_and_survival.md",
+     "text": "Tantrum"
+    }
+   ]
+  },
+  {
+   "id": "ch04_break_extreme_01",
+   "file": "art/spot/ch04_break_extreme_01.png",
+   "class": "spot",
+   "status": "new",
+   "priority": "P2",
+   "md": "art_prompts/IMAGE_WISHLIST.md",
+   "title": "Extreme break: Berserk",
+   "method": "raster",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_04_combat_and_survival.md",
+    "heading": "Panic Check (Mental Break)",
+    "where": "before-line",
+    "anchor": "**Extreme Break**"
+   },
+   "alt": "Extreme break: Berserk",
+   "verify": [
+    {
+     "chapter": "chapter_04_combat_and_survival.md",
+     "text": "Berserk"
+    }
+   ]
+  },
+  {
+   "id": "ch04_lane_board_01",
+   "file": "art/diagrams/ch04_lane_board_01.png",
+   "class": "diagram",
+   "status": "new",
+   "priority": "P2",
+   "md": "art_prompts/IMAGE_WISHLIST.md",
+   "title": "Lane board (play mat)",
+   "method": "svg",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_01_core.md",
+    "heading": "Range Bands",
+    "where": "before-line",
+    "anchor": "**Edge cases**"
+   },
+   "alt": "Lane board (play mat)",
+   "verify": [
+    {
+     "chapter": "chapter_01_core.md",
+     "text": "The distance is the absolute difference between positions"
+    },
+    {
+     "chapter": "chapter_01_core.md",
+     "text": "At distance 0 use Melee, 1 Close, 2 Medium, and 3 or more Far"
+    }
+   ],
+   "labels": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "Distance 0 · Melee",
+    "Distance 1 · Close",
+    "Distance 2 · Medium",
+    "Distance 3 or more · Far",
+    "Cover"
+   ]
+  },
+  {
+   "id": "ch04_minimum_damage_01",
+   "file": "art/diagrams/ch04_minimum_damage_01.png",
+   "class": "diagram",
+   "status": "new",
+   "priority": "P3",
+   "md": "art_prompts/IMAGE_WISHLIST.md",
+   "title": "Minimum damage against armour",
+   "method": "svg",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_04_combat_and_survival.md",
+    "heading": "Damage and Armor",
+    "where": "before-line",
+    "anchor": "**A knife against a Scyther.**"
+   },
+   "alt": "Minimum damage against armour",
+   "verify": [
+    {
+     "chapter": "chapter_04_combat_and_survival.md",
+     "text": "A Knife has Damage 3 and the Scyther Armor 3"
+    },
+    {
+     "chapter": "chapter_04_combat_and_survival.md",
+     "text": "A solid hit deals 3 − 3 = 0, raised to the minimum 1"
+    },
+    {
+     "chapter": "chapter_04_combat_and_survival.md",
+     "text": "A critical hit deals 4 − 3 = 1, raised to 2"
+    }
+   ],
+   "labels": [
+    "Knife: Damage 3",
+    "Scyther Armor 3",
+    "Weak hit: 1 − 3 = 0",
+    "Solid hit: 3 − 3 = 0, raised to 1",
+    "Critical hit: 4 − 3 = 1, raised to 2"
+   ]
+  },
+  {
+   "id": "ch04_recreation_01",
+   "file": "art/spot/ch04_recreation_01.png",
+   "class": "spot",
+   "status": "new",
+   "priority": "P3",
+   "md": "art_prompts/IMAGE_WISHLIST.md",
+   "title": "Horseshoes outside the barracks",
+   "method": "raster",
+   "refs": [
+    "viper"
+   ],
+   "wire": {
+    "chapter": "chapter_04_combat_and_survival.md",
+    "heading": "Relieving Stress",
+    "where": "before-line",
+    "anchor": "**Edge cases**"
+   },
+   "alt": "Horseshoes outside the barracks",
+   "verify": [
+    {
+     "chapter": "chapter_04_combat_and_survival.md",
+     "text": "She spends the evening playing horseshoes"
+    }
+   ]
+  },
+  {
+   "id": "ch05_equipment_economy_01",
+   "file": "art/chapter_art/ch05_equipment_economy_01.png",
+   "class": "opener",
+   "status": "new",
+   "priority": "P0",
+   "md": "art_prompts/chapter_05_prompts.md",
+   "title": "Chapter 5 opener",
+   "method": "raster",
+   "refs": [
+    "rurik",
+    "mira",
+    "tala"
+   ],
+   "wire": {
+    "chapter": "chapter_05_equipment.md",
+    "heading": "Chapter 5: Equipment & Economy",
+    "where": "after-heading"
+   },
+   "alt": "Chapter 5 opener"
+  },
+  {
+   "id": "ch05_market_value_01",
+   "file": "art/diagrams/ch05_market_value_01.png",
+   "class": "diagram",
+   "status": "new",
+   "priority": "P0",
+   "md": "art_prompts/chapter_05_prompts.md",
+   "title": "Market value of an unlisted craft",
+   "method": "svg",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_05_equipment.md",
+    "heading": "Market Value",
+    "where": "before-line",
+    "anchor": "| Stockpile unit"
+   },
+   "alt": "Market value of an unlisted craft",
+   "verify": [
+    {
+     "chapter": "chapter_05_equipment.md",
+     "text": "add its materials' Silver values and half its required CP"
+    },
+    {
+     "chapter": "chapter_05_equipment.md",
+     "text": "CP pays for labour on the project and is never a currency at the stall"
+    },
+    {
+     "chapter": "chapter_05_equipment.md",
+     "text": "Knife | 3 | 2 | 30 | 15 Steel/Wood | 30"
+    },
+    {
+     "chapter": "chapter_05_equipment.md",
+     "text": "Ore | Mine | Five Steel or five Blocks | 5"
+    }
+   ],
+   "labels": [
+    "Market value of an unlisted craft",
+    "The materials’ Silver values",
+    "+ half the required CP",
+    "then apply quality",
+    "Example: Knife",
+    "15 Steel = 15 Silver",
+    "30 CP ÷ 2 = 15",
+    "Value 30 Silver",
+    "CP pays for labour and is never currency at the stall"
+   ]
+  },
+  {
+   "id": "ch05_trading_prices_01",
+   "file": "art/diagrams/ch05_trading_prices_01.png",
+   "class": "diagram",
+   "status": "new",
+   "priority": "P0",
+   "md": "art_prompts/chapter_05_prompts.md",
+   "title": "Trading prices",
+   "method": "svg",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_05_equipment.md",
+    "heading": "Trading Prices",
+    "where": "before-line",
+    "anchor": "| Relationship"
+   },
+   "alt": "Trading prices",
+   "verify": [
+    {
+     "chapter": "chapter_05_equipment.md",
+     "text": "buys from the colony at 60% of value and sells at 140%"
+    },
+    {
+     "chapter": "chapter_05_equipment.md",
+     "text": "Improve each rate by 2 percentage points per Social point, up to 40 points of improvement"
+    },
+    {
+     "chapter": "chapter_05_equipment.md",
+     "text": "Neutral | 105% | 90%"
+    },
+    {
+     "chapter": "chapter_05_equipment.md",
+     "text": "Ally | 100% | 95%"
+    },
+    {
+     "chapter": "chapter_05_equipment.md",
+     "text": "Hostile factions decline ordinary trade"
+    }
+   ],
+   "labels": [
+    "A willing Neutral trader sells at 140% of value",
+    "and buys at 60% of value",
+    "Each Social point improves both rates by 2 points, up to 40 points",
+    "Neutral limits: you pay at least 105%, you sell for at most 90%",
+    "Ally: another 10 points, limits 100% and 95%",
+    "Hostile factions decline ordinary trade"
+   ]
+  },
+  {
+   "id": "ch05_quality_ladder_01",
+   "file": "art/diagrams/ch05_quality_ladder_01.png",
+   "class": "diagram",
+   "status": "new",
+   "priority": "P0",
+   "md": "art_prompts/chapter_05_prompts.md",
+   "title": "Crafting quality ladder",
+   "method": "svg",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_05_equipment.md",
+    "heading": "Crafting Quality Roll",
+    "where": "before-line",
+    "anchor": "**Edge cases**"
+   },
+   "alt": "Crafting quality ladder",
+   "verify": [
+    {
+     "chapter": "chapter_05_equipment.md",
+     "text": "Tier 1 (11-) | Normal | Standard stats."
+    },
+    {
+     "chapter": "chapter_05_equipment.md",
+     "text": "Tier 2 (12–16) | Good | +1 Damage (Weapons) or +1 Armor (Apparel)"
+    },
+    {
+     "chapter": "chapter_05_equipment.md",
+     "text": "Tier 3 (17+) | Masterwork | +2 to the same equipment rating. Value ×1.5"
+    },
+    {
+     "chapter": "chapter_05_equipment.md",
+     "text": "Triumph, total 22+ | Legendary | +3 to the same equipment rating. Value ×2. Gain Art/Name."
+    }
+   ],
+   "labels": [
+    "Tier 1 (11 or lower) · Normal · standard stats",
+    "Tier 2 (12–16) · Good · +1 Damage or +1 Armor",
+    "Tier 3 (17+) · Masterwork · +2, value ×1.5",
+    "Triumph, total 22+ · Legendary · +3, value ×2, gains Art/Name"
+   ]
+  },
+  {
+   "id": "ch05_economy_gear_01",
+   "file": "art/spot/ch05_economy_gear_01.png",
+   "class": "spot",
+   "status": "new",
+   "priority": "P0",
+   "md": "art_prompts/chapter_05_prompts.md",
+   "title": "Basic gear on a crate",
+   "method": "raster",
+   "refs": [
+    "oren"
+   ],
+   "wire": {
+    "chapter": "chapter_05_equipment.md",
+    "heading": "Economy",
+    "where": "after-heading"
+   },
+   "alt": "Basic gear on a crate"
+  },
+  {
+   "id": "ch05_grenade_blast_01",
+   "file": "art/spot/ch05_grenade_blast_01.png",
+   "class": "spot",
+   "status": "new",
+   "priority": "P0",
+   "md": "art_prompts/chapter_05_prompts.md",
+   "title": "Grenade blast on a combat map",
+   "method": "raster",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_05_equipment.md",
+    "heading": "Grenades",
+    "where": "before-line",
+    "anchor": "| Grenade"
+   },
+   "alt": "Grenade blast on a combat map",
+   "verify": [
+    {
+     "chapter": "chapter_05_equipment.md",
+     "text": "up to three figures"
+    }
+   ]
+  },
+  {
+   "id": "ch05_armor_reduces_damage_01",
+   "file": "art/spot/ch05_armor_reduces_damage_01.png",
+   "class": "spot",
+   "status": "new",
+   "priority": "P0",
+   "md": "art_prompts/chapter_05_prompts.md",
+   "title": "Armour reduces damage",
+   "method": "raster",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_05_equipment.md",
+    "heading": "Armor Basics",
+    "where": "section-end"
+   },
+   "alt": "Armour reduces damage"
+  },
+  {
+   "id": "ch05_prosthetic_fitting_01",
+   "file": "art/spot/ch05_prosthetic_fitting_01.png",
+   "class": "spot",
+   "status": "new",
+   "priority": "P0",
+   "md": "art_prompts/chapter_05_prompts.md",
+   "title": "Fitting a prosthetic",
+   "method": "raster",
+   "refs": [
+    "ivo"
+   ],
+   "wire": {
+    "chapter": "chapter_05_equipment.md",
+    "heading": "Bionics and Implants",
+    "where": "section-end"
+   },
+   "alt": "Fitting a prosthetic",
+   "verify": [
+    {
+     "chapter": "chapter_05_equipment.md",
+     "text": "Prosthetic Arm"
+    }
+   ]
+  },
+  {
+   "id": "ch05_weapon_lineup_01",
+   "file": "art/diagrams/ch05_weapon_lineup_01.png",
+   "class": "diagram",
+   "status": "new",
+   "priority": "P2",
+   "md": "art_prompts/IMAGE_WISHLIST.md",
+   "title": "Weapons by tech level",
+   "method": "plate+svg",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_05_equipment.md",
+    "heading": "Weapons",
+    "where": "before-line",
+    "anchor": "### Weapon Stats"
+   },
+   "alt": "Weapons by tech level",
+   "verify": [
+    {
+     "chapter": "chapter_05_equipment.md",
+     "text": "Club | 4 | 2 | 20 | 20 Wood/Stone | 20 | Neolithic 1"
+    },
+    {
+     "chapter": "chapter_05_equipment.md",
+     "text": "Knife | 3 | 2 | 30 | 15 Steel/Wood | 30 | Neolithic 1"
+    },
+    {
+     "chapter": "chapter_05_equipment.md",
+     "text": "Short Bow | 3 | Close | 2 | 20 | 20 Wood | 20 | Neolithic 1"
+    },
+    {
+     "chapter": "chapter_05_equipment.md",
+     "text": "Great Bow | 5 | Medium | 3 | 60 | 40 Wood | 40 | Neolithic 3"
+    },
+    {
+     "chapter": "chapter_05_equipment.md",
+     "text": "Longsword | 6 | 2 | 120 | 80 Steel | 80 | Medieval 3"
+    },
+    {
+     "chapter": "chapter_05_equipment.md",
+     "text": "Revolver | 4 | Close | 2 | 100 | 30 Steel, 2 Comp | 60 | Industrial 1"
+    },
+    {
+     "chapter": "chapter_05_equipment.md",
+     "text": "Bolt-Action Rifle | 6 | Far | 2 | 180 | 60 Steel, 3 Comp | 100 | Industrial 2"
+    },
+    {
+     "chapter": "chapter_05_equipment.md",
+     "text": "Assault Rifle | 5 | Medium | 2 | 350 | 70 Steel, 5 Comp | 180 | Industrial 4"
+    },
+    {
+     "chapter": "chapter_05_equipment.md",
+     "text": "Charge Rifle | 8 | Medium | 2 | 1000 | 50 Plasteel, 10 Comp | 300 | Spacer 2"
+    }
+   ],
+   "labels": [
+    "Neolithic",
+    "Medieval",
+    "Industrial",
+    "Spacer",
+    "Club",
+    "Knife",
+    "Short Bow",
+    "Great Bow",
+    "Longsword",
+    "Revolver",
+    "Bolt-Action Rifle",
+    "Assault Rifle",
+    "Charge Rifle"
+   ]
+  },
+  {
+   "id": "ch05_flak_vest_cover_01",
+   "file": "art/diagrams/ch05_flak_vest_cover_01.png",
+   "class": "diagram",
+   "status": "new",
+   "priority": "P2",
+   "md": "art_prompts/IMAGE_WISHLIST.md",
+   "title": "Flak Vest vital cover",
+   "method": "svg",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_05_equipment.md",
+    "heading": "Using the equipment list",
+    "where": "before-line",
+    "anchor": "Hats and coats grant"
+   },
+   "alt": "Flak Vest vital cover",
+   "verify": [
+    {
+     "chapter": "chapter_05_equipment.md",
+     "text": "A Flak Vest guards the neck, torso and internal organs, not the head"
+    },
+    {
+     "chapter": "chapter_05_equipment.md",
+     "text": "When a Major Injury roll shows 7 or 8 (Organ Damage), reroll it once and keep the second result"
+    },
+    {
+     "chapter": "chapter_05_equipment.md",
+     "text": "Flak Vest | 2 | - | 113"
+    }
+   ],
+   "labels": [
+    "Flak Vest: vital cover",
+    "Guards the neck, torso and internal organs",
+    "Does not guard the head",
+    "Major Injury roll of 7 or 8 (Organ Damage): reroll once and keep the second result"
+   ]
+  },
+  {
+   "id": "ch05_drug_shelf_01",
+   "file": "art/spot/ch05_drug_shelf_01.png",
+   "class": "spot",
+   "status": "new",
+   "priority": "P3",
+   "md": "art_prompts/IMAGE_WISHLIST.md",
+   "title": "The drug shelf",
+   "method": "raster",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_05_equipment.md",
+    "heading": "Drugs",
+    "where": "before-line",
+    "anchor": "**Example: Drugs**"
+   },
+   "alt": "The drug shelf",
+   "verify": [
+    {
+     "chapter": "chapter_05_equipment.md",
+     "text": "Smokeleaf (15)"
+    },
+    {
+     "chapter": "chapter_05_equipment.md",
+     "text": "Wake-up (25)"
+    },
+    {
+     "chapter": "chapter_05_equipment.md",
+     "text": "Go-Juice (50)"
+    },
+    {
+     "chapter": "chapter_05_equipment.md",
+     "text": "Yayo (40)"
+    }
+   ]
+  },
+  {
+   "id": "ch05_packaged_meal_01",
+   "file": "art/icons/ch05_packaged_meal_01.png",
+   "class": "icon",
+   "status": "new",
+   "priority": "P3",
+   "md": "art_prompts/IMAGE_WISHLIST.md",
+   "title": "Packaged Meal icon",
+   "method": "raster",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_09_quickstart.md",
+    "heading": "Starting Supplies",
+    "where": "after-heading"
+   },
+   "alt": "Packaged Meal icon",
+   "verify": [
+    {
+     "chapter": "chapter_09_quickstart.md",
+     "text": "A Packaged Meal is Simple quality"
+    }
+   ]
+  },
+  {
+   "id": "ch05_pemmican_01",
+   "file": "art/icons/ch05_pemmican_01.png",
+   "class": "icon",
+   "status": "new",
+   "priority": "P3",
+   "md": "art_prompts/IMAGE_WISHLIST.md",
+   "title": "Pemmican icon",
+   "method": "raster",
+   "refs": [],
+   "alt": "Pemmican icon",
+   "verify": [
+    {
+     "chapter": "chapter_04_combat_and_survival.md",
+     "text": "Poor (raw food or pemmican)"
+    }
+   ]
+  },
+  {
+   "id": "ch06_colony_management_01",
+   "file": "art/chapter_art/ch06_colony_management_01.png",
+   "class": "opener",
+   "status": "new",
+   "priority": "P0",
+   "md": "art_prompts/chapter_06_prompts.md",
+   "title": "Chapter 6 opener",
+   "method": "raster",
+   "refs": [
+    "rurik",
+    "tala",
+    "mira"
+   ],
+   "wire": {
+    "chapter": "chapter_06_colony.md",
+    "heading": "Chapter 6: Colony Management",
+    "where": "after-heading"
+   },
+   "alt": "Chapter 6 opener"
+  },
+  {
+   "id": "ch06_day_loop_01",
+   "file": "art/diagrams/ch06_day_loop_01.png",
+   "class": "diagram",
+   "status": "new",
+   "priority": "P0",
+   "md": "art_prompts/chapter_06_prompts.md",
+   "title": "The day loop",
+   "method": "svg",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_06_colony.md",
+    "heading": "Daily Planning",
+    "where": "before-line",
+    "anchor": "**Edge cases**"
+   },
+   "alt": "The day loop",
+   "verify": [
+    {
+     "chapter": "chapter_06_colony.md",
+     "text": "The day is divided into 4 Periods: Morning, Afternoon, Evening, Night"
+    },
+    {
+     "chapter": "chapter_06_colony.md",
+     "text": "Each player assigns one task per Period"
+    },
+    {
+     "chapter": "chapter_06_colony.md",
+     "text": "Night is usually used for Rest/Sleep"
+    }
+   ],
+   "labels": [
+    "Morning",
+    "Afternoon",
+    "Evening",
+    "Night",
+    "Each player assigns one task per Period",
+    "Night is usually used for Rest/Sleep"
+   ]
+  },
+  {
+   "id": "ch06_defense_pool_01",
+   "file": "art/diagrams/ch06_defense_pool_01.png",
+   "class": "diagram",
+   "status": "new",
+   "priority": "P0",
+   "md": "art_prompts/chapter_06_prompts.md",
+   "title": "Defense Pool",
+   "method": "svg",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_06_colony.md",
+    "heading": "Defense Pool",
+    "where": "before-line",
+    "anchor": "**Edge cases**"
+   },
+   "alt": "Defense Pool",
+   "verify": [
+    {
+     "chapter": "chapter_06_colony.md",
+     "text": "spend 1 DP to lower it one step"
+    },
+    {
+     "chapter": "chapter_06_colony.md",
+     "text": "Triumph becomes Success, Success becomes Struggle, and Struggle deals 0 damage"
+    },
+    {
+     "chapter": "chapter_06_colony.md",
+     "text": "Spend at most 1 DP per attack"
+    },
+    {
+     "chapter": "chapter_06_colony.md",
+     "text": "Refresh at dawn"
+    },
+    {
+     "chapter": "chapter_06_colony.md",
+     "text": "At 0 remaining DP the perimeter is breached"
+    }
+   ],
+   "labels": [
+    "Defense Pool (DP)",
+    "After you see an enemy attack tier, spend 1 DP to lower it one step",
+    "Triumph becomes Success",
+    "Success becomes Struggle",
+    "Struggle deals 0 damage",
+    "At most 1 DP per attack",
+    "Refresh at dawn",
+    "At 0 DP the perimeter is breached"
+   ]
+  },
+  {
+   "id": "ch06_wealth_score_01",
+   "file": "art/diagrams/ch06_wealth_score_01.png",
+   "class": "diagram",
+   "status": "new",
+   "priority": "P0",
+   "md": "art_prompts/chapter_06_prompts.md",
+   "title": "Wealth Score",
+   "method": "svg",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_06_colony.md",
+    "heading": "Wealth Score",
+    "where": "before-line",
+    "anchor": "**Edge cases**"
+   },
+   "alt": "Wealth Score",
+   "verify": [
+    {
+     "chapter": "chapter_06_colony.md",
+     "text": "Wealth Score = Tech Points + Building Points + Defense Wealth + Colonist Points"
+    },
+    {
+     "chapter": "chapter_06_colony.md",
+     "text": "Tech 10, Buildings 12, Defense Wealth 15, Colonists 30. Wealth Score = 67"
+    }
+   ],
+   "labels": [
+    "Wealth Score",
+    "Tech Points",
+    "Building Points",
+    "Defense Wealth",
+    "Colonist Points",
+    "Example: 10 + 12 + 15 + 30 = 67"
+   ]
+  },
+  {
+   "id": "ch06_base_stats_01",
+   "file": "art/spot/ch06_base_stats_01.png",
+   "class": "spot",
+   "status": "new",
+   "priority": "P0",
+   "md": "art_prompts/chapter_06_prompts.md",
+   "title": "The colony planning board",
+   "method": "raster",
+   "refs": [
+    "marla"
+   ],
+   "wire": {
+    "chapter": "chapter_06_colony.md",
+    "heading": "Base Stats",
+    "where": "before-line",
+    "anchor": "**Edge cases**"
+   },
+   "alt": "The colony planning board",
+   "verify": [
+    {
+     "chapter": "chapter_06_colony.md",
+     "text": "There are no separate Efficiency or Comfort scores"
+    }
+   ]
+  },
+  {
+   "id": "ch06_resources_01",
+   "file": "art/spot/ch06_resources_01.png",
+   "class": "spot",
+   "status": "new",
+   "priority": "P0",
+   "md": "art_prompts/chapter_06_prompts.md",
+   "title": "The five stockpiles",
+   "method": "raster",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_06_colony.md",
+    "heading": "Resources",
+    "where": "before-line",
+    "anchor": "**Edge cases**"
+   },
+   "alt": "The five stockpiles",
+   "verify": [
+    {
+     "chapter": "chapter_06_colony.md",
+     "text": "Food: raw meat or vegetables"
+    },
+    {
+     "chapter": "chapter_06_colony.md",
+     "text": "Textile: Leather, cloth, wool"
+    },
+    {
+     "chapter": "chapter_06_colony.md",
+     "text": "Ore: Steel, plasteel, gold"
+    },
+    {
+     "chapter": "chapter_06_colony.md",
+     "text": "Components: Machinery parts, electronics"
+    },
+    {
+     "chapter": "chapter_06_colony.md",
+     "text": "Medicine: Herbal meds, glitterworld meds"
+    }
+   ]
+  },
+  {
+   "id": "ch06_facilities_01",
+   "file": "art/spot/ch06_facilities_01.png",
+   "class": "spot",
+   "status": "new",
+   "priority": "P0",
+   "md": "art_prompts/chapter_06_prompts.md",
+   "title": "The Rec Room",
+   "method": "raster",
+   "refs": [
+    "brin"
+   ],
+   "wire": {
+    "chapter": "chapter_06_colony.md",
+    "heading": "Facilities (Rooms)",
+    "where": "before-line",
+    "anchor": "A private bedroom includes a simple bed"
+   },
+   "alt": "The Rec Room",
+   "verify": [
+    {
+     "chapter": "chapter_06_colony.md",
+     "text": "Rec Room | 60 | 50 Wood, 10 Cloth"
+    }
+   ]
+  },
+  {
+   "id": "ch06_research_process_01",
+   "file": "art/spot/ch06_research_process_01.png",
+   "class": "spot",
+   "status": "new",
+   "priority": "P0",
+   "md": "art_prompts/chapter_06_prompts.md",
+   "title": "Research at the bench",
+   "method": "raster",
+   "refs": [
+    "tess"
+   ],
+   "wire": {
+    "chapter": "chapter_06_colony.md",
+    "heading": "Research Process",
+    "where": "section-end"
+   },
+   "alt": "Research at the bench"
+  },
+  {
+   "id": "ch06_create_recruit_01",
+   "file": "art/spot/ch06_create_recruit_01.png",
+   "class": "spot",
+   "status": "new",
+   "priority": "P0",
+   "md": "art_prompts/chapter_06_prompts.md",
+   "title": "Choosing a recruit’s role",
+   "method": "raster",
+   "refs": [
+    "sana"
+   ],
+   "wire": {
+    "chapter": "chapter_06_colony.md",
+    "heading": "Creating a Recruit",
+    "where": "section-end"
+   },
+   "alt": "Choosing a recruit’s role",
+   "verify": [
+    {
+     "chapter": "chapter_06_colony.md",
+     "text": "Specialist (Crafter / Worker)"
+    },
+    {
+     "chapter": "chapter_06_colony.md",
+     "text": "Retainer (Guard / Hunter)"
+    },
+    {
+     "chapter": "chapter_06_colony.md",
+     "text": "Sage (Researcher / Advisor)"
+    }
+   ]
+  },
+  {
+   "id": "ch06_colony_layout_01",
+   "file": "art/diagrams/ch06_colony_layout_01.png",
+   "class": "diagram",
+   "status": "new",
+   "priority": "P1",
+   "md": "art_prompts/IMAGE_WISHLIST.md",
+   "title": "Starter colony layout",
+   "method": "svg",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_06_colony.md",
+    "heading": "Facilities (Rooms)",
+    "where": "before-line",
+    "anchor": "| Facility"
+   },
+   "alt": "Starter colony layout",
+   "verify": [
+    {
+     "chapter": "chapter_06_colony.md",
+     "text": "Barracks | 2"
+    },
+    {
+     "chapter": "chapter_06_colony.md",
+     "text": "Kitchen | 4"
+    },
+    {
+     "chapter": "chapter_06_colony.md",
+     "text": "Workshop | 6"
+    },
+    {
+     "chapter": "chapter_06_colony.md",
+     "text": "Research Lab | 8"
+    },
+    {
+     "chapter": "chapter_06_colony.md",
+     "text": "Hospital | 8"
+    },
+    {
+     "chapter": "chapter_06_colony.md",
+     "text": "Rec Room | 5"
+    },
+    {
+     "chapter": "chapter_06_colony.md",
+     "text": "Sandbags | 0.5"
+    },
+    {
+     "chapter": "chapter_06_colony.md",
+     "text": "Mini Turret | 5"
+    }
+   ],
+   "labels": [
+    "Barracks · 2",
+    "Kitchen · 4",
+    "Workshop · 6",
+    "Research Lab · 8",
+    "Hospital · 8",
+    "Rec Room · 5",
+    "Sandbags · 0.5",
+    "Mini Turret · 5",
+    "Points count toward Wealth Score"
+   ]
+  },
+  {
+   "id": "ch06_wrecked_facility_01",
+   "file": "art/spot/ch06_wrecked_facility_01.png",
+   "class": "spot",
+   "status": "new",
+   "priority": "P2",
+   "md": "art_prompts/IMAGE_WISHLIST.md",
+   "title": "A wrecked facility",
+   "method": "raster",
+   "refs": [
+    "marla",
+    "brin"
+   ],
+   "wire": {
+    "chapter": "chapter_06_colony.md",
+    "heading": "Construction Points (CP)",
+    "where": "section-end"
+   },
+   "alt": "A wrecked facility",
+   "verify": [
+    {
+     "chapter": "chapter_08_storyteller.md",
+     "text": "repaired for half its Building CP"
+    }
+   ]
+  },
+  {
+   "id": "ch07_world_factions_01",
+   "file": "art/chapter_art/ch07_world_factions_01.png",
+   "class": "opener",
+   "status": "new",
+   "priority": "P0",
+   "md": "art_prompts/chapter_07_prompts.md",
+   "title": "Chapter 7 opener",
+   "method": "raster",
+   "refs": [
+    "rurik",
+    "jax"
+   ],
+   "wire": {
+    "chapter": "chapter_07_world.md",
+    "heading": "Chapter 7: The Rim (World & Factions)",
+    "where": "after-heading"
+   },
+   "alt": "Chapter 7 opener"
+  },
+  {
+   "id": "ch07_goodwill_meter_01",
+   "file": "art/diagrams/ch07_goodwill_meter_01.png",
+   "class": "diagram",
+   "status": "new",
+   "priority": "P0",
+   "md": "art_prompts/chapter_07_prompts.md",
+   "title": "Goodwill meter",
+   "method": "svg",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_07_world.md",
+    "heading": "Goodwill",
+    "where": "before-line",
+    "anchor": "**Edge cases**"
+   },
+   "alt": "Goodwill meter",
+   "verify": [
+    {
+     "chapter": "chapter_07_world.md",
+     "text": "Ally | +75 to +100"
+    },
+    {
+     "chapter": "chapter_07_world.md",
+     "text": "Neutral | -9 to +74"
+    },
+    {
+     "chapter": "chapter_07_world.md",
+     "text": "Hostile | -100 to -10"
+    },
+    {
+     "chapter": "chapter_07_world.md",
+     "text": "Will send military aid."
+    },
+    {
+     "chapter": "chapter_07_world.md",
+     "text": "Will attack on sight. Cannot trade."
+    },
+    {
+     "chapter": "chapter_07_world.md",
+     "text": "Will trade. Will not attack unprovoked."
+    }
+   ],
+   "labels": [
+    "Goodwill −100 to +100",
+    "Hostile · −100 to −10",
+    "Neutral · −9 to +74",
+    "Ally · +75 to +100",
+    "Hostile: will attack on sight, cannot trade",
+    "Neutral: will trade, will not attack unprovoked",
+    "Ally: will send military aid, allied trade rates"
+   ]
+  },
+  {
+   "id": "ch07_biomes_01",
+   "file": "art/diagrams/ch07_biomes_01.png",
+   "class": "diagram",
+   "status": "new",
+   "priority": "P0",
+   "md": "art_prompts/chapter_07_prompts.md",
+   "title": "Biome pressures",
+   "method": "svg",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_07_world.md",
+    "heading": "Biomes",
+    "where": "before-line",
+    "anchor": "| Biome"
+   },
+   "alt": "Biome pressures",
+   "verify": [
+    {
+     "chapter": "chapter_07_world.md",
+     "text": "Ordinary work and travel"
+    },
+    {
+     "chapter": "chapter_07_world.md",
+     "text": "Two Banes farming, one Bane foraging, +1 Security"
+    },
+    {
+     "chapter": "chapter_07_world.md",
+     "text": "One Bane farming in winter, +1 Security"
+    },
+    {
+     "chapter": "chapter_07_world.md",
+     "text": "Farming Edge, one Bane on disease resistance"
+    },
+    {
+     "chapter": "chapter_07_world.md",
+     "text": "−1 Security"
+    },
+    {
+     "chapter": "chapter_07_world.md",
+     "text": "Mining Edge, two Banes farming, +2 Security"
+    }
+   ],
+   "labels": [
+    "Temperate Forest: ordinary work and travel",
+    "Arid Shrubland / Desert: two Banes farming, one Bane foraging, +1 Security",
+    "Boreal Forest / Tundra: one Bane farming in winter, +1 Security",
+    "Tropical Rainforest: farming Edge, one Bane on disease resistance, −1 Security",
+    "Mountain: mining Edge, two Banes farming, +2 Security"
+   ]
+  },
+  {
+   "id": "ch07_stat_block_legend_01",
+   "file": "art/diagrams/ch07_stat_block_legend_01.png",
+   "class": "diagram",
+   "status": "new",
+   "priority": "P0",
+   "md": "art_prompts/chapter_07_prompts.md",
+   "title": "Stat block legend",
+   "method": "svg",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_07_world.md",
+    "heading": "Stat Block Legend",
+    "where": "before-line",
+    "anchor": "**Edge cases**"
+   },
+   "alt": "Stat block legend",
+   "verify": [
+    {
+     "chapter": "chapter_07_world.md",
+     "text": "Attributes: Vigor / Dexterity / Mind / Spirit"
+    },
+    {
+     "chapter": "chapter_07_world.md",
+     "text": "HP: 15 + (Vigor × 2)"
+    },
+    {
+     "chapter": "chapter_07_world.md",
+     "text": "Attack: Weapon (Damage | Band | AP)"
+    },
+    {
+     "chapter": "chapter_07_world.md",
+     "text": "Frenzy permits a second Attack action with one Bane"
+    },
+    {
+     "chapter": "chapter_07_world.md",
+     "text": "Predator (Warg, Wolf) keeps attacking a Downed target"
+    },
+    {
+     "chapter": "chapter_07_world.md",
+     "text": "+2 for Grunt, +3 for Regular, +4 for Veteran, +5 for Elite and +6 for Boss"
+    },
+    {
+     "chapter": "chapter_07_world.md",
+     "text": "| Creature | Vig/Dex/Mnd/Spt | HP | Armor | Attack | Skills | Notes | Threat | Atk |"
+    }
+   ],
+   "labels": [
+    "Vig/Dex/Mnd/Spt: Vigor / Dexterity / Mind / Spirit",
+    "HP: 15 + (Vigor × 2)",
+    "Armor",
+    "Attack: Weapon (Damage | Band | AP)",
+    "Skills",
+    "Notes",
+    "Threat: Grunt, Regular, Veteran, Elite, Boss",
+    "Atk: the printed attack modifier",
+    "Predator: keeps attacking a Downed target",
+    "Frenzy: a second Attack action at one Bane"
+   ]
+  },
+  {
+   "id": "ch07_major_factions_01",
+   "file": "art/spot/ch07_major_factions_01.png",
+   "class": "spot",
+   "status": "new",
+   "priority": "P0",
+   "md": "art_prompts/chapter_07_prompts.md",
+   "title": "The five faction banners",
+   "method": "raster",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_07_world.md",
+    "heading": "Major Factions",
+    "where": "before-line",
+    "anchor": "**Edge cases**"
+   },
+   "alt": "The five faction banners",
+   "verify": [
+    {
+     "chapter": "chapter_07_world.md",
+     "text": "Civil Outlander Union"
+    },
+    {
+     "chapter": "chapter_07_world.md",
+     "text": "Rough Pig Union"
+    },
+    {
+     "chapter": "chapter_07_world.md",
+     "text": "Savage Tribe"
+    },
+    {
+     "chapter": "chapter_07_world.md",
+     "text": "The Shattered Empire"
+    },
+    {
+     "chapter": "chapter_07_world.md",
+     "text": "Pirate Gangs"
+    }
+   ]
+  },
+  {
+   "id": "ch07_desert_01",
+   "file": "art/spot/ch07_desert_01.png",
+   "class": "spot",
+   "status": "new",
+   "priority": "P0",
+   "md": "art_prompts/chapter_07_prompts.md",
+   "title": "Desert heat and gear",
+   "method": "raster",
+   "refs": [
+    "viper"
+   ],
+   "wire": {
+    "chapter": "chapter_07_world.md",
+    "heading": "Arid Shrubland and Desert",
+    "where": "section-end"
+   },
+   "alt": "Desert heat and gear",
+   "verify": [
+    {
+     "chapter": "chapter_07_world.md",
+     "text": "A duster or cowboy hat grants one Edge on daytime heat Chain checks"
+    }
+   ]
+  },
+  {
+   "id": "ch07_animal_example_01",
+   "file": "art/spot/ch07_animal_example_01.png",
+   "class": "spot",
+   "status": "new",
+   "priority": "P0",
+   "md": "art_prompts/chapter_07_prompts.md",
+   "title": "Animal plates",
+   "method": "raster",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_07_world.md",
+    "heading": "Animals",
+    "where": "before-line",
+    "anchor": "**Example: Animal**"
+   },
+   "alt": "Animal plates",
+   "verify": [
+    {
+     "chapter": "chapter_07_world.md",
+     "text": "Predator (Warg, Wolf)"
+    },
+    {
+     "chapter": "chapter_07_world.md",
+     "text": "| Muffalo |"
+    },
+    {
+     "chapter": "chapter_07_world.md",
+     "text": "| Thrumbo |"
+    },
+    {
+     "chapter": "chapter_07_world.md",
+     "text": "| Alpaca |"
+    }
+   ]
+  },
+  {
+   "id": "ch07_mechanoid_example_01",
+   "file": "art/spot/ch07_mechanoid_example_01.png",
+   "class": "spot",
+   "status": "new",
+   "priority": "P0",
+   "md": "art_prompts/chapter_07_prompts.md",
+   "title": "Mechanoid plates",
+   "method": "raster",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_07_world.md",
+    "heading": "Mechanoids",
+    "where": "before-line",
+    "anchor": "**Example: Mechanoid**"
+   },
+   "alt": "Mechanoid plates",
+   "verify": [
+    {
+     "chapter": "chapter_07_world.md",
+     "text": "| Lancer |"
+    },
+    {
+     "chapter": "chapter_07_world.md",
+     "text": "| Scyther |"
+    },
+    {
+     "chapter": "chapter_07_world.md",
+     "text": "| Centipede |"
+    }
+   ]
+  },
+  {
+   "id": "ch07_insect_example_01",
+   "file": "art/spot/ch07_insect_example_01.png",
+   "class": "spot",
+   "status": "new",
+   "priority": "P2",
+   "md": "art_prompts/IMAGE_WISHLIST.md",
+   "title": "Insect plates",
+   "method": "raster",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_07_world.md",
+    "heading": "Insects",
+    "where": "before-line",
+    "anchor": "**Example: Insect**"
+   },
+   "alt": "Insect plates",
+   "verify": [
+    {
+     "chapter": "chapter_07_world.md",
+     "text": "| Megascarab |"
+    },
+    {
+     "chapter": "chapter_07_world.md",
+     "text": "| Spelopede |"
+    },
+    {
+     "chapter": "chapter_07_world.md",
+     "text": "| Megaspider |"
+    },
+    {
+     "chapter": "chapter_08_storyteller.md",
+     "text": "Insects arrive only through an Infestation or hive event, never as a raid"
+    }
+   ]
+  },
+  {
+   "id": "ch07_signal_console_01",
+   "file": "art/spot/ch07_signal_console_01.png",
+   "class": "spot",
+   "status": "new",
+   "priority": "P1",
+   "md": "art_prompts/IMAGE_WISHLIST.md",
+   "title": "The mechanoid signal console",
+   "method": "raster",
+   "refs": [
+    "tess",
+    "marla"
+   ],
+   "wire": {
+    "chapter": "chapter_07_world.md",
+    "heading": "Encounter roster",
+    "where": "section-end"
+   },
+   "alt": "The mechanoid signal console",
+   "verify": [
+    {
+     "chapter": "chapter_07_world.md",
+     "text": "Guard the signal console at position 3, beside the drop site"
+    }
+   ]
+  },
+  {
+   "id": "ch07_human_threats_01",
+   "file": "art/spot/ch07_human_threats_01.png",
+   "class": "spot",
+   "status": "new",
+   "priority": "P2",
+   "md": "art_prompts/IMAGE_WISHLIST.md",
+   "title": "Human threat plates",
+   "method": "raster",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_07_world.md",
+    "heading": "Human Threats",
+    "where": "before-line",
+    "anchor": "**Edge cases**"
+   },
+   "alt": "Human threat plates",
+   "verify": [
+    {
+     "chapter": "chapter_07_world.md",
+     "text": "| Tribal Warrior |"
+    },
+    {
+     "chapter": "chapter_07_world.md",
+     "text": "| Pirate Gunner |"
+    },
+    {
+     "chapter": "chapter_07_world.md",
+     "text": "| Elite Mercenary |"
+    }
+   ]
+  },
+  {
+   "id": "ch07_world_map_01",
+   "file": "art/diagrams/ch07_world_map_01.png",
+   "class": "diagram",
+   "status": "new",
+   "priority": "P3",
+   "md": "art_prompts/IMAGE_WISHLIST.md",
+   "title": "World map sketch",
+   "method": "svg",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_07_world.md",
+    "heading": "Biomes",
+    "where": "before-line",
+    "anchor": "| Biome"
+   },
+   "alt": "World map sketch",
+   "verify": [
+    {
+     "chapter": "chapter_07_world.md",
+     "text": "| Temperate Forest |"
+    },
+    {
+     "chapter": "chapter_07_world.md",
+     "text": "| Mountain |"
+    },
+    {
+     "chapter": "chapter_07_world.md",
+     "text": "Civil Outlander Union"
+    },
+    {
+     "chapter": "chapter_07_world.md",
+     "text": "Pirate Gangs"
+    },
+    {
+     "chapter": "chapter_01_core.md",
+     "text": "1 Hex is roughly 1 day of travel"
+    }
+   ],
+   "labels": [
+    "Temperate Forest",
+    "Arid Shrubland / Desert",
+    "Boreal Forest / Tundra",
+    "Tropical Rainforest",
+    "Mountain",
+    "Civil Outlander Union",
+    "Rough Pig Union",
+    "Savage Tribe",
+    "The Shattered Empire",
+    "Pirate Gangs",
+    "1 hex is roughly 1 day of travel"
+   ]
+  },
+  {
+   "id": "ch08_storyteller_01",
+   "file": "art/chapter_art/ch08_storyteller_01.png",
+   "class": "opener",
+   "status": "new",
+   "priority": "P0",
+   "md": "art_prompts/chapter_08_prompts.md",
+   "title": "Chapter 8 opener",
+   "method": "raster",
+   "refs": [
+    "jax",
+    "rurik",
+    "mira"
+   ],
+   "wire": {
+    "chapter": "chapter_08_storyteller.md",
+    "heading": "Chapter 8: The Storyteller (GM Section)",
+    "where": "after-heading"
+   },
+   "alt": "Chapter 8 opener"
+  },
+  {
+   "id": "ch08_pacing_split_01",
+   "file": "art/diagrams/ch08_pacing_split_01.png",
+   "class": "diagram",
+   "status": "new",
+   "priority": "P0",
+   "md": "art_prompts/chapter_08_prompts.md",
+   "title": "Colony Phase and Crisis Phase",
+   "method": "svg",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_08_storyteller.md",
+    "heading": "Pacing and Tone",
+    "where": "before-line",
+    "anchor": "**Example: Pacing**"
+   },
+   "alt": "Colony Phase and Crisis Phase",
+   "verify": [
+    {
+     "chapter": "chapter_08_storyteller.md",
+     "text": "3–7 in-game days per session"
+    },
+    {
+     "chapter": "chapter_08_storyteller.md",
+     "text": "1–2 hours of real-time play"
+    },
+    {
+     "chapter": "chapter_08_storyteller.md",
+     "text": "Aim for 60/40 (colony/crisis)"
+    }
+   ],
+   "labels": [
+    "Colony Phase · 60%",
+    "Crisis Phase · 40%",
+    "Colony Phase (downtime): 3–7 in-game days per session",
+    "Crisis Phase (events): 1–2 hours of real-time play",
+    "Aim for 60/40 (colony/crisis)"
+   ]
+  },
+  {
+   "id": "ch08_personas_timeline_01",
+   "file": "art/diagrams/ch08_personas_timeline_01.png",
+   "class": "diagram",
+   "status": "new",
+   "priority": "P0",
+   "md": "art_prompts/chapter_08_prompts.md",
+   "title": "Storyteller event cadence",
+   "method": "svg",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_08_storyteller.md",
+    "heading": "Phoebe Chillax",
+    "where": "before-line",
+    "anchor": "**Example: Phoebe**"
+   },
+   "alt": "Storyteller event cadence",
+   "verify": [
+    {
+     "chapter": "chapter_08_storyteller.md",
+     "text": "Events every 4–6 days"
+    },
+    {
+     "chapter": "chapter_08_storyteller.md",
+     "text": "Days 1–10: Minor events only"
+    },
+    {
+     "chapter": "chapter_08_storyteller.md",
+     "text": "Days 11–20: Mix of Minor and Major events"
+    },
+    {
+     "chapter": "chapter_08_storyteller.md",
+     "text": "Roll for an event every 2–3 days"
+    },
+    {
+     "chapter": "chapter_08_storyteller.md",
+     "text": "20: Extreme at Wealth 50 or above, otherwise Major"
+    },
+    {
+     "chapter": "chapter_08_storyteller.md",
+     "text": "Events every 8–12 days"
+    },
+    {
+     "chapter": "chapter_08_storyteller.md",
+     "text": "Days 1–12: Minor events only"
+    },
+    {
+     "chapter": "chapter_08_storyteller.md",
+     "text": "days 13–20, 29–36, 45–52, and every 16 days after"
+    }
+   ],
+   "labels": [
+    "Cassandra Classic · events every 4–6 days",
+    "Days 1–10: Minor only",
+    "Days 11–20: Minor and Major",
+    "Day 21 on: all types, weighted by wealth",
+    "Randy Random · event check every 2–3 days",
+    "d20: 1–5 Minor, 19 Major, 20 Extreme at Wealth 50 or above",
+    "Phoebe Chillax · events every 8–12 days",
+    "Days 1–12: Minor only",
+    "One Major in each On window: days 13–20, 29–36, 45–52, then every 16 days"
+   ]
+  },
+  {
+   "id": "ch08_threat_points_01",
+   "file": "art/diagrams/ch08_threat_points_01.png",
+   "class": "diagram",
+   "status": "new",
+   "priority": "P0",
+   "md": "art_prompts/chapter_08_prompts.md",
+   "title": "Wealth to raid budget to enemies",
+   "method": "svg",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_08_storyteller.md",
+    "heading": "Threat Points System",
+    "where": "before-line",
+    "anchor": "During days 1–30"
+   },
+   "alt": "Wealth to raid budget to enemies",
+   "verify": [
+    {
+     "chapter": "chapter_08_storyteller.md",
+     "text": "budget three quarters of Wealth rounded down, with a minimum budget of 15 or current Wealth, whichever is lower"
+    },
+    {
+     "chapter": "chapter_08_storyteller.md",
+     "text": "From day 31 use whole Wealth rounded down"
+    },
+    {
+     "chapter": "chapter_07_world.md",
+     "text": "Tribal Warrior / Pirate Gunner / Elite Mercenary | 5 / 10 / 25"
+    },
+    {
+     "chapter": "chapter_07_world.md",
+     "text": "Lancer / Scyther / Centipede | 15 / 20 / 60"
+    }
+   ],
+   "labels": [
+    "Wealth Score",
+    "Days 1–30: budget is three quarters of Wealth, rounded down (at least 15, or Wealth if lower)",
+    "Day 31 on: budget is whole Wealth",
+    "Raid Points per token",
+    "Tribal Warrior · 5",
+    "Pirate Gunner · 10",
+    "Elite Mercenary · 25",
+    "Lancer · 15",
+    "Scyther · 20",
+    "Centipede · 60"
+   ]
+  },
+  {
+   "id": "ch08_storyteller_role_01",
+   "file": "art/spot/ch08_storyteller_role_01.png",
+   "class": "spot",
+   "status": "new",
+   "priority": "P0",
+   "md": "art_prompts/chapter_08_prompts.md",
+   "title": "Director of drama",
+   "method": "raster",
+   "refs": [
+    "jax",
+    "rurik",
+    "mira"
+   ],
+   "wire": {
+    "chapter": "chapter_08_storyteller.md",
+    "heading": "Your Role as Storyteller",
+    "where": "section-end"
+   },
+   "alt": "Director of drama"
+  },
+  {
+   "id": "ch08_event_cards_01",
+   "file": "art/spot/ch08_event_cards_01.png",
+   "class": "spot",
+   "status": "new",
+   "priority": "P0",
+   "md": "art_prompts/chapter_08_prompts.md",
+   "title": "Minor, Major and Extreme events",
+   "method": "raster",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_08_storyteller.md",
+    "heading": "Extreme Events",
+    "where": "section-end"
+   },
+   "alt": "Minor, Major and Extreme events"
+  },
+  {
+   "id": "ch08_quest_types_01",
+   "file": "art/spot/ch08_quest_types_01.png",
+   "class": "spot",
+   "status": "new",
+   "priority": "P0",
+   "md": "art_prompts/chapter_08_prompts.md",
+   "title": "The four quest types",
+   "method": "raster",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_08_storyteller.md",
+    "heading": "Quest Types",
+    "where": "section-end"
+   },
+   "alt": "The four quest types",
+   "verify": [
+    {
+     "chapter": "chapter_08_storyteller.md",
+     "text": "Rescue Mission"
+    },
+    {
+     "chapter": "chapter_08_storyteller.md",
+     "text": "Trade Request"
+    },
+    {
+     "chapter": "chapter_08_storyteller.md",
+     "text": "Raid Assistance"
+    },
+    {
+     "chapter": "chapter_08_storyteller.md",
+     "text": "Artifact Recovery"
+    }
+   ]
+  },
+  {
+   "id": "ch08_cassandra_01",
+   "file": "art/storytellers/ch08_cassandra_01.png",
+   "class": "portrait",
+   "status": "new",
+   "priority": "P1",
+   "md": "art_prompts/IMAGE_WISHLIST.md",
+   "title": "Cassandra Classic portrait",
+   "method": "raster",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_08_storyteller.md",
+    "heading": "Cassandra Classic",
+    "where": "after-heading"
+   },
+   "alt": "Cassandra Classic portrait"
+  },
+  {
+   "id": "ch08_randy_01",
+   "file": "art/storytellers/ch08_randy_01.png",
+   "class": "portrait",
+   "status": "new",
+   "priority": "P1",
+   "md": "art_prompts/IMAGE_WISHLIST.md",
+   "title": "Randy Random portrait",
+   "method": "raster",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_08_storyteller.md",
+    "heading": "Randy Random",
+    "where": "after-heading"
+   },
+   "alt": "Randy Random portrait"
+  },
+  {
+   "id": "ch08_phoebe_01",
+   "file": "art/storytellers/ch08_phoebe_01.png",
+   "class": "portrait",
+   "status": "new",
+   "priority": "P1",
+   "md": "art_prompts/IMAGE_WISHLIST.md",
+   "title": "Phoebe Chillax portrait",
+   "method": "raster",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_08_storyteller.md",
+    "heading": "Phoebe Chillax",
+    "where": "after-heading"
+   },
+   "alt": "Phoebe Chillax portrait"
+  },
+  {
+   "id": "ch08_raid_legality_01",
+   "file": "art/diagrams/ch08_raid_legality_01.png",
+   "class": "diagram",
+   "status": "new",
+   "priority": "P2",
+   "md": "art_prompts/IMAGE_WISHLIST.md",
+   "title": "What makes a raid legal",
+   "method": "svg",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_08_storyteller.md",
+    "heading": "Threat Points System",
+    "where": "before-line",
+    "anchor": "| Wealth"
+   },
+   "alt": "What makes a raid legal",
+   "verify": [
+    {
+     "chapter": "chapter_08_storyteller.md",
+     "text": "Use one roster group"
+    },
+    {
+     "chapter": "chapter_08_storyteller.md",
+     "text": "Insects arrive only through an Infestation or hive event, never as a raid"
+    },
+    {
+     "chapter": "chapter_08_storyteller.md",
+     "text": "field at most one Lancer and at most one Predator"
+    },
+    {
+     "chapter": "chapter_08_storyteller.md",
+     "text": "Below Wealth 75 field at most one Veteran token and no Elite or Boss token"
+    },
+    {
+     "chapter": "chapter_08_storyteller.md",
+     "text": "From Wealth 75 field up to two tokens of Veteran or higher"
+    },
+    {
+     "chapter": "chapter_08_storyteller.md",
+     "text": "Every mechanoid raid lands with its signal console at position 3"
+    },
+    {
+     "chapter": "chapter_08_storyteller.md",
+     "text": "Cap simultaneous enemies at the number of active PCs"
+    }
+   ],
+   "labels": [
+    "A legal raid",
+    "Use one roster group",
+    "Insects only from an Infestation, never a raid",
+    "Days 1–30: at most one Lancer and one Predator",
+    "Below Wealth 75: at most one Veteran, no Elite or Boss",
+    "Wealth 75 or more: up to two Veteran or higher",
+    "Mechanoid raids land with the signal console at position 3",
+    "Enemies on the field: no more than the active PCs"
+   ]
+  },
+  {
+   "id": "ch08_losing_field_01",
+   "file": "art/spot/ch08_losing_field_01.png",
+   "class": "spot",
+   "status": "new",
+   "priority": "P2",
+   "md": "art_prompts/IMAGE_WISHLIST.md",
+   "title": "Losing the field",
+   "method": "raster",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_08_storyteller.md",
+    "heading": "Threat Points System",
+    "where": "section-end"
+   },
+   "alt": "Losing the field",
+   "verify": [
+    {
+     "chapter": "chapter_08_storyteller.md",
+     "text": "The raiders wreck one facility or defense of the Storyteller"
+    },
+    {
+     "chapter": "chapter_08_storyteller.md",
+     "text": "A Captive is held alive at the raiders"
+    }
+   ]
+  },
+  {
+   "id": "ch08_rescue_quest_01",
+   "file": "art/spot/ch08_rescue_quest_01.png",
+   "class": "spot",
+   "status": "new",
+   "priority": "P3",
+   "md": "art_prompts/IMAGE_WISHLIST.md",
+   "title": "Rescue quest",
+   "method": "raster",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_08_storyteller.md",
+    "heading": "Quest Types",
+    "where": "before-line",
+    "anchor": "**2. Trade Request**"
+   },
+   "alt": "Rescue quest",
+   "verify": [
+    {
+     "chapter": "chapter_08_storyteller.md",
+     "text": "A faction member is captured or injured"
+    }
+   ]
+  },
+  {
+   "id": "ch09_quickstart_01",
+   "file": "art/chapter_art/ch09_quickstart_01.png",
+   "class": "opener",
+   "status": "new",
+   "priority": "P0",
+   "md": "art_prompts/chapter_09_prompts.md",
+   "title": "Chapter 9 opener",
+   "method": "raster",
+   "refs": [
+    "marla",
+    "ivo",
+    "sana"
+   ],
+   "wire": {
+    "chapter": "chapter_09_quickstart.md",
+    "heading": "Chapter 9: Greyhook Ridge",
+    "where": "after-heading"
+   },
+   "alt": "Chapter 9 opener"
+  },
+  {
+   "id": "ch09_premise_crash_01",
+   "file": "art/spot/ch09_premise_crash_01.png",
+   "class": "spot",
+   "status": "new",
+   "priority": "P0",
+   "md": "art_prompts/chapter_09_prompts.md",
+   "title": "The crash premise",
+   "method": "raster",
+   "refs": [
+    "marla",
+    "ivo"
+   ],
+   "wire": {
+    "chapter": "chapter_09_quickstart.md",
+    "heading": "Quickstart Overview",
+    "where": "before-line",
+    "anchor": "**One-Sentence Goal**"
+   },
+   "alt": "The crash premise"
+  },
+  {
+   "id": "ch09_first_choice_flow_01",
+   "file": "art/diagrams/ch09_first_choice_flow_01.png",
+   "class": "diagram",
+   "status": "new",
+   "priority": "P0",
+   "md": "art_prompts/chapter_09_prompts.md",
+   "title": "The first choice",
+   "method": "svg",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_09_quickstart.md",
+    "heading": "The First Choice (Morning)",
+    "where": "section-end"
+   },
+   "alt": "The first choice",
+   "verify": [
+    {
+     "chapter": "chapter_09_quickstart.md",
+     "text": "The First Choice (Morning)"
+    },
+    {
+     "chapter": "chapter_09_quickstart.md",
+     "text": "Repair the ruin"
+    },
+    {
+     "chapter": "chapter_09_quickstart.md",
+     "text": "Build the lean-to"
+    },
+    {
+     "chapter": "chapter_09_quickstart.md",
+     "text": "Roll once under the approaching storm"
+    },
+    {
+     "chapter": "chapter_09_quickstart.md",
+     "text": "One helper who can contribute gives one Edge"
+    },
+    {
+     "chapter": "chapter_09_quickstart.md",
+     "text": "On a Struggle mark weak shelter, on Success sound shelter, on Triumph sound shelter and one free barricade"
+    }
+   ],
+   "labels": [
+    "The First Choice (Morning)",
+    "Repair the ruin",
+    "Build the lean-to",
+    "One capable lead rolls once under the storm",
+    "One helper who can contribute gives one Edge",
+    "Struggle: weak shelter",
+    "Success: sound shelter",
+    "Triumph: sound shelter and one free barricade"
+   ]
+  },
+  {
+   "id": "ch09_day_loop_01",
+   "file": "art/diagrams/ch09_day_loop_01.png",
+   "class": "diagram",
+   "status": "new",
+   "priority": "P0",
+   "md": "art_prompts/chapter_09_prompts.md",
+   "title": "The four-period day loop",
+   "method": "svg",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_09_quickstart.md",
+    "heading": "Periods and Actions",
+    "where": "before-line",
+    "anchor": "**Common Actions**"
+   },
+   "alt": "The four-period day loop",
+   "verify": [
+    {
+     "chapter": "chapter_09_quickstart.md",
+     "text": "Morning, Afternoon, Evening, Night"
+    },
+    {
+     "chapter": "chapter_09_quickstart.md",
+     "text": "Each colonist chooses one major action per period"
+    }
+   ],
+   "labels": [
+    "Morning",
+    "Afternoon",
+    "Evening",
+    "Night",
+    "Each colonist chooses one major action per period"
+   ]
+  },
+  {
+   "id": "ch09_crash_site_vignette_01",
+   "file": "art/spot/ch09_crash_site_vignette_01.png",
+   "class": "spot",
+   "status": "new",
+   "priority": "P0",
+   "md": "art_prompts/chapter_09_prompts.md",
+   "title": "The crash site, top-down",
+   "method": "raster",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_09_quickstart.md",
+    "heading": "The Map",
+    "where": "section-end"
+   },
+   "alt": "The crash site, top-down",
+   "verify": [
+    {
+     "chapter": "chapter_09_quickstart.md",
+     "text": "a treeline to the west, a rock outcrop to the north, and a ruined shack to the east"
+    }
+   ]
+  },
+  {
+   "id": "ch09_night_threat_01",
+   "file": "art/spot/ch09_night_threat_01.png",
+   "class": "spot",
+   "status": "new",
+   "priority": "P0",
+   "md": "art_prompts/chapter_09_prompts.md",
+   "title": "The night threat",
+   "method": "raster",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_09_quickstart.md",
+    "heading": "The Night Threat (Finale)",
+    "where": "after-heading"
+   },
+   "alt": "The night threat",
+   "verify": [
+    {
+     "chapter": "chapter_09_quickstart.md",
+     "text": "Option 1 - Manhunter Pack"
+    },
+    {
+     "chapter": "chapter_09_quickstart.md",
+     "text": "Option 2 - Desperate Raiders"
+    }
+   ]
+  },
+  {
+   "id": "marla_kade",
+   "file": "art/portraits/marla_kade.png",
+   "class": "portrait",
+   "status": "new",
+   "priority": "P1",
+   "md": "art_prompts/IMAGE_WISHLIST.md",
+   "title": "Marla Kade pregen portrait",
+   "method": "raster",
+   "refs": [
+    "marla"
+   ],
+   "wire": {
+    "chapter": "chapter_09_quickstart.md",
+    "heading": "Marla Kade - Tough Builder",
+    "where": "after-heading"
+   },
+   "replaces": "images/old/MarlaKade.png",
+   "alt": "Marla Kade pregen portrait"
+  },
+  {
+   "id": "ivo_thorne",
+   "file": "art/portraits/ivo_thorne.png",
+   "class": "portrait",
+   "status": "new",
+   "priority": "P1",
+   "md": "art_prompts/IMAGE_WISHLIST.md",
+   "title": "Ivo Thorne pregen portrait",
+   "method": "raster",
+   "refs": [
+    "ivo"
+   ],
+   "wire": {
+    "chapter": "chapter_09_quickstart.md",
+    "heading": "Ivo Thorne - Calm Medic",
+    "where": "after-heading"
+   },
+   "replaces": "images/old/IvoThorne.png",
+   "alt": "Ivo Thorne pregen portrait"
+  },
+  {
+   "id": "sana_voss",
+   "file": "art/portraits/sana_voss.png",
+   "class": "portrait",
+   "status": "new",
+   "priority": "P1",
+   "md": "art_prompts/IMAGE_WISHLIST.md",
+   "title": "Sana Voss pregen portrait",
+   "method": "raster",
+   "refs": [
+    "sana"
+   ],
+   "wire": {
+    "chapter": "chapter_09_quickstart.md",
+    "heading": "Sana Voss - Bloodlust Hunter",
+    "where": "after-heading"
+   },
+   "replaces": "images/old/SanaVoss.png",
+   "alt": "Sana Voss pregen portrait"
+  },
+  {
+   "id": "oren_pell",
+   "file": "art/portraits/oren_pell.png",
+   "class": "portrait",
+   "status": "new",
+   "priority": "P1",
+   "md": "art_prompts/IMAGE_WISHLIST.md",
+   "title": "Oren Pell pregen portrait",
+   "method": "raster",
+   "refs": [
+    "oren"
+   ],
+   "wire": {
+    "chapter": "chapter_09_quickstart.md",
+    "heading": "Oren Pell - Smooth Talker (Optional 4th)",
+    "where": "after-heading"
+   },
+   "replaces": "images/old/OrenPell.png",
+   "alt": "Oren Pell pregen portrait"
+  },
+  {
+   "id": "tess_rook",
+   "file": "art/portraits/tess_rook.png",
+   "class": "portrait",
+   "status": "new",
+   "priority": "P1",
+   "md": "art_prompts/IMAGE_WISHLIST.md",
+   "title": "Tess Rook pregen portrait",
+   "method": "raster",
+   "refs": [
+    "tess"
+   ],
+   "wire": {
+    "chapter": "chapter_09_quickstart.md",
+    "heading": "Tess Rook - Scrappy Researcher (Optional 5th)",
+    "where": "after-heading"
+   },
+   "replaces": "images/old/TessRook.png",
+   "alt": "Tess Rook pregen portrait"
+  },
+  {
+   "id": "ch09_finale_lane_01",
+   "file": "art/diagrams/ch09_finale_lane_01.png",
+   "class": "diagram",
+   "status": "new",
+   "priority": "P1",
+   "md": "art_prompts/IMAGE_WISHLIST.md",
+   "title": "Night finale lane",
+   "method": "svg",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_09_quickstart.md",
+    "heading": "The Night Threat (Finale)",
+    "where": "before-line",
+    "anchor": "### Option 1 - Manhunter Pack"
+   },
+   "alt": "Night finale lane",
+   "verify": [
+    {
+     "chapter": "chapter_09_quickstart.md",
+     "text": "State a safe exit one band away"
+    },
+    {
+     "chapter": "chapter_09_quickstart.md",
+     "text": "Start the first pair at Close"
+    },
+    {
+     "chapter": "chapter_09_quickstart.md",
+     "text": "The rest mill at the pen"
+    },
+    {
+     "chapter": "chapter_09_quickstart.md",
+     "text": "opening the stock gate and ringing the far bell"
+    }
+   ],
+   "labels": [
+    "Camp · bedrolls and fire",
+    "Stock pen and gate",
+    "Far bell",
+    "Safe exit one band away",
+    "First pair of dogs at Close",
+    "The rest mill at the pen"
+   ]
+  },
+  {
+   "id": "ch09_pregen_cards_01",
+   "file": "art/diagrams/ch09_pregen_cards_01.png",
+   "class": "diagram",
+   "status": "new",
+   "priority": "P2",
+   "md": "art_prompts/IMAGE_WISHLIST.md",
+   "title": "Pregen cards (blank frames)",
+   "method": "svg",
+   "refs": [],
+   "wire": {
+    "chapter": "chapter_09_quickstart.md",
+    "heading": "Pregenerated Colonists (3–5)",
+    "where": "section-end"
+   },
+   "alt": "Pregen cards (blank frames)",
+   "verify": [
+    {
+     "chapter": "chapter_09_quickstart.md",
+     "text": "Passions:"
+    },
+    {
+     "chapter": "chapter_09_quickstart.md",
+     "text": "Incapable:"
+    },
+    {
+     "chapter": "chapter_09_quickstart.md",
+     "text": "Gear:"
+    },
+    {
+     "chapter": "chapter_09_quickstart.md",
+     "text": "Skills:"
+    },
+    {
+     "chapter": "chapter_09_quickstart.md",
+     "text": "Attributes:"
+    }
+   ],
+   "labels": [
+    "Vigor",
+    "Dexterity",
+    "Mind",
+    "Spirit",
+    "Skills",
+    "Passions",
+    "Incapable",
+    "Gear",
+    "HP",
+    "Mood",
+    "Stress"
+   ]
+  },
+  {
+   "id": "ch09_cheat_sheet_01",
+   "file": "art/flavour/ch09_cheat_sheet_01.png",
+   "class": "flavour",
+   "status": "new",
+   "priority": "P3",
+   "md": "art_prompts/IMAGE_WISHLIST.md",
+   "title": "Cheat sheet header strip",
+   "method": "raster",
+   "refs": [
+    "jax"
+   ],
+   "wire": {
+    "chapter": "chapter_09_quickstart.md",
+    "heading": "Storyteller Cheat Sheet",
+    "where": "after-heading"
+   },
+   "alt": "Cheat sheet header strip"
+  },
+  {
+   "id": "ch09_bell_gate_01",
+   "file": "art/spot/ch09_bell_gate_01.png",
+   "class": "spot",
+   "status": "new",
+   "priority": "P3",
+   "md": "art_prompts/IMAGE_WISHLIST.md",
+   "title": "The bell and the gate",
+   "method": "raster",
+   "refs": [
+    "sana"
+   ],
+   "wire": {
+    "chapter": "chapter_09_quickstart.md",
+    "heading": "Option 1 - Manhunter Pack",
+    "where": "after-heading"
+   },
+   "alt": "The bell and the gate",
+   "verify": [
+    {
+     "chapter": "chapter_09_quickstart.md",
+     "text": "opening the stock gate and ringing the far bell"
+    }
+   ]
+  },
+  {
+   "id": "glossary_reference_01",
+   "file": "art/spot/glossary_reference_01.png",
+   "class": "spot",
+   "status": "new",
+   "priority": "P3",
+   "md": "art_prompts/glossary_prompts.md",
+   "title": "Quick reference props",
+   "method": "raster",
+   "refs": [],
+   "alt": "Quick reference props"
+  },
+  {
+   "id": "glossary_skill_check_formula_01",
+   "file": "art/diagrams/glossary_skill_check_formula_01.png",
+   "class": "diagram",
+   "status": "new",
+   "priority": "P3",
+   "md": "art_prompts/glossary_prompts.md",
+   "title": "Skill Check formula strip",
+   "method": "svg",
+   "refs": [],
+   "alt": "Skill Check formula strip",
+   "verify": [
+    {
+     "chapter": "ZZ_Glossary.md",
+     "text": "Base Die + Story Die + Attribute + Skill Modifier."
+    }
+   ],
+   "labels": [
+    "Skill Check",
+    "Base Die",
+    "Story Die",
+    "Attribute",
+    "Skill Modifier"
+   ]
+  },
+  {
+   "id": "status_downed_01",
+   "file": "art/icons/status_downed_01.png",
+   "class": "icon",
+   "status": "new",
+   "priority": "P2",
+   "md": "art_prompts/IMAGE_WISHLIST.md",
+   "title": "Downed status icon",
+   "method": "raster",
+   "refs": [],
+   "alt": "Downed status icon"
+  },
+  {
+   "id": "status_captive_01",
+   "file": "art/icons/status_captive_01.png",
+   "class": "icon",
+   "status": "new",
+   "priority": "P2",
+   "md": "art_prompts/IMAGE_WISHLIST.md",
+   "title": "Captive status icon",
+   "method": "raster",
+   "refs": [],
+   "alt": "Captive status icon"
+  },
+  {
+   "id": "status_bleeding_01",
+   "file": "art/icons/status_bleeding_01.png",
+   "class": "icon",
+   "status": "new",
+   "priority": "P2",
+   "md": "art_prompts/IMAGE_WISHLIST.md",
+   "title": "Bleeding status icon",
+   "method": "raster",
+   "refs": [],
+   "alt": "Bleeding status icon"
+  },
+  {
+   "id": "status_burning_01",
+   "file": "art/icons/status_burning_01.png",
+   "class": "icon",
+   "status": "new",
+   "priority": "P2",
+   "md": "art_prompts/IMAGE_WISHLIST.md",
+   "title": "Burning status icon",
+   "method": "raster",
+   "refs": [],
+   "alt": "Burning status icon"
+  },
+  {
+   "id": "status_mental_break_01",
+   "file": "art/icons/status_mental_break_01.png",
+   "class": "icon",
+   "status": "new",
+   "priority": "P2",
+   "md": "art_prompts/IMAGE_WISHLIST.md",
+   "title": "Mental break status icon",
+   "method": "raster",
+   "refs": [],
+   "alt": "Mental break status icon"
+  },
+  {
+   "id": "status_stunned_01",
+   "file": "art/icons/status_stunned_01.png",
+   "class": "icon",
+   "status": "new",
+   "priority": "P2",
+   "md": "art_prompts/IMAGE_WISHLIST.md",
+   "title": "Stunned status icon",
+   "method": "raster",
+   "refs": [],
+   "alt": "Stunned status icon"
+  },
+  {
+   "id": "back_cover",
+   "file": "images/_RimWorld TTRPG Back Cover.png",
+   "class": "cover",
+   "status": "new",
+   "priority": "P3",
+   "md": "art_prompts/IMAGE_WISHLIST.md",
+   "title": "Back cover",
+   "method": "raster",
+   "refs": [],
+   "alt": "Back cover"
+  },
+  {
+   "id": "front_contents_01",
+   "file": "art/flavour/front_contents_01.png",
+   "class": "flavour",
+   "status": "new",
+   "priority": "P3",
+   "md": "art_prompts/IMAGE_WISHLIST.md",
+   "title": "Contents page vignette",
+   "method": "raster",
+   "refs": [],
+   "alt": "Contents page vignette"
+  }
+ ]
+}

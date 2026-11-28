@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  RimWorldRPG diagram template. Copy to art_prompts/diagrams_src/<id>.svg, replace every LABEL and keep the rest.
+  Canvas 2816 x 1536 px (11:6). The print column is only ~88 mm wide, so 1 px = 0.031 mm:
+    body text >= 80 px (7 pt), headings 100-130 px, nothing smaller. Prefer 3-6 big boxes over many small ones.
+  Fonts (bundled, SIL OFL): "Barlow Condensed" 700 for headings, "Barlow" 400/600 for text. Do not use other fonts.
+  Palette (RimWorldRPG): paper #f5f0e6, card #fbf8f2, ink #2a2622, muted #6d655b, rule #cfc5b4, panel #2f3236,
+  orange #c26a2e, orange soft #e9c9a8, blue #4f6f8f, blue soft #dbe4ec, sage #6f8462, sage soft #e1e8d8.
+  Optional text-free raster plate: <image href="../plates/<id>_plate.png" .../> placed before the labels.
+  Render with: npm run art:render -- <id>
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="2816" height="1536" viewBox="0 0 2816 1536">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#2a2622"/>
+    </marker>
+  </defs>
+  <style>
+    .title { font: 700 130px "Barlow Condensed"; fill: #2f3236; text-transform: uppercase; letter-spacing: 3px; }
+    .head  { font: 700 100px "Barlow Condensed"; fill: #2a2622; text-transform: uppercase; letter-spacing: 2px; }
+    .text  { font: 600 84px "Barlow"; fill: #2a2622; }
+    .note  { font: 400 80px "Barlow"; fill: #6d655b; }
+    .big   { font: 700 150px "Barlow Condensed"; fill: #c26a2e; }
+    .box   { fill: #fbf8f2; stroke: #cfc5b4; stroke-width: 6; }
+    .hot   { fill: #e9c9a8; stroke: #c26a2e; stroke-width: 6; }
+    .cool  { fill: #dbe4ec; stroke: #4f6f8f; stroke-width: 6; }
+    .calm  { fill: #e1e8d8; stroke: #6f8462; stroke-width: 6; }
+    .line  { stroke: #2a2622; stroke-width: 8; fill: none; marker-end: url(#arrow); }
+  </style>
+  <!-- Background card (opaque so the diagram is readable on any page tint) -->
+  <rect x="0" y="0" width="2816" height="1536" fill="#f5f0e6"/>
+  <rect x="40" y="40" width="2736" height="1456" rx="40" class="box"/>
+  <!-- Title -->
+  <text x="120" y="210" class="title">TITLE LABEL</text>
+  <!-- Three example boxes joined by arrows -->
+  <rect x="120" y="420" width="700" height="520" rx="30" class="cool"/>
+  <text x="470" y="640" text-anchor="middle" class="head">LABEL ONE</text>
+  <text x="470" y="760" text-anchor="middle" class="text">detail one</text>
+  <path d="M840 680 H1000" class="line"/>
+  <rect x="1020" y="420" width="700" height="520" rx="30" class="box"/>
+  <text x="1370" y="640" text-anchor="middle" class="head">LABEL TWO</text>
+  <text x="1370" y="760" text-anchor="middle" class="text">detail two</text>
+  <path d="M1740 680 H1900" class="line"/>
+  <rect x="1920" y="420" width="776" height="520" rx="30" class="hot"/>
+  <text x="2308" y="640" text-anchor="middle" class="head">LABEL THREE</text>
+  <text x="2308" y="760" text-anchor="middle" class="text">detail three</text>
+  <!-- Footnote -->
+  <text x="120" y="1360" class="note">Footnote label</text>
+</svg>

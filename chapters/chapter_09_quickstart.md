@@ -50,7 +50,7 @@ A colonist with **Vigor +1** has **17 HP**.
 Use short stat blocks to keep play fast.
 
 ### Marla Kade - Tough Builder
-![Marla Kade](../images/old/MarlaKade.png)
+![Marla Kade pregen portrait](../art/portraits/marla_kade.png)
 **Attributes**: Vigor +2, Mind +1, Dexterity 0, Spirit -1
 **HP**: 19
 **Skills**: Construction 30 (+3), Shooting 20 (+2), Medical 10 (+1)
@@ -60,7 +60,7 @@ Use short stat blocks to keep play fast.
 **Gear**: Knife, simple toolkit, 1 medkit
 
 ### Ivo Thorne - Calm Medic
-![Ivo Thorne](../images/old/IvoThorne.png)
+![Ivo Thorne pregen portrait](../art/portraits/ivo_thorne.png)
 **Attributes**: Mind +2, Spirit +1, Vigor 0, Dexterity -1
 **HP**: 15
 **Skills**: Medical 30 (+3), Cooking 20 (+2), Social 10 (+1)
@@ -70,7 +70,7 @@ Use short stat blocks to keep play fast.
 **Gear**: 2 medkits, personal share of the common Meals
 
 ### Sana Voss - Bloodlust Hunter
-![Sana Voss](../images/old/SanaVoss.png)
+![Sana Voss pregen portrait](../art/portraits/sana_voss.png)
 **Attributes**: Dexterity +2, Vigor +1, Mind 0, Spirit -1
 **HP**: 17
 **Skills**: Shooting 30 (+3), Animals 20 (+2), Melee 10 (+1)
@@ -80,7 +80,7 @@ Use short stat blocks to keep play fast.
 **Gear**: Bolt-action rifle, 10 ammo, hunting knife
 
 ### Oren Pell - Smooth Talker (Optional 4th)
-![Oren Pell](../images/old/OrenPell.png)
+![Oren Pell pregen portrait](../art/portraits/oren_pell.png)
 **Attributes**: Spirit +2, Mind +1, Dexterity 0, Vigor -1
 **HP**: 13
 **Skills**: Social 30 (+3), Crafting 20 (+2), Cooking 10 (+1)
@@ -90,7 +90,7 @@ Use short stat blocks to keep play fast.
 **Gear**: Trade goods worth 20 Silver, knife
 
 ### Tess Rook - Scrappy Researcher (Optional 5th)
-![Tess Rook](../images/old/TessRook.png)
+![Tess Rook pregen portrait](../art/portraits/tess_rook.png)
 **Attributes**: Mind +2, Dexterity +1, Spirit 0, Vigor -1
 **HP**: 13
 **Skills**: Intellectual 30 (+3), Crafting 20 (+2), Shooting 10 (+1)
@@ -115,6 +115,8 @@ When using pregen skill totals.
 
 **Example: Quick Skill Rule**
 Sana has **Shooting 30**, so she adds **+3** to Shooting rolls.
+
+![Pregen cards (blank frames)](../art/diagrams/ch09_pregen_cards_01.png)
 
 ---
 
@@ -145,9 +147,6 @@ Each in-game day.
 **Example: Day Loop**
 In the morning, all three choose a site. In the afternoon Marla prepares the frame, Sana hunts, and Ivo treats wounds. At Night, everyone sleeps.
 
-[Art: diagrams/ch09_first_choice_flow_01.png
-Purpose: Decision flow for Repair the Ruin vs Build a Lean-To]
-
 ---
 
 ### Needs, Mood and Stress
@@ -169,6 +168,8 @@ Purpose: Mini terrain cue for the crash site features]
 
 ### Starting Supplies
 
+![Packaged Meal icon](../art/icons/ch05_packaged_meal_01.png)
+
 Record **two Packaged Meals and one bedroll per PC**. A Packaged Meal is Simple quality: one Meal, 0 Mood. Also record 30 Silver, one unit of scrap and the gear already on the pregen cards. Start at Mood 0, Stress 0 and full listed HP. Keep the scrap at the ruin or spend it on the lean-to frame. Mark any later use in trade or a barricade. With five PCs add four Meals and two bedrolls over the core three, Oren's 20 Silver of trade goods and Tess's datapad. Sana still carries the only starting gun. One fresh barricade supplies 1 DP to lower one enemy attack by a tier, then is spent.
 
 ### The First Choice (Morning)
@@ -181,6 +182,9 @@ Tell the players both site effects. Choose one capable lead for Construction, Pl
 | --- | --- | --- |
 | Repair the ruin | Intact roof protects everyone from the Weather Knife even on a Struggle. | Blind approach: opposition opens. Keep the scrap; spend it at evening for one barricade or bargain with it. |
 | Build the lean-to | Spend the scrap on the frame. Weak shelter needs one extra repair assignment before the storm. | The lookout sees the arrival early. Take one preparation action (4 AP) before initiative, even if the group later retreats. |
+
+[Art: diagrams/ch09_first_choice_flow_01.png
+Purpose: Decision flow for Repair the Ruin vs Build a Lean-To]
 
 ## Scripted Events (Use 2 of 3)
 
@@ -202,7 +206,11 @@ Announce a storm before the next job. In weak unheated open shelter everyone mar
 
 At night pay two Meals per PC, assign one bedroll each, and run one finale. State a safe exit one band away before rolling. A character can carry a casualty through it with the Chapter 4 action. End when the opposition's demand is met, it withdraws or the last survivor leaves. A nonviolent PC can treat, carry, negotiate, open the pen or spend the barricade.
 
+![Night finale lane](../art/diagrams/ch09_finale_lane_01.png)
+
 ### Option 1 - Manhunter Pack
+
+![The bell and the gate](../art/spot/ch09_bell_gate_01.png)
 
 **Set the lane.** Six feral dogs appear with three PCs, ten with five (two per PC). Only **one pair** reaches the camp at a time. Each dog has 17 HP, Armor 1, Vigor +1, Atk +2, attack 3 / Melee / 2 AP. Start the first pair at Close. The rest mill at the pen rather than gaining combat turns. The pair pursues the nearest wounded quarry.
 
@@ -237,6 +245,8 @@ Award normal session XP to survivors on every ending. On a win, earmark **50 RP*
 | Scripted weather, visitors and finale | Resume the chosen persona’s calendar next day. |
 
 ## Storyteller Cheat Sheet
+
+![Cheat sheet header strip](../art/flavour/ch09_cheat_sheet_01.png)
 
 **Pacing Outline**
 1. Morning: crash, shelter decision

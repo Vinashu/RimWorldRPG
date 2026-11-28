@@ -1,0 +1,300 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2816" height="1536" viewBox="0 0 2816 1536" role="img">
+<title>Pregen cards (blank frames)</title>
+<defs></defs>
+<rect x="0" y="0" width="2816" height="1536" rx="0" fill="#f5f0e6" stroke="none" stroke-width="0"/>
+<rect x="54" y="52" width="536" height="1430" rx="25" fill="#fbf8f2" stroke="#6d655b" stroke-width="4"/>
+<rect x="68" y="69" width="508" height="221" rx="17" fill="#dbe4ec" stroke="none" stroke-width="0"/>
+<circle cx="322" cy="175" r="82" fill="#fbf8f2" stroke="#6d655b" stroke-width="5"/>
+<rect x="80" y="313" width="484" height="78" rx="8" fill="#fbf8f2" stroke="#6d655b" stroke-width="4"/>
+<text aria-label="Vigor" x="77" y="479" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="300">
+<tspan x="77" dy="0">Vigor</tspan>
+</text>
+<rect x="401" y="421" width="158" height="65" rx="9" fill="none" stroke="#cfc5b4" stroke-width="4"/>
+<text aria-label="Dexterity" x="77" y="560" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="300">
+<tspan x="77" dy="0">Dexterity</tspan>
+</text>
+<rect x="401" y="502" width="158" height="65" rx="9" fill="none" stroke="#cfc5b4" stroke-width="4"/>
+<text aria-label="Mind" x="77" y="641" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="300">
+<tspan x="77" dy="0">Mind</tspan>
+</text>
+<rect x="401" y="583" width="158" height="65" rx="9" fill="none" stroke="#cfc5b4" stroke-width="4"/>
+<text aria-label="Spirit" x="77" y="722" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="300">
+<tspan x="77" dy="0">Spirit</tspan>
+</text>
+<rect x="401" y="664" width="158" height="65" rx="9" fill="none" stroke="#cfc5b4" stroke-width="4"/>
+<path d="M77 758 L568 758" fill="none" stroke="#cfc5b4" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+<text aria-label="Skills" x="77" y="833" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="410">
+<tspan x="77" dy="0">Skills</tspan>
+</text>
+<path d="M77 882 L565 882" fill="none" stroke="#cfc5b4" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<text aria-label="Passions" x="77" y="968" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="324">
+<tspan x="77" dy="0">Passions</tspan>
+</text>
+<path d="M399 961q-20 -21 -8 -43q2 12 10 14q13 -18 12 -38q28 29 25 50q-3 22 -23 23Z" fill="none" stroke="#c26a2e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M479 961q-20 -21 -8 -43q2 12 10 14q13 -18 12 -38q28 29 25 50q-3 22 -23 23Z" fill="none" stroke="#c26a2e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+<text aria-label="Incapable" x="77" y="1057" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="414">
+<tspan x="77" dy="0">Incapable</tspan>
+</text>
+<rect x="373" y="998" width="192" height="68" rx="8" fill="none" stroke="#cfc5b4" stroke-width="4"/>
+<text aria-label="Gear" x="77" y="1148" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="228">
+<tspan x="77" dy="0">Gear</tspan>
+</text>
+<path d="M234 1150 L561 1150" fill="none" stroke="#cfc5b4" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<text aria-label="HP" x="77" y="1238" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="244">
+<tspan x="77" dy="0">HP</tspan>
+</text>
+<rect x="318" y="1189" width="49" height="48" rx="7" fill="none" stroke="#6d655b" stroke-width="4"/>
+<rect x="381" y="1189" width="49" height="48" rx="7" fill="none" stroke="#6d655b" stroke-width="4"/>
+<rect x="444" y="1189" width="49" height="48" rx="7" fill="none" stroke="#6d655b" stroke-width="4"/>
+<rect x="507" y="1189" width="49" height="48" rx="7" fill="none" stroke="#6d655b" stroke-width="4"/>
+<text aria-label="Mood" x="77" y="1330" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="244">
+<tspan x="77" dy="0">Mood</tspan>
+</text>
+<rect x="318" y="1281" width="49" height="48" rx="7" fill="none" stroke="#6d655b" stroke-width="4"/>
+<rect x="381" y="1281" width="49" height="48" rx="7" fill="none" stroke="#6d655b" stroke-width="4"/>
+<rect x="444" y="1281" width="49" height="48" rx="7" fill="none" stroke="#6d655b" stroke-width="4"/>
+<rect x="507" y="1281" width="49" height="48" rx="7" fill="none" stroke="#6d655b" stroke-width="4"/>
+<text aria-label="Stress" x="77" y="1422" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="244">
+<tspan x="77" dy="0">Stress</tspan>
+</text>
+<rect x="318" y="1373" width="49" height="48" rx="7" fill="none" stroke="#6d655b" stroke-width="4"/>
+<rect x="381" y="1373" width="49" height="48" rx="7" fill="none" stroke="#6d655b" stroke-width="4"/>
+<rect x="444" y="1373" width="49" height="48" rx="7" fill="none" stroke="#6d655b" stroke-width="4"/>
+<rect x="507" y="1373" width="49" height="48" rx="7" fill="none" stroke="#6d655b" stroke-width="4"/>
+<rect x="596" y="52" width="536" height="1430" rx="25" fill="#fbf8f2" stroke="#6d655b" stroke-width="4"/>
+<rect x="610" y="69" width="508" height="221" rx="17" fill="#e1e8d8" stroke="none" stroke-width="0"/>
+<circle cx="864" cy="175" r="82" fill="#fbf8f2" stroke="#6d655b" stroke-width="5"/>
+<rect x="622" y="313" width="484" height="78" rx="8" fill="#fbf8f2" stroke="#6d655b" stroke-width="4"/>
+<text aria-label="Vigor" x="619" y="479" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="300">
+<tspan x="619" dy="0">Vigor</tspan>
+</text>
+<rect x="943" y="421" width="158" height="65" rx="9" fill="none" stroke="#cfc5b4" stroke-width="4"/>
+<text aria-label="Dexterity" x="619" y="560" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="300">
+<tspan x="619" dy="0">Dexterity</tspan>
+</text>
+<rect x="943" y="502" width="158" height="65" rx="9" fill="none" stroke="#cfc5b4" stroke-width="4"/>
+<text aria-label="Mind" x="619" y="641" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="300">
+<tspan x="619" dy="0">Mind</tspan>
+</text>
+<rect x="943" y="583" width="158" height="65" rx="9" fill="none" stroke="#cfc5b4" stroke-width="4"/>
+<text aria-label="Spirit" x="619" y="722" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="300">
+<tspan x="619" dy="0">Spirit</tspan>
+</text>
+<rect x="943" y="664" width="158" height="65" rx="9" fill="none" stroke="#cfc5b4" stroke-width="4"/>
+<path d="M619 758 L1110 758" fill="none" stroke="#cfc5b4" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+<text aria-label="Skills" x="619" y="833" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="410">
+<tspan x="619" dy="0">Skills</tspan>
+</text>
+<path d="M619 882 L1107 882" fill="none" stroke="#cfc5b4" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<text aria-label="Passions" x="619" y="968" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="324">
+<tspan x="619" dy="0">Passions</tspan>
+</text>
+<path d="M941 961q-20 -21 -8 -43q2 12 10 14q13 -18 12 -38q28 29 25 50q-3 22 -23 23Z" fill="none" stroke="#c26a2e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M1021 961q-20 -21 -8 -43q2 12 10 14q13 -18 12 -38q28 29 25 50q-3 22 -23 23Z" fill="none" stroke="#c26a2e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+<text aria-label="Incapable" x="619" y="1057" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="414">
+<tspan x="619" dy="0">Incapable</tspan>
+</text>
+<rect x="915" y="998" width="192" height="68" rx="8" fill="none" stroke="#cfc5b4" stroke-width="4"/>
+<text aria-label="Gear" x="619" y="1148" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="228">
+<tspan x="619" dy="0">Gear</tspan>
+</text>
+<path d="M776 1150 L1103 1150" fill="none" stroke="#cfc5b4" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<text aria-label="HP" x="619" y="1238" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="244">
+<tspan x="619" dy="0">HP</tspan>
+</text>
+<rect x="860" y="1189" width="49" height="48" rx="7" fill="none" stroke="#6d655b" stroke-width="4"/>
+<rect x="923" y="1189" width="49" height="48" rx="7" fill="none" stroke="#6d655b" stroke-width="4"/>
+<rect x="986" y="1189" width="49" height="48" rx="7" fill="none" stroke="#6d655b" stroke-width="4"/>
+<rect x="1049" y="1189" width="49" height="48" rx="7" fill="none" stroke="#6d655b" stroke-width="4"/>
+<text aria-label="Mood" x="619" y="1330" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="244">
+<tspan x="619" dy="0">Mood</tspan>
+</text>
+<rect x="860" y="1281" width="49" height="48" rx="7" fill="none" stroke="#6d655b" stroke-width="4"/>
+<rect x="923" y="1281" width="49" height="48" rx="7" fill="none" stroke="#6d655b" stroke-width="4"/>
+<rect x="986" y="1281" width="49" height="48" rx="7" fill="none" stroke="#6d655b" stroke-width="4"/>
+<rect x="1049" y="1281" width="49" height="48" rx="7" fill="none" stroke="#6d655b" stroke-width="4"/>
+<text aria-label="Stress" x="619" y="1422" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="244">
+<tspan x="619" dy="0">Stress</tspan>
+</text>
+<rect x="860" y="1373" width="49" height="48" rx="7" fill="none" stroke="#6d655b" stroke-width="4"/>
+<rect x="923" y="1373" width="49" height="48" rx="7" fill="none" stroke="#6d655b" stroke-width="4"/>
+<rect x="986" y="1373" width="49" height="48" rx="7" fill="none" stroke="#6d655b" stroke-width="4"/>
+<rect x="1049" y="1373" width="49" height="48" rx="7" fill="none" stroke="#6d655b" stroke-width="4"/>
+<rect x="1138" y="52" width="536" height="1430" rx="25" fill="#fbf8f2" stroke="#6d655b" stroke-width="4"/>
+<rect x="1152" y="69" width="508" height="221" rx="17" fill="#e9c9a8" stroke="none" stroke-width="0"/>
+<circle cx="1406" cy="175" r="82" fill="#fbf8f2" stroke="#6d655b" stroke-width="5"/>
+<rect x="1164" y="313" width="484" height="78" rx="8" fill="#fbf8f2" stroke="#6d655b" stroke-width="4"/>
+<text aria-label="Vigor" x="1161" y="479" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="300">
+<tspan x="1161" dy="0">Vigor</tspan>
+</text>
+<rect x="1485" y="421" width="158" height="65" rx="9" fill="none" stroke="#cfc5b4" stroke-width="4"/>
+<text aria-label="Dexterity" x="1161" y="560" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="300">
+<tspan x="1161" dy="0">Dexterity</tspan>
+</text>
+<rect x="1485" y="502" width="158" height="65" rx="9" fill="none" stroke="#cfc5b4" stroke-width="4"/>
+<text aria-label="Mind" x="1161" y="641" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="300">
+<tspan x="1161" dy="0">Mind</tspan>
+</text>
+<rect x="1485" y="583" width="158" height="65" rx="9" fill="none" stroke="#cfc5b4" stroke-width="4"/>
+<text aria-label="Spirit" x="1161" y="722" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="300">
+<tspan x="1161" dy="0">Spirit</tspan>
+</text>
+<rect x="1485" y="664" width="158" height="65" rx="9" fill="none" stroke="#cfc5b4" stroke-width="4"/>
+<path d="M1161 758 L1652 758" fill="none" stroke="#cfc5b4" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+<text aria-label="Skills" x="1161" y="833" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="410">
+<tspan x="1161" dy="0">Skills</tspan>
+</text>
+<path d="M1161 882 L1649 882" fill="none" stroke="#cfc5b4" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<text aria-label="Passions" x="1161" y="968" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="324">
+<tspan x="1161" dy="0">Passions</tspan>
+</text>
+<path d="M1483 961q-20 -21 -8 -43q2 12 10 14q13 -18 12 -38q28 29 25 50q-3 22 -23 23Z" fill="none" stroke="#c26a2e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M1563 961q-20 -21 -8 -43q2 12 10 14q13 -18 12 -38q28 29 25 50q-3 22 -23 23Z" fill="none" stroke="#c26a2e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+<text aria-label="Incapable" x="1161" y="1057" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="414">
+<tspan x="1161" dy="0">Incapable</tspan>
+</text>
+<rect x="1457" y="998" width="192" height="68" rx="8" fill="none" stroke="#cfc5b4" stroke-width="4"/>
+<text aria-label="Gear" x="1161" y="1148" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="228">
+<tspan x="1161" dy="0">Gear</tspan>
+</text>
+<path d="M1318 1150 L1645 1150" fill="none" stroke="#cfc5b4" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<text aria-label="HP" x="1161" y="1238" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="244">
+<tspan x="1161" dy="0">HP</tspan>
+</text>
+<rect x="1402" y="1189" width="49" height="48" rx="7" fill="none" stroke="#6d655b" stroke-width="4"/>
+<rect x="1465" y="1189" width="49" height="48" rx="7" fill="none" stroke="#6d655b" stroke-width="4"/>
+<rect x="1528" y="1189" width="49" height="48" rx="7" fill="none" stroke="#6d655b" stroke-width="4"/>
+<rect x="1591" y="1189" width="49" height="48" rx="7" fill="none" stroke="#6d655b" stroke-width="4"/>
+<text aria-label="Mood" x="1161" y="1330" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="244">
+<tspan x="1161" dy="0">Mood</tspan>
+</text>
+<rect x="1402" y="1281" width="49" height="48" rx="7" fill="none" stroke="#6d655b" stroke-width="4"/>
+<rect x="1465" y="1281" width="49" height="48" rx="7" fill="none" stroke="#6d655b" stroke-width="4"/>
+<rect x="1528" y="1281" width="49" height="48" rx="7" fill="none" stroke="#6d655b" stroke-width="4"/>
+<rect x="1591" y="1281" width="49" height="48" rx="7" fill="none" stroke="#6d655b" stroke-width="4"/>
+<text aria-label="Stress" x="1161" y="1422" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="244">
+<tspan x="1161" dy="0">Stress</tspan>
+</text>
+<rect x="1402" y="1373" width="49" height="48" rx="7" fill="none" stroke="#6d655b" stroke-width="4"/>
+<rect x="1465" y="1373" width="49" height="48" rx="7" fill="none" stroke="#6d655b" stroke-width="4"/>
+<rect x="1528" y="1373" width="49" height="48" rx="7" fill="none" stroke="#6d655b" stroke-width="4"/>
+<rect x="1591" y="1373" width="49" height="48" rx="7" fill="none" stroke="#6d655b" stroke-width="4"/>
+<rect x="1680" y="52" width="536" height="1430" rx="25" fill="#fbf8f2" stroke="#6d655b" stroke-width="4"/>
+<rect x="1694" y="69" width="508" height="221" rx="17" fill="#e1e8d8" stroke="none" stroke-width="0"/>
+<circle cx="1948" cy="175" r="82" fill="#fbf8f2" stroke="#6d655b" stroke-width="5"/>
+<rect x="1706" y="313" width="484" height="78" rx="8" fill="#fbf8f2" stroke="#6d655b" stroke-width="4"/>
+<text aria-label="Vigor" x="1703" y="479" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="300">
+<tspan x="1703" dy="0">Vigor</tspan>
+</text>
+<rect x="2027" y="421" width="158" height="65" rx="9" fill="none" stroke="#cfc5b4" stroke-width="4"/>
+<text aria-label="Dexterity" x="1703" y="560" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="300">
+<tspan x="1703" dy="0">Dexterity</tspan>
+</text>
+<rect x="2027" y="502" width="158" height="65" rx="9" fill="none" stroke="#cfc5b4" stroke-width="4"/>
+<text aria-label="Mind" x="1703" y="641" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="300">
+<tspan x="1703" dy="0">Mind</tspan>
+</text>
+<rect x="2027" y="583" width="158" height="65" rx="9" fill="none" stroke="#cfc5b4" stroke-width="4"/>
+<text aria-label="Spirit" x="1703" y="722" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="300">
+<tspan x="1703" dy="0">Spirit</tspan>
+</text>
+<rect x="2027" y="664" width="158" height="65" rx="9" fill="none" stroke="#cfc5b4" stroke-width="4"/>
+<path d="M1703 758 L2194 758" fill="none" stroke="#cfc5b4" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+<text aria-label="Skills" x="1703" y="833" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="410">
+<tspan x="1703" dy="0">Skills</tspan>
+</text>
+<path d="M1703 882 L2191 882" fill="none" stroke="#cfc5b4" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<text aria-label="Passions" x="1703" y="968" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="324">
+<tspan x="1703" dy="0">Passions</tspan>
+</text>
+<path d="M2025 961q-20 -21 -8 -43q2 12 10 14q13 -18 12 -38q28 29 25 50q-3 22 -23 23Z" fill="none" stroke="#c26a2e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M2105 961q-20 -21 -8 -43q2 12 10 14q13 -18 12 -38q28 29 25 50q-3 22 -23 23Z" fill="none" stroke="#c26a2e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+<text aria-label="Incapable" x="1703" y="1057" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="414">
+<tspan x="1703" dy="0">Incapable</tspan>
+</text>
+<rect x="1999" y="998" width="192" height="68" rx="8" fill="none" stroke="#cfc5b4" stroke-width="4"/>
+<text aria-label="Gear" x="1703" y="1148" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="228">
+<tspan x="1703" dy="0">Gear</tspan>
+</text>
+<path d="M1860 1150 L2187 1150" fill="none" stroke="#cfc5b4" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<text aria-label="HP" x="1703" y="1238" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="244">
+<tspan x="1703" dy="0">HP</tspan>
+</text>
+<rect x="1944" y="1189" width="49" height="48" rx="7" fill="none" stroke="#6d655b" stroke-width="4"/>
+<rect x="2007" y="1189" width="49" height="48" rx="7" fill="none" stroke="#6d655b" stroke-width="4"/>
+<rect x="2070" y="1189" width="49" height="48" rx="7" fill="none" stroke="#6d655b" stroke-width="4"/>
+<rect x="2133" y="1189" width="49" height="48" rx="7" fill="none" stroke="#6d655b" stroke-width="4"/>
+<text aria-label="Mood" x="1703" y="1330" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="244">
+<tspan x="1703" dy="0">Mood</tspan>
+</text>
+<rect x="1944" y="1281" width="49" height="48" rx="7" fill="none" stroke="#6d655b" stroke-width="4"/>
+<rect x="2007" y="1281" width="49" height="48" rx="7" fill="none" stroke="#6d655b" stroke-width="4"/>
+<rect x="2070" y="1281" width="49" height="48" rx="7" fill="none" stroke="#6d655b" stroke-width="4"/>
+<rect x="2133" y="1281" width="49" height="48" rx="7" fill="none" stroke="#6d655b" stroke-width="4"/>
+<text aria-label="Stress" x="1703" y="1422" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="244">
+<tspan x="1703" dy="0">Stress</tspan>
+</text>
+<rect x="1944" y="1373" width="49" height="48" rx="7" fill="none" stroke="#6d655b" stroke-width="4"/>
+<rect x="2007" y="1373" width="49" height="48" rx="7" fill="none" stroke="#6d655b" stroke-width="4"/>
+<rect x="2070" y="1373" width="49" height="48" rx="7" fill="none" stroke="#6d655b" stroke-width="4"/>
+<rect x="2133" y="1373" width="49" height="48" rx="7" fill="none" stroke="#6d655b" stroke-width="4"/>
+<rect x="2222" y="52" width="536" height="1430" rx="25" fill="#fbf8f2" stroke="#6d655b" stroke-width="4"/>
+<rect x="2236" y="69" width="508" height="221" rx="17" fill="#dbe4ec" stroke="none" stroke-width="0"/>
+<circle cx="2490" cy="175" r="82" fill="#fbf8f2" stroke="#6d655b" stroke-width="5"/>
+<rect x="2248" y="313" width="484" height="78" rx="8" fill="#fbf8f2" stroke="#6d655b" stroke-width="4"/>
+<text aria-label="Vigor" x="2245" y="479" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="300">
+<tspan x="2245" dy="0">Vigor</tspan>
+</text>
+<rect x="2569" y="421" width="158" height="65" rx="9" fill="none" stroke="#cfc5b4" stroke-width="4"/>
+<text aria-label="Dexterity" x="2245" y="560" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="300">
+<tspan x="2245" dy="0">Dexterity</tspan>
+</text>
+<rect x="2569" y="502" width="158" height="65" rx="9" fill="none" stroke="#cfc5b4" stroke-width="4"/>
+<text aria-label="Mind" x="2245" y="641" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="300">
+<tspan x="2245" dy="0">Mind</tspan>
+</text>
+<rect x="2569" y="583" width="158" height="65" rx="9" fill="none" stroke="#cfc5b4" stroke-width="4"/>
+<text aria-label="Spirit" x="2245" y="722" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="300">
+<tspan x="2245" dy="0">Spirit</tspan>
+</text>
+<rect x="2569" y="664" width="158" height="65" rx="9" fill="none" stroke="#cfc5b4" stroke-width="4"/>
+<path d="M2245 758 L2736 758" fill="none" stroke="#cfc5b4" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+<text aria-label="Skills" x="2245" y="833" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="410">
+<tspan x="2245" dy="0">Skills</tspan>
+</text>
+<path d="M2245 882 L2733 882" fill="none" stroke="#cfc5b4" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<text aria-label="Passions" x="2245" y="968" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="324">
+<tspan x="2245" dy="0">Passions</tspan>
+</text>
+<path d="M2567 961q-20 -21 -8 -43q2 12 10 14q13 -18 12 -38q28 29 25 50q-3 22 -23 23Z" fill="none" stroke="#c26a2e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M2647 961q-20 -21 -8 -43q2 12 10 14q13 -18 12 -38q28 29 25 50q-3 22 -23 23Z" fill="none" stroke="#c26a2e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+<text aria-label="Incapable" x="2245" y="1057" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="414">
+<tspan x="2245" dy="0">Incapable</tspan>
+</text>
+<rect x="2541" y="998" width="192" height="68" rx="8" fill="none" stroke="#cfc5b4" stroke-width="4"/>
+<text aria-label="Gear" x="2245" y="1148" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="228">
+<tspan x="2245" dy="0">Gear</tspan>
+</text>
+<path d="M2402 1150 L2729 1150" fill="none" stroke="#cfc5b4" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<text aria-label="HP" x="2245" y="1238" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="244">
+<tspan x="2245" dy="0">HP</tspan>
+</text>
+<rect x="2486" y="1189" width="49" height="48" rx="7" fill="none" stroke="#6d655b" stroke-width="4"/>
+<rect x="2549" y="1189" width="49" height="48" rx="7" fill="none" stroke="#6d655b" stroke-width="4"/>
+<rect x="2612" y="1189" width="49" height="48" rx="7" fill="none" stroke="#6d655b" stroke-width="4"/>
+<rect x="2675" y="1189" width="49" height="48" rx="7" fill="none" stroke="#6d655b" stroke-width="4"/>
+<text aria-label="Mood" x="2245" y="1330" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="244">
+<tspan x="2245" dy="0">Mood</tspan>
+</text>
+<rect x="2486" y="1281" width="49" height="48" rx="7" fill="none" stroke="#6d655b" stroke-width="4"/>
+<rect x="2549" y="1281" width="49" height="48" rx="7" fill="none" stroke="#6d655b" stroke-width="4"/>
+<rect x="2612" y="1281" width="49" height="48" rx="7" fill="none" stroke="#6d655b" stroke-width="4"/>
+<rect x="2675" y="1281" width="49" height="48" rx="7" fill="none" stroke="#6d655b" stroke-width="4"/>
+<text aria-label="Stress" x="2245" y="1422" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="80" data-available="244">
+<tspan x="2245" dy="0">Stress</tspan>
+</text>
+<rect x="2486" y="1373" width="49" height="48" rx="7" fill="none" stroke="#6d655b" stroke-width="4"/>
+<rect x="2549" y="1373" width="49" height="48" rx="7" fill="none" stroke="#6d655b" stroke-width="4"/>
+<rect x="2612" y="1373" width="49" height="48" rx="7" fill="none" stroke="#6d655b" stroke-width="4"/>
+<rect x="2675" y="1373" width="49" height="48" rx="7" fill="none" stroke="#6d655b" stroke-width="4"/>
+</svg>

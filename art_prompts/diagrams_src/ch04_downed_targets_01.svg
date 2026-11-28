@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2816" height="1536" viewBox="0 0 2816 1536" role="img">
+<title>Who attacks the Downed</title>
+<defs><symbol id="pawn" viewBox="0 0 100 100"><g fill="currentColor"><circle cx="50" cy="24" r="13"/><path d="M32 44Q50 33 68 44L77 76Q80 86 68 87H32Q20 86 23 76Z"/></g></symbol>
+<symbol id="down" viewBox="0 0 100 100"><g fill="currentColor"><circle cx="17" cy="59" r="13"/><path d="M33 49Q43 44 55 51L68 58L82 48L93 58L76 76Q69 79 62 76L47 69L33 69Z"/></g></symbol>
+<symbol id="warg" viewBox="0 0 100 100"><g fill="currentColor"><path d="M10 53L29 47L47 45L60 38L67 21L73 34L84 28L87 43L98 49L88 61L75 62L62 70L58 86H50L49 67L33 68L25 85H17L20 63L8 72L2 68Z"/></g></symbol></defs>
+<rect x="0" y="0" width="2816" height="1536" rx="0" fill="#f5f0e6" stroke="none" stroke-width="0"/>
+<rect x="40" y="40" width="2736" height="1456" rx="40" fill="#fbf8f2" stroke="#cfc5b4" stroke-width="6"/>
+<rect x="115" y="118" width="843" height="792" rx="30" fill="#dbe4ec" stroke="#cfc5b4" stroke-width="6"/>
+<text aria-label="Raiders ignore a Downed colonist" x="157" y="243" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="96" data-available="760">
+<tspan x="157" dy="0">Raiders ignore a</tspan>
+<tspan x="157" dy="99">Downed colonist</tspan>
+</text>
+<path d="M155 520 L918 520" fill="none" stroke="#cfc5b4" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+<use href="#down" x="582" y="637" width="205" height="205" style="color:#6d655b"/>
+<use href="#pawn" x="165" y="559" width="180" height="180" style="color:#4f6f8f"/>
+<use href="#pawn" x="750" y="537" width="135" height="135" style="color:#6f8462"/>
+<path d="M330 617 L713.0221908449679 598.941881821205" fill="none" stroke="#6d655b" stroke-width="14" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M733 598 l-46.033234693207916 -20.855246430575676 l2.1663281887714687 45.948961056573786 Z" fill="#6d655b" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="981" y="118" width="843" height="792" rx="30" fill="#eee0d5" stroke="#cfc5b4" stroke-width="6"/>
+<text aria-label="Predators keep attacking the Downed" x="1023" y="243" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="96" data-available="760">
+<tspan x="1023" dy="0">Predators keep</tspan>
+<tspan x="1023" dy="99">attacking the Downed</tspan>
+</text>
+<path d="M1021 520 L1784 520" fill="none" stroke="#cfc5b4" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+<use href="#down" x="1448" y="637" width="205" height="205" style="color:#6d655b"/>
+<use href="#warg" x="1021" y="560" width="225" height="225" style="color:#2a2622"/>
+<path d="M1251 655 L1427.9312897064995 710.9680610296069" fill="none" stroke="#c26a2e" stroke-width="14" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M1447 717 l-35.967868344424254 -35.500879520909955 l-13.873459631903973 43.85803367505127 Z" fill="#c26a2e" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="1847" y="118" width="843" height="792" rx="30" fill="#e9c9a8" stroke="#cfc5b4" stroke-width="6"/>
+<text aria-label="A colonist in Murderous Rage keeps attacking too" x="1889" y="243" text-anchor="start" fill="#2a2622" font-family="Barlow Condensed" font-weight="700" font-size="96" data-available="760">
+<tspan x="1889" dy="0">A colonist in</tspan>
+<tspan x="1889" dy="99">Murderous Rage</tspan>
+<tspan x="1889" dy="99">keeps attacking too</tspan>
+</text>
+<path d="M1887 520 L2650 520" fill="none" stroke="#cfc5b4" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+<use href="#down" x="2314" y="637" width="205" height="205" style="color:#6d655b"/>
+<use href="#pawn" x="1895" y="566" width="198" height="198" style="color:#2a2622"/>
+<path d="M2111 668 L2292.5690505590246 712.2631018775731" fill="none" stroke="#c26a2e" stroke-width="14" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M2312 717 l-38.27220340140411 -33.00361263258238 l-10.894865681581823 44.691183714243806 Z" fill="#c26a2e" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="115" y="949" width="2575" height="411" rx="30" fill="#2f3236" stroke="none" stroke-width="0"/>
+<use href="#pawn" x="155" y="1049" width="175" height="175" style="color:#e9c9a8"/>
+<use href="#down" x="204" y="1017" width="158" height="158" style="color:#fbf8f2"/>
+<path d="M354 1172 L442 1172" fill="none" stroke="#e9c9a8" stroke-width="14" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M462 1172 l-45 -23 l0 46 Z" fill="#e9c9a8" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" />
+<text aria-label="Human raiders Carry Off when no colonist is standing" x="519" y="1118" text-anchor="start" fill="#fbf8f2" font-family="Barlow Condensed" font-weight="700" font-size="86" data-available="2070">
+<tspan x="519" dy="0">Human raiders Carry Off when no colonist is standing</tspan>
+</text>
+<text aria-label="Carried off: Captive, then a rescue quest" x="519" y="1260" text-anchor="start" fill="#e9c9a8" font-family="Barlow" font-weight="600" font-size="87" data-available="2070">
+<tspan x="519" dy="0">Carried off: Captive, then a rescue quest</tspan>
+</text>
+</svg>

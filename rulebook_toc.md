@@ -13,7 +13,7 @@
 *   **Childhoods**: Adapted from RimWorld Wiki (Urchin, Vatgrown, etc.).
 *   **Adulthood Careers**: Adapted from RimWorld Wiki (Marine, Surgeon, Drifter...).
 *   **Traits**: Adapted from RimWorld Wiki (Cannibal, Pyromaniac, Kind...).
-*   **Start Modes**: Tribal, Crashlanded, Rich Explorer, Naked Brutality.
+*   **Start Modes**: Crashlanded, Rich Explorer, Lost Tribe, Naked Brutality.
 
 ## Chapter 3: Skills & Resolution
 *   **Skill Deep Dive**: Detailed uses for all 12 skills.

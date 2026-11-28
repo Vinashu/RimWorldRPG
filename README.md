@@ -19,7 +19,7 @@
 
 * **Rules:** All nine chapters and the glossary are complete and cross-checked against `data/`. The test suite replays the worked examples it has fixtures for.
 * **Playtest:** The one-shot *Greyhook Ridge* (Chapter 9) is ready to run. **Observed human sessions: 0.** All balance figures in [playtest/BALANCE_RESULTS.md](playtest/BALANCE_RESULTS.md) come from dice enumeration and seeded simulation. Record real sessions in the [field packet](playtest/GREYHOOK_FIELD_PACKET.md).
-* **Art:** Chapters 1–4 are illustrated. Chapters 5–9 still use placeholders, and briefs for them are in [art_prompts/](art_prompts/). New ideas are in the [image wishlist](art_prompts/IMAGE_WISHLIST.md).
+* **Art:** Chapters 1–4 are illustrated. Chapters 5–9 still use placeholders. The complete art plan is ready: read [art_prompts/ART_BRIEF.md](art_prompts/ART_BRIEF.md) first, then the per-chapter prompt files and the [image wishlist](art_prompts/IMAGE_WISHLIST.md). `npm run art:check` verifies the plan, `npm run art:wire` links finished images into the chapters, and five older diagrams are marked for regeneration because they show retired rules.
 
 ## Rules at a glance
 
@@ -79,7 +79,7 @@
 | `scripts/` | Build, export, simulation and test tools (listed below). |
 | `styles/` | `pdf_styles.css`, the print design for `npm run pdf`. |
 | `art/`, `images/` | Illustrations, diagrams, icons, portraits and the logo. |
-| `art_prompts/` | Art briefs per chapter, and the [image wishlist](art_prompts/IMAGE_WISHLIST.md). |
+| `art_prompts/` | Start with [ART_BRIEF.md](art_prompts/ART_BRIEF.md) (workflow, output sizes, naming, text policy, checklist). Then the per-chapter prompt files, the [image wishlist](art_prompts/IMAGE_WISHLIST.md), `art_manifest.json` (machine-readable plan) and `templates/diagram_template.svg`. |
 | `playtest/` | Balance results and the Greyhook field packet. |
 | `prompts/` | Agent system prompt and character reference prompts for art. |
 | `.github/skills/` | The project's specialist agent skills (rules, writing, RimWorld lore). |
@@ -151,6 +151,8 @@ Open the [HTML playtest packet](docs/greyhook.html) (or `docs/greyhook.html` aft
 ## Included tools
 
 <!-- tools:start -->
+- `scripts/art_check.js` — Check the art plan: `art_manifest.json` against the prompt files, chapters (Verify strings, anchors, [Art:] briefs) and any images on disk (size, aspect, alpha).
+- `scripts/art_wire.js` — Link finished images from `art/` into the chapters at their planned place (dry run by default, `--write` applies).
 - `scripts/balance_fixtures.py` — Enumerate dice and Chain odds and replay colony ledgers.
 - `scripts/build_rulebook.js` — Build both HTML readers, the print packet and the tool list.
 - `scripts/combat_sim.py` — Simulate seeded raids and Greyhook fights to the end, counting deaths and captives.
@@ -158,6 +160,7 @@ Open the [HTML playtest packet](docs/greyhook.html) (or `docs/greyhook.html` aft
 - `scripts/export_pdf.js` — Render the rulebook to a print PDF (cover, contents, two columns) with Paged.js in headless Chrome.
 - `scripts/lifepath_generator.js` — Generate colonists and replay fixed career rolls.
 - `scripts/needs_sim.py` — Simulate 22 days of work, Mood, Recreation, Pushes and mental breaks from the ch4 tables.
+- `scripts/render_art.js` — Render the SVG diagrams in `art_prompts/diagrams_src/` to print-ready PNGs with the bundled fonts.
 - `scripts/rule_fixtures.js` — Replay worked examples and check lifepath distributions.
 - `scripts/sheet_browser_check.js` — Load both sheet folders in headless Chrome and check console errors, data, Mood, Banes, Incapable, Captive, save/load, print and wrecked facilities.
 - `scripts/sheet_fixtures.js` — Check sheet calculations, generator imports and printed defaults.

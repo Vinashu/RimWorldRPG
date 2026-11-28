@@ -99,6 +99,8 @@ Oren finishes a flak vest and rolls **2d10 + Dexterity + Crafting**. He totals *
 
 ## Weapons
 
+![Weapons by tech level](../art/diagrams/ch05_weapon_lineup_01.png)
+
 ### Weapon Stats
 
 **When it applies**
@@ -280,6 +282,8 @@ Use the token's price, duration and dependency die in [Using the equipment list]
 
 **Getting doses.** Every trade caravan and settlement sells the listed drugs at the printed price. An Addicted colonist arrives with three doses of their drug in the shared lot, except in Naked Brutality. Withdrawal is a Condition Bane: one Bane until a dose is taken.
 
+![The drug shelf](../art/spot/ch05_drug_shelf_01.png)
+
 **Example: Drugs**
 Sana takes **Go-Juice** before a fight. She gains **one Edge** on Melee attacks and ignores Pain penalties for the scene.
 
@@ -324,6 +328,8 @@ A box of Components, a pouch of Herbal Medicine or a Medkit grants one unit of t
 Equipping ordinary clothing or installing a facility happens between scenes. In combat a held consumable takes **1 AP**, lasts as specified and affects the user or an adjacent willing target. Field Tend includes one dose in its 2 AP. A Shield Belt begins with 15 shield HP. Absorb post-armour damage until empty. Refill after a full period without a hit while charging at a powered base. Covering armour overlaps by taking the highest applicable rating.
 
 **Vital cover.** A Flak Vest guards the neck, torso and internal organs, not the head. When a Major Injury roll shows 7 or 8 (Organ Damage), reroll it once and keep the second result. A Flak Jacket worn over it adds nothing more.
+
+![Flak Vest vital cover](../art/diagrams/ch05_flak_vest_cover_01.png)
 
 Hats and coats grant their situational benefits once. Quality modifies only the piece in use.
 

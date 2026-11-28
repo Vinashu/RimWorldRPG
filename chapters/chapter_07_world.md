@@ -90,6 +90,8 @@ Viper succeeds at Peace Talks and raises Goodwill by **+50** with a tribal facti
 
 Use these circumstances once. Structural adjustments affect available defense at home. Each Bane or Edge below is one source unless a number is given. Choose shelter, route and jobs before rolling.
 
+![World map sketch](../art/diagrams/ch07_world_map_01.png)
+
 | Biome | Pressure | Decision |
 | --- | --- | --- |
 | Temperate Forest | Ordinary work and travel | Cut timber for the lab or spend the daylight hunting before an expedition. |
@@ -171,6 +173,8 @@ A **Warg** hits at **Melee** range for **6 Damage** on a Tier 2 result.
 | **Spelopede** | 3 / 1 / 0 / 0 | 21 | 2 | Dig (5 / Melee / 2) | Melee +2 | Medium threat. | Regular | +3 |
 | **Megaspider** | 5 / 1 / 1 / 0 | 25 | 4 | Claw (8 / Melee / 1) | Melee +4 | Frenzy. | Veteran | +4 |
 
+![Insect plates](../art/spot/ch07_insect_example_01.png)
+
 **Example: Insect**
 A **Megascarab** uses **Mandibles (3 / Melee / 2)**, costing **2 AP** to attack.
 
@@ -206,6 +210,8 @@ Apply Atk to the attack roll. The skill bonuses describe other uses of those ski
 | **Pirate Gunner** | 2 / 2 / 1 / 1 | 19 | 2 | Revolver (4 / Close / 2) | Shooting +2 | Bolt-Action Rifle, Flak Jacket. Uses cover, flanks | Regular | +3 |
 | **Elite Mercenary** | 4 / 3 / 2 / 2 | 23 | 4 | Charge Rifle (8 / Medium / 2) | Shooting +4, Melee +3 | Marine Armor. Carries one Industrial Medicine. | Elite | +5 |
 
+![Human threat plates](../art/spot/ch07_human_threats_01.png)
+
 **Edge cases**
 * Weapon stats are in [Chapter 5: Equipment & Economy](chapter_05_equipment.md).
 
@@ -226,3 +232,5 @@ An attack field reads Damage / Band / AP. Start colonists at position 0. Animals
 | Megascarab / Spelopede / Megaspider | 5 / 10 / 25 | Guard the hive; return underground when the party leaves the marked zone. |
 | Lancer / Scyther / Centipede | 15 / 20 / 60 | Guard the signal console at position 3, beside the drop site. A colonist at the console spends 2 AP and rolls Mind + Intellectual. Success or Triumph shuts every linked mechanoid down at once; a Struggle shuts them down at the end of the next round. |
 | Tribal Warrior / Pirate Gunner / Elite Mercenary | 5 / 10 / 25 | Demand supplies, loot or a contract respectively. Accept the demand or disengage when their leader is Downed. The Tribal Warrior uses 2 AP for either weapon; the Pirate uses 2 and the Elite 2. |
+
+![The mechanoid signal console](../art/spot/ch07_signal_console_01.png)

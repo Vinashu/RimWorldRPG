@@ -162,6 +162,8 @@ When building structures or crafting items.
 **Example: CP**
 A **Wall** costs **5 CP**. Marla rolls a **Tier 2** Building result for **5 CP** and completes one wall section.
 
+![A wrecked facility](../art/spot/ch06_wrecked_facility_01.png)
+
 ---
 
 ### Facilities (Rooms)
@@ -173,6 +175,8 @@ When constructing functional rooms for colony bonuses.
 Build the facility and apply its effect. A bare sleeping spot is free and restores 1 HP per night. A Good bed or a Hospital bed restores 3. An ordinary bed restores 2.
 
 On a Cooking Complication, one diner chosen by the Storyteller starts Food Poisoning at step 1. The batch still feeds its diners. A Kitchen cancels the first such Complication each day.
+
+![Starter colony layout](../art/diagrams/ch06_colony_layout_01.png)
 
 | Facility | Cost (CP) | Materials | Tech | Effect |
 | :--- | ---: | :--- | :--- | :--- |
