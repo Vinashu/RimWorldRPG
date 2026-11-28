@@ -1,191 +1,130 @@
-# Editorial Map
+# Editorial map
 
-Completeness ratings use `Ready`, `Needs work`, or `Missing`.
+**Step 01 complete · 27 November 2026. Step 02 is next.** Start in Chapter 1 with an ordinary total of 11, a Push from 11, three Edges against one Bane, and a discarded red 1. Two readers should be able to evaluate each roll independently and record the same result on the sheet. [Completion plan](RPG_COMPLETION_PLAN.md#work-orders)
 
-## Chapter 1: Introduction & Core Mechanics
-Summary: Introduces the setting, core 2d10 Story Die mechanic, tiers of success, and basic time/scale concepts.
-Completeness: Needs work
-Missing/unclear:
-* Panic Check is referenced in pushing rules but not defined in this chapter.
-* Action Points and free attacks are referenced in Range Band actions without an AP system defined here.
-* Disengage and free-attack behavior is mentioned but not fully specified.
-* Weapon optimal band penalties are mentioned without explicit penalty rules.
-Terms introduced:
-* Rimworld, Storyteller (ST), Colonist
-* Colonist Roll, Base Die, Story Die
-* Tier of Success, Struggle, Success, Triumph
-* Edge, Bane, Double Edge, Double Bane, Augmented, Impaired
-* Inspiration Point, Twist of Fate, Complication
-* Action Slots, Quadrum
-* Range Bands (Melee, Close, Medium, Far)
-Cross-links:
-* Chapter 3 for skill modifiers and check structure
-* Chapter 4 for Panic Checks, AP economy, combat and range rules
-* Chapter 6 for day-loop actions and colony time use
+The manuscript baseline is `974beb4`. All nine chapters have drafts and retain the editorial rating **Needs work**. The findings below distinguish **Resolved** (a reader can find the answer), **Intentional variant** (a written exception), **Contradiction** (two instructions give different answers) and **Gap** (a decision still requires improvisation). Each chapter section owns its open rules. A cross-reference sends the fix to that owner. The dated implementation record is at the end.
 
-## Chapter 2: Character Creation
-Summary: Defines lifepath character creation with attributes, backgrounds, careers, traits, and starting scenarios.
-Completeness: Needs work
-Missing/unclear:
-* Uses DC-based Survival checks despite Chapter 3 stating no DCs.
-* Scars, addictions, and passions are referenced without core rules.
-* XP and Mental Break Threshold are referenced without a system definition.
-* Several traits reference actions or stats not defined elsewhere (Take Aim, Zone movement, Speed).
-* Night Owl trait effects differ from Chapter 4 sleep rules.
-Terms introduced:
-* Lifepath System, Terms, Career, Titles
-* Attribute array, Skill Cap, Skill Points
-* Trait, Passion, Scar, Addiction
-* Positive Traits, Negative Traits, Neutral/Mixed Traits
-* Arrival Scenarios (Crashlanded, Rich Explorer, Lost Tribe, Naked Brutality)
-Cross-links:
-* Chapter 3 for skills and modifiers
-* Chapter 4 for stress, mental breaks, AP, and panic rules
-* Chapter 5 for prosthetics, bionics, weapons, and items
-* Chapter 8 for scenario framing and campaign start
+## Coverage of the table of contents
 
-## Chapter 3: Skills & Checks
-Summary: Explains skill check resolution and lists each skill’s narrative uses.
-Completeness: Needs work
-Missing/unclear:
-* Declares no DCs but other chapters rely on DCs for survival, foraging, and recruitment.
-* No procedures for opposed checks or contest resolution.
-* Most skills lack concrete outcomes, time costs, or material yields.
-* Research is described as a long task without linking to RP costs.
-Terms introduced:
-* Skill Modifier bands
-* Edge, Bane, Double Edge, Double Bane, Augmented, Impaired
-* Push, Panic Check
-* Skill list (Shooting, Melee, Construction, Mining, Cooking, Plants, Animals, Crafting, Artistic, Medical, Social, Intellectual)
-Cross-links:
-* Chapter 1 for Story Die and tiers
-* Chapter 4 for combat, cover, and panic outcomes
-* Chapter 6 for research RP and daily action outputs
-* Chapter 5 for item quality references
+| Chapter | Table of contents commitments and where to implement them |
+| --- | --- |
+| 1 | **The Rim** → [Welcome to the Rim](chapters/chapter_01_core.md#welcome-to-the-rim). **The Story Die System**, including both d10s, three tiers, inspiration and complications → [Colonist Roll](chapters/chapter_01_core.md#colonist-roll), [Tiers of Success](chapters/chapter_01_core.md#tiers-of-success), [The Story Die Effects](chapters/chapter_01_core.md#the-story-die-effects). **Time & Movement**, including days, Quadrums and hexes → [Time and Scale](chapters/chapter_01_core.md#time-and-scale). |
+| 2 | **Attributes** → [Step 1: Attributes](chapters/chapter_02_character_creation.md#step-1-attributes). **Childhoods** → [Step 2: Childhood](chapters/chapter_02_character_creation.md#step-2-childhood). **Adulthood Careers** → [Term Sequence](chapters/chapter_02_character_creation.md#term-sequence) and [Career List](chapters/chapter_02_character_creation.md#career-list). **Traits** → [Step 4: Personality](chapters/chapter_02_character_creation.md#step-4-personality) and [Step 5: Other Traits (Neutral/Mixed)](chapters/chapter_02_character_creation.md#step-5-other-traits-neutralmixed). **Start Modes** → [Step 6: Arrival Scenario](chapters/chapter_02_character_creation.md#step-6-arrival-scenario) for all four gear and tech packages. |
+| 3 | **Skill Deep Dive** → [Skill List](chapters/chapter_03_skills_and_checks.md#skill-list) (all twelve). **Social Interactions** → [Social (Spirit)](chapters/chapter_03_skills_and_checks.md#social-spirit) for trading, wardening and conversion, using Chs. 5–7 for prices, recruits and Goodwill. **Intellectual Tasks** → [Intellectual (Mind)](chapters/chapter_03_skills_and_checks.md#intellectual-mind) for research speed and scanning. |
+| 4 | **Needs** → [Core Needs](chapters/chapter_04_combat_and_survival.md#core-needs) for Food, Rest, Recreation, Beauty and Comfort. **Mood & Stress** → [Gaining Stress](chapters/chapter_04_combat_and_survival.md#gaining-stress), [Panic Check (Mental Break)](chapters/chapter_04_combat_and_survival.md#panic-check-mental-break) and [Relieving Stress](chapters/chapter_04_combat_and_survival.md#relieving-stress). **Combat** → [Initiative](chapters/chapter_04_combat_and_survival.md#initiative), [Action Points (AP)](chapters/chapter_04_combat_and_survival.md#action-points-ap) for cover and flanking, [Attack Resolution](chapters/chapter_04_combat_and_survival.md#attack-resolution) and [Major Injuries](chapters/chapter_04_combat_and_survival.md#major-injuries) for damage by body part. **Caravans** → [Part 3: Expeditions (Caravans)](chapters/chapter_04_combat_and_survival.md#part-3-expeditions-caravans) for travel speed, foraging and ambushes. |
+| 5 | **Economy** → [Market Value](chapters/chapter_05_equipment.md#market-value) and [Trading Prices](chapters/chapter_05_equipment.md#trading-prices). **Item Stats** → [Weapon Stats](chapters/chapter_05_equipment.md#weapon-stats) and the item tables for tech, bonuses and traits. **Crafting** → [Common Item Values](chapters/chapter_05_equipment.md#common-item-values) for materials and CP, then [Crafting Quality Roll](chapters/chapter_05_equipment.md#crafting-quality-roll). **Weapons & Armor** → [Weapons](chapters/chapter_05_equipment.md#weapons) and [Armor](chapters/chapter_05_equipment.md#armor) from Neolithic through Spacer. |
+| 6 | **The Base Sheet** → [Base Stats](chapters/chapter_06_colony.md#base-stats), [Resources](chapters/chapter_06_colony.md#resources), [Power](chapters/chapter_06_colony.md#power) and [Wealth Score](chapters/chapter_06_colony.md#wealth-score). **Construction** → [Facilities (Rooms)](chapters/chapter_06_colony.md#facilities-rooms) and [Defensive Structures](chapters/chapter_06_colony.md#defensive-structures) for walls, doors, beds and turrets. **Work Priorities** → [Daily Planning](chapters/chapter_06_colony.md#daily-planning) and [Daily Action Resolution](chapters/chapter_06_colony.md#daily-action-resolution). **Research** → [Research Process](chapters/chapter_06_colony.md#research-process) and [Tech Categories](chapters/chapter_06_colony.md#tech-categories). |
+| 7 | **Biomes** → [Biomes](chapters/chapter_07_world.md#biomes) for desert, tundra, jungle and temperate forest. **Factions** → [Major Factions](chapters/chapter_07_world.md#major-factions) for tribes, outlanders, pirates and Empire. **Bestiary** → [Animals](chapters/chapter_07_world.md#animals), [Insects](chapters/chapter_07_world.md#insects) (including Megascarab and Spelopede) and [Mechanoids](chapters/chapter_07_world.md#mechanoids). |
+| 8 | **Running the Game** → [Pacing and Tone](chapters/chapter_08_storyteller.md#pacing-and-tone) and [Part 2: Storyteller Personas](chapters/chapter_08_storyteller.md#part-2-storyteller-personas). **Scenarios** → [Part 3: Scenarios](chapters/chapter_08_storyteller.md#part-3-scenarios). **Event Generation** → [Part 4: Event Generation](chapters/chapter_08_storyteller.md#part-4-event-generation) for minor, major and extreme tables. **Quests** → [Quest Types](chapters/chapter_08_storyteller.md#quest-types) and [Quest Frequency](chapters/chapter_08_storyteller.md#quest-frequency). **Wealth Management** → [Threat Points System](chapters/chapter_08_storyteller.md#threat-points-system). The additional campaign commitment, earned ship escape, belongs here. |
+| 9 | **Quickstart** → [Quickstart Overview](chapters/chapter_09_quickstart.md#quickstart-overview) through [Victory, Fallout, and Debrief](chapters/chapter_09_quickstart.md#victory-fallout-and-debrief). The published target is 3–5 players plus Storyteller in 2.5–4 hours. Step 14 checks actual timing with a fresh table. |
 
-## Chapter 4: Survival & Combat
-Summary: Provides needs, stress/mental break rules, combat system, and caravan travel.
-Completeness: Needs work
-Missing/unclear:
-* Stress Die mechanics are not clearly defined or connected to Push rules.
-* Panic/Mental Break tables conflict with Chapter 6 versions.
-* Downed/bleed-out timing conflicts within the chapter (Vigor hours vs 1 hour).
-* Disengage free attacks, conditions, and “defense” references lack a defined defense system.
-* Foraging uses DCs, conflicting with no-DC guidance in Chapter 3.
-Terms introduced:
-* Needs (Food, Rest, Recreation, Beauty, Comfort)
-* Stress, Stress Die, Panic Check, Mental Break
-* Action Points (AP), Initiative, Cover
-* Conditions (Stunned, Slowed, Paralyzed)
-* Major Injury, Body Part Banes, Downed, Bleed Out
-* Expeditions, Hexes per Day, Foraging, Ambush
-Cross-links:
-* Chapter 3 for check mechanics
-* Chapter 5 for weapons, armor, and damage values
-* Chapter 6 for colony time structure and recovery rules
-* Chapter 7 for mounts and animal threats
+## Chapter 1 · Core roll
 
-## Chapter 5: Equipment & Economy
-Summary: Covers currency, item values, weapons/armor, and consumables/bionics.
-Completeness: Needs work
-Missing/unclear:
-* “Natural 10” critical quality trigger is undefined for 2d10 rolls.
-* Grenades mention “miss” and scatter without a miss system.
-* Range notation mixes bands and grid ranges (e.g., Range 5), and AP2 is undefined.
-* Speed, accuracy, shield recharge, and pain/shock rules are referenced but not defined.
-* Several items have missing material costs or crafting requirements.
-Terms introduced:
-* Silver, Market Value, Trade multipliers
-* Crafting Points (CP), Item Quality tiers
-* Tech levels (Neolithic, Medieval, Industrial, Spacer)
-* Weapon and armor traits (AP, Area, Shield Belt, Jump Pack)
-* Drugs, bionics, prosthetics
-Cross-links:
-* Chapter 4 for combat damage, AP economy, and range bands
-* Chapter 6 for CP generation and research/tech unlocks
-* Chapter 2 for traits/addictions and starting gear
+| Finding | Evidence and next action for Step 02 |
+| --- | --- |
+| **Resolved** — referenced procedures | [Weapon Range](chapters/chapter_01_core.md#weapon-range) explicitly applies Bane outside a weapon's optimal band. [Action Points (AP)](chapters/chapter_04_combat_and_survival.md#action-points-ap) gives the four-AP budget. [Panic Check (Mental Break)](chapters/chapter_04_combat_and_survival.md#panic-check-mental-break) gives the Panic table. Keep the references. Ch. 4 owns the missing free-attack procedure. |
+| **Contradiction** — mixed modifiers | [Modifiers](chapters/chapter_01_core.md#modifiers) awards a tier shift for two sources on one side and says to apply one remaining modifier after cancellation. [Cancel](chapters/chapter_03_skills_and_checks.md#cancel) caps the remainder at one. Start with three Edges and one Bane. State whether the roll gets +2 or shifts a tier, and when it reaches the tier ceiling. |
+| **Gap** — roll and reroll order | [Colonist Roll](chapters/chapter_01_core.md#colonist-roll) keeps the red effect even if the die is discarded. [Inspiration Points](chapters/chapter_01_core.md#inspiration-points) allows a reroll and illustrates only a Base Die reroll. If a red 10 is rerolled to 1, which face produces an effect? State the timing relative to Push, tier shifts and spending Inspiration. |
+| **Resolved** — Push timing and cost | [Pushing Your Luck](chapters/chapter_03_skills_and_checks.md#pushing-your-luck) places the choice after the initial roll and before applying tiers, adds 1 Stress, then adds a d6. [Pushing Your Luck](chapters/chapter_01_core.md#pushing-your-luck) omits the Stress charge in its numbered steps. Put that cost in the core sequence. Ch. 4 owns overlapping Panic triggers. |
 
-## Chapter 6: Colony Management
-Summary: Describes the day loop, construction, research, wealth score, and recruit systems.
-Completeness: Needs work
-Missing/unclear:
-* Base Stats (Security, Efficiency, Comfort) are defined but not fully used.
-* Social action uses “Relation” without a defined relation/Goodwill system here.
-* Biome modifiers reference “Health” and “Base Defense” without definitions.
-* Power rules do not define facility power requirements or limits.
-* Stress/Mental Break rules conflict with Chapter 4.
-* Recruitment checks use DCs, conflicting with no-DC guidance.
-Terms introduced:
-* Base Stats, Wealth Score
-* Resource categories
-* Daily Actions and Periods
-* Construction Points (CP), Research Points (RP)
-* Facilities, Defense Pool
-* Tech Categories and RP costs
-* Recruits, Roles, Loyalty, Recruitment Check
-Cross-links:
-* Chapter 3 for skills and tiers
-* Chapter 4 for stress and combat context
-* Chapter 5 for CP and item tech prerequisites
-* Chapter 7 for biomes and faction effects
-* Chapter 8 for raid scaling and events
+## Chapter 2 · Lifepath and advancement
 
-## Chapter 7: The Rim (World & Factions)
-Summary: Details faction relationships, biome modifiers, and bestiary stat blocks.
-Completeness: Needs work
-Missing/unclear:
-* Goodwill change mechanics and decay rules are not defined.
-* Recruitment references “Will” without a defined stat.
-* Stat blocks use “Cost” and AP-like notations without definitions.
-* Some biome and bestiary terms are referenced but not explained (e.g., Base Defense/Security, AP2).
-Terms introduced:
-* Goodwill and faction status tiers
-* Major Factions and tech levels
-* Biomes and Difficult Terrain
-* Bestiary stat block fields and HP formula
-Cross-links:
-* Chapter 5 for trade prices and tech level context
-* Chapter 4 for combat and range bands
-* Chapter 6 for biome modifiers and base stats
-* Chapter 8 for raid points and event use of enemies
+| Finding | Evidence and next action for Step 03 |
+| --- | --- |
+| **Intentional variant** — term survival | [Term Sequence](chapters/chapter_02_character_creation.md#term-sequence) uses DC 12 and a specific red-die critical (1 negative, 10 positive). [Difficulty Without DCs](chapters/chapter_03_skills_and_checks.md#difficulty-without-dcs) explicitly allows subsystem DCs. Preserve the exception and define how a critical interacts with meeting or missing the DC. |
+| **Contradiction** — first term and generator | In [Term Sequence](chapters/chapter_02_character_creation.md#term-sequence), the natural 10 is the Story Die, but the First Term example awards a trait on the separate event d10 after a 6 and an 8. The same section grants +5 to each of two skills and reallocates overflow; the [generator](scripts/lifepath_generator.js) grants +10 each and clips overflow. Correct the example under Step 03 and bring the tool into agreement under Step 12. |
+| **Resolved** — scars, addictions, Passions, XP and threshold | [Scars and Addictions](chapters/chapter_02_character_creation.md#scars-and-addictions) leads to the scar effects in [Body Parts and Banes](chapters/chapter_06_colony.md#body-parts-and-banes) and daily dependency Bane in [Table B: Negative Traits (d100)](chapters/chapter_02_character_creation.md#table-b-negative-traits-d100). [Passions](chapters/chapter_02_character_creation.md#passions) and [Session Advancement](chapters/chapter_02_character_creation.md#session-advancement) give 1 XP per session, 1 point per XP and a once-per-session Passion bonus. [Mental Break Threshold](chapters/chapter_02_character_creation.md#mental-break-threshold) sets the default at 6 Stress at scene end when Stress increased. Ch. 5 owns the unresolved drug-specific effects. |
+| **Resolved** — Night Owl and zones | [Step 5: Other Traits (Neutral/Mixed)](chapters/chapter_02_character_creation.md#step-5-other-traits-neutralmixed) gives Night Owl immunity to surprise at night. Quick Sleeper changes sleep duration in [Table A: Positive Traits (d100)](chapters/chapter_02_character_creation.md#table-a-positive-traits-d100). [Core Needs](chapters/chapter_04_combat_and_survival.md#core-needs) allows trait exceptions. Jogger uses a Range Band in Table A. Close the former Night Owl and Zone findings. Ch. 4 owns the remaining Speed issue. |
+| **Contradiction** — named traits | [Trait Notes](chapters/chapter_02_character_creation.md#trait-notes) connects Take Aim to the Aim action. Careful Shooter calls the ordinary benefit +1 Edge in [Step 5: Other Traits (Neutral/Mixed)](chapters/chapter_02_character_creation.md#step-5-other-traits-neutralmixed); [Action Points (AP)](chapters/chapter_04_combat_and_survival.md#action-points-ap) gives Aim Augmented. Test whether taking the trait helps the shot. Also reconcile Pessimist's −5 Mood as a [Step 2: Childhood](chapters/chapter_02_character_creation.md#step-2-childhood) trait and −4 in [Table B: Negative Traits (d100)](chapters/chapter_02_character_creation.md#table-b-negative-traits-d100). |
+| **Gap** — capped skills and incapabilities | [Term Sequence](chapters/chapter_02_character_creation.md#term-sequence) reallocates excess points within a career and [Session Advancement](chapters/chapter_02_character_creation.md#session-advancement) keeps the 30-point cap. Specify what the player can choose when all eligible gains are capped or a rolled job requires work the colonist cannot do. |
 
-## Chapter 8: The Storyteller (GM Section)
-Summary: Provides GM guidance, storyteller personas, event/quest tables, and raid scaling.
-Completeness: Needs work
-Missing/unclear:
-* Event tables reference entities and effects without stats or rules (boars, drones, hypothermia, bio damage).
-* Quest generation lacks difficulty, travel time, and encounter scaling procedures.
-* Raid point costs are listed without a consolidated enemy roster.
-* “Gender specific” psychic effects are referenced without a gender system.
-Terms introduced:
-* Storyteller personas (Cassandra Classic, Randy Random, Phoebe Chillax)
-* Colony Phase, Crisis Phase
-* Event categories and Raid Points
-* Quest Types and rewards
-Cross-links:
-* Chapter 6 for Wealth Score calculations
-* Chapter 7 for factions and bestiary enemies
-* Chapter 4 for combat resolution
-* Chapter 2 for scenario setup
+## Chapter 3 · Using the skills
 
-## Chapter 9: Quickstart
-Summary: Presents a one-shot scenario with pregens, a day loop, and simplified rules.
-Completeness: Needs work
-Missing/unclear:
-* Uses a Survival group check but Survival is not a listed skill.
-* Quickstart Edge/Bane and Mental Break triggers conflict with core rules without a clear override section.
-* “Research Point” reward conflicts with RP scale in Chapter 6.
-* Group check procedure is not defined.
-* Trade and Market Value use is mentioned without quickstart price references.
-Terms introduced:
-* Quickstart One-Shot, Greyhook Ridge
-* Day Loop periods (Dawn, Midday, Dusk, Night)
-* Quick Mental Break table
-* Storyteller Cheat Sheet
-Cross-links:
-* Chapter 1 for Story Die and tiers
-* Chapter 3 for skills and modifiers
-* Chapter 4 for AP, combat, and stress concepts
-* Chapter 5 for Market Value references
-* Chapter 6 for day-loop structure and RP
-* Chapter 8 for Storyteller modes
+| Finding | Evidence and next action for Step 04 |
+| --- | --- |
+| **Resolved** — ordinary tiers, exceptions and work yields | [Difficulty Without DCs](chapters/chapter_03_skills_and_checks.md#difficulty-without-dcs) covers ordinary checks and allows named DCs. [Intellectual (Mind)](chapters/chapter_03_skills_and_checks.md#intellectual-mind) gives a 50 RP example and points to [Research Process](chapters/chapter_06_colony.md#research-process); [Tech Categories](chapters/chapter_06_colony.md#tech-categories) supplies costs. [Daily Action Resolution](chapters/chapter_06_colony.md#daily-action-resolution) gives one-period yields for work. Link to these tables where a skill spends a period. |
+| **Gap** — scope of exceptions | Index term survival and Wimp's Vigor DC 10 in Ch. 2, caravan foraging in Ch. 4, the shock lance save in Ch. 5, and recruitment in Ch. 6. Each subsystem owner settles its outcome. Ch. 3 tells the reader when to switch procedures. |
+| **Gap** — opposed and group checks | [Skill Check](chapters/chapter_03_skills_and_checks.md#skill-check) resolves one actor's intent. Two people can both achieve incompatible goals on a Success. Define stakes, ties, assistance and eligibility. [The First Choice (Dawn)](chapters/chapter_09_quickstart.md#the-first-choice-dawn) supplies a best-tier rule specifically for Greyhook. |
+| **Gap** — wardening, conversion and scanning | [Social (Spirit)](chapters/chapter_03_skills_and_checks.md#social-spirit) points to recruitment and trade. A warden trying to change a captive's beliefs has no trigger, duration or tier outcomes. [Intellectual (Mind)](chapters/chapter_03_skills_and_checks.md#intellectual-mind) names scanning. [Ambushes](chapters/chapter_04_combat_and_survival.md#ambushes) covers one use every three hexes. Define what a scan reveals, costs or risks in another scene. |
+| **Contradiction** — outcomes for individual skills | [Tiers of Success](chapters/chapter_03_skills_and_checks.md#tiers-of-success) promises achievement with a major cost on a Struggle. In [Animals (Spirit)](chapters/chapter_03_skills_and_checks.md#animals-spirit) the muffalo walks away. Establish what the handler achieves. [Artistic (Spirit)](chapters/chapter_03_skills_and_checks.md#artistic-spirit) also leaves a “modest” Mood bonus unquantified; Ch. 4 owns the Mood track. |
+
+## Chapter 4 · Survival, combat and caravans
+
+| Finding | Evidence and next action for Step 05 |
+| --- | --- |
+| **Resolved** — Stress Die, Panic table and bleed-out clock | [Stress Die](chapters/chapter_04_combat_and_survival.md#stress-die) identifies the Push d6 and its trigger. [Stress and Mental Breaks](chapters/chapter_06_colony.md#stress-and-mental-breaks) points back to Ch. 4 and uses the same Minor Break at 9. [Damage and Armor](chapters/chapter_04_combat_and_survival.md#damage-and-armor) gives Vigor hours, minimum one; [Death and Downed](chapters/chapter_04_combat_and_survival.md#death-and-downed) uses that clock. Vigor −1 allows one hour and Vigor +2 allows two before other effects. |
+| **Contradiction** — Panic triggers | [Pushing Your Luck](chapters/chapter_03_skills_and_checks.md#pushing-your-luck) triggers an immediate post-action check on a d6 result of 1. [Panic Check (Mental Break)](chapters/chapter_04_combat_and_survival.md#panic-check-mental-break) also lists a Push itself as a trigger. With 5 Stress, push once and roll a 1; specify how this interacts with the scene-end threshold. Also test a d6 of 4 below threshold. |
+| **Contradiction** — cover and attack AP | [Tactical Actions](chapters/chapter_01_core.md#tactical-actions) grants defensive Edge/Double Edge; [Action Points (AP)](chapters/chapter_04_combat_and_survival.md#action-points-ap) gives attackers Bane for Take Cover and lists Attack at 2 AP. [Ranged Weapons](chapters/chapter_05_equipment.md#ranged-weapons) prices a sniper rifle attack at 3 AP. Specify the roll cover modifies and which attack cost to spend. |
+| **Gap** — movement, flanking and conditions | [Tactical Actions](chapters/chapter_01_core.md#tactical-actions) charges 1 AP to Disengage and refers the reader here for a free attack. The combat action list gives no trigger, actor or price for that reaction. A Pirate Gunner flanks in [Human Threats](chapters/chapter_07_world.md#human-threats), with no way to establish a flank in range bands. [Critical Effects and Conditions](chapters/chapter_04_combat_and_survival.md#critical-effects-and-conditions) defines Stunned, Slowed and Paralyzed, but uses “Defense is 0” with no Defense value to look up. |
+| **Contradiction** — lasting injuries and Speed | [Body Part Banes (Permanent)](chapters/chapter_04_combat_and_survival.md#body-part-banes-permanent) makes a missing foot increase movement AP and a missing leg prohibit Movement actions. [Body Parts and Banes](chapters/chapter_06_colony.md#body-parts-and-banes) instead applies Banes and Speed penalties. Resolve how a wounded colonist moves, including while wearing Speed-modifying armour. |
+| **Gap** — first aid, damage and Mood | [Damage and Armor](chapters/chapter_04_combat_and_survival.md#damage-and-armor) leaves an odd weapon's half-damage rounding and the general floor unspecified. [Death and Downed](chapters/chapter_04_combat_and_survival.md#death-and-downed) points to tending; [Daily Action Resolution](chapters/chapter_06_colony.md#daily-action-resolution) prices it in a work period. Specify whether Ivo can stabilise a friend on this combat turn. [Trait Notes](chapters/chapter_02_character_creation.md#trait-notes) permits skipping Mood while [Core Needs](chapters/chapter_04_combat_and_survival.md#core-needs) tracks Stress. For groups tracking Mood, give its starting value, use and recovery. |
+| **Intentional variant** — foraging DC | [Foraging and Rations](chapters/chapter_04_combat_and_survival.md#foraging-and-rations) explicitly calls for Plants vs DC 12 when out of rations. This fits Ch. 3's exception rule. |
+| **Contradiction** — caravan sequence | [Foraging](chapters/chapter_06_colony.md#foraging) calls for a roll every day and consumes rations on failure. Ch. 4 consumes two meals per colonist and rolls only when rations run out. Play a one-day trip with meals in hand. Also reconcile the heavy-load modifier in [Travel Mechanics](chapters/chapter_06_colony.md#travel-mechanics) with 0.5 hex/day in [Carrying Capacity](chapters/chapter_04_combat_and_survival.md#carrying-capacity). |
+
+## Chapter 5 · Gear, drugs and trade
+
+| Finding | Evidence and next action for Step 06 |
+| --- | --- |
+| **Resolved** — AP notation and the crafting die | [Weapon Stats](chapters/chapter_05_equipment.md#weapon-stats) defines AP as the action cost and demonstrates “AP 2.” [Stat Block Legend](chapters/chapter_07_world.md#stat-block-legend) labels damage, band and AP. [Crafting Quality Roll](chapters/chapter_05_equipment.md#crafting-quality-roll) explicitly defines natural 10 as the red Story Die. **Gap.** Adjudicate Legendary quality alongside the ordinary Complication, including a low numeric tier. |
+| **Contradiction** — grenades and range | [Grenades](chapters/chapter_05_equipment.md#grenades) describes a hit on the target square and scatter on a miss. [Attack Resolution](chapters/chapter_04_combat_and_survival.md#attack-resolution) gives every attack a hit. [Melee Weapons](chapters/chapter_05_equipment.md#melee-weapons) also uses Range 5 and two-square reach alongside [Range Bands](chapters/chapter_01_core.md#range-bands). State the units and the affected targets at the table. |
+| **Gap** — special equipment and incomplete costs | [Armor Table](chapters/chapter_05_equipment.md#armor-table) gives the Shield Belt 15 HP and says it recharges; a second encounter exposes the missing amount and timing. [Crafting Quality Roll](chapters/chapter_05_equipment.md#crafting-quality-roll) uses Accuracy, [Bionics and Implants](chapters/chapter_05_equipment.md#bionics-and-implants) uses Pain/Shock, and [Battlefield Utilities](chapters/chapter_05_equipment.md#battlefield-utilities) gives a lance save and purchase values with no crafting inputs. Mark how equipment is obtained and how each effect ends. [Drugs](chapters/chapter_05_equipment.md#drugs) needs rules for acquiring or treating dependencies and for named risks. |
+| **Contradiction** — food units | [Common Item Values](chapters/chapter_05_equipment.md#common-item-values) lists one simple meal at 10 Food and 10 CP. [Daily Action Resolution](chapters/chapter_06_colony.md#daily-action-resolution) turns 2 Food into 3 Meals on a Tier 2 cooking action. Define what the cook deducts and produces, and distinguish market valuation from production if both uses are intended. |
+| **Gap** — prices and replacement parts | Price one allied trade using [Trading Prices](chapters/chapter_05_equipment.md#trading-prices) and [Goodwill](chapters/chapter_07_world.md#goodwill) at Social 20. Specify how those bonuses combine and how material cost maps to Silver. [Bionics and Implants](chapters/chapter_05_equipment.md#bionics-and-implants) gives a Bionic Arm +2 Edge while [Replacements](chapters/chapter_06_colony.md#replacements) gives a bionic limb Edge once per scene. **Contradiction.** Identify the applicable arm benefit for the first and second checks. |
+
+## Chapter 6 · Running the colony
+
+| Finding | Evidence and next action for Step 07 |
+| --- | --- |
+| **Gap** — resources and construction | [Daily Action Resolution](chapters/chapter_06_colony.md#daily-action-resolution) yields Food, Textile, Ore and occasional Components. [Facilities (Rooms)](chapters/chapter_06_colony.md#facilities-rooms) needs 50 Wood for the first barracks and 75 Steel plus 25 Wood for the research lab. Provide a reachable source and conversions. [Defensive Structures](chapters/chapter_06_colony.md#defensive-structures) prices walls and turrets; the TOC also promises doors and beds. State whether they cost CP separately or come with a facility, including how to obtain the excellent bed used for recovery. |
+| **Contradiction** — Security and the Defense Pool | [Base Stats](chapters/chapter_06_colony.md#base-stats) counts ten stone walls at one each toward Security. [Defensive Structures](chapters/chapter_06_colony.md#defensive-structures) awards two per stone wall for defensive use. [Defense Points](chapters/chapter_06_colony.md#defense-points) assigns one per stone wall to Wealth. Label all three uses, then specify who spends the pool and when it refreshes in [Defense Pool](chapters/chapter_06_colony.md#defense-pool). |
+| **Gap** — Efficiency, Comfort and power | [Base Stats](chapters/chapter_06_colony.md#base-stats) names work and recovery bonuses but leaves the arithmetic open. [Power](chapters/chapter_06_colony.md#power) already gives a wood generator capacity of two facilities and a daytime solar capacity of one. Connect consumer demand, fuel per period, battery duration and what goes offline. The powered-facility wealth bonus in [Building Points](chapters/chapter_06_colony.md#building-points) also needs a Step 12 parity check against the [base sheet calculation](sheets/js/base_sheet.js). |
+| **Gap** — shared work, relations and base modifiers | [Daily Planning](chapters/chapter_06_colony.md#daily-planning) assigns one task per period. Specify how multiple builders combine CP and when surplus carries forward. [Daily Action Resolution](chapters/chapter_06_colony.md#daily-action-resolution) pays “+1 Relation” without saying whose track changes; connect it to [Goodwill](chapters/chapter_07_world.md#goodwill) or [Loyalty in Play](chapters/chapter_06_colony.md#loyalty-in-play). Base Defense starts at zero in [Defensive Structures](chapters/chapter_06_colony.md#defensive-structures), but [Biome Modifiers](chapters/chapter_06_colony.md#biome-modifiers) also modifies “Health” without a base Health field. Ch. 6 owns the settlement calculation; Ch. 7 owns field conditions. |
+| **Contradiction** — recruitment | At total 12 against the neutral stranger's suggested DC 13, [Recruitment Checks](chapters/chapter_06_colony.md#recruitment-checks) both misses the DC and qualifies for a clean Tier 2 hire. Define one outcome and the starting Loyalty. The “break down a prisoner's Will” instruction in [Social Interactions](chapters/chapter_07_world.md#social-interactions) supplies no starting Will or reduction procedure. **Gap.** Specify how a captive reaches this recruitment roll. |
+| **Resolved** — colony Stress reference | [Stress and Mental Breaks](chapters/chapter_06_colony.md#stress-and-mental-breaks) delegates to Ch. 4. Use the Ch. 4 entry above for overlapping triggers. |
+
+## Chapter 7 · Factions, biomes and opponents
+
+| Finding | Evidence and next action for Step 08 |
+| --- | --- |
+| **Resolved** — Goodwill changes and enemy fields | [Goodwill](chapters/chapter_07_world.md#goodwill) defines three bands. [Social Interactions](chapters/chapter_07_world.md#social-interactions) gives +50/−20 for peace talks; [Quest Types](chapters/chapter_08_storyteller.md#quest-types) gives additional awards. A general decay schedule is not a TOC promise. [Stat Block Legend](chapters/chapter_07_world.md#stat-block-legend) defines AP and [Threat Points System](chapters/chapter_08_storyteller.md#threat-points-system) prices raid enemies. Ch. 6 owns the missing prisoner Will procedure. |
+| **Gap** — faction reactions and biome terms | For a faction crossing +75, [Goodwill](chapters/chapter_07_world.md#goodwill) promises aid and improved prices but gives no way to call for that aid. Desert farming appears as −2 in [Arid Shrubland and Desert](chapters/chapter_07_world.md#arid-shrubland-and-desert) and “−2 Bane” in [Biome Modifiers](chapters/chapter_06_colony.md#biome-modifiers). Clarify whether this is a numeric penalty or a tier shift and use the colony calculation once. |
+| **Gap** — opponents named in encounters | [Major Events](chapters/chapter_08_storyteller.md#major-events) buys a Boar for 5 points. [Option 1 - Manhunter Pack](chapters/chapter_09_quickstart.md#option-1---manhunter-pack) calls for wolves or dogs. [Animals](chapters/chapter_07_world.md#animals) supplies a Warg but no explicit substitute or stats for the others. Supply the stat line the Storyteller should actually use. Clarify the numbers in [Human Threats](chapters/chapter_07_world.md#human-threats) when an NPC's worn armour differs from the ordinary equipment rating. |
+
+## Chapter 8 · Events, quests and the campaign
+
+| Finding | Evidence and next action for Step 09 |
+| --- | --- |
+| **Gap** — runnable incidents | [Major Events](chapters/chapter_08_storyteller.md#major-events) specifies toxic damage per hour and a cold snap temperature; the table still needs exposure, protection and recovery for the named hazards. [Boreal Forest and Tundra](chapters/chapter_07_world.md#boreal-forest-and-tundra) already supplies a cold-damage example. The psychic drone gives “all colonists” +2 Stress and qualifies it as gender-specific. State how to identify its targets for this event. Ch. 7 owns missing opponent stats. |
+| **Gap** — quest construction | [Quest Types](chapters/chapter_08_storyteller.md#quest-types) gives setups, challenges and concrete rewards, and [Quest Frequency](chapters/chapter_08_storyteller.md#quest-frequency) supplies a schedule. Give the Storyteller a way to determine distance, time pressure and opposition before the group accepts a rescue or delivery. Use Ch. 4's existing travel procedure. |
+| **Contradiction** — raid arithmetic and simulator | In [Threat Points System](chapters/chapter_08_storyteller.md#threat-points-system), a Scyther (20) and a Lancer (15) cost 35 against a budget of 30. The 50-point example spends 55. Correct the compositions against one cost list. [Calculating Wealth Score](chapters/chapter_08_storyteller.md#calculating-wealth-score) uses assets and people; the [simulator](scripts/storyteller_sim.js) begins at 1,000 Wealth, adds random growth and gives only Cassandra and Randy an event chance. Step 12 brings it up to the book. |
+| **Gap** — optional ship escape | [The Rim Experience](chapters/chapter_01_core.md#the-rim-experience) promises building a ship. [Tech Categories](chapters/chapter_06_colony.md#tech-categories) provides tech costs, but the chapters give no ship requirements, readiness check or departure procedure. Write the campaign procedure here, with inputs owned by Chs. 5–7. Roger's decision allows launch whenever earned and lets a launch-ready colony stay and take its next normal turn. |
+
+## Chapter 9 · Greyhook Ridge
+
+| Finding | Evidence and next action for Step 10 |
+| --- | --- |
+| **Intentional variant** — rerolls and breaks | [Edge and Bane (Quickstart Variant)](chapters/chapter_09_quickstart.md#edge-and-bane-quickstart-variant) explicitly replaces the modifiers with rerolls. [Mental Break Trigger (Quickstart)](chapters/chapter_09_quickstart.md#mental-break-trigger-quickstart) couples 3 Stress with a red 10. Collect these teaching exceptions and state which red face counts after a reroll. |
+| **Resolved** — group roll and substitute skill | [The First Choice (Dawn)](chapters/chapter_09_quickstart.md#the-first-choice-dawn) says everyone rolls and the best tier wins. It explicitly allows Plants or Animals in place of Survival. A new player still encounters the unlisted skill first. Lead with skills on the pregens and explain eligibility. Ch. 3 owns general group checks. |
+| **Gap** — shelter, supplies and trade | Both shelter sites in [The First Choice (Dawn)](chapters/chapter_09_quickstart.md#the-first-choice-dawn) share one outcome table. Give each site a visible payoff at night. [Starting Supplies](chapters/chapter_09_quickstart.md#starting-supplies) allows one ranged weapon for the whole team, while [Oren Pell - Smooth Talker (Optional 4th)](chapters/chapter_09_quickstart.md#oren-pell---smooth-talker-optional-4th) adds a sidearm to Sana's rifle. Specify what the fourth player brings. [Event B - The Trader with Bad Timing (Dusk)](chapters/chapter_09_quickstart.md#event-b---the-trader-with-bad-timing-dusk) offers a heater, ammo and food without local prices or barter values for scrap. Test a purchase with the starting inventory. |
+| **Contradiction** — campaign handoff | [Rewards (Light Campaign Hook)](chapters/chapter_09_quickstart.md#rewards-light-campaign-hook) gives +10 to a used skill and shows Sana adding it to Shooting. [Sana Voss - Trigger-Happy Hunter](chapters/chapter_09_quickstart.md#sana-voss---trigger-happy-hunter) starts at 30, the campaign cap in [Session Advancement](chapters/chapter_02_character_creation.md#session-advancement). State the transferable award. **Gap.** The 1 RP colony reward is valid currency, but [Research Process](chapters/chapter_06_colony.md#research-process) yields 20/50/100 RP per work period. Show what that reward buys or contributes to next session. |
+
+## Terms to carry into the glossary pass
+
+| Chapter | Terms to check after its rule pass |
+| --- | --- |
+| 1 | Rimworld, Storyteller (ST), Colonist, Colonist Roll, Base Die, Story Die, Tier of Success, Struggle, Success, Triumph, Edge/Bane, Double Edge/Bane, Augmented/Impaired, Inspiration Point, Twist of Fate, Complication, Action Slots, Quadrum and Range Bands. |
+| 2 | Lifepath, Term, Career, Title, Attribute array, Skill Cap, Skill Points, Trait, Passion, Scar, Addiction, the three trait categories and the four Arrival Scenarios. |
+| 3 | Skill Check, Skill Modifier, Push and the twelve skill names. Cross-reference Panic Check in Ch. 4. |
+| 4 | The five Needs, Mood, Stress, Stress Die, Panic Check, Mental Break, Action Points (AP), Initiative, Cover, conditions, Major Injury, body-part Banes, Downed, bleed-out, expeditions, hexes per day, foraging and ambush. |
+| 5 | Silver, Market Value, trade multipliers, Crafting Points (CP), quality and tech tiers, item traits, Shield Belt, Jump Pack, drugs, bionics and prosthetics. |
+| 6 | Base Stats, Wealth Score, resources, work periods, Construction Points (also CP), Research Points (RP), facilities, power, Defense Pool, tech categories, recruits, roles and Loyalty. Check both uses of CP against the chosen unit. |
+| 7 | Goodwill and faction status, tech levels, biomes, Difficult Terrain, bestiary fields and HP. |
+| 8 | Cassandra Classic, Randy Random, Phoebe Chillax, Colony Phase, Crisis Phase, event categories, Raid Points, quest types and rewards. |
+| 9 | Greyhook Ridge, Dawn/Midday/Dusk/Night, quick Mental Break table and Storyteller Cheat Sheet. Mark which terms and procedures carry into campaign play. |
+
+## Production and implementation record
+
+- **27 November 2026 · Step 01, book-wide.** Reconciled the 42 findings in the previous nine chapter lists against the manuscript, indexed the 32 top-level TOC commitments and assigned each open rule to an owning chapter. Recorded in `EDITORIAL_MAP.md`. Evidence is from the written rules and worked arithmetic. The existing glossary, assets and generated HTML are downstream checks.
+- **Step 12, data and tools.** Recheck the lifepath generator against Ch. 2, the sheet against Ch. 6, and the event simulator against Ch. 8 after the book rulings land.
+- **Step 13, art and reader navigation.** Eight image links in Ch. 5 point to absent files. Five Greyhook portraits already exist under `images/old/`. Restore those paths before commissioning replacement portraits. Check the bestiary's attack-field pipes in the rendered tables. The [style guide](STYLE_GUIDE.md) and [chapter template](CHAPTER_TEMPLATE.md) govern presentation; the current chapters own the dice and tier numbers.
+- **Step 14, human evidence.** A blind Greyhook run and a follow-up colony session are pending. Apply the [rulebook completion criteria](CODEX_BRIEF.md#definition-of-done-rulebook) to the tested revision. Keep the [optional sheet enhancements](FUTURE_ENHANCEMENTS.md) in their own backlog.
