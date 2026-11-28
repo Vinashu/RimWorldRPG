@@ -91,7 +91,7 @@ Purpose: Show the Stress Die triggering a Panic Check]
 ### Panic Check (Mental Break)
 
 **When it applies**
-When a rule triggers a Panic Check (Stress Die result of 1, a Push, certain traits, or a Mental Break Threshold trigger).
+After an action in which a Stress Die showed 1, at a scene-end Mental Break Threshold trigger, or when a trait or event calls for a check. Pushing adds 1 Stress. Its immediate Panic Check occurs only on a Stress Die of 1.
 
 **How it works**
 1. Roll **1d6 + Current Stress**.
@@ -103,11 +103,6 @@ When a rule triggers a Panic Check (Stress Die result of 1, a Push, certain trai
 | **7–9** | **Minor Break** | **Binge**: Consume 3x Meals or Drugs immediately. |
 | **10–12** | **Major Break** | **Tantrum**: Attack a random colony structure/item (it loses 10 CP). |
 | **13+** | **Extreme Break** | **Insulting Spree**: Verbally abuse allies. Each ally gains **+1 Stress**. |
-
-[Art: diagrams/ch04_panic_check_flow_01.png
-Purpose: Flowchart of Panic Check triggers and result bands]
-
-![../art/diagrams/ch04_panic_check_flow_01.png](../art/diagrams/ch04_panic_check_flow_01.png)
 
 **Edge cases**
 * Mental Break Threshold rules are in [Chapter 2: Character Creation](chapter_02_character_creation.md).
@@ -184,12 +179,13 @@ Each Colonist has **4 AP** per turn to spend on actions.
 
 | Action | AP | Effect |
 | :--- | ---: | :--- |
-| **Move** | 1 | Shift **one Range Band** closer or farther. |
-| **Rush** | 2 | Shift **two Range Bands**. |
-| **Attack** | 2 | Make a Shooting or Melee attack. |
-| **Aim** | 1 | Gain **Augmented** on your next attack. |
-| **Take Cover** | 1 | Attacks against you take **Bane**. |
-| **Aid** | 1 | Grant **Edge** to an ally’s next roll. |
+| **Move** | 1 | Shift one Range Band. Entering Melee engages your target. |
+| **Rush** | 2 | Shift two Range Bands. |
+| **Disengage** | 1 | Leave Melee for Close safely. If you leave Melee by another voluntary move, one engaged opponent may make a free melee attack against you just before you leave. |
+| **Attack** | By weapon | Spend the weapon's listed AP. The default is 2 AP for an attack with no listed cost. |
+| **Aim** | 1 | Gain Augmented on your next attack. |
+| **Take Cover** | 1 | Use cover in your band. Attacks coming through light cover (sandbags) take one Bane. Heavy cover (a wall) counts as two sources of Bane. |
+| **Aid** | 1 | Grant Edge to an ally's next roll. |
 | **Use Item** | 1 | Reload, switch weapon, or use a consumable. |
 
 [Art: diagrams/ch04_combat_loop_ap_01.png
@@ -198,7 +194,8 @@ Purpose: Combat loop with AP inset]
 ![../art/diagrams/ch04_combat_loop_ap_01.png](../art/diagrams/ch04_combat_loop_ap_01.png)
 
 **Edge cases**
-* Range Bands are defined in [Chapter 1: Core Mechanics](chapter_01_core.md).
+* A free melee attack costs its attacker 0 AP. Resolve it with the usual attack rules.
+* Use the [core modifier table](chapter_01_core.md#modifiers) to combine cover with other circumstances. A critical hit can reduce cover as described under Critical Effects and Conditions.
 
 **Example: Spending AP**
 Marla spends **1 AP** to Move to Close range, **1 AP** to Take Cover, and **2 AP** to Attack.

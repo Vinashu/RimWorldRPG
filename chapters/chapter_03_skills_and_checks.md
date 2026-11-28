@@ -20,16 +20,7 @@ Purpose: Visual anchor for “uncertain outcomes → roll a check”]
 When a Colonist attempts an action with uncertain results and a skill is relevant.
 
 **How it works**
-1. Roll **2d10** (one **Base Die** and one **Story Die**).
-2. Add the relevant **Attribute**.
-3. Add your **Skill Modifier**.
-4. Compare the total to the **Tier of Success** table.
-5. Apply any Story Die effects (see [Chapter 1: Core Mechanics](chapter_01_core.md)).
-
-[Art: diagrams/ch03_skill_check_flow_01.png
-Purpose: Flowchart of the Skill Check sequence and Story Die callouts]
-
-![../art/diagrams/ch03_skill_check_flow_01.png](../art/diagrams/ch03_skill_check_flow_01.png)
+Use the [Colonist Roll in Chapter 1](chapter_01_core.md#colonist-roll). Set the stakes and dice, add Attribute and Skill Modifier, then decide on Inspiration and a Push before reading the tier. Resolve the final red face once, even when it falls outside the kept pair.
 
 **Edge cases**
 * The Story Die can trigger a **Twist of Fate** or **Complication** even if its value is discarded by **Augmented** or **Impaired** rolls.
@@ -116,7 +107,7 @@ When a circumstance gives a minor advantage or disadvantage.
 
 **How it works**
 * **Edge** adds **+2** to the roll.
-* **Bane** subtracts **-2** from the roll.
+* **Bane** reduces the total by **2**.
 
 **Edge cases**
 * Cover, lighting, and positioning are common sources (see [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md)).
@@ -132,14 +123,12 @@ Purpose: Visualize Edge and Bane canceling out]
 ### Double Edge and Double Bane
 
 **When it applies**
-When you have at least two sources of Edge or Bane.
+When at least two Edges are unopposed, or at least two Banes are unopposed.
 
 **How it works**
-* **Double Edge**: Shift your result **up one Tier**.
-* **Double Bane**: Shift your result **down one Tier**.
-
-**Edge cases**
-* The shift happens after you total the roll.
+* **Double Edge** shifts the final numeric tier up one step, to a maximum of Triumph.
+* **Double Bane** shifts it down one step, to a minimum of Struggle.
+* Use the ordinary total for these shifts. Mixed sources use the cancellation rule below.
 
 **Example: Double Edge**
 Marla rolls **14** on a Shooting check (Tier 2). She has **two** Edges (high ground and target in the open), so the result shifts to **Tier 3**.
@@ -150,11 +139,7 @@ Marla rolls **14** on a Shooting check (Tier 2). She has **two** Edges (high gro
 When you have both Edge and Bane.
 
 **How it works**
-* Cancel one Edge against one Bane.
-* If one side remains, apply **one** Edge or **one** Bane.
-
-**Edge cases**
-* You never apply more than one remaining Edge or Bane after cancellation.
+* Count both sides. Equal counts cancel completely. If both sides are present and one is stronger, apply a single +2 for Edge or −2 for Bane. For example, three Edges and one Bane give +2.
 
 **Example: Cancel**
 Oren has **two** Banes (rain and smoke) and **one** Edge (stabilized rifle). One Bane cancels the Edge, leaving **one Bane** applied to the roll.
@@ -169,8 +154,8 @@ When a circumstance grants a major advantage or disadvantage.
 * **Impaired**: Roll **3d10 (keep lowest 2)**.
 
 **Edge cases**
-* Augmented/Impaired replace Edge and Bane.
-* The Story Die effect still applies even if its value is discarded.
+* Either mode replaces Edge and Bane, including double-source shifts. If both modes apply, roll ordinary 2d10 with no situational adjustment.
+* The final Story Die effect applies even when its face is discarded from the total.
 
 **Example: Augmented**
 Ivo performs surgery with a glitterworld kit. He rolls **3d10**: **Story Die 1**, **Base Die 8**, extra die **9**. He keeps **9 + 8 = 17**, then adds **Mind +2** and **Medical 30 (+3)** for a total of **22** (Tier 3). The **Story Die 1** triggers a Twist of Fate.

@@ -167,12 +167,16 @@ tr:nth-child(even) {
         });
 
         // The full markdown content embedded directly
-        const markdownContent = `# Chapter 1: Introduction & Core Mechanics
+        const markdownContent = `<div id="chapter_01_core"></div>
+
+# Chapter 1: Introduction & Core Mechanics
 
 [Art: chapter_art/ch01_intro_core_01.png
 Purpose: Chapter opener establishing frontier survival tone and core cast]
 
 ![../art/chapter_art/ch01_intro_core_01.png](../art/chapter_art/ch01_intro_core_01.png)
+
+<div id="chapter_01_core--welcome-to-the-rim"></div>
 
 ## Welcome to the Rim
 
@@ -182,6 +186,8 @@ You are stranded. You are lightyears from the glitterworlds, on a lawless fronti
 Purpose: Set frontier tone before core mechanics]
 
 ![../art/flavour/ch01_welcome_rim_01.png](../art/flavour/ch01_welcome_rim_01.png)
+
+<div id="chapter_01_core--what-is-this-game"></div>
 
 ### What Is This Game
 This is a Tabletop Roleplaying Game (TTRPG), a conversation between friends where you build a story together.
@@ -194,6 +200,8 @@ Purpose: Visualize the Storyteller + players conversation at the table]
 
 ![../art/spot/ch01_what_is_this_game_01.png](../art/spot/ch01_what_is_this_game_01.png)
 
+<div id="chapter_01_core--the-rim-experience"></div>
+
 ### The Rim Experience
 In this game, you will tell the story of your colony's struggle and triumph.
 * **Build**: You will construct a base from scratch—bedrooms, freezers, killboxes, and hospitals.
@@ -204,6 +212,8 @@ In this game, you will tell the story of your colony's struggle and triumph.
 
 ---
 
+<div id="chapter_01_core--the-core-mechanic-the-story-die-system"></div>
+
 ## The Core Mechanic: The [Story Die](#story-die) System
 
 [Art: icons/ch01_story_die_system_01.png
@@ -211,35 +221,39 @@ Purpose: Mark the core resolution system for quick scanning]
 
 ![../art/icons/ch01_story_die_system_01.png](../art/icons/ch01_story_die_system_01.png)
 
-When a [Colonist](#colonist) attempts an action with an uncertain outcome—shooting a raider, performing surgery, or negotiating a trade—you make a **[Colonist](#colonist) Roll ([Skill Check](#skill-check))**.
+When a [Colonist](#colonist) attempts something uncertain, say what they want and what it might cost. The two d10s tell you how the action goes. The red one also tells you whether fortune has something else in store.
+
+<div id="chapter_01_core--colonist-roll"></div>
 
 ### [Colonist](#colonist) Roll
 
 **When it applies**
-Use a [Colonist](#colonist) Roll for any action with an uncertain outcome.
+
+Use this procedure for an ordinary [Skill Check](#skill-check). A subsystem can name an exception, such as Term Survival during character creation.
 
 **How it works**
-1. Roll **2d10**: one **[Base Die](#base-die)** and one **[Story Die](#story-die) (red d10)**.
-2. Add the relevant **[Attribute](#attribute)**.
-3. Add the **[Skill Modifier](#skill-modifier)**.
-4. Compare the total to the **[Tier of Success](#tier-of-success)** table.
 
-[Art: diagrams/ch01_[Colonist](#colonist)_roll_flow_01.png
-Purpose: Flowchart of the [Colonist](#colonist) Roll steps and [Story Die](#story-die) triggers]
+1. **Set the stakes.** The player names a goal. The Storyteller names the [Attribute](#attribute), skill and likely cost of a Struggle. For an attack or a colony job, use its printed tier outcomes.
+2. **Set the dice.** Count the circumstances in the Modifiers table below. Roll one [Base Die](#base-die) and one red [Story Die](#story-die). For [Augmented](#augmented) or [Impaired](#impaired), roll a third d10 and keep the indicated pair. Leave the red die visible.
+3. **Find your total.** Add the two kept dice, your [Attribute](#attribute), your [Skill Modifier](#skill-modifier) (one per full 10 Skill Points) and any single [Edge](#edge) or [Bane](#bane) adjustment. You can accept the roll, spend banked Inspiration to adjust it, or Push. If using both, spend Inspiration first.
+4. **Decide whether to Push.** You may Push once after seeing your total. Mark **+1 [Stress](#stress)**, roll **1d6** and add it. If it shows 1, set it beside the red die as a reminder to make a [Panic Check](#panic-check) after this action.
+5. **Read the tier.** Look up the final total below. Apply any Double [Edge](#edge) or Double [Bane](#bane) shift once, stopping at Struggle or Triumph. Resolve the action at that tier.
+6. **Read the final red face once**, even if it was discarded from the sum. On **1**, the player chooses 1 [Inspiration Point](#inspiration-point) or [Edge](#edge) on their next roll. On **10**, the Storyteller gives [Bane](#bane) on the acting [Colonist](#colonist)'s next roll or introduces a complication that leaves the achieved outcome intact. On **2–9**, play continues with the tier result alone. Now resolve any pending [Panic Check](#panic-check).
 
-![../art/diagrams/ch01_colonist_roll_flow_01.png](../art/diagrams/ch01_colonist_roll_flow_01.png)
+**Example at the table**
 
-**[Edge](#edge) cases**
-* **[Skill Modifier](#skill-modifier)** = \`Floor(Skill Points / 10)\`. See [Chapter 3: Skills & Checks](chapter_03_skills_and_checks.md).
-* The [Story Die](#story-die) effect applies even if its value is discarded by **[Augmented](#augmented)** or **[Impaired](#impaired)** rolls.
+> **Storyteller:** “You can get the freezer door open. On a Struggle, the seal tears and the food starts to thaw.”
+>
+> **Marla:** “Base 5, red 4, Vigor +2, no skill bonus. That's 11. I'll take the torn seal. I want everyone fed tonight.”
 
-**Example: [Colonist](#colonist) Roll**
-Viper fires at a raider with **Dexterity +1** and **Shooting 20 (+2)**. She rolls **[Base Die](#base-die) 6** and **[Story Die](#story-die) 4**. Total = 6 + 4 + 1 + 2 = **13**, which is a **Tier 2 (Success)**. The [Story Die](#story-die) is 4, so no special effect triggers.
+Marla opens the door at Tier 1. The red 4 adds no effect. She marks no [Stress](#stress). The group can move the food or put someone to work on the seal.
 
 [Art: spot/ch01_[Colonist](#colonist)_roll_example_01.png
 Purpose: Visual anchor for the [Colonist](#colonist) Roll example (Jax aiming from cover)]
 
 ![../art/spot/ch01_colonist_roll_example_01.png](../art/spot/ch01_colonist_roll_example_01.png)
+
+<div id="chapter_01_core--tiers-of-success"></div>
 
 ### Tiers of Success
 
@@ -254,11 +268,13 @@ After any [Colonist](#colonist) Roll.
 | **17 or higher** | **Tier 3 (Triumph)** | **Critical Success**. You achieve your goal with style. You deal double damage, heal instantly, or get a discount. |
 
 **[Edge](#edge) cases**
-* **Double [Edge](#edge)** or **Double [Bane](#bane)** can shift the Tier up or down after you total the roll.
-* Combat outcomes are resolved in [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md). Colony outcomes are resolved in [Chapter 6: Colony Management](chapter_06_colony.md).
+* A tier shift stops at Tier 1 or Tier 3. The red die still resolves at either limit.
+* Use the attack outcomes in [Chapter 4, Attack Resolution](#chapter_04_combat_and_survival--attack-resolution) and work yields in [Chapter 6, Daily Action Resolution](#chapter_06_colony--daily-action-resolution).
 
 **Example: Tier 1 (Struggle)**
 Sana tries to pick a lock using **Dexterity +2** and **Crafting 10 (+1)**. She rolls **[Base Die](#base-die) 3** and **[Story Die](#story-die) 2**. Total = 3 + 2 + 2 + 1 = **8**, a **Tier 1 (Struggle)**. She gets the door open, but the picks break and she takes a minor cut.
+
+<div id="chapter_01_core--modifiers"></div>
 
 ### Modifiers
 
@@ -268,44 +284,44 @@ Purpose: Flag [Edge](#edge)/[Bane](#bane) rules for quick reference]
 ![../art/icons/ch01_modifiers_01.png](../art/icons/ch01_modifiers_01.png)
 
 **When it applies**
-When circumstances help or hinder a roll.
+Before rolling, count the sources that help or hinder this action. A [Colonist](#colonist) spending Inspiration to give [Edge](#edge) or [Bane](#bane) declares it now.
 
 **How it works**
-* **[Edge](#edge) (+2)**: Minor advantage.
-* **[Bane](#bane) (-2)**: Minor disadvantage.
-* **Double [Edge](#edge)**: If you have 2+ sources of [Edge](#edge), shift the result **up one Tier**.
-* **Double [Bane](#bane)**: If you have 2+ sources of [Bane](#bane), shift the result **down one Tier**.
-* **Cancel**: If you have at least one [Edge](#edge) and at least one [Bane](#bane), cancel one of each. If one side remains, apply **one** [Edge](#edge) or **one** [Bane](#bane).
-* **[Augmented](#augmented) (3d10)**: Major advantage. Roll **3d10 (keep highest 2)**. Replaces [Edge](#edge) and [Bane](#bane).
-* **[Impaired](#impaired) (3d10)**: Major disadvantage. Roll **3d10 (keep lowest 2)**. Replaces [Edge](#edge) and [Bane](#bane).
+
+| Circumstances | Dice and adjustment |
+| --- | --- |
+| No [Edge](#edge) or [Bane](#bane), or equal numbers of each | Roll 2d10. Use the total as rolled. |
+| Sources on both sides, one side stronger | Roll 2d10. The stronger side supplies a single **+2** for [Edge](#edge) or **−2** for [Bane](#bane), however large the difference. |
+| One [Edge](#edge) or one [Bane](#bane) alone | Roll 2d10 and apply **+2** or **−2**, respectively. |
+| Two or more Edges alone | **Double [Edge](#edge).** Roll 2d10 at the ordinary total, then shift up one tier. |
+| Two or more Banes alone | **Double [Bane](#bane).** Roll 2d10 at the ordinary total, then shift down one tier. |
 
 **[Edge](#edge) cases**
-* [Edge](#edge) and [Bane](#bane) are additive before you check for Double [Edge](#edge) or Double [Bane](#bane).
-* [Augmented](#augmented) or [Impaired](#impaired) replaces the standard 2d10 roll and does not stack with [Edge](#edge) or [Bane](#bane).
-* The [Story Die](#story-die) effect always applies, even if its value is discarded.
-* Cover, lighting, and terrain sources of [Edge](#edge)/[Bane](#bane) are defined in [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md).
 
-**Example: [Edge](#edge) and [Bane](#bane)**
-Marla shoots in darkness (**[Bane](#bane)**) but from high ground (**[Edge](#edge)**). The modifiers cancel. She rolls **[Base Die](#base-die) 5** and **[Story Die](#story-die) 7**, adds **Dexterity 0** and **Shooting 20 (+2)**. Total = 5 + 7 + 0 + 2 = **14**, a **Tier 2 (Success)**.
+An **[Augmented](#augmented)** roll keeps the highest two of 3d10. An **[Impaired](#impaired)** roll keeps the lowest two. Either mode replaces the entire [Edge](#edge)/[Bane](#bane) table, including tier shifts. If both modes apply, they cancel to ordinary 2d10 with no situational adjustment. In all modes, the designated red d10 supplies the [Story Die](#story-die) effect.
 
-**Example: [Augmented](#augmented)**
-Ivo performs surgery with a glitterworld kit (**[Augmented](#augmented)**). He rolls **3d10**: **[Base Die](#base-die) 9**, **[Story Die](#story-die) 1**, and **extra die 7**. He keeps **9 + 7 = 16**, then adds **Mind +2** and **Medical 30 (+3)** for a total of **21**. That is a **Tier 3 (Triumph)**. The [Story Die](#story-die) was **1**, so a **[Twist of Fate](#twist-of-fate)** triggers.
+**Example of mixed sources**
+
+Ivo's crewmates steady a broken beam while he fits a brace. He has three Edges from their help, the right tools and good light, and one [Bane](#bane) from the cold. Base 5 + red 7 + Vigor 0 + Construction 0 = 12. With sources on both sides, he adds 2. His **14** is a **Success**. Move the job indoors and remove the cold, and his three unopposed Edges shift the original 12 from Success to **Triumph**.
+
+**Example of a discarded red die**
+
+Ivo performs surgery with an [Augmented](#augmented) kit. He rolls Base 9, red 1 and extra 7. He keeps 9 + 7, adds Mind +2 and Medical +3, and reaches **21**, a Triumph. His patient stabilises. The discarded red 1 still gives a Twist. Ivo banks 1 [Inspiration Point](#inspiration-point).
+
+<div id="chapter_01_core--pushing-your-luck"></div>
 
 ### Pushing Your Luck
 
 **When it applies**
-When you choose to risk extra [Stress](#stress) for a better outcome.
+After seeing your total and before committing to its tier, decide whether the extra chance is worth the [Stress](#stress).
 
 **How it works**
-1. Declare a **Push** on the roll.
-2. Roll **1d6** and add it to the total.
-3. If the **d6** shows **1**, you trigger a **[Panic Check](#panic-check)** after the action.
 
-**[Edge](#edge) cases**
-* Panic Checks are resolved in [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md).
+Mark **1 [Stress](#stress)**, then add **1d6** to the total. You keep the added [Stress](#stress) even if the tier stays the same. A **1** on this [Stress](#stress) Die also triggers a [Panic Check](#panic-check) after the action. The Push leaves the red [Story Die](#story-die) as rolled. Use the [Panic Check table](#chapter_04_combat_and_survival--panic-check-mental-break) for the consequence and check the [Mental Break Threshold](#chapter_02_character_creation--mental-break-threshold) at scene end if [Stress](#stress) increased.
 
-**Example: Push**
-Oren is building a barricade with **Vigor +1** and **Construction 10 (+1)**. He rolls **[Base Die](#base-die) 4** and **[Story Die](#story-die) 3** for a total of 4 + 3 + 1 + 1 = **9** (Tier 1). He **Pushes**, rolls **1d6 = 5**, and the new total is **14** (Tier 2). If that d6 had been a **1**, he would trigger a [Panic Check](#panic-check).
+**Example of pushing 11**
+
+Suppose Marla Pushes on the freezer door instead. Starting at 0 [Stress](#stress), she marks 1. Her d6 shows **1**, lifting 11 to **12**. The door opens cleanly. Red 4 adds nothing. Only then does she roll for Panic. On a Panic die of 3, her 3 + 1 [Stress](#stress) = **4**, Anxious. If her Push die had shown **6**, the 11 would become **17**, a Triumph, with the same 1 [Stress](#stress) and no Push-triggered [Panic Check](#panic-check).
 
 [Art: spot/ch01_push_example_01.png
 Purpose: Show the risk-reward moment of a Push (Tala building a barricade)]
@@ -313,6 +329,8 @@ Purpose: Show the risk-reward moment of a Push (Tala building a barricade)]
 ![../art/spot/ch01_push_example_01.png](../art/spot/ch01_push_example_01.png)
 
 ---
+
+<div id="chapter_01_core--the-story-die-effects"></div>
 
 ## The [Story Die](#story-die) Effects
 
@@ -323,25 +341,27 @@ Purpose: Mark narrative twist section]
 
 The [Story Die](#story-die) adds narrative twists beyond simple numbers.
 
+<div id="chapter_01_core--twist-of-fate-story-die-1"></div>
+
 ### [Twist of Fate](#twist-of-fate) ([Story Die](#story-die) 1)
 
 **When it applies**
 When the [Story Die](#story-die) shows **1** on a [Colonist](#colonist) Roll.
 
 **How it works**
-* Gain **1 [Inspiration Point](#inspiration-point)** or **[Edge](#edge)** on your next roll.
-* Resolve the Tier result normally.
+* The acting player chooses **1 [Inspiration Point](#inspiration-point)** to bank or **[Edge](#edge)** on their next roll. Keep the tier outcome, including its cost.
+* Use the final face of the designated red d10, even if another pair supplied the sum.
 
-**[Edge](#edge) cases**
-* The Twist triggers even if the [Story Die](#story-die) result is discarded by [Augmented](#augmented) or [Impaired](#impaired).
+**Example of a Twist on a Struggle**
 
-**Example: [Twist of Fate](#twist-of-fate)**
-Tess tries to hack a console with **Mind +2** and **Intellectual 10 (+1)**. She rolls **[Base Die](#base-die) 6** and **[Story Die](#story-die) 1**. Total = 6 + 1 + 2 + 1 = **10** (Tier 1). She succeeds with a cost, but also gains **1 [Inspiration Point](#inspiration-point)** from the Twist.
+Tess opens a locked console with Base 6 + red 1 + Mind 2 + Intellectual 3 = **12** before a single [Bane](#bane) for the damaged keypad brings the total to **10**. The console unlocks, but the alarm wakes the night shift. Tess banks **1 [Inspiration Point](#inspiration-point)**. Someone will have to explain the noise.
 
 [Art: flavour/ch01_story_die_twist_01.png
 Purpose: Add narrative flavor for Twist/Complication moments]
 
 ![../art/flavour/ch01_story_die_twist_01.png](../art/flavour/ch01_story_die_twist_01.png)
+
+<div id="chapter_01_core--complication-story-die-10"></div>
 
 ### Complication ([Story Die](#story-die) 10)
 
@@ -349,34 +369,31 @@ Purpose: Add narrative flavor for Twist/Complication moments]
 When the [Story Die](#story-die) shows **10** on a [Colonist](#colonist) Roll.
 
 **How it works**
-* Gain **[Bane](#bane)** on your next roll or apply a narrative complication.
-* Resolve the Tier result normally.
-
-**[Edge](#edge) cases**
-* Complications that add [Stress](#stress) or Mood changes are resolved in [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md).
+* The Storyteller assigns **[Bane](#bane)** to the acting [Colonist](#colonist)'s next roll or introduces one new problem. A complication on a Triumph changes what happens next. The [Colonist](#colonist) keeps everything the Triumph earned.
 
 **Example: Complication**
-Sana snipes a mechanoid with **Dexterity +2** and **Shooting 30 (+3)**. She rolls **[Base Die](#base-die) 8** and **[Story Die](#story-die) 10**. Total = 8 + 10 + 2 + 3 = **23** (Tier 3). The shot is a Triumph, but the Complication gives her **[Bane](#bane)** on her next attack as the rifle overheats.
+Sana fires with Dexterity +2 and Shooting 30 (+3). Base 8 + red 10 + 2 + 3 = **23**, a Triumph. Her shot drops the mechanoid. The flash gives away her position. The Storyteller assigns **[Bane](#bane) on her next roll**, whether she shoots again or scrambles for cover.
+
+<div id="chapter_01_core--inspiration-points"></div>
 
 ### Inspiration Points
 
 **When it applies**
-When you gain Inspiration from a [Twist of Fate](#twist-of-fate) or other rewards.
+Spend a banked **[Inspiration Point](#inspiration-point)** at one of the moments below. Each point buys one listed effect. A point gained from this roll becomes available after its red effect resolves.
 
-**How it works**
-* **Reroll one die** in a future roll.
-* **Add +1d6** to a future roll.
-* **Avoid a [Mental Break](#mental-break)** by reducing **[Stress](#stress) by 1d4**.
-* **Give [Edge](#edge)** to a [Colonist](#colonist).
-* **Give [Bane](#bane)** to an enemy.
+| When | What the point buys |
+| --- | --- |
+| Before any [Colonist](#colonist) or enemy rolls | Give one [Colonist](#colonist) [Edge](#edge) or one enemy [Bane](#bane) on that roll. Count the new source with the others. |
+| After seeing your d10s, before the Push decision | Reroll one of your d10s and use its new face, or add **1d6** to your total. Re-select the kept pair after a reroll on 3d10. Only a Push die carries a Panic trigger. |
+| When a [Panic Check](#panic-check) gives you a [Mental Break](#mental-break), before applying it | Avert that break and reduce your [Stress](#stress) by **1d4**, to a minimum of 0. Catharsis applies when a break is completed. |
 
-**[Edge](#edge) cases**
-* [Stress](#stress) and [Mental Break](#mental-break) rules are in [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md).
+**Example of rerolling red**
 
-**Example: Spending Inspiration**
-Marla rolls **[Base Die](#base-die) 2** and **[Story Die](#story-die) 6** on a Construction check. With **Vigor +2** and **Construction 20 (+2)**, the total is 2 + 6 + 2 + 2 = **12** (Tier 2). She spends **1 [Inspiration Point](#inspiration-point)** to **reroll the [Base Die](#base-die)**, gets a **9**, and the new total is 9 + 6 + 2 + 2 = **19** (Tier 3).
+Marla has 1 banked point. Her Base 8 + red 10 + Vigor 2 + Construction 3 gives **23**, but the red 10 threatens a Complication. She spends the point to reroll red and must keep the new **1**. Her total is now **14**, a Success. She accepts it and repairs the pump. The final red 1 gives a **Twist**. Marla chooses [Edge](#edge) on her next roll. She ends with 0 banked points and her [Stress](#stress) unchanged.
 
 ---
+
+<div id="chapter_01_core--time-and-scale"></div>
 
 ## Time and Scale
 
@@ -386,6 +403,8 @@ Purpose: Highlight timekeeping and range bands section]
 ![../art/icons/ch01_time_scale_01.png](../art/icons/ch01_time_scale_01.png)
 
 Time on the Rim is tracked in specific units to manage survival.
+
+<div id="chapter_01_core--the-day"></div>
 
 ### The Day
 
@@ -405,10 +424,12 @@ Purpose: Visual timeline for Day segments + [Quadrum](#quadrum) cycle]
 ![../art/diagrams/ch01_day_quadrum_01.png](../art/diagrams/ch01_day_quadrum_01.png)
 
 **[Edge](#edge) cases**
-* The day loop procedures are expanded in [Chapter 6: Colony Management](chapter_06_colony.md).
+* The day loop procedures are expanded in [Chapter 6: Colony Management](#chapter_06_colony).
 
 **Example: Daily Schedule**
 On Day 3, Ivo plans **Morning: Hunting**, **Afternoon: Building**, **Evening: Research**, and **Night: Sleep**. Those action slots are resolved using the colony rules in Chapter 6.
+
+<div id="chapter_01_core--the-quadrum"></div>
 
 ### The [Quadrum](#quadrum)
 
@@ -423,10 +444,12 @@ When tracking seasons and long-term survival.
 * Each [Quadrum](#quadrum) lasts **15 days**.
 
 **[Edge](#edge) cases**
-* Seasonal effects appear in [Chapter 7: The Rim](chapter_07_world.md).
+* Seasonal effects appear in [Chapter 7: The Rim](#chapter_07_world).
 
 **Example: [Quadrum](#quadrum) Tracking**
 If the colony lands on **Aprimay 1**, then **Jugust 1** begins on Day 16.
+
+<div id="chapter_01_core--range-bands"></div>
 
 ### Range Bands
 
@@ -445,10 +468,12 @@ Purpose: Diagram of Melee/Close/Medium/Far with weapon icons]
 ![../art/diagrams/ch01_range_bands_01.png](../art/diagrams/ch01_range_bands_01.png)
 
 **[Edge](#edge) cases**
-* Entering **Melee** locks you in combat. Disengaging is defined in [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md).
+* Entering **Melee** engages the target. Use [Chapter 4, Action Points](#chapter_04_combat_and_survival--action-points-ap) to move, disengage or attack.
 
 **Example: Range Bands**
 Viper starts at **Medium** range. She uses **Move** to shift to **Close** so her shotgun is in its optimal band.
+
+<div id="chapter_01_core--tactical-actions"></div>
 
 ### Tactical Actions
 
@@ -457,24 +482,9 @@ Purpose: Mark combat action options quickly]
 
 ![../art/icons/ch01_tactical_actions_01.png](../art/icons/ch01_tactical_actions_01.png)
 
-**When it applies**
-On your turn in combat.
+Choose how to spend your **4 [Action Points (AP)](#action-points-ap)** in [Chapter 4, Action Points](#chapter_04_combat_and_survival--action-points-ap). For example, Marla can move from Medium to Close (1 AP), take cover behind sandbags (1 AP), and fire her revolver (2 AP). Resolve the shot with a [Colonist](#colonist) Roll and use [Attack Resolution](#chapter_04_combat_and_survival--attack-resolution) for its effect.
 
-**How it works**
-* **Move (1 AP)**: Shift **one band** closer or farther.
-* **Rush (2 AP)**: Shift **two bands**.
-* **Engage**: Move into **Melee** to lock with a target.
-* **Disengage (1 AP)**: Leave **Melee** (see Chapter 4 for risks).
-* **Attack (2 AP)**: Make a ranged or melee attack (see Chapter 4).
-* **Take Cover (1 AP)**: Gain cover within your band.
-* **Light Cover**: Grants **[Edge](#edge)** to defense.
-* **Heavy Cover**: Grants **Double [Edge](#edge)** to defense.
-
-**[Edge](#edge) cases**
-* Action Point economy and free attacks are defined in [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md).
-
-**Example: Tactical Actions**
-Marla has **4 AP**. She **Moves (1 AP)** from Medium to Close, **Takes Cover (1 AP)** behind sandbags, then **Attacks (2 AP)** with her rifle.
+<div id="chapter_01_core--weapon-range"></div>
 
 ### Weapon Range
 
@@ -489,6 +499,8 @@ When using a weapon outside its optimal [Range Band](#range-band).
 
 **Example: Weapon Range**
 Sana fires a sniper rifle (optimal **Far**) from **Close** range. She suffers **[Bane](#bane)** on the attack, which may downgrade her Tier.
+
+<div id="chapter_01_core--caravan-movement-world-map"></div>
 
 ### Caravan Movement (World Map)
 
@@ -506,7 +518,7 @@ When traveling between map tiles.
 * **Mountains** and **Swamps** reduce speed.
 
 **[Edge](#edge) cases**
-* Detailed expedition rules are in [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md).
+* Detailed expedition rules are in [Chapter 4: Survival & Combat](#chapter_04_combat_and_survival).
 
 **Example: Caravan Travel**
 A caravan needs to cross **3 Hexes** of road. At roughly **1 Hex per day**, they arrive in about **3 days**, faster if mounts or roads add speed.
@@ -517,6 +529,8 @@ Purpose: Simple caravan travel across a hex map]
 ![../art/spot/ch01_caravan_movement_01.png](../art/spot/ch01_caravan_movement_01.png)
 
 
+
+<div id="chapter_02_character_creation"></div>
 
 # Chapter 2: Character Creation
 
@@ -538,6 +552,8 @@ Purpose: Reinforce “no blank slate” lifepath theme]
 John is the Storyteller. Mary is a player. They create a [Colonist](#colonist) together using the steps below.
 
 ---
+
+<div id="chapter_02_character_creation--lifepath-overview"></div>
 
 ## Lifepath Overview
 
@@ -565,6 +581,8 @@ Mary follows the steps in order: Attributes, Childhood, one Term, Personality tr
 
 ---
 
+<div id="chapter_02_character_creation--step-1-attributes"></div>
+
 ## Step 1: Attributes
 
 **When it applies**
@@ -581,7 +599,7 @@ At the start of character creation.
 * **Spirit**: Empathy and willpower.
 
 **[Edge](#edge) cases**
-* [Attribute](#attribute) modifiers are added to rolls as defined in [Chapter 3: Skills & Checks](chapter_03_skills_and_checks.md).
+* [Attribute](#attribute) modifiers are added to rolls as defined in [Chapter 3: Skills & Checks](#chapter_03_skills_and_checks).
 
 **Example: Choosing Attributes**
 Mary assigns **Mind +2**, **Spirit +1**, **Dexterity +0**, **Vigor -1**. Those modifiers will be added to her rolls later.
@@ -592,6 +610,8 @@ Purpose: Visualize assigning the [Attribute](#attribute) array on a character sh
 ![../art/spot/ch02_attributes_assignment_01.png](../art/spot/ch02_attributes_assignment_01.png)
 
 ---
+
+<div id="chapter_02_character_creation--step-2-childhood"></div>
 
 ## Step 2: Childhood
 
@@ -604,7 +624,7 @@ After Attributes.
 3. If a Childhood grants **+1 [Attribute](#attribute)**, add it to your assigned value.
 
 **[Edge](#edge) cases**
-* **[Skill Modifier](#skill-modifier)** = \`Floor(Skill Points / 10)\`. See [Chapter 3: Skills & Checks](chapter_03_skills_and_checks.md).
+* **[Skill Modifier](#skill-modifier)** = \`Floor(Skill Points / 10)\`. See [Chapter 3: Skills & Checks](#chapter_03_skills_and_checks).
 
 | d10 | Backstory | Skill Points | Trait |
 | :--- | :--- | :--- | :--- |
@@ -629,6 +649,8 @@ Mary rolls **1d10** and gets a **6**, making her a **War Refugee**. She adds **+
 
 ---
 
+<div id="chapter_02_character_creation--step-3-adulthood-terms"></div>
+
 ## Step 3: Adulthood (Terms)
 
 **When it applies**
@@ -638,6 +660,8 @@ After Childhood.
 1. Take **1–4 Terms**, each lasting **4 years**.
 2. **Age** starts at **14 + (4 × Terms)**.
 3. For each Term, follow the sequence below.
+
+<div id="chapter_02_character_creation--term-sequence"></div>
 
 ### Term Sequence
 
@@ -673,14 +697,16 @@ Purpose: Show the feel of a career term and survival roll]
 
 ![../art/spot/ch02_first_term_example_01.png](../art/spot/ch02_first_term_example_01.png)
 
+<div id="chapter_02_character_creation--scars-and-addictions"></div>
+
 ### Scars and Addictions
 
 **When it applies**
 When a Term Survival check fails or an Event grants a Scar or Addiction.
 
 **How it works**
-* **Scar**: Mark a **Painful Scar** and apply its effects in [Chapter 6: Colony Management](chapter_06_colony.md).
-* **Addiction**: Take the **Addicted** trait from Table B and choose a drug from [Chapter 5: Equipment & Economy](chapter_05_equipment.md).
+* **Scar**: Mark a **Painful Scar** and apply its effects in [Chapter 6: Colony Management](#chapter_06_colony).
+* **Addiction**: Take the **Addicted** trait from Table B and choose a drug from [Chapter 5: Equipment & Economy](#chapter_05_equipment).
 
 **[Edge](#edge) cases**
 * Multiple Scars stack.
@@ -688,6 +714,8 @@ When a Term Survival check fails or an Event grants a Scar or Addiction.
 
 **Example: Scar**
 On a failed Survival roll, Viper gains a **Scar**. The group records a Painful Scar and applies the **-1 Mood** effect from Chapter 6.
+
+<div id="chapter_02_character_creation--passions"></div>
 
 ### Passions
 
@@ -704,7 +732,11 @@ When an Event grants a Passion in a skill.
 **Example: Passion**
 During a Term, Viper gains a **Medical Passion**. At session end, she assigns XP to Medical and gains the Passion bonus described in Session Advancement.
 
+<div id="chapter_02_character_creation--career-list"></div>
+
 ### Career List
+
+<div id="chapter_02_character_creation--space-marine"></div>
 
 #### Space Marine
 - **Titles**: Marine (1) -> Sergeant (2) -> Veteran (3) -> War Hero (4).
@@ -721,6 +753,8 @@ During a Term, Viper gains a **Medical Passion**. At session end, she assigns XP
 | 8-9 | **Combat Engineer** | (1) **+5** Construction. (2) Gain a **Construction Passion**. (3) **+10** Construction. (4) **+10** Construction and a Construction Passion. |
 | 10 | **Legend of the Rim** | (1) Gain **Iron Will** (Trait). (2) Lose your left hand. (3) Gain a prosthetic hand. (4) Gain a bionic hand and **+5** to each Space Marine skill. |
 
+<div id="chapter_02_character_creation--planetary-miner"></div>
+
 #### Planetary Miner
 - **Titles**: Digger (1) -> Blaster (2) -> Foreman (3) -> Deep Driller (4).
 - **Survival**: Vigor (DC 12)
@@ -735,6 +769,8 @@ During a Term, Viper gains a **Medical Passion**. At session end, she assigns XP
 | 6-7 | **Hydroponics Pilot** | (1) **+5** Plants. (2) Gain a **Plants Passion**. (3) **+10** Plants. (4) **+10** Plants and a Plants Passion. |
 | 8-9 | **Wildlife Lookout** | (1) **+5** Shooting. (2) Gain a **Shooting Passion**. (3) **+10** Shooting. (4) **+10** Shooting and a Shooting Passion. |
 | 10 | **Motherlode** | (1) Gain **Tough** (Trait). (2) Lose your right leg. (3) Gain a **Prosthetic Leg**. (4) Gain a **Bionic Leg** and **+5** to each Miner skill. |
+
+<div id="chapter_02_character_creation--assassin"></div>
 
 #### Assassin
 - **Titles**: Killer (1) -> Hitman (2) -> Slayer (3) -> Reaper (4).
@@ -751,6 +787,8 @@ During a Term, Viper gains a **Medical Passion**. At session end, she assigns XP
 | 8-9 | **Social Integration** | (1) **+5** Social. (2) Gain a **Social Passion**. (3) **+10** Social. (4) **+10** Social and a Social Passion. |
 | 10 | **Legend** | (1) Gain **Bloodlust** (Trait). (2) Lose your right arm in a duel. (3) Gain a **Prosthetic Arm**. (4) Gain a **Bionic Arm** and **+5** to each Assassin skill. |
 
+<div id="chapter_02_character_creation--drifter"></div>
+
 #### Drifter
 - **Titles**: Vagabond (1) -> Wanderer (2) -> Traveler (3) -> Cosmopolitan (4).
 - **Survival**: Dexterity (DC 12)
@@ -765,6 +803,8 @@ During a Term, Viper gains a **Medical Passion**. At session end, she assigns XP
 | 6-7 | **Streetwise** | (1) **+5** Social. (2) Gain a **Social Passion**. (3) **+10** Social. (4) **+10** Social and a Social Passion. |
 | 8-9 | **Bar Brawls** | (1) **+5** Melee. (2) Gain a **Melee Passion**. (3) **+10** Melee. (4) **+10** Melee and a Melee Passion. |
 | 10 | **Fortune** | (1) Gain **Beautiful** (Trait) after a makeover. (2) Lose your right eye to infection. (3) Gain a **Prosthetic Eye**. (4) Gain a **Bionic Eye** and **+5** to each Drifter skill. |
+
+<div id="chapter_02_character_creation--glitterworld-surgeon"></div>
 
 #### Glitterworld Surgeon
 - **Titles**: Intern (1) -> Resident (2) -> Specialist (3) -> Head Surgeon (4).
@@ -781,6 +821,8 @@ During a Term, Viper gains a **Medical Passion**. At session end, she assigns XP
 | 8-9 | **Prototype Implants** | (1) **+5** Crafting. (2) Gain a **Crafting Passion**. (3) **+10** Crafting. (4) **+10** Crafting and a Crafting Passion. |
 | 10 | **Breakthrough** | (1) Gain **Prostophile** (Trait). (2) Lose your right hand to experiment. (3) Gain a **Prosthetic Hand**. (4) Gain a **Bionic Hand** and **+5** to each Surgeon skill. |
 
+<div id="chapter_02_character_creation--starship-engineer"></div>
+
 #### Starship Engineer
 - **Titles**: Greasemonkey (1) -> Tech (2) -> Chief Engineer (3) -> Shipwright (4).
 - **Survival**: Mind (DC 12)
@@ -796,6 +838,8 @@ During a Term, Viper gains a **Medical Passion**. At session end, she assigns XP
 | 8-9 | **Turret Calibration** | (1) **+5** Shooting. (2) Gain a **Shooting Passion**. (3) **+10** Shooting. (4) **+10** Shooting and a Shooting Passion. |
 | 10 | **Archeotech Discovery** | (1) Gain **Transhumanist** (Trait). (2) Lose your right hand to a security bot. (3) Gain a **Prosthetic Hand**. (4) Gain a **Bionic Hand** and **+5** to each Engineer skill. |
 
+<div id="chapter_02_character_creation--diplomat"></div>
+
 #### Diplomat
 - **Titles**: Envoy (1) -> Consul (2) -> Ambassador (3) -> High Chancellor (4).
 - **Survival**: Spirit (DC 12)
@@ -810,6 +854,8 @@ During a Term, Viper gains a **Medical Passion**. At session end, she assigns XP
 | 6-7 | **Honor Duels** | (1) **+5** Melee. (2) Gain a **Melee Passion**. (3) **+10** Melee. (4) **+10** Melee and a Melee Passion. |
 | 8-9 | **Cultural Exchange** | (1) **+5** Artistic. (2) Gain an **Artistic Passion**. (3) **+10** Artistic. (4) **+10** Artistic and an Artistic Passion. |
 | 10 | **Peacebringer** | (1) Gain **Kind** (Trait). (2) Lose your jaw to an assassin. (3) Gain a **Denture** (Prosthetic). (4) Gain a **Bionic Jaw** and **+5** to each Diplomat skill. |
+
+<div id="chapter_02_character_creation--tribal-elder"></div>
 
 #### Tribal Elder
 - **Titles**: Gatherer (1) -> Healer (2) -> Shaman (3) -> High Chieftain (4).
@@ -828,6 +874,8 @@ During a Term, Viper gains a **Medical Passion**. At session end, she assigns XP
 
 ---
 
+<div id="chapter_02_character_creation--step-4-personality"></div>
+
 ## Step 4: Personality
 
 **When it applies**
@@ -840,10 +888,12 @@ After completing all Terms.
 
 **[Edge](#edge) cases**
 * If you roll a trait you already have, reroll it.
-* Some traits reference [Stress](#stress) and Mental Breaks. See [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md).
+* Some traits reference [Stress](#stress) and Mental Breaks. See [Chapter 4: Survival & Combat](#chapter_04_combat_and_survival).
 
 **Example: Final Touches**
 Mary rolls **1d100** and gets **15** for a Positive Trait (**Fast Learner**) and **26** for a Negative Trait (**Gourmand**). She adds both to her sheet.
+
+<div id="chapter_02_character_creation--table-a-positive-traits-d100"></div>
 
 ### Table A: Positive Traits (d100)
 | d100 | Trait | Effect |
@@ -873,6 +923,8 @@ Mary rolls **1d100** and gets **15** for a Positive Trait (**Fast Learner**) and
 | 89-92 | **Too Smart** | Gain **+2 XP** per session, but your **[Mental Break](#mental-break) Threshold** is decreased by **1** (Easier to break). |
 | 93-96 | **Tough** | Reduce all incoming HP damage by **1** (Minimum 0). |
 | 97-00 | **Player's Choice** | Pick any Positive Trait from the list. |
+
+<div id="chapter_02_character_creation--table-b-negative-traits-d100"></div>
 
 ### Table B: Negative Traits (d100)
 | d100 | Trait | Effect |
@@ -909,6 +961,8 @@ Mary rolls **1d100** and gets **15** for a Positive Trait (**Fast Learner**) and
 
 ---
 
+<div id="chapter_02_character_creation--mental-break-threshold"></div>
+
 ### [Mental Break](#mental-break) Threshold
 
 **When it applies**
@@ -925,13 +979,15 @@ Purpose: Visual gauge for the default [Stress](#stress) threshold and trigger]
 ![../art/diagrams/ch02_mental_break_threshold_01.png](../art/diagrams/ch02_mental_break_threshold_01.png)
 
 **[Edge](#edge) cases**
-* [Panic Check](#panic-check) rules are in [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md).
+* [Panic Check](#panic-check) rules are in [Chapter 4: Survival & Combat](#chapter_04_combat_and_survival).
 * This threshold does not replace other [Panic Check](#panic-check) triggers (such as a Push).
 
 **Example: [Mental Break](#mental-break) Threshold**
 Viper gains **+1 [Stress](#stress)** from witnessing a death, bringing her to **6 [Stress](#stress)**. At the end of the scene she makes a **[Panic Check](#panic-check)** because she is at the threshold.
 
 ---
+
+<div id="chapter_02_character_creation--trait-notes"></div>
 
 ## Trait Notes
 
@@ -940,14 +996,16 @@ When a trait references Social Fights, Bonded, or Take Aim.
 
 **How it works**
 * **Social Fight**: A brief verbal clash. Both participants gain **+1 [Stress](#stress)**. If it happens in a group scene, the Storyteller may apply **-1 Mood** to the room for the scene.
-* **Bonded**: A Storyteller-assigned relationship tag (often with an animal). It only matters when another rule calls it out (see [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md)).
-* **Take Aim**: Use the **Aim** action from [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md). If you have **Careful Shooter**, Aim grants **+2 [Edge](#edge)** instead of its normal benefit.
+* **Bonded**: A Storyteller-assigned relationship tag (often with an animal). It only matters when another rule calls it out (see [Chapter 4: Survival & Combat](#chapter_04_combat_and_survival)).
+* **Take Aim**: Use the **Aim** action from [Chapter 4: Survival & Combat](#chapter_04_combat_and_survival). If you have **Careful Shooter**, Aim grants **+2 [Edge](#edge)** instead of its normal benefit.
 
 **[Edge](#edge) cases**
 * If your table is not tracking Mood, ignore the Mood penalty on Social Fights.
 
 **Example: Social Fight**
 Oren (Abrasive) fails a Social check and starts a Social Fight with Marla. Both gain **+1 [Stress](#stress)**, and the room takes **-1 Mood** for the scene.
+
+<div id="chapter_02_character_creation--session-advancement"></div>
 
 ## Session Advancement
 
@@ -969,6 +1027,8 @@ Viper earns **1 XP** from the session and has **Fast Learner (+1 XP)**. She assi
 
 ---
 
+<div id="chapter_02_character_creation--step-5-other-traits-neutralmixed"></div>
+
 ## Step 5: Other Traits (Neutral/Mixed)
 
 **When it applies**
@@ -978,7 +1038,7 @@ After rolling Personality traits.
 * With Storyteller approval, swap **one** random trait for one trait from this list.
 
 **[Edge](#edge) cases**
-* Trait effects that mention [Stress](#stress) or Mental Breaks use [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md).
+* Trait effects that mention [Stress](#stress) or Mental Breaks use [Chapter 4: Survival & Combat](#chapter_04_combat_and_survival).
 
 **Neutral/Mixed Traits**
 * **Ascetic**: Recover **1 [Stress](#stress)/Day** when eating raw food or sleeping on the ground. **+1 [Bane](#bane)** if using luxury items.
@@ -999,6 +1059,8 @@ Mary rolls **Gourmand** but swaps it for **Night Owl** with Storyteller approval
 
 ---
 
+<div id="chapter_02_character_creation--step-6-arrival-scenario"></div>
+
 ## Step 6: Arrival Scenario
 
 **When it applies**
@@ -1018,11 +1080,13 @@ Choose one Arrival Scenario and apply its starting Tech Level and gear.
 Purpose: Make the scenario choice feel tangible]
 
 **[Edge](#edge) cases**
-* Scenario play guidance appears in [Chapter 8: The Storyteller](chapter_08_storyteller.md).
+* Scenario play guidance appears in [Chapter 8: The Storyteller](#chapter_08_storyteller).
 
 **Example: Arrival**
 The group chooses **Crashlanded**. They note **Industrial 2** tech and take the listed starting gear.
 
+
+<div id="chapter_03_skills_and_checks"></div>
 
 # Chapter 3: Skills & Checks
 
@@ -1040,22 +1104,15 @@ Purpose: Visual anchor for “uncertain outcomes → roll a check”]
 
 ---
 
+<div id="chapter_03_skills_and_checks--skill-check"></div>
+
 ## [Skill Check](#skill-check)
 
 **When it applies**
 When a [Colonist](#colonist) attempts an action with uncertain results and a skill is relevant.
 
 **How it works**
-1. Roll **2d10** (one **[Base Die](#base-die)** and one **[Story Die](#story-die)**).
-2. Add the relevant **[Attribute](#attribute)**.
-3. Add your **[Skill Modifier](#skill-modifier)**.
-4. Compare the total to the **[Tier of Success](#tier-of-success)** table.
-5. Apply any [Story Die](#story-die) effects (see [Chapter 1: Core Mechanics](chapter_01_core.md)).
-
-[Art: diagrams/ch03_skill_check_flow_01.png
-Purpose: Flowchart of the [Skill Check](#skill-check) sequence and [Story Die](#story-die) callouts]
-
-![../art/diagrams/ch03_skill_check_flow_01.png](../art/diagrams/ch03_skill_check_flow_01.png)
+Use the [Colonist Roll in Chapter 1](#chapter_01_core--colonist-roll). Set the stakes and dice, add [Attribute](#attribute) and [Skill Modifier](#skill-modifier), then decide on Inspiration and a Push before reading the tier. Resolve the final red face once, even when it falls outside the kept pair.
 
 **[Edge](#edge) cases**
 * The [Story Die](#story-die) can trigger a **[Twist of Fate](#twist-of-fate)** or **Complication** even if its value is discarded by **[Augmented](#augmented)** or **[Impaired](#impaired)** rolls.
@@ -1065,6 +1122,8 @@ Purpose: Flowchart of the [Skill Check](#skill-check) sequence and [Story Die](#
 Viper attempts a Social check with **Spirit +1** and **Social 25 (+2)**. She rolls **[Base Die](#base-die) 6** and **[Story Die](#story-die) 7**. Total = 6 + 7 + 1 + 2 = **16**, a **Tier 2 (Success)**.
 
 ---
+
+<div id="chapter_03_skills_and_checks--tiers-of-success"></div>
 
 ## Tiers of Success
 
@@ -1079,13 +1138,15 @@ After any [Skill Check](#skill-check).
 | **17 or higher** | **Tier 3 (Triumph)** | **Critical Success**. You achieve the goal with extra benefits. |
 
 **[Edge](#edge) cases**
-* Combat outcomes use the combat rules in [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md).
-* Colony task outputs (Food, CP, RP) are listed in [Chapter 6: Colony Management](chapter_06_colony.md).
+* Combat outcomes use the combat rules in [Chapter 4: Survival & Combat](#chapter_04_combat_and_survival).
+* Colony task outputs (Food, CP, RP) are listed in [Chapter 6: Colony Management](#chapter_06_colony).
 
 **Example: Tier Result**
 Marla rolls a total of **10** on a Construction check. She succeeds with a **Tier 1 (Struggle)** result and finishes the job, but uses extra materials.
 
 ---
+
+<div id="chapter_03_skills_and_checks--difficulty-without-dcs"></div>
 
 ## Difficulty Without DCs
 
@@ -1098,12 +1159,14 @@ When the Storyteller needs to adjust how hard a check is.
 3. For extreme tasks, use **Double [Edge](#edge)** or **Double [Bane](#bane)** shifts.
 
 **[Edge](#edge) cases**
-* Some subsystems list specific DCs (for example, Term Survival in [Chapter 2: Character Creation](chapter_02_character_creation.md)). Use those rules as written.
+* Some subsystems list specific DCs (for example, Term Survival in [Chapter 2: Character Creation](#chapter_02_character_creation)). Use those rules as written.
 
 **Example: Difficulty Without DCs**
 A simple lock is old and rusted. The Storyteller rules it opens automatically without a roll. A high-tech vault in combat gets **[Bane](#bane)** and a harsh Tier 1 cost.
 
 ---
+
+<div id="chapter_03_skills_and_checks--skill-modifiers"></div>
 
 ## Skill Modifiers
 
@@ -1126,14 +1189,18 @@ Purpose: Quick visual mapping of Skill Points to Modifiers]
 ![../art/diagrams/ch03_skill_modifiers_01.png](../art/diagrams/ch03_skill_modifiers_01.png)
 
 **[Edge](#edge) cases**
-* The starting **Skill Cap** is **30** (see [Chapter 2: Character Creation](chapter_02_character_creation.md)).
+* The starting **Skill Cap** is **30** (see [Chapter 2: Character Creation](#chapter_02_character_creation)).
 
 **Example: [Skill Modifier](#skill-modifier)**
 Sana has **Animals 22**. Her [Skill Modifier](#skill-modifier) is **+2**.
 
 ---
 
+<div id="chapter_03_skills_and_checks--modifiers"></div>
+
 ## Modifiers
+
+<div id="chapter_03_skills_and_checks--edge-and-bane"></div>
 
 ### [Edge](#edge) and [Bane](#bane)
 
@@ -1142,10 +1209,10 @@ When a circumstance gives a minor advantage or disadvantage.
 
 **How it works**
 * **[Edge](#edge)** adds **+2** to the roll.
-* **[Bane](#bane)** subtracts **-2** from the roll.
+* **[Bane](#bane)** reduces the total by **2**.
 
 **[Edge](#edge) cases**
-* Cover, lighting, and positioning are common sources (see [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md)).
+* Cover, lighting, and positioning are common sources (see [Chapter 4: Survival & Combat](#chapter_04_combat_and_survival)).
 
 **Example: [Edge](#edge) and [Bane](#bane)**
 Viper shoots in darkness (**[Bane](#bane)**) but has a laser sight (**[Edge](#edge)**). The modifiers cancel, so she rolls normally.
@@ -1155,20 +1222,22 @@ Purpose: Visualize [Edge](#edge) and [Bane](#bane) canceling out]
 
 ![../art/spot/ch03_edge_bane_example_01.png](../art/spot/ch03_edge_bane_example_01.png)
 
+<div id="chapter_03_skills_and_checks--double-edge-and-double-bane"></div>
+
 ### Double [Edge](#edge) and Double [Bane](#bane)
 
 **When it applies**
-When you have at least two sources of [Edge](#edge) or [Bane](#bane).
+When at least two Edges are unopposed, or at least two Banes are unopposed.
 
 **How it works**
-* **Double [Edge](#edge)**: Shift your result **up one Tier**.
-* **Double [Bane](#bane)**: Shift your result **down one Tier**.
-
-**[Edge](#edge) cases**
-* The shift happens after you total the roll.
+* **Double [Edge](#edge)** shifts the final numeric tier up one step, to a maximum of Triumph.
+* **Double [Bane](#bane)** shifts it down one step, to a minimum of Struggle.
+* Use the ordinary total for these shifts. Mixed sources use the cancellation rule below.
 
 **Example: Double [Edge](#edge)**
 Marla rolls **14** on a Shooting check (Tier 2). She has **two** Edges (high ground and target in the open), so the result shifts to **Tier 3**.
+
+<div id="chapter_03_skills_and_checks--cancel"></div>
 
 ### Cancel
 
@@ -1176,14 +1245,12 @@ Marla rolls **14** on a Shooting check (Tier 2). She has **two** Edges (high gro
 When you have both [Edge](#edge) and [Bane](#bane).
 
 **How it works**
-* Cancel one [Edge](#edge) against one [Bane](#bane).
-* If one side remains, apply **one** [Edge](#edge) or **one** [Bane](#bane).
-
-**[Edge](#edge) cases**
-* You never apply more than one remaining [Edge](#edge) or [Bane](#bane) after cancellation.
+* Count both sides. Equal counts cancel completely. If both sides are present and one is stronger, apply a single +2 for [Edge](#edge) or −2 for [Bane](#bane). For example, three Edges and one [Bane](#bane) give +2.
 
 **Example: Cancel**
 Oren has **two** Banes (rain and smoke) and **one** [Edge](#edge) (stabilized rifle). One [Bane](#bane) cancels the [Edge](#edge), leaving **one [Bane](#bane)** applied to the roll.
+
+<div id="chapter_03_skills_and_checks--augmented-and-impaired"></div>
 
 ### [Augmented](#augmented) and [Impaired](#impaired)
 
@@ -1195,8 +1262,8 @@ When a circumstance grants a major advantage or disadvantage.
 * **[Impaired](#impaired)**: Roll **3d10 (keep lowest 2)**.
 
 **[Edge](#edge) cases**
-* [Augmented](#augmented)/[Impaired](#impaired) replace [Edge](#edge) and [Bane](#bane).
-* The [Story Die](#story-die) effect still applies even if its value is discarded.
+* Either mode replaces [Edge](#edge) and [Bane](#bane), including double-source shifts. If both modes apply, roll ordinary 2d10 with no situational adjustment.
+* The final [Story Die](#story-die) effect applies even when its face is discarded from the total.
 
 **Example: [Augmented](#augmented)**
 Ivo performs surgery with a glitterworld kit. He rolls **3d10**: **[Story Die](#story-die) 1**, **[Base Die](#base-die) 8**, extra die **9**. He keeps **9 + 8 = 17**, then adds **Mind +2** and **Medical 30 (+3)** for a total of **22** (Tier 3). The **[Story Die](#story-die) 1** triggers a [Twist of Fate](#twist-of-fate).
@@ -1216,6 +1283,8 @@ Purpose: Show a major advantage check in action ([Augmented](#augmented) example
 
 ---
 
+<div id="chapter_03_skills_and_checks--pushing-your-luck"></div>
+
 ## Pushing Your Luck
 
 **When it applies**
@@ -1225,7 +1294,7 @@ When you voluntarily risk [Stress](#stress) to improve a roll.
 1. Declare a **Push**.
 2. Add **+1 [Stress](#stress)**.
 3. Roll **1d6** and add it to your total.
-4. If the **d6** shows **1**, trigger a **[Panic Check](#panic-check)** (see [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md)).
+4. If the **d6** shows **1**, trigger a **[Panic Check](#panic-check)** (see [Chapter 4: Survival & Combat](#chapter_04_combat_and_survival)).
 
 **[Edge](#edge) cases**
 * The Push happens after the initial roll but before Tiers are applied.
@@ -1240,7 +1309,11 @@ Purpose: Capture the risk-reward moment of a Push]
 
 ---
 
+<div id="chapter_03_skills_and_checks--skill-list"></div>
+
 ## Skill List
+
+<div id="chapter_03_skills_and_checks--shooting-dexterity"></div>
 
 ### Shooting (Dexterity)
 
@@ -1248,13 +1321,15 @@ Purpose: Capture the risk-reward moment of a Push]
 Ranged attacks, turrets, and mortars.
 
 **How it works**
-Make a [Skill Check](#skill-check) using **Dexterity + Shooting**. Tier results determine hit quality and damage in [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md).
+Make a [Skill Check](#skill-check) using **Dexterity + Shooting**. Tier results determine hit quality and damage in [Chapter 4: Survival & Combat](#chapter_04_combat_and_survival).
 
 **[Edge](#edge) cases**
 * Cover and range bands apply (Chapter 4).
 
 **Example: Shooting**
 Viper rolls **[Base Die](#base-die) 7** and **[Story Die](#story-die) 4** with **Dexterity +1** and **Shooting 20 (+2)**. Total = 7 + 4 + 1 + 2 = **14** (Tier 2). She deals standard weapon damage.
+
+<div id="chapter_03_skills_and_checks--melee-vigor"></div>
 
 ### Melee (Vigor)
 
@@ -1265,10 +1340,12 @@ Hand-to-hand combat with blades or blunt weapons.
 Make a [Skill Check](#skill-check) using **Vigor + Melee**. Tier results determine hit quality and damage in Chapter 4.
 
 **[Edge](#edge) cases**
-* Entering Melee range is defined in [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md).
+* Entering Melee range is defined in [Chapter 4: Survival & Combat](#chapter_04_combat_and_survival).
 
 **Example: Melee**
 Marla rolls **[Base Die](#base-die) 5** and **[Story Die](#story-die) 6** with **Vigor +2** and **Melee 10 (+1)**. Total = 5 + 6 + 2 + 1 = **14** (Tier 2).
+
+<div id="chapter_03_skills_and_checks--construction-vigor"></div>
 
 ### Construction (Vigor)
 
@@ -1276,13 +1353,15 @@ Marla rolls **[Base Die](#base-die) 5** and **[Story Die](#story-die) 6** with *
 Building, repairing, or dismantling structures.
 
 **How it works**
-Make a [Skill Check](#skill-check) using **Vigor + Construction**. Convert the Tier to **Construction Points (CP)** in [Chapter 6: Colony Management](chapter_06_colony.md).
+Make a [Skill Check](#skill-check) using **Vigor + Construction**. Convert the Tier to **Construction Points (CP)** in [Chapter 6: Colony Management](#chapter_06_colony).
 
 **[Edge](#edge) cases**
 * Some Facilities require specific Tech Levels (Chapter 6).
 
 **Example: Construction**
 Marla rolls **[Base Die](#base-die) 8** and **[Story Die](#story-die) 3** with **Vigor +2** and **Construction 20 (+2)**. Total = 8 + 3 + 2 + 2 = **15** (Tier 2), yielding **5 CP**.
+
+<div id="chapter_03_skills_and_checks--mining-vigor"></div>
 
 ### Mining (Vigor)
 
@@ -1293,10 +1372,12 @@ Digging, extracting ore, and smoothing stone.
 Make a [Skill Check](#skill-check) using **Vigor + Mining**. Convert the Tier to resource yields in Chapter 6.
 
 **[Edge](#edge) cases**
-* Certain biomes grant Mining modifiers (see [Chapter 7: The Rim](chapter_07_world.md)).
+* Certain biomes grant Mining modifiers (see [Chapter 7: The Rim](#chapter_07_world)).
 
 **Example: Mining**
 Oren rolls **[Base Die](#base-die) 6** and **[Story Die](#story-die) 2** with **Vigor +1** and **Mining 10 (+1)**. Total = 6 + 2 + 1 + 1 = **10** (Tier 1), yielding **1 Ore**.
+
+<div id="chapter_03_skills_and_checks--cooking-dexterity"></div>
 
 ### Cooking (Dexterity)
 
@@ -1307,10 +1388,12 @@ Preparing meals, butchering, and processing food.
 Make a [Skill Check](#skill-check) using **Dexterity + Cooking**. Use the Cooking conversion outputs in Chapter 6.
 
 **[Edge](#edge) cases**
-* Food poisoning risks are handled in [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md).
+* Food poisoning risks are handled in [Chapter 4: Survival & Combat](#chapter_04_combat_and_survival).
 
 **Example: Cooking**
 Ivo rolls **[Base Die](#base-die) 7** and **[Story Die](#story-die) 5** with **Dexterity -1** and **Cooking 20 (+2)**. Total = 7 + 5 - 1 + 2 = **13** (Tier 2), converting **2 Food** into **3 Meals**.
+
+<div id="chapter_03_skills_and_checks--plants-mind"></div>
 
 ### Plants (Mind)
 
@@ -1326,6 +1409,8 @@ Make a [Skill Check](#skill-check) using **Mind + Plants**. Use the yield table 
 **Example: Plants**
 Sana rolls **[Base Die](#base-die) 9** and **[Story Die](#story-die) 4** with **Mind +0** and **Plants 20 (+2)**. Total = 9 + 4 + 0 + 2 = **15** (Tier 2).
 
+<div id="chapter_03_skills_and_checks--animals-spirit"></div>
+
 ### Animals (Spirit)
 
 **When it applies**
@@ -1340,19 +1425,23 @@ Make a [Skill Check](#skill-check) using **Spirit + Animals**. The Storyteller a
 **Example: Animals**
 Tess rolls **[Base Die](#base-die) 5** and **[Story Die](#story-die) 2** with **Spirit +0** and **Animals 10 (+1)**. Total = 5 + 2 + 0 + 1 = **8** (Tier 1). The muffalo resists and wanders off.
 
+<div id="chapter_03_skills_and_checks--crafting-dexterity"></div>
+
 ### Crafting (Dexterity)
 
 **When it applies**
 Smithing, tailoring, machining, and assembly work.
 
 **How it works**
-Make a [Skill Check](#skill-check) using **Dexterity + Crafting**. The result determines **Item Quality** in [Chapter 5: Equipment & Economy](chapter_05_equipment.md).
+Make a [Skill Check](#skill-check) using **Dexterity + Crafting**. The result determines **Item Quality** in [Chapter 5: Equipment & Economy](#chapter_05_equipment).
 
 **[Edge](#edge) cases**
 * Crafting Points (CP) are earned through colony work in Chapter 6.
 
 **Example: Crafting**
 Oren rolls **[Base Die](#base-die) 8** and **[Story Die](#story-die) 8** with **Dexterity +1** and **Crafting 30 (+3)**. Total = 8 + 8 + 1 + 3 = **20** (Tier 3), producing **Masterwork** quality.
+
+<div id="chapter_03_skills_and_checks--artistic-spirit"></div>
 
 ### Artistic (Spirit)
 
@@ -1363,10 +1452,12 @@ Creating sculptures, music, or morale-boosting art.
 Make a [Skill Check](#skill-check) using **Spirit + Artistic**. The Tier sets the art’s quality and Mood impact.
 
 **[Edge](#edge) cases**
-* Mood effects are handled in [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md).
+* Mood effects are handled in [Chapter 4: Survival & Combat](#chapter_04_combat_and_survival).
 
 **Example: Artistic**
 Marla rolls **[Base Die](#base-die) 6** and **[Story Die](#story-die) 6** with **Spirit -1** and **Artistic 20 (+2)**. Total = 6 + 6 - 1 + 2 = **13** (Tier 2). The art grants a modest Mood bonus.
+
+<div id="chapter_03_skills_and_checks--medical-mind"></div>
 
 ### Medical (Mind)
 
@@ -1377,10 +1468,12 @@ Tending wounds, surgery, and disease treatment.
 Make a [Skill Check](#skill-check) using **Mind + Medical**. Apply healing effects and risks per Chapter 4.
 
 **[Edge](#edge) cases**
-* Medicine items are in [Chapter 5: Equipment & Economy](chapter_05_equipment.md).
+* Medicine items are in [Chapter 5: Equipment & Economy](#chapter_05_equipment).
 
 **Example: Medical**
 Ivo rolls **[Base Die](#base-die) 6** and **[Story Die](#story-die) 6** with **Mind +2** and **Medical 30 (+3)**. Total = 6 + 6 + 2 + 3 = **17** (Tier 3). The patient stabilizes quickly.
+
+<div id="chapter_03_skills_and_checks--social-spirit"></div>
 
 ### Social (Spirit)
 
@@ -1395,6 +1488,8 @@ Make a [Skill Check](#skill-check) using **Spirit + Social**. Apply effects usin
 
 **Example: Social**
 Viper rolls **[Base Die](#base-die) 7** and **[Story Die](#story-die) 5** with **Spirit +1** and **Social 20 (+2)**. Total = 7 + 5 + 1 + 2 = **15** (Tier 2). The trader agrees to a fair price.
+
+<div id="chapter_03_skills_and_checks--intellectual-mind"></div>
 
 ### Intellectual (Mind)
 
@@ -1411,6 +1506,8 @@ Make a [Skill Check](#skill-check) using **Mind + Intellectual**. Apply research
 Tess rolls **[Base Die](#base-die) 9** and **[Story Die](#story-die) 3** with **Mind +2** and **Intellectual 20 (+2)**. Total = 9 + 3 + 2 + 2 = **16** (Tier 2), granting **50 RP**.
 
 
+<div id="chapter_04_combat_and_survival"></div>
+
 # Chapter 4: Survival & Combat
 
 [Art: chapter_art/ch04_survival_combat_01.png
@@ -1422,7 +1519,11 @@ Life on the Rim is a constant struggle against hunger, madness, and violent deat
 
 ---
 
+<div id="chapter_04_combat_and_survival--part-1-survival--needs"></div>
+
 ## Part 1: Survival & Needs
+
+<div id="chapter_04_combat_and_survival--core-needs"></div>
 
 ### Core Needs
 
@@ -1447,13 +1548,15 @@ Purpose: Visual anchor for daily survival needs]
 
 **[Edge](#edge) cases**
 * Two or more Colonists working on the same activity in the same period count as **Socializing** for Recreation.
-* Traits can modify Rest or Comfort (see [Chapter 2: Character Creation](chapter_02_character_creation.md)).
-* Colony schedules and periods are defined in [Chapter 6: Colony Management](chapter_06_colony.md).
+* Traits can modify Rest or Comfort (see [Chapter 2: Character Creation](#chapter_02_character_creation)).
+* Colony schedules and periods are defined in [Chapter 6: Colony Management](#chapter_06_colony).
 
 **Example: Core Needs**
 Viper misses **one meal** (+1 [Stress](#stress)) and sleeps in the cold (+1 [Stress](#stress)). She gains **2 [Stress](#stress)** by morning.
 
 ---
+
+<div id="chapter_04_combat_and_survival--gaining-stress"></div>
 
 ### Gaining [Stress](#stress)
 
@@ -1472,12 +1575,14 @@ Gain [Stress](#stress) from the triggers below.
 | Untended Wounds or Painful Scars (per day) | +1 [Stress](#stress) |
 
 **[Edge](#edge) cases**
-* "Bonded" is a Storyteller-assigned relationship tag (see [Chapter 2: Character Creation](chapter_02_character_creation.md)).
+* "Bonded" is a Storyteller-assigned relationship tag (see [Chapter 2: Character Creation](#chapter_02_character_creation)).
 
 **Example: Gaining [Stress](#stress)**
 Marla pushes a roll (+1 [Stress](#stress)) and then watches a bonded muffalo die (+3 [Stress](#stress)). She gains **4 [Stress](#stress)** in that scene.
 
 ---
+
+<div id="chapter_04_combat_and_survival--stress-die"></div>
 
 ### [Stress](#stress) Die
 
@@ -1489,7 +1594,7 @@ When a rule tells you to roll a **[Stress](#stress) Die**.
 * If **any [Stress](#stress) Die** shows **1**, trigger a **[Panic Check](#panic-check)**.
 
 **[Edge](#edge) cases**
-* The **Push** adds a [Stress](#stress) Die (see [Chapter 3: Skills & Checks](chapter_03_skills_and_checks.md)).
+* The **Push** adds a [Stress](#stress) Die (see [Chapter 3: Skills & Checks](#chapter_03_skills_and_checks)).
 
 **Example: [Stress](#stress) Die**
 Oren rolls a [Stress](#stress) Die and gets a **1**. He adds the **1** to his total, then immediately makes a **[Panic Check](#panic-check)** after the action.
@@ -1501,10 +1606,12 @@ Purpose: Show the [Stress](#stress) Die triggering a [Panic Check](#panic-check)
 
 ---
 
+<div id="chapter_04_combat_and_survival--panic-check-mental-break"></div>
+
 ### [Panic Check](#panic-check) ([Mental Break](#mental-break))
 
 **When it applies**
-When a rule triggers a [Panic Check](#panic-check) ([Stress](#stress) Die result of 1, a Push, certain traits, or a [Mental Break](#mental-break) Threshold trigger).
+After an action in which a [Stress](#stress) Die showed 1, at a scene-end [Mental Break](#mental-break) Threshold trigger, or when a trait or event calls for a check. Pushing adds 1 [Stress](#stress). Its immediate [Panic Check](#panic-check) occurs only on a [Stress](#stress) Die of 1.
 
 **How it works**
 1. Roll **1d6 + Current [Stress](#stress)**.
@@ -1517,18 +1624,15 @@ When a rule triggers a [Panic Check](#panic-check) ([Stress](#stress) Die result
 | **10–12** | **Major Break** | **Tantrum**: Attack a random colony structure/item (it loses 10 CP). |
 | **13+** | **Extreme Break** | **Insulting Spree**: Verbally abuse allies. Each ally gains **+1 [Stress](#stress)**. |
 
-[Art: diagrams/ch04_panic_check_flow_01.png
-Purpose: Flowchart of [Panic Check](#panic-check) triggers and result bands]
-
-![../art/diagrams/ch04_panic_check_flow_01.png](../art/diagrams/ch04_panic_check_flow_01.png)
-
 **[Edge](#edge) cases**
-* [Mental Break](#mental-break) Threshold rules are in [Chapter 2: Character Creation](chapter_02_character_creation.md).
+* [Mental Break](#mental-break) Threshold rules are in [Chapter 2: Character Creation](#chapter_02_character_creation).
 
 **Example: [Panic Check](#panic-check)**
 Tess has **5 [Stress](#stress)** and rolls a **4** on the d6. Total = **9**, so she suffers a **Minor Break** and goes on a Binge.
 
 ---
+
+<div id="chapter_04_combat_and_survival--relieving-stress"></div>
 
 ### Relieving [Stress](#stress)
 
@@ -1546,14 +1650,18 @@ Reduce [Stress](#stress) using the options below.
 | **Sleep (Excellent+ Bed)** | A full night’s sleep removes **all [Stress](#stress)**. |
 
 **[Edge](#edge) cases**
-* Meal types and bed quality are in [Chapter 5: Equipment & Economy](chapter_05_equipment.md) and [Chapter 6: Colony Management](chapter_06_colony.md).
+* Meal types and bed quality are in [Chapter 5: Equipment & Economy](#chapter_05_equipment) and [Chapter 6: Colony Management](#chapter_06_colony).
 
 **Example: Relieving [Stress](#stress)**
 Viper has **5 [Stress](#stress)**. She eats a **Luxury Meal** (down to **3**), then sleeps in an **Excellent** bed and returns to **0**.
 
 ---
 
+<div id="chapter_04_combat_and_survival--part-2-combat"></div>
+
 ## Part 2: Combat
+
+<div id="chapter_04_combat_and_survival--initiative"></div>
 
 ### Initiative
 
@@ -1569,6 +1677,8 @@ At the start of combat.
 The group rolls a **7** on the Initiative check. Players act first.
 
 ---
+
+<div id="chapter_04_combat_and_survival--turns-and-rounds"></div>
 
 ### Turns and Rounds
 
@@ -1587,6 +1697,8 @@ Players act, then enemies act. When both sides have taken a turn, the round ends
 
 ---
 
+<div id="chapter_04_combat_and_survival--action-points-ap"></div>
+
 ### [Action Points (AP)](#action-points-ap)
 
 **When it applies**
@@ -1597,12 +1709,13 @@ Each [Colonist](#colonist) has **4 AP** per turn to spend on actions.
 
 | Action | AP | Effect |
 | :--- | ---: | :--- |
-| **Move** | 1 | Shift **one [Range Band](#range-band)** closer or farther. |
-| **Rush** | 2 | Shift **two Range Bands**. |
-| **Attack** | 2 | Make a Shooting or Melee attack. |
-| **Aim** | 1 | Gain **[Augmented](#augmented)** on your next attack. |
-| **Take Cover** | 1 | Attacks against you take **[Bane](#bane)**. |
-| **Aid** | 1 | Grant **[Edge](#edge)** to an ally’s next roll. |
+| **Move** | 1 | Shift one [Range Band](#range-band). Entering Melee engages your target. |
+| **Rush** | 2 | Shift two Range Bands. |
+| **Disengage** | 1 | Leave Melee for Close safely. If you leave Melee by another voluntary move, one engaged opponent may make a free melee attack against you just before you leave. |
+| **Attack** | By weapon | Spend the weapon's listed AP. The default is 2 AP for an attack with no listed cost. |
+| **Aim** | 1 | Gain [Augmented](#augmented) on your next attack. |
+| **Take Cover** | 1 | Use cover in your band. Attacks coming through light cover (sandbags) take one [Bane](#bane). Heavy cover (a wall) counts as two sources of [Bane](#bane). |
+| **Aid** | 1 | Grant [Edge](#edge) to an ally's next roll. |
 | **Use Item** | 1 | Reload, switch weapon, or use a consumable. |
 
 [Art: diagrams/ch04_combat_loop_ap_01.png
@@ -1611,7 +1724,8 @@ Purpose: Combat loop with AP inset]
 ![../art/diagrams/ch04_combat_loop_ap_01.png](../art/diagrams/ch04_combat_loop_ap_01.png)
 
 **[Edge](#edge) cases**
-* Range Bands are defined in [Chapter 1: Core Mechanics](chapter_01_core.md).
+* A free melee attack costs its attacker 0 AP. Resolve it with the usual attack rules.
+* Use the [core modifier table](#chapter_01_core--modifiers) to combine cover with other circumstances. A critical hit can reduce cover as described under Critical Effects and Conditions.
 
 **Example: Spending AP**
 Marla spends **1 AP** to Move to Close range, **1 AP** to Take Cover, and **2 AP** to Attack.
@@ -1622,6 +1736,8 @@ Purpose: Visualize Move + Take Cover + Attack in one turn]
 ![../art/spot/ch04_spending_ap_01.png](../art/spot/ch04_spending_ap_01.png)
 
 ---
+
+<div id="chapter_04_combat_and_survival--attack-resolution"></div>
 
 ### Attack Resolution
 
@@ -1639,12 +1755,14 @@ When you take the Attack action.
 | **17 or higher** | **Tier 3: Critical Hit** | Deal **Double Damage** and roll **Major Injury**. |
 
 **[Edge](#edge) cases**
-* Weapon stats are in [Chapter 5: Equipment & Economy](chapter_05_equipment.md).
+* Weapon stats are in [Chapter 5: Equipment & Economy](#chapter_05_equipment).
 
 **Example: Attack Roll**
 Viper shoots with **Dexterity +1** and **Shooting 20 (+2)**. She rolls **[Base Die](#base-die) 8** and **[Story Die](#story-die) 6**. Total = 8 + 6 + 1 + 2 = **17**, a **Tier 3 Critical Hit**.
 
 ---
+
+<div id="chapter_04_combat_and_survival--damage-and-armor"></div>
 
 ### Damage and Armor
 
@@ -1658,12 +1776,14 @@ After an attack hit is resolved.
 4. At **0 HP**, a character is **Downed** and begins bleeding out for **Vigor hours (minimum 1 hour)** unless tended.
 
 **[Edge](#edge) cases**
-* Armor values are listed in [Chapter 5: Equipment & Economy](chapter_05_equipment.md).
+* Armor values are listed in [Chapter 5: Equipment & Economy](#chapter_05_equipment).
 
 **Example: Damage and Armor**
 A rifle does **6 Damage**. Viper hits at **Tier 3**, so damage is **12**. The raider has **Armor 3**, so final damage is **9**.
 
 ---
+
+<div id="chapter_04_combat_and_survival--critical-effects-and-conditions"></div>
 
 ### Critical Effects and Conditions
 
@@ -1693,6 +1813,8 @@ Sana lands a **Tier 3** hit on a raider behind **Heavy Cover**. The cover drops 
 
 ---
 
+<div id="chapter_04_combat_and_survival--major-injuries"></div>
+
 ### Major Injuries
 
 **When it applies**
@@ -1713,12 +1835,14 @@ Roll **1d10** and apply the result.
 | **10** | **Severed Part** | Lose a limb. Roll **1d4**: (1) Hand, (2) Arm, (3) Leg, (4) Head (Instant death). |
 
 **[Edge](#edge) cases**
-* Prosthetics and bionics are in [Chapter 5: Equipment & Economy](chapter_05_equipment.md).
+* Prosthetics and bionics are in [Chapter 5: Equipment & Economy](#chapter_05_equipment).
 
 **Example: Major Injury**
 Marla rolls a **7** on the Major Injury table. She suffers **Organ Damage (Lung)** and takes **-2 [Bane](#bane)** on Movement/Vigor checks.
 
 ---
+
+<div id="chapter_04_combat_and_survival--body-part-banes-permanent"></div>
 
 ### Body Part Banes (Permanent)
 
@@ -1739,12 +1863,14 @@ Apply the relevant penalty until replaced.
 | **Organ Damage** | See Major Injury table. |
 
 **[Edge](#edge) cases**
-* Replacement limbs cancel penalties as described in [Chapter 5: Equipment & Economy](chapter_05_equipment.md).
+* Replacement limbs cancel penalties as described in [Chapter 5: Equipment & Economy](#chapter_05_equipment).
 
 **Example: Body Part Banes**
 After losing her left arm, Viper suffers **+2 [Bane](#bane)** on Medical checks and cannot use her two-handed rifle.
 
 ---
+
+<div id="chapter_04_combat_and_survival--death-and-downed"></div>
 
 ### Death and Downed
 
@@ -1757,14 +1883,18 @@ When a character reaches **0 HP**.
 * If they are not tended before their bleed-out time expires, they **die**.
 
 **[Edge](#edge) cases**
-* Tending rules are in [Chapter 5: Equipment & Economy](chapter_05_equipment.md) and [Chapter 6: Colony Management](chapter_06_colony.md).
+* Tending rules are in [Chapter 5: Equipment & Economy](#chapter_05_equipment) and [Chapter 6: Colony Management](#chapter_06_colony).
 
 **Example: Death and Downed**
 A [Colonist](#colonist) drops to **0 HP** and is Downed. A raider attacks them again, dealing damage. The [Colonist](#colonist) **dies** immediately.
 
 ---
 
+<div id="chapter_04_combat_and_survival--part-3-expeditions-caravans"></div>
+
 ## Part 3: Expeditions (Caravans)
+
+<div id="chapter_04_combat_and_survival--travel-speed"></div>
 
 ### Travel Speed
 
@@ -1776,12 +1906,14 @@ When traveling across the world map.
 * **Modifiers**: +1 for mounts, +1 on roads, -1 in difficult terrain or winter.
 
 **[Edge](#edge) cases**
-* Hex scale is defined in [Chapter 1: Core Mechanics](chapter_01_core.md).
+* Hex scale is defined in [Chapter 1: Core Mechanics](#chapter_01_core).
 
 **Example: Travel Speed**
 A caravan with mounts on roads moves **3 Hexes** in **1 day** (base 1 + mounts 1 + roads 1).
 
 ---
+
+<div id="chapter_04_combat_and_survival--foraging-and-rations"></div>
 
 ### Foraging and Rations
 
@@ -1802,6 +1934,8 @@ The caravan is out of rations. Tess rolls **2d10 + Mind + Plants** and totals **
 
 ---
 
+<div id="chapter_04_combat_and_survival--ambushes"></div>
+
 ### Ambushes
 
 **When it applies**
@@ -1814,7 +1948,7 @@ For every **3 Hexes** traveled.
 4. On **Tier 1 (Struggle)**, they are ambushed. Enemies start with Initiative and Cover.
 
 **[Edge](#edge) cases**
-* Enemy stats are in [Chapter 7: The Rim](chapter_07_world.md).
+* Enemy stats are in [Chapter 7: The Rim](#chapter_07_world).
 
 **Example: Ambush**
 After 3 Hexes, Sana rolls **Animals** and totals **13** (Tier 2). The group spots raiders early and chooses **Medium** range.
@@ -1825,6 +1959,8 @@ Purpose: Illustrate scouting/ambush risk during caravan travel]
 ![../art/spot/ch04_ambushes_01.png](../art/spot/ch04_ambushes_01.png)
 
 ---
+
+<div id="chapter_04_combat_and_survival--carrying-capacity"></div>
 
 ### Carrying Capacity
 
@@ -1837,11 +1973,13 @@ When transporting heavy goods.
 * **Overburdened** caravans move at **0.5 Hexes/day**.
 
 **[Edge](#edge) cases**
-* Pack animal stats are in [Chapter 7: The Rim](chapter_07_world.md).
+* Pack animal stats are in [Chapter 7: The Rim](#chapter_07_world).
 
 **Example: Carrying Capacity**
 The caravan loads too much steel and becomes **Overburdened**. Their speed drops to **0.5 Hexes/day**.
 
+
+<div id="chapter_05_equipment"></div>
 
 # Chapter 5: Equipment & Economy
 
@@ -1859,7 +1997,11 @@ Purpose: Visual anchor for tools + trade]
 
 ---
 
+<div id="chapter_05_equipment--economy"></div>
+
 ## Economy
+
+<div id="chapter_05_equipment--currency-and-starting-wealth"></div>
 
 ### Currency and Starting Wealth
 
@@ -1868,7 +2010,7 @@ When the campaign begins or when trading.
 
 **How it works**
 * The universal currency of the Rim is **Silver**.
-* Starting wealth and gear are determined by your Arrival Scenario in [Chapter 2: Character Creation](chapter_02_character_creation.md).
+* Starting wealth and gear are determined by your Arrival Scenario in [Chapter 2: Character Creation](#chapter_02_character_creation).
 
 **[Edge](#edge) cases**
 * Some scenarios start with gear instead of Silver.
@@ -1877,6 +2019,8 @@ When the campaign begins or when trading.
 A Crashlanded group starts with listed gear instead of a pile of Silver, then begins trading as soon as a caravan arrives.
 
 ---
+
+<div id="chapter_05_equipment--market-value"></div>
 
 ### Market Value
 
@@ -1895,12 +2039,14 @@ Purpose: Visualize the market value formula with a simple example]
 
 **[Edge](#edge) cases**
 * If an item has no material cost, treat it as **0**.
-* Crafting Points (CP) are generated in [Chapter 6: Colony Management](chapter_06_colony.md).
+* Crafting Points (CP) are generated in [Chapter 6: Colony Management](#chapter_06_colony).
 
 **Example: Market Value**
 A weapon costs **60 Steel** and **100 CP**. Market Value = 60 + (100 × 0.5) = **110 Silver**.
 
 ---
+
+<div id="chapter_05_equipment--trading-prices"></div>
 
 ### Trading Prices
 
@@ -1926,13 +2072,15 @@ Purpose: Show buy/sell base rates and Social bonus cap]
 ![../art/diagrams/ch05_trading_prices_01.png](../art/diagrams/ch05_trading_prices_01.png)
 
 **[Edge](#edge) cases**
-* Use the Social skill rules in [Chapter 3: Skills & Checks](chapter_03_skills_and_checks.md).
+* Use the Social skill rules in [Chapter 3: Skills & Checks](#chapter_03_skills_and_checks).
 * The maximum bonus is reached at **Social 20**.
 
 **Example: Trading**
 Viper sells a sculpture with **Market Value 500**. Base sell price is **60% = 300 Silver**. She has **Social 10**, improving prices by **20%**, so she sells at **80% = 400 Silver**.
 
 ---
+
+<div id="chapter_05_equipment--common-item-values"></div>
 
 ### Common Item Values
 
@@ -1947,7 +2095,11 @@ Viper sells a sculpture with **Market Value 500**. Base sell price is **60% = 30
 
 ---
 
+<div id="chapter_05_equipment--item-quality"></div>
+
 ## Item Quality
+
+<div id="chapter_05_equipment--crafting-quality-roll"></div>
 
 ### Crafting Quality Roll
 
@@ -1971,7 +2123,7 @@ Purpose: Map Tier results to item quality and value multipliers]
 ![../art/diagrams/ch05_item_quality_01.png](../art/diagrams/ch05_item_quality_01.png)
 
 **[Edge](#edge) cases**
-* The Crafting check uses the Skill rules in [Chapter 3: Skills & Checks](chapter_03_skills_and_checks.md).
+* The Crafting check uses the Skill rules in [Chapter 3: Skills & Checks](#chapter_03_skills_and_checks).
 * **Natural 10** refers to the **[Story Die](#story-die)** result.
 
 **Example: Item Quality**
@@ -1979,7 +2131,11 @@ Oren finishes a flak vest and rolls **2d10 + Dexterity + Crafting**. He totals *
 
 ---
 
+<div id="chapter_05_equipment--weapons"></div>
+
 ## Weapons
+
+<div id="chapter_05_equipment--weapon-stats"></div>
 
 ### Weapon Stats
 
@@ -1988,8 +2144,8 @@ Whenever you use a weapon in combat.
 
 **How it works**
 * **Damage**: Base damage on a **Tier 2** hit.
-* **Band**: Optimal **[Range Band](#range-band)** (see [Chapter 1: Core Mechanics](chapter_01_core.md)).
-* **AP**: Action Point cost to attack (see [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md)).
+* **Band**: Optimal **[Range Band](#range-band)** (see [Chapter 1: Core Mechanics](#chapter_01_core)).
+* **AP**: Action Point cost to attack (see [Chapter 4: Survival & Combat](#chapter_04_combat_and_survival)).
 * **Notes**: Special rules or traits.
 
 **[Edge](#edge) cases**
@@ -2000,6 +2156,8 @@ Whenever you use a weapon in combat.
 A **Revolver** has **Damage 4**, **Band Close**, and **AP 2**. On a Tier 2 hit it deals **4 damage**, and it costs **2 AP** to fire.
 
 ---
+
+<div id="chapter_05_equipment--melee-weapons"></div>
 
 ### Melee Weapons
 
@@ -2015,6 +2173,8 @@ A **Revolver** has **Damage 4**, **Band Close**, and **AP 2**. On a Tier 2 hit i
 | **Zeushammer** | 8 | 2 | 1800 | - | - | Spacer 4 | Blunt. EMP (Stuns mechs). Quest/Trade only. |
 
 ---
+
+<div id="chapter_05_equipment--ranged-weapons"></div>
 
 ### Ranged Weapons
 
@@ -2032,6 +2192,8 @@ A **Revolver** has **Damage 4**, **Band Close**, and **AP 2**. On a Tier 2 hit i
 
 ---
 
+<div id="chapter_05_equipment--grenades"></div>
+
 ### Grenades
 
 **When it applies**
@@ -2042,7 +2204,7 @@ When a [Colonist](#colonist) throws a grenade.
 * They always hit the target square, but can scatter on a miss.
 
 **[Edge](#edge) cases**
-* Use the Attack rules in [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md).
+* Use the Attack rules in [Chapter 4: Survival & Combat](#chapter_04_combat_and_survival).
 
 **Example: Grenade**
 Sana throws a **Frag Grenade** into a cluster of raiders. On impact it deals **6 Damage** to everyone in the **3x3** area.
@@ -2060,7 +2222,11 @@ Purpose: Visualize the grenade area-of-effect without gore]
 
 ---
 
+<div id="chapter_05_equipment--armor"></div>
+
 ## Armor
+
+<div id="chapter_05_equipment--armor-basics"></div>
 
 ### Armor Basics
 
@@ -2074,7 +2240,7 @@ Use the formula below.
 
 **[Edge](#edge) cases**
 * Armor values are listed below.
-* Damage rules are in [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md).
+* Damage rules are in [Chapter 4: Survival & Combat](#chapter_04_combat_and_survival).
 
 **Example: Armor**
 A raider takes **10 Damage** and has **Armor 3**. Final damage is **7**.
@@ -2085,6 +2251,8 @@ Purpose: Show armor reducing incoming damage]
 ![../art/spot/ch05_armor_reduction_01.png](../art/spot/ch05_armor_reduction_01.png)
 
 ---
+
+<div id="chapter_05_equipment--armor-table"></div>
 
 ### Armor Table
 
@@ -2103,7 +2271,11 @@ Purpose: Show armor reducing incoming damage]
 
 ---
 
+<div id="chapter_05_equipment--utility-items"></div>
+
 ## Utility Items
+
+<div id="chapter_05_equipment--battlefield-utilities"></div>
 
 ### Battlefield Utilities
 
@@ -2118,14 +2290,18 @@ Use the item’s listed effect.
 * **Jump Pack**: **Action Jump**. Spend **1 AP** to move to **any [Range Band](#range-band)**. **Value 400**. Refuel with Chemfuel.
 
 **[Edge](#edge) cases**
-* Save and combat rules are in [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md).
+* Save and combat rules are in [Chapter 4: Survival & Combat](#chapter_04_combat_and_survival).
 
 **Example: Utility Item**
 Oren uses a **Jump Pack** to move from **Far** to **Close** range in one action, then attacks with his pistol.
 
 ---
 
+<div id="chapter_05_equipment--items-and-drugs"></div>
+
 ## Items and Drugs
+
+<div id="chapter_05_equipment--medicine"></div>
 
 ### Medicine
 
@@ -2140,12 +2316,14 @@ Use the listed healing amount.
 * **Glitterworld Medicine**: Tier 3. Heals **1d12 HP** and cures one Disease immediately.
 
 **[Edge](#edge) cases**
-* Medical checks and surgery risks are in [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md).
+* Medical checks and surgery risks are in [Chapter 4: Survival & Combat](#chapter_04_combat_and_survival).
 
 **Example: Medicine**
 Ivo uses **Industrial Medicine** and heals **1d8 HP**, rolling a **6**.
 
 ---
+
+<div id="chapter_05_equipment--drugs"></div>
 
 ### Drugs
 
@@ -2162,12 +2340,14 @@ Apply the listed effect immediately.
 * **Luciferium**: **+2 to All Stats**. Heals old Scars. **Fatal Withdrawal**: If not taken every 6 days, you die in agony.
 
 **[Edge](#edge) cases**
-* Addiction rules are in [Chapter 2: Character Creation](chapter_02_character_creation.md).
+* Addiction rules are in [Chapter 2: Character Creation](#chapter_02_character_creation).
 
 **Example: Drugs**
 Sana takes **Go-Juice** before a fight. She gains **+2 [Edge](#edge)** on Melee attacks and ignores Pain penalties for the scene.
 
 ---
+
+<div id="chapter_05_equipment--bionics-and-implants"></div>
 
 ### Bionics and Implants
 
@@ -2184,7 +2364,7 @@ Apply the listed effect.
 * **Painstopper**: **Value 800**. Ignore all Pain/Shock. Cannot be Downed by pain; fight until dead.
 
 **[Edge](#edge) cases**
-* Missing part penalties are in [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md).
+* Missing part penalties are in [Chapter 4: Survival & Combat](#chapter_04_combat_and_survival).
 
 **Example: Bionics**
 Marla replaces a missing arm with a **Bionic Arm**. She removes the missing arm penalties and gains **+2 [Edge](#edge)** on Crafting checks.
@@ -2195,6 +2375,8 @@ Purpose: Reinforce prosthetics upgrading colonists]
 ![../art/spot/ch05_bionics_01.png](../art/spot/ch05_bionics_01.png)
 
 
+<div id="chapter_06_colony"></div>
+
 # Chapter 6: Colony Management
 
 [Art: chapter_art/ch06_colony_management_01.png
@@ -2204,7 +2386,11 @@ Building a thriving colony requires more than just survival; it requires industr
 
 ---
 
+<div id="chapter_06_colony--base-management"></div>
+
 ## Base Management
+
+<div id="chapter_06_colony--base-stats"></div>
 
 ### Base Stats
 
@@ -2228,6 +2414,8 @@ Purpose: Visual overview of base stats: Security, Efficiency, Comfort, Wealth]
 
 ---
 
+<div id="chapter_06_colony--resources"></div>
+
 ### Resources
 
 **When it applies**
@@ -2242,7 +2430,7 @@ Track five abstract resource categories:
 * **Medicine**: Herbal meds, glitterworld meds.
 
 **[Edge](#edge) cases**
-* Item conversion and crafting costs appear in [Chapter 5: Equipment & Economy](chapter_05_equipment.md).
+* Item conversion and crafting costs appear in [Chapter 5: Equipment & Economy](#chapter_05_equipment).
 
 **Example: Resources**
 After a hunt and harvest, the colony gains **2 Food** and **1 Textile** for the day.
@@ -2252,7 +2440,11 @@ Purpose: Anchor the five resource categories with a simple visual]
 
 ---
 
+<div id="chapter_06_colony--the-day-loop"></div>
+
 ## The Day Loop
+
+<div id="chapter_06_colony--daily-planning"></div>
 
 ### Daily Planning
 
@@ -2268,12 +2460,14 @@ At the start of each in-game day.
 Purpose: Visual timeline of the four daily periods and task assignment]
 
 **[Edge](#edge) cases**
-* Period structure aligns with [Chapter 1: Core Mechanics](chapter_01_core.md).
+* Period structure aligns with [Chapter 1: Core Mechanics](#chapter_01_core).
 
 **Example: Daily Planning**
 Viper plans **Hunting (Morning)**, **Building (Afternoon)**, **Research (Evening)**, and **Sleep (Night)**.
 
 ---
+
+<div id="chapter_06_colony--daily-action-resolution"></div>
 
 ### Daily Action Resolution
 
@@ -2297,13 +2491,15 @@ Make the listed [Skill Check](#skill-check) and apply the Tier result.
 | **Artistic** | **Spirit + Artistic** | **1 CP** | **3 CP** | **5 CP** |
 
 **[Edge](#edge) cases**
-* Skill checks follow [Chapter 3: Skills & Checks](chapter_03_skills_and_checks.md).
+* Skill checks follow [Chapter 3: Skills & Checks](#chapter_03_skills_and_checks).
 * Research progression is detailed later in this chapter.
 
 **Example: Daily Action**
 Viper rolls **2d10 + Vigor + Construction** and totals **18**. That is **Tier 3**, so she produces **10 CP** toward a wall.
 
 ---
+
+<div id="chapter_06_colony--biome-modifiers"></div>
 
 ### Biome Modifiers
 
@@ -2320,14 +2516,18 @@ Apply the modifiers below.
 * **Mountain**: **+1 [Edge](#edge)** on Mining. **+2 Security**. **-2 [Bane](#bane)** on Farming.
 
 **[Edge](#edge) cases**
-* Biome descriptions appear in [Chapter 7: The Rim](chapter_07_world.md).
+* Biome descriptions appear in [Chapter 7: The Rim](#chapter_07_world).
 
 **Example: Biome Modifiers**
 A colony in **Mountain** terrain gains **+1 [Edge](#edge)** on Mining but suffers **-2 [Bane](#bane)** on Farming.
 
 ---
 
+<div id="chapter_06_colony--construction-and-infrastructure"></div>
+
 ## Construction and Infrastructure
+
+<div id="chapter_06_colony--construction-points-cp"></div>
 
 ### Construction Points (CP)
 
@@ -2339,12 +2539,14 @@ When building structures or crafting items.
 * When accumulated CP meets or exceeds a cost, the structure or item is completed.
 
 **[Edge](#edge) cases**
-* Item costs are listed in [Chapter 5: Equipment & Economy](chapter_05_equipment.md).
+* Item costs are listed in [Chapter 5: Equipment & Economy](#chapter_05_equipment).
 
 **Example: CP**
 A **Wall** costs **5 CP**. Marla rolls a **Tier 2** Building result for **5 CP** and completes one wall section.
 
 ---
+
+<div id="chapter_06_colony--facilities-rooms"></div>
 
 ### Facilities (Rooms)
 
@@ -2365,7 +2567,7 @@ Build the facility and apply its effect.
 | **Research Lab** | 100 | 75 Steel, 25 Wood | - | Required for Research. **+1 Efficiency** (Research). |
 
 **[Edge](#edge) cases**
-* Medical check rules are in [Chapter 3: Skills & Checks](chapter_03_skills_and_checks.md).
+* Medical check rules are in [Chapter 3: Skills & Checks](#chapter_03_skills_and_checks).
 
 **Example: Facility**
 The colony spends **60 CP** and **50 Wood + 10 Cloth** to build a **Rec Room**, gaining **+1 Comfort**.
@@ -2374,6 +2576,8 @@ The colony spends **60 CP** and **50 Wood + 10 Cloth** to build a **Rec Room**, 
 Purpose: Visual snapshot of a facility and its comfort bonus]
 
 ---
+
+<div id="chapter_06_colony--power"></div>
 
 ### Power
 
@@ -2397,7 +2601,11 @@ A colony builds **1 Wood Generator** and powers a **Workshop** and **Research La
 
 ---
 
+<div id="chapter_06_colony--security-and-defense"></div>
+
 ## Security and Defense
+
+<div id="chapter_06_colony--defensive-structures"></div>
 
 ### Defensive Structures
 
@@ -2418,12 +2626,14 @@ Use the table below for structure costs and Defense Points.
 | **Mortar** | 80 | 150 Steel, 5 Comp | 50 | 0 | Attacks Siege Camps. |
 
 **[Edge](#edge) cases**
-* Combat resolution is in [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md).
+* Combat resolution is in [Chapter 4: Survival & Combat](#chapter_04_combat_and_survival).
 
 **Example: Defense Build**
 The colony builds **2 Stone Walls** and **1 Mini Turret**, adding **2 + 2 + 5 = 9 Defense Points**.
 
 ---
+
+<div id="chapter_06_colony--defense-pool"></div>
 
 ### Defense Pool
 
@@ -2448,7 +2658,11 @@ The colony has **10 DP**. The Storyteller spends **2 DP** to reduce a critical h
 
 ---
 
+<div id="chapter_06_colony--research-and-technology"></div>
+
 ## Research and Technology
+
+<div id="chapter_06_colony--research-process"></div>
 
 ### Research Process
 
@@ -2477,6 +2691,8 @@ Purpose: Visualize research work during a daily Period]
 
 ---
 
+<div id="chapter_06_colony--tech-categories"></div>
+
 ### Tech Categories
 
 **When it applies**
@@ -2493,14 +2709,18 @@ Each Tech Level costs **Level × RP**.
 | **Spacer** | 1–7 | 1000 RP |
 
 **[Edge](#edge) cases**
-* Tech Level requirements appear in [Chapter 5: Equipment & Economy](chapter_05_equipment.md).
+* Tech Level requirements appear in [Chapter 5: Equipment & Economy](#chapter_05_equipment).
 
 **Example: Tech Cost**
 Industrial **Level 2** costs **2 × 600 = 1200 RP**.
 
 ---
 
+<div id="chapter_06_colony--medical-and-health"></div>
+
 ## Medical and Health
+
+<div id="chapter_06_colony--body-parts-and-banes"></div>
 
 ### Body Parts and Banes
 
@@ -2519,12 +2739,14 @@ Apply the penalties below. These stack.
 * **Scars (Painful)**: Each scar imposes **-1 Mood**. 3+ scars adds **+1 [Bane](#bane)** to Social.
 
 **[Edge](#edge) cases**
-* Injury sources are in [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md).
+* Injury sources are in [Chapter 4: Survival & Combat](#chapter_04_combat_and_survival).
 
 **Example: Body Parts**
 A [Colonist](#colonist) missing a leg suffers **-2 Speed** and **+2 [Bane](#bane)** on Movement rolls until replaced.
 
 ---
+
+<div id="chapter_06_colony--replacements"></div>
 
 ### Replacements
 
@@ -2537,12 +2759,14 @@ When installing prosthetics or bionics.
 * **Bionic**: Removes Banes and grants **[Edge](#edge)** once per Scene on a roll using that limb.
 
 **[Edge](#edge) cases**
-* Bionic items are listed in [Chapter 5: Equipment & Economy](chapter_05_equipment.md).
+* Bionic items are listed in [Chapter 5: Equipment & Economy](#chapter_05_equipment).
 
 **Example: Replacement**
 Viper installs a **Bionic Leg**. Her missing-leg penalties are removed, and she gains **[Edge](#edge)** once per scene on Movement rolls.
 
 ---
+
+<div id="chapter_06_colony--stress-and-mental-breaks"></div>
 
 ### [Stress](#stress) and Mental Breaks
 
@@ -2550,17 +2774,21 @@ Viper installs a **Bionic Leg**. Her missing-leg penalties are removed, and she 
 When a [Colonist](#colonist) accumulates [Stress](#stress).
 
 **How it works**
-Roll a **[Panic Check](#panic-check)** when triggered. Use the [Panic Check](#panic-check) table and relief options in [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md).
+Roll a **[Panic Check](#panic-check)** when triggered. Use the [Panic Check](#panic-check) table and relief options in [Chapter 4: Survival & Combat](#chapter_04_combat_and_survival).
 
 **[Edge](#edge) cases**
-* Full [Stress](#stress) rules and [Panic Check](#panic-check) triggers are in [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md).
+* Full [Stress](#stress) rules and [Panic Check](#panic-check) triggers are in [Chapter 4: Survival & Combat](#chapter_04_combat_and_survival).
 
 **Example: [Mental Break](#mental-break)**
 Viper has **5 [Stress](#stress)** and rolls **1d6 + 5 = 9**. She suffers a **Minor Break** and goes on a Binge.
 
 ---
 
+<div id="chapter_06_colony--expeditions-caravans"></div>
+
 ## Expeditions (Caravans)
+
+<div id="chapter_06_colony--travel-mechanics"></div>
 
 ### Travel Mechanics
 
@@ -2572,12 +2800,14 @@ When traveling the world map.
 * **Modifiers**: +1 if all have Mounts, -1 if carrying Heavy Load.
 
 **[Edge](#edge) cases**
-* Hex scale is in [Chapter 1: Core Mechanics](chapter_01_core.md).
+* Hex scale is in [Chapter 1: Core Mechanics](#chapter_01_core).
 
 **Example: Travel**
 A caravan with mounts and no heavy load moves **2 Hexes per day**.
 
 ---
+
+<div id="chapter_06_colony--foraging"></div>
 
 ### Foraging
 
@@ -2590,12 +2820,14 @@ Each day of caravan travel.
 * **Failure**: Consume rations. If empty, gain [Stress](#stress).
 
 **[Edge](#edge) cases**
-* Foraging DCs are defined in [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md).
+* Foraging DCs are defined in [Chapter 4: Survival & Combat](#chapter_04_combat_and_survival).
 
 **Example: Foraging**
 The caravan fails a Plants check and consumes rations. If rations hit **0**, they start gaining [Stress](#stress).
 
 ---
+
+<div id="chapter_06_colony--ambush"></div>
 
 ### Ambush
 
@@ -2608,14 +2840,18 @@ When the Storyteller calls for a caravan encounter.
 * Success spots the ambush; failure means surprise.
 
 **[Edge](#edge) cases**
-* Ambush rules are detailed in [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md).
+* Ambush rules are detailed in [Chapter 4: Survival & Combat](#chapter_04_combat_and_survival).
 
 **Example: Ambush**
 Oren rolls **Animals** and gets a **Tier 2 Success**, spotting raiders before they strike.
 
 ---
 
+<div id="chapter_06_colony--colony-wealth-and-recruits"></div>
+
 ## Colony Wealth and Recruits
+
+<div id="chapter_06_colony--wealth-score"></div>
 
 ### Wealth Score
 
@@ -2629,12 +2865,14 @@ When scaling threats or determining recruit limits.
 Purpose: Visual equation of the Wealth Score components]
 
 **[Edge](#edge) cases**
-* Raid scaling uses Wealth Score in [Chapter 8: The Storyteller](chapter_08_storyteller.md).
+* Raid scaling uses Wealth Score in [Chapter 8: The Storyteller](#chapter_08_storyteller).
 
 **Example: Wealth Score**
 A colony has **Tech 14**, **Buildings 12**, **Defense 15**, **Colonists 30**. Wealth Score = **71**.
 
 ---
+
+<div id="chapter_06_colony--technology-points"></div>
 
 ### Technology Points
 
@@ -2655,6 +2893,8 @@ Sum the highest unlocked level in each category using the table.
 If you have **Medieval 3** and **Industrial 2**, points = (3 × 2) + (2 × 4) = **14**.
 
 ---
+
+<div id="chapter_06_colony--building-points"></div>
 
 ### Building Points
 
@@ -2684,6 +2924,8 @@ A colony with **1 Kitchen (4)**, **1 Workshop (6)**, and **1 Solar Panel (12)** 
 
 ---
 
+<div id="chapter_06_colony--defense-points"></div>
+
 ### Defense Points
 
 **When it applies**
@@ -2705,6 +2947,8 @@ Ten stone walls (10 points) and two turrets (10 points) total **20 Defense Point
 
 ---
 
+<div id="chapter_06_colony--colonist-points"></div>
+
 ### [Colonist](#colonist) Points
 
 **When it applies**
@@ -2722,6 +2966,8 @@ Use the table below.
 Three PCs and two Recruits = (3 × 10) + (2 × 5) = **40 points**.
 
 ---
+
+<div id="chapter_06_colony--colony-tiers-and-recruit-limit"></div>
 
 ### Colony Tiers and Recruit Limit
 
@@ -2748,6 +2994,8 @@ A colony with **Wealth Score 57** is **Prosperous** and may keep **3 Recruits**.
 
 ---
 
+<div id="chapter_06_colony--the-colony-as-home-base"></div>
+
 ### The Colony as Home Base
 
 **When it applies**
@@ -2761,6 +3009,8 @@ During campaign downtime and long-term projects.
 The PCs leave on a caravan. Recruits stay behind to farm, craft, and defend the base.
 
 ---
+
+<div id="chapter_06_colony--recruit-roles"></div>
 
 ### Recruit Roles
 
@@ -2778,6 +3028,8 @@ A new [Colonist](#colonist) with Medical skills is assigned **Sage** to boost re
 
 ---
 
+<div id="chapter_06_colony--creating-a-recruit"></div>
+
 ### Creating a Recruit
 
 **When it applies**
@@ -2791,7 +3043,7 @@ When a new recruit joins during play.
 5. **Loyalty**: Set Loyalty from **0–5**.
 
 **[Edge](#edge) cases**
-* Traits are listed in [Chapter 2: Character Creation](chapter_02_character_creation.md).
+* Traits are listed in [Chapter 2: Character Creation](#chapter_02_character_creation).
 
 **Example: Creating a Recruit**
 A **Specialist** gets **Construction 30 (+3)** and **Crafting 20 (+2)**, then a trait like **Industrious**, and starts at **Loyalty 2**.
@@ -2801,7 +3053,11 @@ Purpose: Visualize assigning a recruit role and stats]
 
 ---
 
+<div id="chapter_06_colony--role-details"></div>
+
 ### Role Details
+
+<div id="chapter_06_colony--specialist-crafter--worker"></div>
 
 #### Specialist (Crafter / Worker)
 
@@ -2814,6 +3070,8 @@ Purpose: Visualize assigning a recruit role and stats]
 **Example: Specialist**
 A Specialist with **Construction 30** completes a routine wall repair at **Tier 2** without a roll, and later grants **[Edge](#edge)** to a PC building a turret.
 
+<div id="chapter_06_colony--retainer-guard--hunter"></div>
+
 #### Retainer (Guard / Hunter)
 
 **How it works**
@@ -2824,6 +3082,8 @@ A Specialist with **Construction 30** completes a routine wall repair at **Tier 
 
 **Example: Retainer**
 During a raid, the Retainer grants **[Edge](#edge)** to Viper’s shot once this round, helping her score a Tier 3 hit.
+
+<div id="chapter_06_colony--sage-researcher--advisor"></div>
 
 #### Sage (Researcher / Advisor)
 
@@ -2837,6 +3097,8 @@ During a raid, the Retainer grants **[Edge](#edge)** to Viper’s shot once this
 A Sage adds **+1 RP** to Gunsmithing each day and grants **Double [Edge](#edge)** to a planning check before a raid.
 
 ---
+
+<div id="chapter_06_colony--recruitment-checks"></div>
 
 ### Recruitment Checks
 
@@ -2862,12 +3124,14 @@ Tier results:
 * **[Story Die](#story-die) 10 (Complication)**: Someone is unhappy about the deal.
 
 **[Edge](#edge) cases**
-* Recruitment scenes are often tied to events in [Chapter 8: The Storyteller](chapter_08_storyteller.md).
+* Recruitment scenes are often tied to events in [Chapter 8: The Storyteller](#chapter_08_storyteller).
 
 **Example: Recruitment Check**
 Mary rolls **2d10 + Spirit + Social** and totals **16**. The recruit joins at **Loyalty 3** with no major complications.
 
 ---
+
+<div id="chapter_06_colony--loyalty-in-play"></div>
 
 ### Loyalty in Play
 
@@ -2900,6 +3164,8 @@ A Recruit rescued from a raid gains **+1 Loyalty**. Later, after being denied fo
 
 ---
 
+<div id="chapter_06_colony--wealth-events-and-new-recruits"></div>
+
 ### Wealth, Events, and New Recruits
 
 **When it applies**
@@ -2918,6 +3184,8 @@ High Wealth Score also attracts dangerous arrivals:
 After reaching **Prosperous** tier, a refugee Medic arrives and asks to join.
 
 
+<div id="chapter_07_world"></div>
+
 # Chapter 7: The Rim (World & Factions)
 
 [Art: chapter_art/ch07_world_factions_01.png
@@ -2927,7 +3195,11 @@ The Rim is a dangerous place, populated by diverse groups struggling for dominan
 
 ---
 
+<div id="chapter_07_world--factions"></div>
+
 ## Factions
+
+<div id="chapter_07_world--goodwill"></div>
 
 ### Goodwill
 
@@ -2948,12 +3220,14 @@ When tracking your relationship with a faction.
 Purpose: Visual goodwill meter for Ally/Neutral/Hostile bands]
 
 **[Edge](#edge) cases**
-* Trade prices use [Chapter 5: Equipment & Economy](chapter_05_equipment.md).
+* Trade prices use [Chapter 5: Equipment & Economy](#chapter_05_equipment).
 
 **Example: Goodwill**
 A faction at **+80 Goodwill** is an **Ally**. They will trade and may send aid during raids.
 
 ---
+
+<div id="chapter_07_world--major-factions"></div>
 
 ### Major Factions
 
@@ -2973,12 +3247,14 @@ Use the faction list below to frame encounters and trading.
 Purpose: Add visual flavor for major faction types]
 
 **[Edge](#edge) cases**
-* Tech Levels and item requirements are in [Chapter 5: Equipment & Economy](chapter_05_equipment.md).
+* Tech Levels and item requirements are in [Chapter 5: Equipment & Economy](#chapter_05_equipment).
 
 **Example: Major Factions**
 The party meets a **Civil Outlander Union** caravan and trades for **Industrial Medicine**.
 
 ---
+
+<div id="chapter_07_world--social-interactions"></div>
 
 ### Social Interactions
 
@@ -2991,14 +3267,18 @@ When negotiating with factions or prisoners.
 * **Peace Talks**: Attend talks to raise Goodwill (**+50**) or worsen it (**-20**).
 
 **[Edge](#edge) cases**
-* Recruitment rules appear in [Chapter 6: Colony Management](chapter_06_colony.md).
+* Recruitment rules appear in [Chapter 6: Colony Management](#chapter_06_colony).
 
 **Example: Social Interaction**
 Viper succeeds at Peace Talks and raises Goodwill by **+50** with a tribal faction.
 
 ---
 
+<div id="chapter_07_world--biomes"></div>
+
 ## Biomes
+
+<div id="chapter_07_world--temperate-forest"></div>
 
 ### Temperate Forest
 
@@ -3014,6 +3294,8 @@ The colony experiences no farming penalties and standard disease risk.
 
 ---
 
+<div id="chapter_07_world--arid-shrubland-and-desert"></div>
+
 ### Arid Shrubland and Desert
 
 **When it applies**
@@ -3025,7 +3307,7 @@ When the colony starts in hot, dry regions.
 * **Visibility**: **+1 Base Defense**.
 
 **[Edge](#edge) cases**
-* Farming and Defense rules are in [Chapter 6: Colony Management](chapter_06_colony.md).
+* Farming and Defense rules are in [Chapter 6: Colony Management](#chapter_06_colony).
 
 **Example: Desert**
 Without Dusters, the colony gains **+1 [Stress](#stress)** during daytime work scenes.
@@ -3034,6 +3316,8 @@ Without Dusters, the colony gains **+1 [Stress](#stress)** during daytime work s
 Purpose: Reinforce heat/gear requirement in desert biomes]
 
 ---
+
+<div id="chapter_07_world--boreal-forest-and-tundra"></div>
 
 ### Boreal Forest and Tundra
 
@@ -3046,12 +3330,14 @@ When the colony starts in cold regions.
 * **Winter**: **-1 Farming** (Base Modifier). **+1 Base Security**.
 
 **[Edge](#edge) cases**
-* Combat movement and AP costs are in [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md).
+* Combat movement and AP costs are in [Chapter 4: Survival & Combat](#chapter_04_combat_and_survival).
 
 **Example: Tundra**
 A [Colonist](#colonist) without a Parka takes **1d4 Damage** per hour until they find shelter.
 
 ---
+
+<div id="chapter_07_world--tropical-rainforest"></div>
 
 ### Tropical Rainforest
 
@@ -3064,7 +3350,7 @@ When the colony starts in dense jungle regions.
 * **Rich Soil**: **+1 Farming** (Base Modifier).
 
 **[Edge](#edge) cases**
-* Disease checks use the Skill system in [Chapter 3: Skills & Checks](chapter_03_skills_and_checks.md).
+* Disease checks use the Skill system in [Chapter 3: Skills & Checks](#chapter_03_skills_and_checks).
 
 **Example: Rainforest**
 The colony gains **+1 Farming** but suffers **-1 Base Defense** because of dense cover.
@@ -3074,7 +3360,11 @@ Purpose: Compare biome modifiers at a glance]
 
 ---
 
+<div id="chapter_07_world--bestiary"></div>
+
 ## Bestiary
+
+<div id="chapter_07_world--stat-block-legend"></div>
 
 ### Stat Block Legend
 
@@ -3086,10 +3376,10 @@ When the Storyteller uses a creature in play.
 * **HP**: \`15 + (Vigor × 2)\`.
 * **Attack**: Weapon (Damage | Band | AP).
 * **Skills**: Primary skill bonuses for Storyteller rolls.
-* If AP is not listed, use the weapon’s AP from [Chapter 5: Equipment & Economy](chapter_05_equipment.md).
+* If AP is not listed, use the weapon’s AP from [Chapter 5: Equipment & Economy](#chapter_05_equipment).
 
 **[Edge](#edge) cases**
-* Combat resolution is in [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md).
+* Combat resolution is in [Chapter 4: Survival & Combat](#chapter_04_combat_and_survival).
 
 **Example: Stat Block**
 A creature with **Vigor 3** has **HP 21** (15 + 3×2).
@@ -3098,6 +3388,8 @@ A creature with **Vigor 3** has **HP 21** (15 + 3×2).
 Purpose: Annotated stat block layout for quick reference]
 
 ---
+
+<div id="chapter_07_world--animals"></div>
 
 ### Animals
 
@@ -3116,6 +3408,8 @@ A **Warg** hits at **Melee** range for **6 Damage** on a Tier 2 result.
 
 ---
 
+<div id="chapter_07_world--insects"></div>
+
 ### Insects
 
 | Creature | Vig/Dex/Mnd/Spt | HP | Armor | Attack | Skills | Notes |
@@ -3128,6 +3422,8 @@ A **Warg** hits at **Melee** range for **6 Damage** on a Tier 2 result.
 A **Megascarab** uses **Mandibles (3 | Melee | 2)**, costing **2 AP** to attack.
 
 ---
+
+<div id="chapter_07_world--mechanoids"></div>
 
 ### Mechanoids
 
@@ -3144,6 +3440,8 @@ Purpose: Visual anchor for mechanoid stat tables]
 A **Lancer** fires its **C-Lance** from **Far** range for **12 Damage** on a Tier 2 hit.
 
 ---
+
+<div id="chapter_07_world--human-threats"></div>
 
 ### Human Threats
 
@@ -3172,11 +3470,13 @@ Use the stat blocks below. HP assumes average stats.
 * **Tactic**: Coordinated fire. Uses Stimpacks.
 
 **[Edge](#edge) cases**
-* Weapon stats are in [Chapter 5: Equipment & Economy](chapter_05_equipment.md).
+* Weapon stats are in [Chapter 5: Equipment & Economy](#chapter_05_equipment).
 
 **Example: Human Threat**
 A **Pirate Gunner** shoots with **Shooting +2** and deals **4 Damage** on a Tier 2 hit.
 
+
+<div id="chapter_08_storyteller"></div>
 
 # Chapter 8: The Storyteller (GM Section)
 
@@ -3187,7 +3487,11 @@ Welcome, Storyteller. You are the architect of chaos, the hand of fate, and the 
 
 ---
 
+<div id="chapter_08_storyteller--part-1-running-the-game"></div>
+
 ## Part 1: Running the Game
+
+<div id="chapter_08_storyteller--your-role-as-storyteller"></div>
 
 ### Your Role as Storyteller
 
@@ -3207,6 +3511,8 @@ Purpose: Reinforce the “director of drama” role]
 
 ---
 
+<div id="chapter_08_storyteller--pacing-and-tone"></div>
+
 ### Pacing and Tone
 
 **When it applies**
@@ -3225,7 +3531,11 @@ You run two colony days, then drop a raid, then return to building and social sc
 
 ---
 
+<div id="chapter_08_storyteller--part-2-storyteller-personas"></div>
+
 ## Part 2: Storyteller Personas
+
+<div id="chapter_08_storyteller--cassandra-classic"></div>
 
 ### Cassandra Classic
 
@@ -3245,6 +3555,8 @@ When using steady escalation.
 On Day 14 with a stable colony, roll a **Minor** or **Major** event.
 
 ---
+
+<div id="chapter_08_storyteller--randy-random"></div>
 
 ### Randy Random
 
@@ -3267,6 +3579,8 @@ On Day 3 you roll a **20**. An **Extreme Event** hits even though the colony is 
 
 ---
 
+<div id="chapter_08_storyteller--phoebe-chillax"></div>
+
 ### Phoebe Chillax
 
 **When it applies**
@@ -3288,7 +3602,11 @@ Purpose: Compare event cadence for Cassandra, Randy, and Phoebe]
 
 ---
 
+<div id="chapter_08_storyteller--part-3-scenarios"></div>
+
 ## Part 3: Scenarios
+
+<div id="chapter_08_storyteller--crashlanded-standard"></div>
 
 ### Crashlanded (Standard)
 
@@ -3307,6 +3625,8 @@ The players build a barracks and plant rice by Day 2.
 
 ---
 
+<div id="chapter_08_storyteller--naked-brutality-hard"></div>
+
 ### Naked Brutality (Hard)
 
 **When it applies**
@@ -3324,6 +3644,8 @@ The player builds a lean-to and scavenges berries to survive the night.
 
 ---
 
+<div id="chapter_08_storyteller--rich-explorer-solo"></div>
+
 ### Rich Explorer (Solo)
 
 **When it applies**
@@ -3340,6 +3662,8 @@ When running a well-equipped solo start.
 The explorer uses a **Charge Rifle** to hunt and trades for workers.
 
 ---
+
+<div id="chapter_08_storyteller--tribal-start-low-tech"></div>
 
 ### Tribal Start (Low-Tech)
 
@@ -3359,7 +3683,11 @@ The tribe focuses on hunting and bows while researching Smithing.
 
 ---
 
+<div id="chapter_08_storyteller--part-4-event-generation"></div>
+
 ## Part 4: Event Generation
+
+<div id="chapter_08_storyteller--event-frequency"></div>
 
 ### Event Frequency
 
@@ -3373,6 +3701,8 @@ Roll on the table that matches your event type.
 Using Cassandra, Day 15 calls for a **Major Event** roll.
 
 ---
+
+<div id="chapter_08_storyteller--minor-events"></div>
 
 ### Minor Events
 
@@ -3396,12 +3726,14 @@ Roll **1d10** or choose.
 | **10** | **Inspiration** | 1 [Colonist](#colonist) gains **[Edge](#edge)** on all rolls for 1 day. |
 
 **[Edge](#edge) cases**
-* Recruitment rules are in [Chapter 6: Colony Management](chapter_06_colony.md).
+* Recruitment rules are in [Chapter 6: Colony Management](#chapter_06_colony).
 
 **Example: Minor Event**
 A **Trade Caravan** arrives, giving the colony a chance to sell excess cloth.
 
 ---
+
+<div id="chapter_08_storyteller--major-events"></div>
 
 ### Major Events
 
@@ -3425,12 +3757,14 @@ Roll **1d10** or choose.
 | **10** | **Prisoner Escape** | Prisoners roll **Vigor** to break bars. |
 
 **[Edge](#edge) cases**
-* Enemy stats are in [Chapter 7: The Rim](chapter_07_world.md).
+* Enemy stats are in [Chapter 7: The Rim](#chapter_07_world).
 
 **Example: Major Event**
 A **Raid (Pirate)** costs **10 pts** per gunner, so a 30-point raid could bring three gunners.
 
 ---
+
+<div id="chapter_08_storyteller--extreme-events"></div>
 
 ### Extreme Events
 
@@ -3450,7 +3784,7 @@ Roll **1d6** or choose.
 | **6** | **Insect Hive Emergence** | Massive infestation. **Megaspiders (25 pts)** spawn. |
 
 **[Edge](#edge) cases**
-* Use combat rules from [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md).
+* Use combat rules from [Chapter 4: Survival & Combat](#chapter_04_combat_and_survival).
 
 **Example: Extreme Event**
 A **Raid (Mechanoid)** brings a **Lancer (15)** and a **Scyther (20)** for a 35-point raid.
@@ -3459,6 +3793,8 @@ A **Raid (Mechanoid)** brings a **Lancer (15)** and a **Scyther (20)** for a 35-
 Purpose: Visual anchor for Minor/Major/Extreme event tiers]
 
 ---
+
+<div id="chapter_08_storyteller--story-die-integration"></div>
 
 ### [Story Die](#story-die) Integration
 
@@ -3475,7 +3811,11 @@ A raid triggers and the [Story Die](#story-die) shows **1**. The raiders arrive 
 
 ---
 
+<div id="chapter_08_storyteller--part-5-quests"></div>
+
 ## Part 5: Quests
+
+<div id="chapter_08_storyteller--quest-types"></div>
 
 ### Quest Types
 
@@ -3506,7 +3846,7 @@ Choose a quest type and run the listed challenge and reward.
 * **Reward**: Advanced weapons, Components, or Psylink Neuroformer.
 
 **[Edge](#edge) cases**
-* Caravan rules are in [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md).
+* Caravan rules are in [Chapter 4: Survival & Combat](#chapter_04_combat_and_survival).
 
 **Example: Quest**
 The colony accepts a **Trade Request** and delivers **Medicine** for **+10 Goodwill** and extra Silver.
@@ -3515,6 +3855,8 @@ The colony accepts a **Trade Request** and delivers **Medicine** for **+10 Goodw
 Purpose: Visual cue for the four quest types]
 
 ---
+
+<div id="chapter_08_storyteller--quest-frequency"></div>
 
 ### Quest Frequency
 
@@ -3529,7 +3871,11 @@ After declining two requests, the faction reduces Goodwill by **-10**.
 
 ---
 
+<div id="chapter_08_storyteller--part-6-wealth-score-management"></div>
+
 ## Part 6: Wealth Score Management
+
+<div id="chapter_08_storyteller--calculating-wealth-score"></div>
 
 ### Calculating Wealth Score
 
@@ -3540,12 +3886,14 @@ When scaling threats.
 **Wealth Score = Tech Points + Building Points + Defense Points + [Colonist](#colonist) Points**
 
 **[Edge](#edge) cases**
-* Point values are defined in [Chapter 6: Colony Management](chapter_06_colony.md).
+* Point values are defined in [Chapter 6: Colony Management](#chapter_06_colony).
 
 **Example: Wealth Score**
 The colony’s points total **50**, so raid points are **50**.
 
 ---
+
+<div id="chapter_08_storyteller--threat-points-system"></div>
 
 ### Threat Points System
 
@@ -3576,12 +3924,14 @@ When building raids from a budget.
 Purpose: Show Wealth Score converting to Raid Points and enemy costs]
 
 **[Edge](#edge) cases**
-* Enemy stat blocks are in [Chapter 7: The Rim](chapter_07_world.md).
+* Enemy stat blocks are in [Chapter 7: The Rim](#chapter_07_world).
 
 **Example: Threat Points**
 A 50-point raid could be **10 Tribal Warriors** or **2 Scythers + 1 Lancer**.
 
 ---
+
+<div id="chapter_08_storyteller--balancing-tips"></div>
 
 ### Balancing Tips
 
@@ -3598,7 +3948,11 @@ If players are struggling, reduce event frequency or offer a relief quest.
 
 ---
 
+<div id="chapter_08_storyteller--part-7-final-advice"></div>
+
 ## Part 7: Final Advice
+
+<div id="chapter_08_storyteller--embrace-failure"></div>
 
 ### Embrace Failure
 
@@ -3613,6 +3967,8 @@ A [Colonist](#colonist) dies in a raid. The next week, a refugee Medic arrives a
 
 ---
 
+<div id="chapter_08_storyteller--let-players-drive"></div>
+
 ### Let Players Drive
 
 **When it applies**
@@ -3625,6 +3981,8 @@ Support player-driven objectives and adjust events to match.
 If players focus on trade, introduce caravans and trade quests instead of constant raids.
 
 ---
+
+<div id="chapter_08_storyteller--use-the-story-die"></div>
 
 ### Use the [Story Die](#story-die)
 
@@ -3639,6 +3997,8 @@ A [Story Die](#story-die) **10** during a raid means the raiders brought a dooms
 
 ---
 
+<div id="chapter_08_storyteller--have-fun"></div>
+
 ### Have Fun
 
 **When it applies**
@@ -3651,6 +4011,8 @@ Keep the pace sharp, the stakes clear, and the choices meaningful.
 End the session on a cliffhanger and ask players what they want to tackle next.
 
 
+<div id="chapter_09_quickstart"></div>
+
 # Chapter 9: Quickstart One-Shot
 
 [Art: chapter_art/ch09_quickstart_01.png
@@ -3659,6 +4021,8 @@ Purpose: Chapter opener establishing crash-survival tone]
 > **Note**: This quickstart uses simplified mechanics for one-session play. See Chapters 1–8 for full rules.
 
 ---
+
+<div id="chapter_09_quickstart--quickstart-overview"></div>
 
 ## Quickstart Overview
 
@@ -3688,7 +4052,11 @@ Survive the first night and secure a defensible foothold.
 
 ---
 
+<div id="chapter_09_quickstart--quickstart-rules-simplified"></div>
+
 ## Quickstart Rules (Simplified)
+
+<div id="chapter_09_quickstart--dice-and-tiers"></div>
 
 ### Dice and Tiers
 
@@ -3710,12 +4078,14 @@ Whenever a [Colonist](#colonist) attempts an action with an uncertain outcome.
 Purpose: Quickstart roll flow and tier thresholds]
 
 **[Edge](#edge) cases**
-* Full rules are in [Chapter 1: Core Mechanics](chapter_01_core.md) and [Chapter 3: Skills & Checks](chapter_03_skills_and_checks.md).
+* Full rules are in [Chapter 1: Core Mechanics](#chapter_01_core) and [Chapter 3: Skills & Checks](#chapter_03_skills_and_checks).
 
 **Example: Dice and Tiers**
 Sana rolls **2d10 + Dexterity + Shooting** and totals **15**. That is a **Success**.
 
 ---
+
+<div id="chapter_09_quickstart--edge-and-bane-quickstart-variant"></div>
 
 ### [Edge](#edge) and [Bane](#bane) (Quickstart Variant)
 
@@ -3737,6 +4107,8 @@ Purpose: Show the quickstart [Edge](#edge)/[Bane](#bane) reroll mechanic]
 
 ---
 
+<div id="chapter_09_quickstart--story-die-triggers"></div>
+
 ### [Story Die](#story-die) Triggers
 
 **When it applies**
@@ -3750,6 +4122,8 @@ After any roll that includes the red [Story Die](#story-die).
 Oren rolls a **10** on the [Story Die](#story-die). He succeeds, but the Storyteller introduces a Complication.
 
 ---
+
+<div id="chapter_09_quickstart--action-points-and-range-bands"></div>
 
 ### Action Points and Range Bands
 
@@ -3771,12 +4145,14 @@ During combat.
 Purpose: Visual timeline of Dawn/Midday/Dusk/Night periods]
 
 **[Edge](#edge) cases**
-* Full combat rules are in [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md).
+* Full combat rules are in [Chapter 4: Survival & Combat](#chapter_04_combat_and_survival).
 
 **Example: Action Points**
 Marla spends **1 AP** to Move to Close range, **1 AP** to Take Cover, and **2 AP** to Attack.
 
 ---
+
+<div id="chapter_09_quickstart--combat-damage"></div>
 
 ### Combat Damage
 
@@ -3789,12 +4165,14 @@ After a successful attack roll.
 * **Triumph**: Double damage and roll Major Injury
 
 **[Edge](#edge) cases**
-* Weapon stats are in [Chapter 5: Equipment & Economy](chapter_05_equipment.md).
+* Weapon stats are in [Chapter 5: Equipment & Economy](#chapter_05_equipment).
 
 **Example: Combat Damage**
 A rifle deals **6 damage**. On a **Triumph**, it deals **12 damage** before armor.
 
 ---
+
+<div id="chapter_09_quickstart--hp"></div>
 
 ### HP
 
@@ -3810,9 +4188,13 @@ A [Colonist](#colonist) with **Vigor +1** has **17 HP**.
 
 ---
 
+<div id="chapter_09_quickstart--pregenerated-colonists-35"></div>
+
 ## Pregenerated Colonists (3–5)
 
 Use short stat blocks to keep play fast.
+
+<div id="chapter_09_quickstart--marla-kade---tough-builder"></div>
 
 ### Marla Kade - Tough Builder
 ![Marla Kade](../images/MarlaKade.png)
@@ -3823,6 +4205,8 @@ Use short stat blocks to keep play fast.
 **Incapable**: Intellectual
 **Gear**: Knife, simple toolkit, 1 medkit
 
+<div id="chapter_09_quickstart--ivo-thorne---calm-medic"></div>
+
 ### Ivo Thorne - Calm Medic
 ![Ivo Thorne](../images/IvoThorne.png)
 **Attributes**: Mind +2, Spirit +1, Vigor 0, Dexterity -1
@@ -3831,6 +4215,8 @@ Use short stat blocks to keep play fast.
 **Trait**: Iron-Willed (higher [Mental Break](#mental-break) threshold)
 **Incapable**: Violence (or Reluctant Shooter)
 **Gear**: 2 medkits, basic rations
+
+<div id="chapter_09_quickstart--sana-voss---trigger-happy-hunter"></div>
 
 ### Sana Voss - Trigger-Happy Hunter
 ![Sana Voss](../images/SanaVoss.png)
@@ -3841,6 +4227,8 @@ Use short stat blocks to keep play fast.
 **Incapable**: Artistic
 **Gear**: Bolt-action rifle, 10 ammo, hunting knife
 
+<div id="chapter_09_quickstart--oren-pell---smooth-talker-optional-4th"></div>
+
 ### Oren Pell - Smooth Talker (Optional 4th)
 ![Oren Pell](../images/OrenPell.png)
 **Attributes**: Spirit +2, Mind +1, Dexterity 0, Vigor -1
@@ -3849,6 +4237,8 @@ Use short stat blocks to keep play fast.
 **Trait**: Kind (helps morale)
 **Incapable**: Hauling
 **Gear**: Trade goods, sidearm
+
+<div id="chapter_09_quickstart--tess-rook---scrappy-researcher-optional-5th"></div>
 
 ### Tess Rook - Scrappy Researcher (Optional 5th)
 ![Tess Rook](../images/TessRook.png)
@@ -3860,6 +4250,8 @@ Use short stat blocks to keep play fast.
 **Gear**: Datapad, improvised tools
 
 ---
+
+<div id="chapter_09_quickstart--quick-skill-rule-pregens"></div>
 
 ### Quick Skill Rule (Pregens)
 
@@ -3876,7 +4268,11 @@ Sana has **Shooting 30**, so she adds **+3** to Shooting rolls.
 
 ---
 
+<div id="chapter_09_quickstart--day-loop-4-periods"></div>
+
 ## Day Loop (4 Periods)
+
+<div id="chapter_09_quickstart--periods-and-actions"></div>
 
 ### Periods and Actions
 
@@ -3898,7 +4294,7 @@ Each in-game day.
 * Social Support (Social)
 
 **[Edge](#edge) cases**
-* Full colony actions are in [Chapter 6: Colony Management](chapter_06_colony.md).
+* Full colony actions are in [Chapter 6: Colony Management](#chapter_06_colony).
 
 **Example: Day Loop**
 At Dawn, Marla builds, Sana hunts, and Ivo treats wounds. At Night, everyone sleeps.
@@ -3907,6 +4303,8 @@ At Dawn, Marla builds, Sana hunts, and Ivo treats wounds. At Night, everyone sle
 Purpose: Decision flow for Repair the Ruin vs Build a Lean-To]
 
 ---
+
+<div id="chapter_09_quickstart--needs-mood-and-stress-light"></div>
 
 ### Needs, Mood, and [Stress](#stress) (Light)
 
@@ -3921,6 +4319,8 @@ At the end of each period.
 If the group skips Food and Rest in a period, each [Colonist](#colonist) gains **-1 Mood** and **+1 [Stress](#stress)**.
 
 ---
+
+<div id="chapter_09_quickstart--mental-break-trigger-quickstart"></div>
 
 ### [Mental Break](#mental-break) Trigger (Quickstart)
 
@@ -3939,14 +4339,18 @@ Trigger a [Mental Break](#mental-break) if a [Colonist](#colonist) reaches **3 [
 | **6** | Sadistic / Destructive Outburst |
 
 **[Edge](#edge) cases**
-* Full [Mental Break](#mental-break) rules are in [Chapter 4: Survival & Combat](chapter_04_combat_and_survival.md).
+* Full [Mental Break](#mental-break) rules are in [Chapter 4: Survival & Combat](#chapter_04_combat_and_survival).
 
 **Example: [Mental Break](#mental-break)**
 Tess reaches **3 [Stress](#stress)** and rolls a **[Story Die](#story-die) 10** during a fight. She rolls **1d6 = 5** and goes **Berserk**.
 
 ---
 
+<div id="chapter_09_quickstart--the-crash-site"></div>
+
 ## The Crash Site
+
+<div id="chapter_09_quickstart--the-map"></div>
 
 ### The Map
 ![The Crash Site](../images/TheCrashSite.png)
@@ -3957,6 +4361,8 @@ Purpose: Mini terrain cue for the crash site features]
 
 ---
 
+<div id="chapter_09_quickstart--starting-supplies"></div>
+
 ### Starting Supplies
 
 * 6 simple rations
@@ -3966,6 +4372,8 @@ Purpose: Mini terrain cue for the crash site features]
 * 1 ranged weapon total for the team plus knives
 
 ---
+
+<div id="chapter_09_quickstart--the-first-choice-dawn"></div>
 
 ### The First Choice (Dawn)
 
@@ -3992,7 +4400,11 @@ Marla rolls a **Success** and Sana rolls a **Struggle**. The best Tier is **Succ
 
 ---
 
+<div id="chapter_09_quickstart--scripted-events-use-2-of-3"></div>
+
 ## Scripted Events (Use 2 of 3)
+
+<div id="chapter_09_quickstart--event-a---the-injured-wanderer-midday"></div>
 
 ### Event A - The Injured Wanderer (Midday)
 
@@ -4010,6 +4422,8 @@ The group helps the wanderer, gaining medicine and a future recruit lead.
 
 ---
 
+<div id="chapter_09_quickstart--event-b---the-trader-with-bad-timing-dusk"></div>
+
 ### Event B - The Trader with Bad Timing (Dusk)
 
 **When it applies**
@@ -4025,6 +4439,8 @@ A small caravan offers ammo, a heater, or food. Use a quick **Market Value** tra
 Oren trades spare scrap for a heater and keeps the group warm at night.
 
 ---
+
+<div id="chapter_09_quickstart--event-c---the-weather-knife-any-time"></div>
 
 ### Event C - The Weather Knife (Any Time)
 
@@ -4042,7 +4458,11 @@ The storm hits at Dusk. The group rushes to finish a barricade before night.
 
 ---
 
+<div id="chapter_09_quickstart--the-night-threat-finale"></div>
+
 ## The Night Threat (Finale)
+
+<div id="chapter_09_quickstart--option-1---manhunter-pack"></div>
 
 ### Option 1 - Manhunter Pack
 
@@ -4056,6 +4476,8 @@ A pack of **6–10 maddened wolves or feral dogs** charges at night and targets 
 Sana kites the pack while Marla covers from behind the barricade.
 
 ---
+
+<div id="chapter_09_quickstart--option-2---desperate-raiders"></div>
 
 ### Option 2 - Desperate Raiders
 
@@ -4076,7 +4498,11 @@ Purpose: Visual cue for finale threat options]
 
 ---
 
+<div id="chapter_09_quickstart--victory-fallout-and-debrief"></div>
+
 ## Victory, Fallout, and Debrief
+
+<div id="chapter_09_quickstart--win-conditions"></div>
 
 ### Win Conditions
 
@@ -4093,6 +4519,8 @@ Two colonists survive and the shelter holds. The group wins even if supplies are
 
 ---
 
+<div id="chapter_09_quickstart--rewards-light-campaign-hook"></div>
+
 ### Rewards (Light Campaign Hook)
 
 **When it applies**
@@ -4104,12 +4532,14 @@ After a successful one-shot.
 * The group chooses a Storyteller mode for the next session.
 
 **[Edge](#edge) cases**
-* Full advancement rules are in [Chapter 2: Character Creation](chapter_02_character_creation.md).
+* Full advancement rules are in [Chapter 2: Character Creation](#chapter_02_character_creation).
 
 **Example: Rewards**
 Sana adds **+10 Skill Points** to Shooting, and the group chooses **Cassandra Classic** for Session 2.
 
 ---
+
+<div id="chapter_09_quickstart--storyteller-cheat-sheet"></div>
 
 ## Storyteller Cheat Sheet
 
@@ -4126,6 +4556,8 @@ Sana adds **+10 Skill Points** to Shooting, and the group chooses **Cassandra Cl
 
 ---
 
+<div id="chapter_09_quickstart--why-this-one-shot-works"></div>
+
 ## Why This One-Shot Works
 
 * Shows the [Story Die](#story-die) identity.
@@ -4134,6 +4566,8 @@ Sana adds **+10 Skill Points** to Shooting, and the group chooses **Cassandra Cl
 * Introduces colony play without heavy bookkeeping.
 
 ---
+
+<div id="chapter_09_quickstart--optional-add-ons-if-you-have-time"></div>
 
 ## Optional Add-Ons (If You Have Time)
 

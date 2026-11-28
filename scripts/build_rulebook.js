@@ -158,10 +158,6 @@ function replaceTerms(text, matcher) {
 }
 
 function replaceOutsideLinks(text, matcher) {
-    if (!matcher.regex) {
-        return text;
-    }
-
     const linkRegex = /!?\[[^\]]*\]\([^\)]*\)/g;
     let result = '';
     let lastIndex = 0;
@@ -169,7 +165,10 @@ function replaceOutsideLinks(text, matcher) {
 
     while ((match = linkRegex.exec(text))) {
         result += replaceTerms(text.slice(lastIndex, match.index), matcher);
-        result += match[0];
+        result += match[0].replace(/^(\[[^\]]*\])\((chapter_\d+_\w+)\.md(?:#([\w-]+))?\)$/, (_, label, chapter, section) => {
+            const anchor = section ? chapter + '--' + section : chapter;
+            return label + '(#' + anchor + ')';
+        });
         lastIndex = match.index + match[0].length;
     }
 
@@ -178,10 +177,6 @@ function replaceOutsideLinks(text, matcher) {
 }
 
 function linkifyInlineCode(line, matcher) {
-    if (!matcher.regex) {
-        return line;
-    }
-
     let result = '';
     let cursor = 0;
 
@@ -211,11 +206,7 @@ function linkifyInlineCode(line, matcher) {
     return result;
 }
 
-function linkifyMarkdown(markdown, matcher) {
-    if (!matcher.regex) {
-        return markdown;
-    }
-
+function linkifyMarkdown(markdown, matcher, chapter) {
     const lines = markdown.split('\n');
     let inFence = false;
     let fenceMarker = null;
@@ -237,7 +228,14 @@ function linkifyMarkdown(markdown, matcher) {
             return line;
         }
 
-        return linkifyInlineCode(line, matcher);
+        const linkedLine = linkifyInlineCode(line, matcher);
+        const heading = /^(#{1,6})\s+(.+)$/.exec(trimmed);
+        if (heading) {
+            const section = heading[2].toLowerCase().replace(/[^\w -]/g, '').replace(/ /g, '-');
+            const anchor = heading[1] === '#' ? chapter : chapter + '--' + section;
+            return '<div id="' + anchor + '"></div>\n\n' + linkedLine;
+        }
+        return linkedLine;
     });
 
     return processed.join('\n');
@@ -257,7 +255,7 @@ function buildRulebook() {
             console.log(`Reading ${chapter}...`);
             const content = fs.readFileSync(filePath, 'utf-8');
             const shouldLinkify = !chapter.endsWith('ZZ_Glossary.md');
-            const processedContent = shouldLinkify ? linkifyMarkdown(content, termMatcher) : content;
+            const processedContent = shouldLinkify ? linkifyMarkdown(content, termMatcher, path.basename(chapter, '.md')) : content;
             fullMarkdown += processedContent + '\n\n';
         } else {
             console.warn(`Warning: ${chapter} not found.`);
